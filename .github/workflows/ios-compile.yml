@@ -58,8 +58,27 @@ jobs:
           set -o pipefail
           xcodebuild -workspace "$WS" -scheme "$SCHEME" -configuration Debug \
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
-            CODE_SIGNING_ALLOWED=NO build | tee "$RUNNER_TEMP/xcodebuild.log" | grep -E '(error|warning: .*FamilyControls|BUILD (SUCCEEDED|FAILED))' || true
-          grep -q 'BUILD SUCCEEDED' "$RUNNER_TEMP/xcodebuild.log"
+            CODE_SIGNING_ALLOWED=NO build > "$RUNNER_TEMP/xcodebuild.log" 2>&1 || true
+          LOG="$RUNNER_TEMP/xcodebuild.log"
+          echo "::group::Compile errors (file:line: error:)"
+          grep -E '^/.*: (error|fatal error):' "$LOG" | sort -u | head -100 || true
+          echo "::endgroup::"
+          if ! grep -q 'BUILD SUCCEEDED' "$LOG"; then
+            echo "::group::Failed build steps"
+            sed -n '/The following build commands failed/,$p' "$LOG" | head -40
+            echo "::endgroup::"
+            echo "::group::Output of failed script phases"
+            grep -n 'PhaseScriptExecution' "$LOG" | tail -20
+            # Print what each failing script printed (the lines after its PhaseScriptExecution header).
+            awk '/^PhaseScriptExecution .*Generate updates resources/{p=1;n=0} p{print; n++; if(n>120){p=0}}' "$LOG" | grep -v 'export ' | head -200
+            echo "::endgroup::"
+            echo "::group::Last 150 lines"
+            tail -150 "$LOG" | grep -v 'export \|clang -x' 
+            echo "::endgroup::"
+            exit 1
+          fi
+          echo "BUILD SUCCEEDED"
+          grep -cE 'SwiftCompile .*(LockedAppsModule|ShieldActionExtension|ShieldConfigurationExtension|DeviceActivityMonitorExtension)' "$LOG" | xargs echo "Screen Time Swift files compiled:"
 
       - name: Keep the build log
         if: failure()
