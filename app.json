@@ -16,7 +16,8 @@
       "supportsTablet": false,
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
-      }
+      },
+      "appleTeamId": "2WA7XTC7P6"
     },
     "web": {
       "output": "single",
