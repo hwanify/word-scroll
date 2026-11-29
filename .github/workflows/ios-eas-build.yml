@@ -25,7 +25,7 @@ jobs:
       APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
       EXPO_APPLE_TEAM_TYPE: ${{ vars.APPLE_TEAM_TYPE || 'INDIVIDUAL' }}
       ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
-      ASC_APP_ID: ${{ vars.ASC_APP_ID }}
+      ASC_APP_ID: ${{ vars.ASC_APP_ID || secrets.ASC_APP_ID }}
       # Screen Time (app locking) only when the repo variable is "on" (after Apple approval).
       WORDSCROLL_SCREEN_TIME: ${{ vars.WORDSCROLL_SCREEN_TIME }}
     steps:
