@@ -148,6 +148,12 @@ jobs:
           if [ "$BUILT_HERE" = "true" ]; then
             echo "kind=update" >> "$GITHUB_OUTPUT"
             echo "A build with this fingerprint exists -> OTA update"
+          elif [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            # Native builds are started by hand (EAS: 'iOS 빌드 (EAS 서버) → TestFlight', or this
+            # workflow with mode=build), so a merge never starts a long build by surprise.
+            echo "kind=skip" >> "$GITHUB_OUTPUT"
+            echo "Native code changed: run a build by hand (EAS or mode=build). Nothing shipped."
+            echo "### 네이티브가 바뀌어서 OTA로는 못 보내요. 빌드를 손으로 실행하세요 (EAS 또는 mode=build)." >> "$GITHUB_STEP_SUMMARY"
           else
             echo "kind=build" >> "$GITHUB_OUTPUT"
             echo "Native code changed (no build with this fingerprint) -> new build"
