@@ -1,10 +1,11 @@
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
-import { Platform } from 'react-native';
+import { ActivityIndicator, Platform, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { APP_NAME } from '@/constants';
+import { useHydrated } from '@/store/app-store';
 import { colors } from '@/theme';
 
 const WEB_FONTS = [
@@ -13,6 +14,8 @@ const WEB_FONTS = [
 ];
 
 export default function RootLayout() {
+  const hydrated = useHydrated();
+
   useEffect(() => {
     if (Platform.OS !== 'web' || typeof document === 'undefined') return;
     for (const href of WEB_FONTS) {
@@ -26,11 +29,20 @@ export default function RootLayout() {
     document.title = APP_NAME;
   }, []);
 
+  if (!hydrated) {
+    return (
+      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.paper }}>
+        <ActivityIndicator color={colors.accent} />
+      </View>
+    );
+  }
+
   return (
     <SafeAreaProvider>
       <StatusBar style="dark" />
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.paper } }}>
         <Stack.Screen name="index" />
+        <Stack.Screen name="quiz" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} />
       </Stack>
     </SafeAreaProvider>
   );

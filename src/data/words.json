@@ -1,0 +1,332 @@
+[
+  {
+    "id": "w0001",
+    "word": "schedule",
+    "meaning": "일정",
+    "pos": "noun",
+    "example": "Let's check the schedule before we book the meeting room.",
+    "level": "basic",
+    "tags": [
+      "office"
+    ]
+  },
+  {
+    "id": "w0002",
+    "word": "deliver",
+    "meaning": "배달하다, 전달하다",
+    "pos": "verb",
+    "example": "The package will be delivered to the front desk by noon.",
+    "level": "basic",
+    "tags": [
+      "shipping"
+    ]
+  },
+  {
+    "id": "w0003",
+    "word": "available",
+    "meaning": "이용할 수 있는, 시간이 되는",
+    "pos": "adjective",
+    "example": "Is the manager available for a short call this afternoon?",
+    "level": "basic",
+    "tags": [
+      "office"
+    ]
+  },
+  {
+    "id": "w0004",
+    "word": "attend",
+    "meaning": "참석하다",
+    "pos": "verb",
+    "example": "All team members are asked to attend the safety training.",
+    "level": "basic",
+    "tags": [
+      "meeting"
+    ]
+  },
+  {
+    "id": "w0005",
+    "word": "department",
+    "meaning": "부서",
+    "pos": "noun",
+    "example": "She moved to the marketing department last spring.",
+    "level": "basic",
+    "tags": [
+      "office"
+    ]
+  },
+  {
+    "id": "w0006",
+    "word": "arrange",
+    "meaning": "준비하다, 마련하다",
+    "pos": "verb",
+    "example": "Could you arrange a car to the airport for our guests?",
+    "level": "basic",
+    "tags": [
+      "travel"
+    ]
+  },
+  {
+    "id": "w0007",
+    "word": "colleague",
+    "meaning": "동료",
+    "pos": "noun",
+    "example": "My colleague covered my shift while I was at the dentist.",
+    "level": "basic",
+    "tags": [
+      "office"
+    ]
+  },
+  {
+    "id": "w0008",
+    "word": "convenient",
+    "meaning": "편리한",
+    "pos": "adjective",
+    "example": "The new office is convenient for staff who take the subway.",
+    "level": "basic",
+    "tags": [
+      "office"
+    ]
+  },
+  {
+    "id": "w0009",
+    "word": "reserve",
+    "meaning": "예약하다",
+    "pos": "verb",
+    "example": "I reserved a table for six at the restaurant near the station.",
+    "level": "basic",
+    "tags": [
+      "travel"
+    ]
+  },
+  {
+    "id": "w0010",
+    "word": "equipment",
+    "meaning": "장비",
+    "pos": "noun",
+    "example": "Please return the camera equipment to the storage room.",
+    "level": "basic",
+    "tags": [
+      "facility"
+    ]
+  },
+  {
+    "id": "w0011",
+    "word": "agenda",
+    "meaning": "안건, 의제",
+    "pos": "noun",
+    "example": "The first item on the agenda is the new hiring plan.",
+    "level": "core",
+    "tags": [
+      "meeting"
+    ]
+  },
+  {
+    "id": "w0012",
+    "word": "postpone",
+    "meaning": "연기하다, 미루다",
+    "pos": "verb",
+    "example": "The product launch was postponed because of a shipping delay.",
+    "level": "core",
+    "tags": [
+      "schedule"
+    ]
+  },
+  {
+    "id": "w0013",
+    "word": "mandatory",
+    "meaning": "의무적인",
+    "pos": "adjective",
+    "example": "Wearing a badge is mandatory in the research lab.",
+    "level": "core",
+    "tags": [
+      "rules"
+    ]
+  },
+  {
+    "id": "w0014",
+    "word": "inquiry",
+    "meaning": "문의",
+    "pos": "noun",
+    "example": "We answer every customer inquiry within one business day.",
+    "level": "core",
+    "tags": [
+      "customer"
+    ]
+  },
+  {
+    "id": "w0015",
+    "word": "implement",
+    "meaning": "시행하다, 실행하다",
+    "pos": "verb",
+    "example": "The company will implement the new filing system next month.",
+    "level": "core",
+    "tags": [
+      "office"
+    ]
+  },
+  {
+    "id": "w0016",
+    "word": "prompt",
+    "meaning": "신속한, 즉각적인",
+    "pos": "adjective",
+    "example": "Thank you for your prompt reply to my email.",
+    "level": "core",
+    "tags": [
+      "email"
+    ]
+  },
+  {
+    "id": "w0017",
+    "word": "supervisor",
+    "meaning": "관리자, 상사",
+    "pos": "noun",
+    "example": "Ask your supervisor before changing the shift schedule.",
+    "level": "core",
+    "tags": [
+      "office"
+    ]
+  },
+  {
+    "id": "w0018",
+    "word": "renovate",
+    "meaning": "개조하다, 보수하다",
+    "pos": "verb",
+    "example": "The hotel lobby is being renovated until the end of May.",
+    "level": "core",
+    "tags": [
+      "facility"
+    ]
+  },
+  {
+    "id": "w0019",
+    "word": "tentative",
+    "meaning": "잠정적인",
+    "pos": "adjective",
+    "example": "The date for the workshop is tentative and may change.",
+    "level": "core",
+    "tags": [
+      "schedule"
+    ]
+  },
+  {
+    "id": "w0020",
+    "word": "warranty",
+    "meaning": "품질 보증(서)",
+    "pos": "noun",
+    "example": "The printer comes with a two-year warranty.",
+    "level": "core",
+    "tags": [
+      "product"
+    ]
+  },
+  {
+    "id": "w0021",
+    "word": "comply",
+    "meaning": "따르다, 준수하다",
+    "pos": "verb",
+    "example": "All suppliers must comply with the new safety standards.",
+    "level": "advanced",
+    "tags": [
+      "rules"
+    ]
+  },
+  {
+    "id": "w0022",
+    "word": "discrepancy",
+    "meaning": "불일치, 차이",
+    "pos": "noun",
+    "example": "There is a discrepancy between the order form and the delivery note.",
+    "level": "advanced",
+    "tags": [
+      "shipping"
+    ]
+  },
+  {
+    "id": "w0023",
+    "word": "meticulous",
+    "meaning": "꼼꼼한, 세심한",
+    "pos": "adjective",
+    "example": "She is meticulous about checking every slide before a presentation.",
+    "level": "advanced",
+    "tags": [
+      "work"
+    ]
+  },
+  {
+    "id": "w0024",
+    "word": "consolidate",
+    "meaning": "통합하다",
+    "pos": "verb",
+    "example": "The two branches will be consolidated into one larger office.",
+    "level": "advanced",
+    "tags": [
+      "office"
+    ]
+  },
+  {
+    "id": "w0025",
+    "word": "contingency",
+    "meaning": "만일의 사태, 비상 대책",
+    "pos": "noun",
+    "example": "We prepared a contingency plan in case the speaker cancels.",
+    "level": "advanced",
+    "tags": [
+      "planning"
+    ]
+  },
+  {
+    "id": "w0026",
+    "word": "expedite",
+    "meaning": "신속히 처리하다",
+    "pos": "verb",
+    "example": "Can we expedite the shipment so it arrives before Friday?",
+    "level": "advanced",
+    "tags": [
+      "shipping"
+    ]
+  },
+  {
+    "id": "w0027",
+    "word": "preliminary",
+    "meaning": "예비의, 사전의",
+    "pos": "adjective",
+    "example": "The preliminary results of the survey look encouraging.",
+    "level": "advanced",
+    "tags": [
+      "report"
+    ]
+  },
+  {
+    "id": "w0028",
+    "word": "stipulate",
+    "meaning": "규정하다, 명시하다",
+    "pos": "verb",
+    "example": "The contract stipulates that repairs must be finished within ten days.",
+    "level": "advanced",
+    "tags": [
+      "contract"
+    ]
+  },
+  {
+    "id": "w0029",
+    "word": "adjacent",
+    "meaning": "인접한, 가까운",
+    "pos": "adjective",
+    "example": "The conference room is adjacent to the main entrance.",
+    "level": "advanced",
+    "tags": [
+      "facility"
+    ]
+  },
+  {
+    "id": "w0030",
+    "word": "liaison",
+    "meaning": "연락 담당자, 연락",
+    "pos": "noun",
+    "example": "He acts as a liaison between the design team and the factory.",
+    "level": "advanced",
+    "tags": [
+      "work"
+    ]
+  }
+]
