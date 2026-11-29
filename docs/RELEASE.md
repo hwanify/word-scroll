@@ -10,6 +10,14 @@
 | App Group | `group.com.wordscroll.app` |
 | 최소 iOS | 18.0 |
 
+## 잠금 없이 먼저 TestFlight로 테스트하기
+
+Family Controls 승인 전에도 TestFlight로 폰에서 테스트할 수 있어요. GitHub 변수 `WORDSCROLL_SCREEN_TIME`이
+없으면 스크린타임 확장·권한을 빼고 빌드해요 (퀴즈·충전·복습·결산·알림은 그대로, 실제 잠금만 꺼짐).
+이때는 번들 ID가 `com.wordscroll.app` 하나뿐이라 아래 1·2·3·4단계만 하면 돼요 (0단계와 확장 3개는 승인 후).
+승인이 나면 GitHub → Settings → Secrets and variables → Actions → Variables에 `WORDSCROLL_SCREEN_TIME` = `on`을
+추가하고 다시 빌드하면 잠금이 들어가요 (새 빌드가 필요해요, OTA로는 안 돼요).
+
 ## 0. 가장 먼저: Family Controls (Distribution) 신청
 
 승인까지 몇 주 걸릴 수 있어요. 승인 전에는 TestFlight와 App Store에 올릴 수 없어요.

@@ -41,6 +41,9 @@ jobs:
       kind: ${{ steps.decide.outputs.kind }}
       hash: ${{ steps.fp.outputs.hash }}
     env:
+      # Screen Time (app locking) is built only when the repo variable WORDSCROLL_SCREEN_TIME is "on"
+      # (after Apple approves Family Controls). Until then: a test build without locking.
+      WORDSCROLL_SCREEN_TIME: ${{ vars.WORDSCROLL_SCREEN_TIME }}
       EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
       EXPO_ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
       EXPO_ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
@@ -87,6 +90,14 @@ jobs:
             --visibility sensitive --scope project --non-interactive \
             || npx eas-cli env:create production --name APPLE_TEAM_ID --value "$EXPO_APPLE_TEAM_ID" \
                  --visibility sensitive --force --non-interactive
+
+      - name: Share the Screen Time switch with EAS
+        run: |
+          V="${WORDSCROLL_SCREEN_TIME:-off}"
+          npx eas-cli env:set production --name WORDSCROLL_SCREEN_TIME --value "$V" \
+            --visibility plaintext --scope project --non-interactive \
+            || npx eas-cli env:create production --name WORDSCROLL_SCREEN_TIME --value "$V" \
+                 --visibility plaintext --force --non-interactive
 
       # Family Controls (Distribution) is enabled by hand on developer.apple.com: Apple's API
       # can't set it and reports it under a type eas-cli doesn't know, so eas-cli would keep trying
@@ -165,6 +176,9 @@ jobs:
     runs-on: macos-26
     timeout-minutes: 120
     env:
+      # Screen Time (app locking) is built only when the repo variable WORDSCROLL_SCREEN_TIME is "on"
+      # (after Apple approves Family Controls). Until then: a test build without locking.
+      WORDSCROLL_SCREEN_TIME: ${{ vars.WORDSCROLL_SCREEN_TIME }}
       EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
       EXPO_ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
       EXPO_ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}

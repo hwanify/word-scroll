@@ -1,4 +1,5 @@
 import { Asset } from 'expo-asset';
+import Constants from 'expo-constants';
 import * as Updates from 'expo-updates';
 import { Platform } from 'react-native';
 import * as ScreenTime from 'react-native-device-activity';
@@ -77,12 +78,17 @@ function dateParts(d: Date) {
   };
 }
 
+/** False in test builds made before Family Controls approval (see app.config.ts). */
+const screenTimeBuild = Constants.expoConfig?.extra?.screenTime === true;
+
 const simulated: AppBlocker = {
   kind: 'simulated',
   description:
     Platform.OS === 'web'
       ? '웹 체험판이라 실제 앱은 잠그지 않아요. 단어 퀴즈와 충전만 해 볼 수 있어요.'
-      : '이 기기에서는 스크린타임 잠금을 쓸 수 없어요. 단어 퀴즈와 충전만 해 볼 수 있어요.',
+      : !screenTimeBuild
+        ? '테스트 빌드라 아직 실제 앱 잠금은 꺼져 있어요. 단어 퀴즈와 충전만 해 볼 수 있어요.'
+        : '이 기기에서는 스크린타임 잠금을 쓸 수 없어요. 단어 퀴즈와 충전만 해 볼 수 있어요.',
   async requestAuthorization() {
     return true;
   },
@@ -303,7 +309,7 @@ screenTime.diagnose = () => {
 };
 
 function pick(): AppBlocker {
-  if (Platform.OS !== 'ios') return simulated;
+  if (Platform.OS !== 'ios' || !screenTimeBuild) return simulated;
   try {
     return ScreenTime.isAvailable() ? screenTime : simulated;
   } catch {
