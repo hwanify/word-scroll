@@ -1,9 +1,10 @@
-import { Stack } from 'expo-router';
+import { Stack, type ErrorBoundaryProps } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
-import { ActivityIndicator, AppState, Platform, View } from 'react-native';
+import { ActivityIndicator, AppState, Platform, Pressable, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { T } from '@/components/ui';
 import { APP_NAME } from '@/constants';
 import { planDailySummaries } from '@/features/summary/schedule';
 import { useLockSync } from '@/lock/sync';
@@ -66,4 +67,20 @@ function usePlanSummaries(enabled: boolean): void {
     });
     return () => sub.remove();
   }, [enabled]);
+}
+
+/**
+ * If a screen crashes, show this instead of a blank screen. Saved data is untouched, so
+ * "다시 시도" usually gets you back where you were.
+ */
+export function ErrorBoundary({ retry }: ErrorBoundaryProps) {
+  return (
+    <View style={{ flex: 1, backgroundColor: colors.night, alignItems: 'center', justifyContent: 'center', padding: 32, gap: 14 }}>
+      <T style={{ color: colors.white, fontSize: 20, fontWeight: '900', textAlign: 'center' }}>잠깐 문제가 생겼어요</T>
+      <T style={{ color: colors.nightMute, textAlign: 'center', lineHeight: 21 }}>기록은 그대로 있어요. 다시 시도해도 안 되면 앱을 껐다 켜 주세요.</T>
+      <Pressable accessibilityRole="button" onPress={() => void retry()} style={{ marginTop: 8, backgroundColor: colors.accent, borderRadius: 16, paddingVertical: 14, paddingHorizontal: 28 }}>
+        <T style={{ color: colors.white, fontWeight: '800' }}>다시 시도</T>
+      </Pressable>
+    </View>
+  );
 }
