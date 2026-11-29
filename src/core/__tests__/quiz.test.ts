@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildQuestion, buildSession, mixedDirections, pickDistractors, senses } from '../quiz';
+import { buildQuestion, buildSession, mixedDirections, overlaps, pickDistractors, senses } from '../quiz';
 import { seeded } from '../random';
 import { thinPos, validateWords, WORDS, type Word } from '../words';
 
@@ -61,6 +61,25 @@ describe('distractors', () => {
     const d = pickDistractors(tiny[0], tiny, 'en-ko', seeded(3));
     expect(d).toHaveLength(3);
     expect(d).toContain(byWord('department').meaning);
+  });
+});
+
+describe('whole word list', () => {
+  it('gives every word 4 distinct choices in both directions, none sharing a sense with the answer', () => {
+    const rng = seeded(99);
+    const bad: string[] = [];
+    for (const w of WORDS) {
+      for (const dir of ['en-ko', 'ko-en'] as const) {
+        const q = buildQuestion(w, WORDS, dir, false, rng);
+        const others = q.choices.filter((_, i) => i !== q.answerIndex);
+        const clash = others.some((c) => {
+          const o = WORDS.find((x) => (dir === 'en-ko' ? x.meaning : x.word) === c);
+          return !o || overlaps(o, w);
+        });
+        if (q.choices.length !== 4 || new Set(q.choices).size !== 4 || clash) bad.push(`${w.word} ${dir}`);
+      }
+    }
+    expect(bad).toEqual([]);
   });
 });
 
