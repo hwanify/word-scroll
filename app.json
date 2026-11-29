@@ -57,6 +57,12 @@
     },
     "runtimeVersion": {
       "policy": "fingerprint"
+    },
+    "owner": "hwanifys-team",
+    "extra": {
+      "eas": {
+        "projectId": "b6bb3363-caa4-4de2-848c-97151445b19d"
+      }
     }
   }
 }
