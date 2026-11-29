@@ -5,16 +5,16 @@
 | 항목 | 값 |
 |---|---|
 | 앱 이름 | `brand.json`의 `name` (지금 "단어 충전") |
-| 번들 ID | `com.wordscroll.app` (출시 후에는 바꿀 수 없어요) |
-| 확장 3개 | `com.wordscroll.app.ActivityMonitorExtension`, `com.wordscroll.app.ShieldAction`, `com.wordscroll.app.ShieldConfiguration` |
-| App Group | `group.com.wordscroll.app` |
+| 번들 ID | `com.hwanify.wordscroll` (출시 후에는 바꿀 수 없어요) |
+| 확장 3개 | `com.hwanify.wordscroll.ActivityMonitorExtension`, `com.hwanify.wordscroll.ShieldAction`, `com.hwanify.wordscroll.ShieldConfiguration` |
+| App Group | `group.com.hwanify.wordscroll` |
 | 최소 iOS | 18.0 |
 
 ## 잠금 없이 먼저 TestFlight로 테스트하기
 
 Family Controls 승인 전에도 TestFlight로 폰에서 테스트할 수 있어요. GitHub 변수 `WORDSCROLL_SCREEN_TIME`이
 없으면 스크린타임 확장·권한을 빼고 빌드해요 (퀴즈·충전·복습·결산·알림은 그대로, 실제 잠금만 꺼짐).
-이때는 번들 ID가 `com.wordscroll.app` 하나뿐이라 아래 1·2·3·4단계만 하면 돼요 (0단계와 확장 3개는 승인 후).
+이때는 번들 ID가 `com.hwanify.wordscroll` 하나뿐이라 아래 1·2·3·4단계만 하면 돼요 (0단계와 확장 3개는 승인 후).
 승인이 나면 GitHub → Settings → Secrets and variables → Actions → Variables에 `WORDSCROLL_SCREEN_TIME` = `on`을
 추가하고 다시 빌드하면 잠금이 들어가요 (새 빌드가 필요해요, OTA로는 안 돼요).
 
@@ -56,7 +56,7 @@ Settings → Secrets and variables → Actions. 하고봐와 **같은 값**을 �
 
 ## 3. App Store Connect에 앱 만들기
 
-- 앱 → `+` → 신규 앱: iOS, 이름 "단어 충전"(이미 있으면 다른 이름), 한국어, 번들 ID `com.wordscroll.app`, SKU `wordscroll`
+- 앱 → `+` → 신규 앱: iOS, 이름 "단어 충전"(이미 있으면 다른 이름), 한국어, 번들 ID `com.hwanify.wordscroll`, SKU `wordscroll`
 - 앱 정보 → Apple ID 숫자를 GitHub Variables `ASC_APP_ID`에 넣기
 - 개인정보처리방침 URL: `https://hwanify.github.io/word-scroll/privacy/`
   (저장소 Settings → Pages → Source: GitHub Actions 로 한 번 켜 두면 `site/`가 자동 배포돼요. 문의 이메일은 하고봐와 같은 주소로 넣어 뒀어요. 다르면 `site/privacy/index.html`에서 바꿔 주세요.)

@@ -12,7 +12,7 @@
       "web"
     ],
     "ios": {
-      "bundleIdentifier": "com.wordscroll.app",
+      "bundleIdentifier": "com.hwanify.wordscroll",
       "supportsTablet": false,
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false

@@ -1,7 +1,7 @@
 {
   "name": "단어 충전",
   "slug": "wordscroll",
-  "bundleId": "com.wordscroll.app",
-  "appGroup": "group.com.wordscroll.app",
+  "bundleId": "com.hwanify.wordscroll",
+  "appGroup": "group.com.hwanify.wordscroll",
   "scheme": "wordscroll"
 }
