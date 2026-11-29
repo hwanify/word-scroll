@@ -7,9 +7,8 @@ export const APP_NAME = brand.name;
 export const SECONDS_PER_WORD = 60;
 /** Most time that can be stored at once, so a long quiz streak can't stock up hours. */
 export const MAX_TIME_MIN = 60;
-/** Questions in one quiz session by default (changeable in settings). */
+/** Word cards between two summary cards in the feed. */
 export const DEFAULT_QUESTIONS = 5;
-export const QUESTION_CHOICES = [3, 5, 10] as const;
 
 /** Emergency unlock: once a day, wait this long, then the apps open for a few minutes. */
 export const EMERGENCY_PER_DAY = 1;

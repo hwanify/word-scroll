@@ -82,7 +82,7 @@ export default function Onboarding() {
           <Muted style={{ marginTop: 10 }}>인스타·유튜브처럼 손이 먼저 가는 앱을 잠가 두고, 토익 단어를 맞힌 만큼만 열어요.</Muted>
           <View style={styles.steps}>
             <StepLine n="1" text="잠긴 앱을 열면 잠금 화면이 떠요" />
-            <StepLine n="2" text="4지선다 단어 퀴즈를 풀어요 (한 번에 5문제)" />
+            <StepLine n="2" text="단어 카드를 넘기며 4지선다로 풀어요" />
             <StepLine n="3" text="맞힌 개수만큼 분 단위로 충전돼요" />
             <StepLine n="4" text={`충전한 시간을 다 쓰면 다시 잠겨요 (최대 ${MAX_TIME_MIN}분)`} />
           </View>

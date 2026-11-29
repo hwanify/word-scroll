@@ -1,4 +1,5 @@
-import { router } from 'expo-router';
+import Ionicons from '@expo/vector-icons/Ionicons';
+import type { BottomTabBarProps } from 'expo-router/js-tabs';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -7,33 +8,61 @@ import { dueCount } from '@/core/review';
 import { useAppStore, useNow } from '@/store/app-store';
 import { colors } from '@/theme';
 
-/** Bottom bar of the feed: 단어 (here) · 복습 · 오늘 · 설정. */
-export function BottomBar() {
+type IconName = keyof typeof Ionicons.glyphMap;
+
+const TABS: Record<string, { label: string; on: IconName; off: IconName }> = {
+  index: { label: '단어', on: 'albums', off: 'albums-outline' },
+  review: { label: '복습', on: 'refresh-circle', off: 'refresh-circle-outline' },
+  today: { label: '오늘', on: 'today', off: 'today-outline' },
+  settings: { label: '설정', on: 'settings', off: 'settings-outline' },
+};
+
+/** Bottom tab bar (always visible): 단어 · 복습 · 오늘 · 설정, with a badge for words to review. */
+export function BottomBar({ state, navigateToTab }: BottomTabBarProps) {
   const insets = useSafeAreaInsets();
   const now = useNow(60_000);
   const study = useAppStore((s) => s.study);
   const due = dueCount(study, now);
-  const items = [
-    { label: '단어', on: true, go: () => {} },
-    { label: due > 0 ? `복습 ${due}` : '복습', on: false, go: () => router.push('/review') },
-    { label: '오늘', on: false, go: () => router.push('/today') },
-    { label: '설정', on: false, go: () => router.push('/settings') },
-  ];
+
   return (
     <View style={[styles.bar, { paddingBottom: Math.max(insets.bottom, 10) }]}>
-      {items.map((it) => (
-        <Pressable key={it.label} accessibilityRole="tab" accessibilityState={{ selected: it.on }} onPress={it.go} style={styles.item} hitSlop={6}>
-          {it.on && <View style={styles.dot} />}
-          <T style={[styles.text, it.on && { color: colors.white }]}>{it.label}</T>
-        </Pressable>
-      ))}
+      {state.routes.map((route, i) => {
+        const tab = TABS[route.name];
+        if (!tab) return null;
+        const on = state.index === i;
+        const press = () => {
+          if (!on) navigateToTab(route.key);
+        };
+        return (
+          <Pressable
+            key={route.key}
+            accessibilityRole="tab"
+            accessibilityLabel={route.name === 'review' && due > 0 ? `${tab.label}, ${due}개` : tab.label}
+            accessibilityState={{ selected: on }}
+            onPress={press}
+            style={styles.item}
+            hitSlop={6}
+          >
+            <View>
+              <Ionicons name={on ? tab.on : tab.off} size={23} color={on ? colors.white : colors.nightMute} />
+              {route.name === 'review' && due > 0 && (
+                <View style={styles.badge}>
+                  <T style={styles.badgeText}>{due > 99 ? '99+' : due}</T>
+                </View>
+              )}
+            </View>
+            <T style={[styles.text, on && { color: colors.white }]}>{tab.label}</T>
+          </Pressable>
+        );
+      })}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  bar: { flexDirection: 'row', borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.nightLine, paddingTop: 12, backgroundColor: colors.night },
-  item: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingVertical: 4 },
-  dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: colors.white },
-  text: { color: colors.nightMute, fontWeight: '700', fontSize: 13 },
+  bar: { flexDirection: 'row', borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.nightLine, paddingTop: 8, backgroundColor: colors.night },
+  item: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 3, paddingVertical: 2 },
+  text: { color: colors.nightMute, fontWeight: '700', fontSize: 11 },
+  badge: { position: 'absolute', top: -4, right: -10, minWidth: 18, height: 18, borderRadius: 9, paddingHorizontal: 4, backgroundColor: colors.wrong, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: colors.night },
+  badgeText: { color: colors.white, fontSize: 10, fontWeight: '900' },
 });
