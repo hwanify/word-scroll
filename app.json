@@ -23,8 +23,8 @@
       "output": "single",
       "favicon": "./assets/images/favicon.png",
       "bundler": "metro",
-      "themeColor": "#ECEEF2",
-      "backgroundColor": "#F7F8FA"
+      "themeColor": "#14161B",
+      "backgroundColor": "#14161B"
     },
     "plugins": [
       "expo-router",
@@ -32,9 +32,9 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#2F5BFF",
+          "backgroundColor": "#14161B",
           "image": "./assets/images/splash-icon.png",
-          "imageWidth": 96
+          "imageWidth": 150
         }
       ],
       [
