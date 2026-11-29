@@ -20,10 +20,11 @@ export function planDailySummaries(): Promise<void> {
 }
 
 async function planOnce(): Promise<void> {
-  if (Platform.OS !== 'ios' || !useAppStore.getState().onboarded) return;
-  if (!(await notificationsAllowed())) return;
-  const now = Date.now();
+  if (Platform.OS !== 'ios') return;
   for (let i = 0; i < DAYS; i++) await Notifications.cancelScheduledNotificationAsync(`summary-${i}`).catch(() => {});
+  // After "delete all data" (not onboarded) nothing new is planned.
+  if (!useAppStore.getState().onboarded || !(await notificationsAllowed())) return;
+  const now = Date.now();
   for (const n of planSummaries(useAppStore.getState().time, now, DAYS)) {
     await Notifications.scheduleNotificationAsync({
       identifier: n.id,

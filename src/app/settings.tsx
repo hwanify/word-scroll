@@ -1,4 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
@@ -10,7 +11,9 @@ import { useLockPicker } from '@/features/lock/LockPicker';
 import { planDailySummaries } from '@/features/summary/schedule';
 import { EmergencyUnlock } from '@/features/time/EmergencyUnlock';
 import { blocker } from '@/lock/blocker';
+import { syncLock } from '@/lock/sync';
 import { closeScreen } from '@/navigation';
+import { ask } from '@/platform/ask';
 import { notificationsAllowed, requestNotifications } from '@/platform/notifications';
 import { useAppStore } from '@/store/app-store';
 import { colors } from '@/theme';
@@ -19,6 +22,7 @@ export default function Settings() {
   const level = useAppStore((s) => s.level);
   const questions = useAppStore((s) => s.questionsPerSession);
   const update = useAppStore((s) => s.updateSettings);
+  const resetAll = useAppStore((s) => s.resetAll);
   const picker = useLockPicker();
   const native = blocker.kind === 'ios-screentime';
   const [note, setNote] = useState('');
@@ -97,6 +101,29 @@ export default function Settings() {
           )}
         </Section>
       )}
+
+      <Section title="데이터">
+        <Muted style={{ fontSize: 13 }}>모든 기록은 이 폰에만 있어요. 지우면 퀴즈 기록, 복습 단어, 남은 시간, 연속 기록이 사라지고 처음 화면으로 돌아가요.</Muted>
+        <Button
+          label="모든 기록 지우기"
+          variant="quiet"
+          onPress={() =>
+            ask('모든 기록을 지울까요?', '되돌릴 수 없어요.', [
+              { text: '취소', style: 'cancel' },
+              {
+                text: '지우기',
+                style: 'destructive',
+                onPress: () => {
+                  resetAll();
+                  void syncLock();
+                  void planDailySummaries();
+                  router.replace('/onboarding');
+                },
+              },
+            ])
+          }
+        />
+      </Section>
 
       {native && (
         <View style={{ marginTop: 28 }}>

@@ -1,7 +1,7 @@
 # 단어 충전 (wordscroll)
 
 토익 영단어를 맞혀야 인스타·유튜브 같은 앱이 열리는 iOS 앱. 단어 1개를 맞히면 1분이 충전되고,
-남은 시간을 다 쓰면 앱이 다시 잠겨요. 이름은 `brand.json`에서 바꿔요.
+남은 시간을 다 쓰면 앱이 다시 잠겨요. 서버·로그인·광고 없이 기기 안에서만 동작해요.
 
 Expo SDK 58 + Expo Router + TypeScript. 잠금 엔진은 하고봐(hwanify/hagobwa)의 Screen Time 코드를 가져왔어요.
 
@@ -9,10 +9,43 @@ Expo SDK 58 + Expo Router + TypeScript. 잠금 엔진은 하고봐(hwanify/hagob
 
 ```bash
 npm install
-npm run web          # 브라우저 체험판 (실제 앱 잠금 없이 퀴즈·충전·카드 흐름 확인)
-npm test             # 핵심 로직 테스트 (vitest)
+npm run web          # 브라우저 체험판 (실제 앱 잠금 없이 온보딩·퀴즈·충전·카드 흐름 확인)
+npm test             # 핵심 로직 테스트 (vitest) + 돈 관련 단어 검사
 npm run typecheck
 npm run export:web   # dist/ 에 정적 웹 빌드
 ```
 
 새 패키지는 `npx expo install <패키지>`로 넣어요 (SDK 58에 맞는 버전을 골라 줘요).
+
+## 구조
+
+```
+brand.json              앱 이름, 번들 ID, App Group (이름 바꿀 때 여기만)
+src/
+  constants.ts          1단어 = 60초, 최대 60분, 세션 문제 수, 긴급 해제, 결산 시각
+  data/words.json       단어 목록 { id, word, meaning, pos, example, level, tags }
+  core/                 화면과 무관한 순수 로직 (테스트 대상)
+    words.ts            단어 타입, 검증, 목표 점수 → 레벨
+    quiz.ts             4지선다 문제 (같은 품사 오답 보기, 영→한 / 한→영 섞기)
+    review.ts           오답 복습 간격 (틀림 → 다음 세션 → 3일 → 7일 → 끝)
+    charge.ts           남은 시간 충전·차감, 긴급 해제, 연속 기록, 사용량 확인 지점
+    summary.ts          결산 문구, 밤 10시 알림 계획
+  lock/                 잠금 모듈 (하고봐에서 이식)
+    blocker.ts          Screen Time 잠금/해제, Shield 화면, 사용량 모니터
+    sync.ts             OS 사용량 → 남은 시간 차감 → 잠금 상태 맞추기
+  features/             화면별 작은 ViewModel 훅과 컴포넌트
+  app/                  화면 (Expo Router): index(홈) onboarding quiz card settings
+  store/app-store.ts    zustand + AsyncStorage
+modules/locked-apps/    고른 앱 아이콘·이름 표시 (Swift Expo 모듈)
+site/                   소개 페이지, 개인정보처리방침 (GitHub Pages)
+```
+
+## 단어 채우기
+
+`src/data/words.json`에 같은 형식으로 추가하면 돼요. `npm test`가 빠진 칸, 잘못된 품사·레벨, 겹치는 id를 잡아줘요.
+품사별로 4개 이상 있어야 오답 보기 3개를 같은 품사로 채울 수 있어요 (모자라면 다른 품사로 채워요).
+돈 관련 단어 검사는 단어 데이터에는 적용하지 않아요 (토익 어휘에는 그런 단어가 있을 수 있어서요).
+
+## 출시
+
+`docs/RELEASE.md` (Family Controls 신청, 시크릿, 1회 설정), `docs/DEVICE_TESTS.md` (실기기 테스트 목록)
