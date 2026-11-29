@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { buildSession, type Question } from '@/core/quiz';
 import { pickSession } from '@/core/review';
 import { WORDS } from '@/core/words';
+import { syncLock } from '@/lock/sync';
 import { answerFeedback } from '@/platform/feedback';
 import { useAppStore } from '@/store/app-store';
 
@@ -53,6 +54,17 @@ export function useQuiz() {
     setPicked(null);
     setIndex((i) => i + 1);
   }, []);
+
+  // Open the apps for the new time once the session ends (or the quiz is closed early).
+  useEffect(() => {
+    if (phase === 'done' && chargedSec > 0) void syncLock();
+  }, [phase, chargedSec]);
+  useEffect(
+    () => () => {
+      void syncLock();
+    },
+    [],
+  );
 
   // A right answer moves on by itself; a wrong one waits for "다음" so the example can be read.
   useEffect(() => {

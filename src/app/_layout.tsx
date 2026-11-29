@@ -5,7 +5,9 @@ import { ActivityIndicator, Platform, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { APP_NAME } from '@/constants';
-import { useHydrated } from '@/store/app-store';
+import { useLockSync } from '@/lock/sync';
+import { useNotificationRoutes } from '@/platform/notifications';
+import { useAppStore, useHydrated } from '@/store/app-store';
 import { colors } from '@/theme';
 
 const WEB_FONTS = [
@@ -15,6 +17,9 @@ const WEB_FONTS = [
 
 export default function RootLayout() {
   const hydrated = useHydrated();
+  const onboarded = useAppStore((s) => s.onboarded);
+  useLockSync(hydrated);
+  useNotificationRoutes(hydrated && onboarded);
 
   useEffect(() => {
     if (Platform.OS !== 'web' || typeof document === 'undefined') return;

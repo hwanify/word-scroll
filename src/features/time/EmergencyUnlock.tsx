@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { Muted, T } from '@/components/ui';
 import { EMERGENCY_GRANT_SEC, EMERGENCY_WAIT_SEC } from '@/constants';
 import { emergencyLeft } from '@/core/charge';
+import { syncLock } from '@/lock/sync';
 import { useAppStore, useNow } from '@/store/app-store';
 import { colors } from '@/theme';
 
@@ -24,7 +25,10 @@ export function EmergencyUnlock({ showUsed = false }: { showUsed?: boolean }) {
     if (wait === null) return;
     if (wait <= 0) {
       setWait(null);
-      if (unlock()) setDone(true);
+      if (unlock()) {
+        setDone(true);
+        void syncLock();
+      }
       return;
     }
     const id = setTimeout(() => setWait((w) => (w === null ? null : w - 1)), 1000);

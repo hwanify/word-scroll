@@ -22,6 +22,16 @@ interface Data {
   time: TimeState;
 }
 
+/** Screen Time bookkeeping (see src/lock/sync.ts). */
+export interface LockSync {
+  /** When the OS usage monitor was last (re)started. */
+  lockSince: number;
+  /** Seconds of that monitor's usage already taken off the remaining time. */
+  lockCounted: number;
+  /** When the usage window ends (0 = none running, -1 = unknown, e.g. after an update). */
+  lockUntil: number;
+}
+
 interface Actions {
   completeOnboarding(input: { targetScore: number }): void;
   updateSettings(patch: Partial<Settings>): void;
@@ -32,9 +42,12 @@ interface Actions {
   resetAll(): void;
 }
 
-export type AppState = Settings & Data & Actions;
+export type AppState = Settings & Data & LockSync & Actions;
 
-const defaults: Settings & Data = {
+const defaults: Settings & Data & LockSync = {
+  lockSince: 0,
+  lockCounted: 0,
+  lockUntil: -1,
   onboarded: false,
   targetScore: 700,
   level: 'core',
@@ -74,7 +87,10 @@ export const useAppStore = create<AppState>()(
       name: 'wordscroll-v1',
       version: 1,
       storage: createJSONStorage(() => AsyncStorage),
-      partialize: ({ onboarded, targetScore, level, questionsPerSession, study, time }) => ({
+      partialize: ({ onboarded, targetScore, level, questionsPerSession, study, time, lockSince, lockCounted, lockUntil }) => ({
+        lockSince,
+        lockCounted,
+        lockUntil,
         onboarded,
         targetScore,
         level,

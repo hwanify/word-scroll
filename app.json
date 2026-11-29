@@ -7,7 +7,10 @@
     "icon": "./assets/images/icon.png",
     "scheme": "wordscroll",
     "userInterfaceStyle": "light",
-    "platforms": ["ios", "web"],
+    "platforms": [
+      "ios",
+      "web"
+    ],
     "ios": {
       "bundleIdentifier": "com.wordscroll.app",
       "supportsTablet": false,
@@ -31,6 +34,12 @@
           "backgroundColor": "#2F5BFF",
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 96
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "enableRemoteNotifications": false
         }
       ],
       [
