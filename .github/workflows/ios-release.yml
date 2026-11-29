@@ -211,6 +211,19 @@ jobs:
             ' "$f"
           done
 
+      # EAS bumps the build number (remote, autoIncrement) and writes it into the app only.
+      # Pass the same number to prebuild so the three Screen Time extensions match it
+      # (otherwise App Store Connect warns: CFBundleVersion of an app extension must match).
+      - name: Next build number for the extensions
+        run: |
+          CUR=$(npx eas-cli build:version:get --platform ios --profile production --json --non-interactive 2>/dev/null | jq -r '.buildNumber // empty' || true)
+          if [[ "$CUR" =~ ^[0-9]+$ ]]; then
+            echo "WORDSCROLL_BUILD_NUMBER=$((CUR + 1))" >> "$GITHUB_ENV"
+            echo "Build number: $((CUR + 1))"
+          else
+            echo "No remote build number yet; extensions keep the default."
+          fi
+
       - name: Build the app on this Mac (eas build --local)
         run: |
           npx eas-cli build --platform ios --profile production --local --non-interactive \

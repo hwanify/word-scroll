@@ -71,8 +71,10 @@ Settings → Secrets and variables → Actions. 하고봐와 **같은 값**을 �
 
 ## 알아 둘 것
 
-- **확장 빌드 번호 경고**: 하고봐처럼 업로드 후 "CFBundleVersion of an app extension must match" 경고 메일이 올 수 있어요.
-  경고일 뿐 심사와 배포는 돼요. 고치는 방법은 하고봐 `docs/SUBMIT.md` 마지막 절에 있어요.
+- **확장 빌드 번호**: 하고봐에서 나던 "CFBundleVersion of an app extension must match" 경고를 미리 막아 뒀어요.
+  배포 워크플로가 다음 빌드 번호를 `WORDSCROLL_BUILD_NUMBER`로 넘기고 `app.config.ts`가 확장에도 같은 번호를 줘요.
+  이 번호는 OTA 지문에 들어가지 않아요 (`fingerprint.config.js`, 번호를 바꿔도 지문이 같은 것 확인함).
+  첫 TestFlight 업로드 뒤 경고 메일이 오면 알려 주세요.
 - **승인 전 실기기 테스트**: Family Controls 개발용 권한은 Xcode로 직접 설치한 빌드에서만 동작해요.
   Mac이 없으면 승인 후 TestFlight로 테스트해요. 승인 전에는 웹 체험판(`npm run web`)으로 퀴즈·충전 흐름을 확인해요.
 - **네이티브 컴파일 확인**: `iOS 컴파일 확인 (서명 없이)` 워크플로가 네이티브 파일이 바뀔 때마다 시뮬레이터용으로 빌드해요.
