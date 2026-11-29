@@ -81,8 +81,24 @@ jobs:
             ' "$f"
           done
 
+      - name: Fingerprint of the native project
+        id: fp
+        run: |
+          HASH=$(npx eas-cli fingerprint:generate --platform ios --build-profile production --json --non-interactive | jq -r '.hash')
+          echo "hash=$HASH" >> "$GITHUB_OUTPUT"
+
       - name: Build on EAS and upload to TestFlight
         run: |
           npx eas-cli build --platform ios --profile production --non-interactive --auto-submit --wait
           echo "### EAS에서 빌드하고 TestFlight 제출을 시작했어요" >> "$GITHUB_STEP_SUMMARY"
           echo "애플 처리(10~30분) 후 TestFlight 앱에서 설치하세요." >> "$GITHUB_STEP_SUMMARY"
+
+      # Tells 'iOS 배포 (자동 빌드/OTA)' that a build with this native code exists, so later
+      # JS-only changes go out as OTA updates.
+      - name: Remember this native code is built
+        run: echo "${{ steps.fp.outputs.hash }}" > .built-marker
+
+      - uses: actions/cache/save@v4
+        with:
+          path: .built-marker
+          key: ios-built-${{ steps.fp.outputs.hash }}
