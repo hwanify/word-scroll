@@ -38,6 +38,10 @@ jobs:
         run: |
           npx expo export --platform web --output-dir dist
           rm -rf site/app && cp -r dist site/app
+          # Home-screen app on iPhone: icon, full screen (no Safari bars), dark status bar.
+          cp site/apple-touch-icon.png site/app/apple-touch-icon.png
+          META='<link rel="apple-touch-icon" href="/word-scroll/app/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="워드락">'
+          sed -i "s#</head>#${META}</head>#" site/app/index.html
           # GitHub Pages has no rewrites: unknown paths (/app/review) fall back to the app.
           cp site/app/index.html site/app/404.html
           cp site/app/index.html site/404.html
