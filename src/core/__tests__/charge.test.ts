@@ -1,0 +1,113 @@
+import { describe, expect, it } from 'vitest';
+
+import { EMERGENCY_GRANT_SEC } from '../../constants';
+import {
+  applyEmergency,
+  chargeAnswer,
+  dayLog,
+  emergencyLeft,
+  emptyTime,
+  MAX_TIME_SEC,
+  spendUsage,
+  streakDays,
+  usageCheckpoints,
+  type TimeState,
+} from '../charge';
+import { addDays, dayKey } from '../dates';
+
+const NOW = new Date(2026, 10, 29, 14, 0).getTime();
+
+function answers(state: TimeState, right: number, wrong: number, at: number): TimeState {
+  for (let i = 0; i < right; i++) state = chargeAnswer(state, true, at).state;
+  for (let i = 0; i < wrong; i++) state = chargeAnswer(state, false, at).state;
+  return state;
+}
+
+describe('charging', () => {
+  it('a right answer adds 1 minute, a wrong one nothing', () => {
+    const r1 = chargeAnswer(emptyTime(), true, NOW);
+    expect(r1.addedSec).toBe(60);
+    expect(r1.state.remainingSec).toBe(60);
+    const r2 = chargeAnswer(r1.state, false, NOW);
+    expect(r2.addedSec).toBe(0);
+    expect(r2.state.remainingSec).toBe(60);
+    expect(dayLog(r2.state, NOW)).toEqual({ answered: 2, correct: 1, chargedSec: 60 });
+  });
+
+  it('stops at the maximum', () => {
+    let s: TimeState = { ...emptyTime(), remainingSec: MAX_TIME_SEC - 30 };
+    const r = chargeAnswer(s, true, NOW);
+    expect(r.addedSec).toBe(30);
+    expect(r.state.remainingSec).toBe(MAX_TIME_SEC);
+    s = chargeAnswer(r.state, true, NOW).state;
+    expect(s.remainingSec).toBe(MAX_TIME_SEC);
+    expect(dayLog(s, NOW)).toEqual({ answered: 2, correct: 2, chargedSec: 30 });
+  });
+
+  it('never takes away time that is above the maximum (e.g. after an emergency unlock)', () => {
+    const s: TimeState = { ...emptyTime(), remainingSec: MAX_TIME_SEC + 120 };
+    const r = chargeAnswer(s, true, NOW);
+    expect(r.addedSec).toBe(0);
+    expect(r.state.remainingSec).toBe(MAX_TIME_SEC + 120);
+  });
+
+  it('keeps 120 days of logs', () => {
+    let s = answers(emptyTime(), 1, 0, addDays(NOW, -200));
+    s = answers(s, 1, 0, NOW);
+    expect(Object.keys(s.days)).toEqual([dayKey(NOW)]);
+  });
+});
+
+describe('using time', () => {
+  it('runs down by what was used, never below zero', () => {
+    let s: TimeState = { ...emptyTime(), remainingSec: 300 };
+    s = spendUsage(s, 120, NOW);
+    expect(s.remainingSec).toBe(180);
+    s = spendUsage(s, 999, NOW);
+    expect(s.remainingSec).toBe(0);
+    expect(s.usedByDay[dayKey(NOW)]).toBe(300);
+  });
+});
+
+describe('emergency unlock', () => {
+  it('adds 5 minutes once a day', () => {
+    let s = emptyTime();
+    expect(emergencyLeft(s, NOW)).toBe(1);
+    s = applyEmergency(s, NOW);
+    expect(s.remainingSec).toBe(EMERGENCY_GRANT_SEC);
+    expect(emergencyLeft(s, NOW)).toBe(0);
+    expect(() => applyEmergency(s, NOW + 1000)).toThrow();
+    expect(emergencyLeft(s, addDays(NOW, 1))).toBe(1);
+  });
+});
+
+describe('streak', () => {
+  it('counts days in a row with a right answer', () => {
+    let s = emptyTime();
+    for (let d = 4; d >= 0; d--) s = answers(s, 1, 0, addDays(NOW, -d));
+    expect(streakDays(s, NOW)).toBe(5);
+  });
+
+  it('still counts through yesterday before today has an answer', () => {
+    let s = answers(emptyTime(), 1, 0, addDays(NOW, -2));
+    s = answers(s, 2, 0, addDays(NOW, -1));
+    expect(streakDays(s, NOW)).toBe(2);
+  });
+
+  it('a day with only wrong answers breaks it', () => {
+    let s = answers(emptyTime(), 1, 0, addDays(NOW, -2));
+    s = answers(s, 0, 3, addDays(NOW, -1));
+    s = answers(s, 1, 0, NOW);
+    expect(streakDays(s, NOW)).toBe(1);
+  });
+});
+
+describe('usage checkpoints', () => {
+  it('every minute for an hour, then every 5, always the exact end', () => {
+    expect(usageCheckpoints(0)).toEqual([]);
+    expect(usageCheckpoints(59)).toEqual([]);
+    expect(usageCheckpoints(3 * 60)).toEqual([1, 2, 3]);
+    const long = usageCheckpoints(67 * 60);
+    expect(long.slice(58, 62)).toEqual([59, 60, 65, 67]);
+  });
+});

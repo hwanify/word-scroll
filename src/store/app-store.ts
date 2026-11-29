@@ -3,7 +3,8 @@ import { useEffect, useState } from 'react';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
-import { DEFAULT_QUESTIONS, SECONDS_PER_WORD } from '@/constants';
+import { DEFAULT_QUESTIONS } from '@/constants';
+import { applyEmergency, chargeAnswer, emptyTime, type TimeState } from '@/core/charge';
 import { emptyStudy, recordAnswer, type StudyState } from '@/core/review';
 import { levelForScore, type Level } from '@/core/words';
 
@@ -18,13 +19,16 @@ export interface Settings {
 
 interface Data {
   study: StudyState;
+  time: TimeState;
 }
 
 interface Actions {
   completeOnboarding(input: { targetScore: number }): void;
   updateSettings(patch: Partial<Settings>): void;
-  /** Save one quiz answer. Returns the seconds of time it added (0 when wrong). */
+  /** Save one quiz answer. Returns the seconds of time it added (0 when wrong or full). */
   answer(wordId: string, correct: boolean): number;
+  /** Once a day: 5 more minutes. False when already used today. */
+  emergencyUnlock(): boolean;
   resetAll(): void;
 }
 
@@ -36,6 +40,7 @@ const defaults: Settings & Data = {
   level: 'core',
   questionsPerSession: DEFAULT_QUESTIONS,
   study: emptyStudy(),
+  time: emptyTime(),
 };
 
 export const useAppStore = create<AppState>()(
@@ -48,22 +53,34 @@ export const useAppStore = create<AppState>()(
       updateSettings: (patch) => set(patch),
 
       answer: (wordId, correct) => {
-        set({ study: recordAnswer(get().study, wordId, correct, Date.now()) });
-        return correct ? SECONDS_PER_WORD : 0;
+        const now = Date.now();
+        const charged = chargeAnswer(get().time, correct, now);
+        set({ study: recordAnswer(get().study, wordId, correct, now), time: charged.state });
+        return charged.addedSec;
       },
 
-      resetAll: () => set({ ...defaults, study: emptyStudy() }),
+      emergencyUnlock: () => {
+        try {
+          set({ time: applyEmergency(get().time, Date.now()) });
+          return true;
+        } catch {
+          return false;
+        }
+      },
+
+      resetAll: () => set({ ...defaults, study: emptyStudy(), time: emptyTime() }),
     }),
     {
       name: 'wordscroll-v1',
       version: 1,
       storage: createJSONStorage(() => AsyncStorage),
-      partialize: ({ onboarded, targetScore, level, questionsPerSession, study }) => ({
+      partialize: ({ onboarded, targetScore, level, questionsPerSession, study, time }) => ({
         onboarded,
         targetScore,
         level,
         questionsPerSession,
         study,
+        time,
       }),
     },
   ),
