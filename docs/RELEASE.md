@@ -65,6 +65,10 @@ Settings → Secrets and variables → Actions. 하고봐와 **같은 값**을 �
 
 ## 4. 배포
 
+- 빠르게: Actions → **iOS 빌드 (EAS 서버) → TestFlight** (EAS 빌드 사용량을 씀, 무료 플랜 월 30회)
+- 사용량이 없을 때: Actions → **iOS 배포 (자동 빌드/OTA)** → `build` (GitHub Mac에서 빌드, 느리지만 무료)
+
+
 `main`에 앱 코드가 올라가면 **iOS 배포 (자동 빌드/OTA)** 가 돌아요.
 네이티브가 바뀌었으면 새 빌드 → TestFlight, JS만 바뀌었으면 OTA 업데이트.
 
