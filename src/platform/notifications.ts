@@ -5,11 +5,11 @@ import { Platform } from 'react-native';
 
 /**
  * Local notifications only (no push, no server):
- *  - the lock screen's button sends one (from the Screen Time extension) that opens the quiz,
+ *  - the lock screen's button sends one (from the Screen Time extension) that opens the word feed,
  *  - the daily summary at 22:00 opens the summary card.
- * Both carry the screen to open in their data: { route: '/quiz' | '/card' }.
+ * Both carry the screen to open in their data: { route: '/' | '/card' }.
  */
-const ROUTES = ['/quiz', '/card'] as const;
+const ROUTES = ['/', '/card'] as const;
 type Route = (typeof ROUTES)[number];
 
 const supported = Platform.OS === 'ios';
@@ -56,7 +56,8 @@ export function useNotificationRoutes(enabled: boolean): void {
       const route = routeOf(response);
       if (!route) return;
       Notifications.clearLastNotificationResponse();
-      router.push(route);
+      if (route === '/') router.dismissTo('/');
+      else router.push(route);
     };
     open(Notifications.getLastNotificationResponse());
     const sub = Notifications.addNotificationResponseReceivedListener(open);

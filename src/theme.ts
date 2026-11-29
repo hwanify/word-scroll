@@ -11,6 +11,12 @@ export const colors = {
   wrong: '#E0454A',
   white: '#FFFFFF',
   dim: '#E1E4EA',
+  // Feed (dark) screen
+  night: '#14161B',
+  nightLine: '#262A33',
+  nightMute: '#8A8F99',
+  cardRight: '#0E9A57',
+  cardWrong: '#B8344A',
 } as const;
 
 export const font = {

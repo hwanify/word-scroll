@@ -33,12 +33,22 @@ src/
   lock/                 잠금 모듈 (하고봐에서 이식)
     blocker.ts          Screen Time 잠금/해제, Shield 화면, 사용량 모니터
     sync.ts             OS 사용량 → 남은 시간 차감 → 잠금 상태 맞추기
-  features/             화면별 작은 ViewModel 훅과 컴포넌트
-  app/                  화면 (Expo Router): index(홈) onboarding quiz card settings
+  features/             화면별 작은 ViewModel 훅과 컴포넌트 (feed/useFeed.ts = 단어 피드)
+  app/                  화면 (Expo Router)
+    index.tsx           단어 피드: 릴스처럼 세로로 넘기는 단어 카드 (메인 화면)
+    review.tsx          복습할 단어 (지금 / 3일 / 7일 간격)
+    today.tsx           오늘 시트: 남은 시간, 맞힌 단어, 결산 카드, 잠근 앱, 긴급 해제
+    onboarding.tsx card.tsx settings.tsx
   store/app-store.ts    zustand + AsyncStorage
 modules/locked-apps/    고른 앱 아이콘·이름 표시 (Swift Expo 모듈)
 site/                   소개 페이지, 개인정보처리방침 (GitHub Pages)
 ```
+
+## 화면 구성 (단어 릴스)
+
+앱을 열면 바로 단어 카드 피드가 나와요. 카드에서 4지선다로 답하면 카드가 뒤집혀 정답·예문과 "+1분"을
+보여 주고, 위로 넘기면 다음 카드. 답하기 전에는 다음 카드로 넘어갈 수 없어요. 5장(설정값)마다 결산 카드가
+끼어 있고, 남은 시간은 상단 막대, 기록은 하단 바의 복습·오늘·설정에서 봐요. 작동 영상: `docs/design/word-reels-demo.mp4`
 
 ## 단어장
 

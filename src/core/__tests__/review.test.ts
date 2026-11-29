@@ -95,6 +95,12 @@ describe('picking a session', () => {
     expect(dueCount(s, NOW - 60_000)).toBe(1);
   });
 
+  it('can leave out words that were just shown', () => {
+    const first = pickSession(emptyStudy(), WORDS, 'basic', 5, NOW, seeded(6));
+    const next = pickSession(emptyStudy(), WORDS, 'basic', 5, NOW, seeded(6), new Set(first.map((p) => p.wordId)));
+    expect(next.filter((p) => first.some((f) => f.wordId === p.wordId))).toEqual([]);
+  });
+
   it('ignores review entries for words no longer in the list', () => {
     const s = recordAnswer(emptyStudy(), 'w9999', false, NOW);
     const picks = pickSession(s, WORDS, 'basic', 5, NOW, seeded(5));

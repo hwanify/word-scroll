@@ -26,6 +26,23 @@ export const POS_LABEL: Record<Pos, string> = {
   conjunction: '접속사',
 };
 
+/** Korean names for topic tags (unknown tags are shown as they are; 'general' etc. are hidden). */
+export const TAG_LABEL: Record<string, string> = {
+  business: '비즈니스', finance: '재무', legal: '규정·계약', daily: '일상', retail: '쇼핑', meeting: '회의',
+  communication: '연락', travel: '여행', marketing: '마케팅', work: '업무', hr: '인사', tech: '기술',
+  factory: '생산', office: '사무실', event: '행사', shipping: '배송', facility: '시설', media: '언론',
+  schedule: '일정', customer: '고객', transport: '교통', realestate: '부동산', food: '식당', health: '건강',
+  hotel: '호텔', environment: '환경', rules: '규칙', email: '이메일', product: '제품', planning: '기획',
+  report: '보고', contract: '계약',
+};
+const HIDDEN_TAGS = new Set(['general', 'adverb', 'adjective', 'linking']);
+
+/** The topic shown on a card ("회의"), or undefined for general words. */
+export function topicOf(w: Pick<Word, 'tags'>): string | undefined {
+  const tag = w.tags.find((t) => !HIDDEN_TAGS.has(t));
+  return tag ? (TAG_LABEL[tag] ?? tag) : undefined;
+}
+
 const POS_SET = new Set(Object.keys(POS_LABEL));
 const LEVEL_SET = new Set<string>(LEVELS);
 

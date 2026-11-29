@@ -75,10 +75,19 @@ function levelOrder(level: Level): Level[] {
  *  2. new words of the chosen level, then of the nearest other levels,
  *  3. if the list is used up: learned words, then review words that aren't due yet.
  */
-export function pickSession(state: StudyState, words: readonly Word[], level: Level, count: number, now: number, rng: Rng): Pick[] {
+export function pickSession(
+  state: StudyState,
+  words: readonly Word[],
+  level: Level,
+  count: number,
+  now: number,
+  rng: Rng,
+  /** Words to leave out (e.g. the batch just shown in the feed). */
+  exclude: ReadonlySet<string> = new Set(),
+): Pick[] {
   const known = new Set(words.map((w) => w.id));
   const out: Pick[] = [];
-  const taken = new Set<string>();
+  const taken = new Set<string>(exclude);
   const add = (id: string, review: boolean) => {
     if (out.length >= count || taken.has(id) || !known.has(id)) return;
     taken.add(id);

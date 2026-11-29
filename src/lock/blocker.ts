@@ -47,7 +47,7 @@ const WINDOW_MS = 7 * 24 * 3600_000 - 10 * 60_000;
 const EVENT_PREFIX = 'm';
 /** iOS sometimes fires usage events right after monitoring starts; ignore anything that early. */
 const EARLY_MS = 30_000;
-/** Notification the shield button sends; tapping it opens the quiz. */
+/** Notification the shield button sends; tapping it opens the word feed. */
 export const SHIELD_NOTIFICATION_ID = 'wordscroll-shield';
 
 let monitorUntil = 0;
@@ -120,7 +120,7 @@ let shieldReady = false;
 
 /**
  * The lock screen iOS shows over a locked app. Its button can't open this app directly (iOS
- * doesn't allow that from a shield), so it sends a notification; tapping it opens the quiz.
+ * doesn't allow that from a shield), so it sends a notification; tapping it opens the word feed.
  */
 async function ensureShield() {
   if (shieldReady) return;
@@ -152,7 +152,7 @@ async function ensureShield() {
               title: APP_NAME,
               body: '여기를 눌러 단어를 풀고 시간을 충전하세요.',
               sound: 'default',
-              userInfo: { route: '/quiz' },
+              userInfo: { route: '/' },
             },
           },
         ],
