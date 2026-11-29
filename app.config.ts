@@ -18,6 +18,8 @@ import brand from './brand.json';
 export default ({ config }: ConfigContext): ExpoConfig => {
   const appleTeamId = process.env.APPLE_TEAM_ID || process.env.EXPO_APPLE_TEAM_ID;
   const buildNumber = process.env.WORDSCROLL_BUILD_NUMBER;
+  // Web build served from a sub-path (GitHub Pages: /word-scroll/app).
+  const webBase = process.env.WORDSCROLL_WEB_BASE;
   const projectId = (config.extra?.eas as { projectId?: string } | undefined)?.projectId;
   return {
     ...(config as ExpoConfig),
@@ -31,6 +33,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       ...(appleTeamId ? { appleTeamId } : {}),
     },
     web: { ...config.web, name: brand.name },
+    ...(webBase ? { experiments: { ...config.experiments, baseUrl: webBase } } : {}),
     plugins: [...(config.plugins ?? []), ['react-native-device-activity', { appGroup: brand.appGroup }]],
     ...(projectId
       ? { updates: { url: `https://u.expo.dev/${projectId}`, checkAutomatically: 'ON_LOAD', fallbackToCacheTimeout: 0 } }
