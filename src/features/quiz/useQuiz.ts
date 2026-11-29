@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { buildSession, type Question } from '@/core/quiz';
 import { pickSession } from '@/core/review';
 import { WORDS } from '@/core/words';
+import { planDailySummaries } from '@/features/summary/schedule';
 import { syncLock } from '@/lock/sync';
 import { answerFeedback } from '@/platform/feedback';
 import { useAppStore } from '@/store/app-store';
@@ -57,11 +58,14 @@ export function useQuiz() {
 
   // Open the apps for the new time once the session ends (or the quiz is closed early).
   useEffect(() => {
-    if (phase === 'done' && chargedSec > 0) void syncLock();
+    if (phase !== 'done') return;
+    if (chargedSec > 0) void syncLock();
+    void planDailySummaries();
   }, [phase, chargedSec]);
   useEffect(
     () => () => {
       void syncLock();
+      void planDailySummaries();
     },
     [],
   );
