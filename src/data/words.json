@@ -420,7 +420,7 @@
   {
     "id": "w0039",
     "word": "staff",
-    "meaning": "직원들",
+    "meaning": "직원들, 직원",
     "pos": "noun",
     "example": "The staff gathered in the lobby for a group photo.",
     "level": "basic",
@@ -948,7 +948,7 @@
   {
     "id": "w0087",
     "word": "coworker",
-    "meaning": "직장 동료, 함께 일하는 사람",
+    "meaning": "동료, 직장 동료",
     "pos": "noun",
     "example": "A coworker helped me fix the spreadsheet.",
     "level": "basic",
@@ -2004,7 +2004,7 @@
   {
     "id": "w0183",
     "word": "reply",
-    "meaning": "답장하다, 대답하다",
+    "meaning": "답장하다, 응답하다",
     "pos": "verb",
     "example": "Please reply to this message by Friday.",
     "level": "basic",
@@ -2455,7 +2455,7 @@
   {
     "id": "w0224",
     "word": "item",
-    "meaning": "품목, 물품",
+    "meaning": "품목, 물품, 상품",
     "pos": "noun",
     "example": "This item is out of stock at the moment.",
     "level": "basic",
@@ -4325,7 +4325,7 @@
   {
     "id": "w0394",
     "word": "crucial",
-    "meaning": "중대한, 결정적인",
+    "meaning": "중대한, 결정적인, 중요한",
     "pos": "adjective",
     "example": "Good timing is crucial for a product launch.",
     "level": "core",
@@ -6151,7 +6151,7 @@
   {
     "id": "w0560",
     "word": "trade show",
-    "meaning": "무역 박람회",
+    "meaning": "무역 박람회, 박람회",
     "pos": "noun",
     "example": "We'll show our new tents at the trade show.",
     "level": "core",
@@ -6998,7 +6998,7 @@
   {
     "id": "w0637",
     "word": "permit",
-    "meaning": "허가증",
+    "meaning": "허가증, 허가",
     "pos": "noun",
     "example": "You need a permit to park here overnight.",
     "level": "core",
@@ -7603,7 +7603,7 @@
   {
     "id": "w0692",
     "word": "diminish",
-    "meaning": "줄어들다, 감소시키다",
+    "meaning": "줄어들다, 감소하다",
     "pos": "verb",
     "example": "The noise diminished after the windows were replaced.",
     "level": "advanced",
@@ -7834,7 +7834,7 @@
   {
     "id": "w0713",
     "word": "inaugurate",
-    "meaning": "취임시키다; 개시하다",
+    "meaning": "(공식적으로) 시작하다, 개관하다; 취임시키다",
     "pos": "verb",
     "example": "The mayor inaugurated the new bridge on Saturday.",
     "level": "advanced",
@@ -10870,7 +10870,7 @@
   {
     "id": "w0989",
     "word": "vital",
-    "meaning": "필수적인, 매우 중요한",
+    "meaning": "필수적인, 중요한",
     "pos": "adjective",
     "example": "Clean water is vital for good health.",
     "level": "core",

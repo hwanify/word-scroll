@@ -5,6 +5,8 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 
 import { applyEmergency, chargeAnswer, emptyTime, type TimeState } from '@/core/charge';
 import type { LockBook } from '@/core/lockPlan';
+
+import { migrateSaved, STORE_VERSION } from './migrate';
 import { emptyStudy, recordAnswer, type StudyState } from '@/core/review';
 import { levelForScore, type Level } from '@/core/words';
 
@@ -76,7 +78,8 @@ export const useAppStore = create<AppState>()(
     }),
     {
       name: 'wordscroll-v1',
-      version: 1,
+      version: STORE_VERSION,
+      migrate: (saved, version) => migrateSaved(saved, version) as unknown as AppState,
       storage: createJSONStorage(() => AsyncStorage),
       partialize: ({ onboarded, targetScore, level, study, time, lockSince, lockCounted, lockUntil }) => ({
         lockSince,
