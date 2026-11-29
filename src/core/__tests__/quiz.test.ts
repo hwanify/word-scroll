@@ -1,0 +1,142 @@
+import { describe, expect, it } from 'vitest';
+
+import { buildQuestion, buildSession, mixedDirections, overlaps, pickDistractors, senses } from '../quiz';
+import { seeded } from '../random';
+import { thinPos, validateWords, WORDS, type Word } from '../words';
+
+const byWord = (w: string) => WORDS.find((x) => x.word === w)!;
+
+describe('word list', () => {
+  it('is valid', () => {
+    expect(validateWords(WORDS)).toEqual([]);
+  });
+
+  it('has words at every level and 4+ per part of speech', () => {
+    for (const level of ['basic', 'core', 'advanced']) expect(WORDS.filter((w) => w.level === level).length).toBeGreaterThanOrEqual(10);
+    expect(thinPos(WORDS)).toEqual([]);
+  });
+
+  it('every example sentence contains its word (so it can be highlighted)', () => {
+    const missing = WORDS.filter((w) => {
+      const stem = w.word.length > 4 && w.word.endsWith('e') ? w.word.slice(0, -1) : w.word;
+      return !new RegExp(`\\b${stem.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`, 'i').test(w.example);
+    });
+    expect(missing.map((w) => w.word)).toEqual([]);
+  });
+
+  it('has no duplicate words', () => {
+    const seen = new Set<string>();
+    const dupes = WORDS.filter((w) => {
+      const k = w.word.toLowerCase();
+      if (seen.has(k)) return true;
+      seen.add(k);
+      return false;
+    });
+    expect(dupes.map((w) => w.word)).toEqual([]);
+  });
+
+  it('reports broken entries', () => {
+    const errors = validateWords([{ id: 'x', word: 'a', meaning: '', pos: 'thing', example: 'b', level: 'easy', tags: [] }, { id: 'x' }]);
+    expect(errors.join('\n')).toMatch(/meaning/);
+    expect(errors.join('\n')).toMatch(/pos "thing"/);
+    expect(errors.join('\n')).toMatch(/level "easy"/);
+    expect(errors.join('\n')).toMatch(/겹쳐요/);
+  });
+});
+
+describe('distractors', () => {
+  it('are three words of the same part of speech, never the answer', () => {
+    for (let seed = 1; seed <= 50; seed++) {
+      const word = WORDS[seed % WORDS.length];
+      const d = pickDistractors(word, WORDS, 'ko-en', seeded(seed));
+      expect(d).toHaveLength(3);
+      expect(new Set(d).size).toBe(3);
+      expect(d).not.toContain(word.word);
+      for (const text of d) expect(WORDS.find((w) => w.word === text)!.pos).toBe(word.pos);
+    }
+  });
+
+  it('fill up from other parts of speech when there are too few', () => {
+    const tiny: Word[] = [byWord('schedule'), byWord('department'), byWord('deliver'), byWord('attend'), byWord('available')];
+    const d = pickDistractors(tiny[0], tiny, 'en-ko', seeded(3));
+    expect(d).toHaveLength(3);
+    expect(d).toContain(byWord('department').meaning);
+  });
+});
+
+describe('whole word list', () => {
+  it('gives every word 4 distinct choices in both directions, none sharing a sense with the answer', () => {
+    const rng = seeded(99);
+    const bad: string[] = [];
+    for (const w of WORDS) {
+      for (const dir of ['en-ko', 'ko-en'] as const) {
+        const q = buildQuestion(w, WORDS, dir, false, rng);
+        const others = q.choices.filter((_, i) => i !== q.answerIndex);
+        const clash = others.some((c) => {
+          const o = WORDS.find((x) => (dir === 'en-ko' ? x.meaning : x.word) === c);
+          return !o || overlaps(o, w);
+        });
+        if (q.choices.length !== 4 || new Set(q.choices).size !== 4 || clash) bad.push(`${w.word} ${dir}`);
+      }
+    }
+    expect(bad).toEqual([]);
+  });
+});
+
+describe('synonyms', () => {
+  it('never offers a wrong choice that shares a sense with the answer', () => {
+    const mk = (id: string, word: string, meaning: string): Word => ({ id, word, meaning, pos: 'verb', example: word, level: 'core', tags: [] });
+    const list = [
+      mk('a', 'postpone', '연기하다, 미루다'),
+      mk('b', 'delay', '미루다, 지연시키다'),
+      mk('c', 'defer', '연기하다(나중으로)'),
+      mk('d', 'attend', '참석하다'),
+      mk('e', 'arrange', '준비하다'),
+      mk('f', 'reserve', '예약하다'),
+    ];
+    for (let seed = 1; seed <= 40; seed++) {
+      const d = pickDistractors(list[0], list, 'ko-en', seeded(seed));
+      expect(d).toHaveLength(3);
+      expect(d).not.toContain('delay');
+      expect(d).not.toContain('defer');
+    }
+  });
+
+  it('splits meanings into senses', () => {
+    expect([...senses('연기하다, 미루다')]).toEqual(['연기하다', '미루다']);
+    expect([...senses('품질 보증(서)')]).toEqual(['품질 보증']);
+  });
+});
+
+describe('questions', () => {
+  it('en-ko shows the word and asks for its meaning', () => {
+    const w = byWord('agenda');
+    const q = buildQuestion(w, WORDS, 'en-ko', false, seeded(7));
+    expect(q.prompt).toBe('agenda');
+    expect(q.choices).toHaveLength(4);
+    expect(q.choices[q.answerIndex]).toBe(w.meaning);
+  });
+
+  it('ko-en shows the meaning and asks for the word', () => {
+    const w = byWord('agenda');
+    const q = buildQuestion(w, WORDS, 'ko-en', true, seeded(7));
+    expect(q.prompt).toBe(w.meaning);
+    expect(q.choices[q.answerIndex]).toBe('agenda');
+    expect(q.review).toBe(true);
+  });
+
+  it('a session mixes both directions', () => {
+    for (let seed = 1; seed <= 30; seed++) {
+      const dirs = mixedDirections(5, seeded(seed));
+      expect(dirs.filter((d) => d === 'en-ko').length).toBeGreaterThanOrEqual(2);
+      expect(dirs.filter((d) => d === 'ko-en').length).toBeGreaterThanOrEqual(2);
+    }
+  });
+
+  it('a session has one question per picked word and skips unknown ids', () => {
+    const picks = WORDS.slice(0, 5).map((w) => ({ wordId: w.id, review: false }));
+    const qs = buildSession([...picks, { wordId: 'gone', review: true }], WORDS, seeded(11));
+    expect(qs).toHaveLength(5);
+    expect(new Set(qs.map((q) => q.wordId))).toEqual(new Set(picks.map((p) => p.wordId)));
+  });
+});

@@ -1,0 +1,49 @@
+# Publishes to GitHub Pages:
+#   https://hwanify.github.io/word-scroll/          소개 페이지
+#   https://hwanify.github.io/word-scroll/privacy/  개인정보처리방침
+#   https://hwanify.github.io/word-scroll/app/      웹 체험판 (폰 사파리에서 열고 홈 화면에 추가)
+# One-time setup: repo Settings > Pages > Source: "GitHub Actions".
+name: 웹사이트 배포 (GitHub Pages)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build the web app under /word-scroll/app
+        env:
+          WORDSCROLL_WEB_BASE: /word-scroll/app
+        run: |
+          npx expo export --platform web --output-dir dist
+          rm -rf site/app && cp -r dist site/app
+          # GitHub Pages has no rewrites: unknown paths (/app/review) fall back to the app.
+          cp site/app/index.html site/app/404.html
+          cp site/app/index.html site/404.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4

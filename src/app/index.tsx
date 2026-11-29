@@ -1,0 +1,104 @@
+import { Redirect, useFocusEffect } from 'expo-router';
+import { useCallback, useRef, useState } from 'react';
+import { FlatList, StyleSheet, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { BottomBar } from '@/components/BottomBar';
+import { Row, T } from '@/components/ui';
+import { streakDays } from '@/core/charge';
+import { BatchSummary } from '@/features/feed/BatchSummary';
+import { TimePill } from '@/features/feed/TimePill';
+import { useFeed, type FeedItem } from '@/features/feed/useFeed';
+import { WordCard } from '@/features/feed/WordCard';
+import { useAppStore, useNow } from '@/store/app-store';
+import { colors, MAX_WIDTH } from '@/theme';
+
+/** Gap between cards: the next card peeks in below the current one. */
+const PEEK = 14;
+
+export default function Index() {
+  const onboarded = useAppStore((s) => s.onboarded);
+  if (!onboarded) return <Redirect href="/onboarding" />;
+  return <Feed />;
+}
+
+/** The main screen: word cards like a vertical reel. Answer, then swipe up for the next one. */
+function Feed() {
+  const feed = useFeed();
+  const now = useNow(60_000);
+  const streak = useAppStore((s) => streakDays(s.time, now));
+  const [pageH, setPageH] = useState(0);
+  const list = useRef<FlatList<FeedItem>>(null);
+
+  const goTo = useCallback(
+    (i: number) => {
+      feed.setIndex(i);
+      list.current?.scrollToOffset({ offset: i * pageH, animated: true });
+    },
+    [feed, pageH],
+  );
+
+  // Coming back from 복습 / 오늘 / 설정: stay on the card you were on (the web resets the scroll
+  // position of hidden screens).
+  const { index } = feed;
+  useFocusEffect(
+    useCallback(() => {
+      if (!pageH) return;
+      const id = setTimeout(() => list.current?.scrollToOffset({ offset: index * pageH, animated: false }), 0);
+      return () => clearTimeout(id);
+    }, [index, pageH]),
+  );
+
+  const onScrollEnd = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
+    if (!pageH) return;
+    const i = Math.round(e.nativeEvent.contentOffset.y / pageH);
+    if (i !== feed.index) feed.setIndex(i);
+  };
+
+  return (
+    <SafeAreaView style={styles.screen} edges={['top']}>
+      <View style={styles.column}>
+        <Row style={styles.top}>
+          <TimePill />
+          <View style={styles.streak}>
+            <T style={styles.streakText}>🔥 {streak}일</T>
+          </View>
+        </Row>
+        <View style={{ flex: 1 }} onLayout={(e) => setPageH(e.nativeEvent.layout.height)}>
+          {pageH > 0 && (
+            <FlatList
+              ref={list}
+              data={feed.items}
+              keyExtractor={(it) => it.key}
+              pagingEnabled
+              snapToInterval={pageH}
+              decelerationRate="fast"
+              showsVerticalScrollIndicator={false}
+              onMomentumScrollEnd={onScrollEnd}
+              onScrollEndDrag={onScrollEnd}
+              getItemLayout={(_, i) => ({ length: pageH, offset: pageH * i, index: i })}
+              renderItem={({ item, index }) => (
+                <View style={{ height: pageH, paddingHorizontal: 14, paddingTop: 6, paddingBottom: PEEK }}>
+                  {item.kind === 'word' ? (
+                    <WordCard item={item} onChoose={(c) => feed.choose(index, c)} onNext={() => goTo(index + 1)} />
+                  ) : (
+                    <BatchSummary item={item} onNext={() => goTo(index + 1)} />
+                  )}
+                </View>
+              )}
+            />
+          )}
+        </View>
+      </View>
+      <BottomBar />
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, backgroundColor: colors.night },
+  column: { flex: 1, width: '100%', maxWidth: MAX_WIDTH, alignSelf: 'center' },
+  top: { justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 8 },
+  streak: { backgroundColor: 'rgba(255,255,255,0.1)', borderRadius: 999, paddingVertical: 7, paddingHorizontal: 12 },
+  streakText: { color: colors.white, fontWeight: '800', fontSize: 14 },
+});

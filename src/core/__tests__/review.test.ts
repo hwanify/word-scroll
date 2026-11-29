@@ -1,0 +1,109 @@
+import { describe, expect, it } from 'vitest';
+
+import { addDays, startOfDay } from '../dates';
+import { seeded } from '../random';
+import { dueCount, emptyStudy, pickSession, recordAnswer, type StudyState } from '../review';
+import { WORDS } from '../words';
+
+const NOW = new Date(2026, 10, 29, 14, 0).getTime();
+const DAY = 24 * 3600_000;
+const id = (w: string) => WORDS.find((x) => x.word === w)!.id;
+
+describe('review intervals', () => {
+  it('missed -> next session -> 3 days -> 7 days -> done', () => {
+    const w = id('postpone');
+    let s = recordAnswer(emptyStudy(), w, false, NOW);
+    expect(s.review[w]).toMatchObject({ step: 0, due: NOW, misses: 1 });
+    expect(s.learned[w]).toBeUndefined();
+
+    s = recordAnswer(s, w, true, NOW + 60_000);
+    expect(s.review[w].step).toBe(1);
+    expect(s.review[w].due).toBe(addDays(startOfDay(NOW), 3));
+
+    s = recordAnswer(s, w, true, NOW + 3 * DAY);
+    expect(s.review[w].step).toBe(2);
+    expect(s.review[w].due).toBe(addDays(startOfDay(NOW + 3 * DAY), 7));
+
+    s = recordAnswer(s, w, true, NOW + 10 * DAY);
+    expect(s.review[w]).toBeUndefined();
+    expect(s.learned[w]).toBe(NOW + 10 * DAY);
+  });
+
+  it('missing again starts over', () => {
+    const w = id('comply');
+    let s = recordAnswer(emptyStudy(), w, false, NOW);
+    s = recordAnswer(s, w, true, NOW);
+    s = recordAnswer(s, w, false, NOW + 3 * DAY);
+    expect(s.review[w]).toMatchObject({ step: 0, misses: 2, due: NOW + 3 * DAY });
+  });
+
+  it('a new word answered right is learned, no review', () => {
+    const s = recordAnswer(emptyStudy(), id('deliver'), true, NOW);
+    expect(s.review).toEqual({});
+    expect(s.learned[id('deliver')]).toBe(NOW);
+  });
+
+  it('a learned word missed later goes into review', () => {
+    let s = recordAnswer(emptyStudy(), id('deliver'), true, NOW);
+    s = recordAnswer(s, id('deliver'), false, NOW + DAY);
+    expect(s.review[id('deliver')].step).toBe(0);
+    expect(s.learned[id('deliver')]).toBeUndefined();
+  });
+});
+
+describe('picking a session', () => {
+  it('puts due review words first, then new words of the level', () => {
+    let s: StudyState = emptyStudy();
+    s = recordAnswer(s, id('liaison'), false, NOW);
+    s = recordAnswer(s, id('agenda'), false, NOW);
+    const picks = pickSession(s, WORDS, 'basic', 5, NOW + 1000, seeded(1));
+    expect(picks).toHaveLength(5);
+    expect(picks.slice(0, 2).map((p) => p.wordId).sort()).toEqual([id('agenda'), id('liaison')].sort());
+    expect(picks.slice(0, 2).every((p) => p.review)).toBe(true);
+    for (const p of picks.slice(2)) {
+      expect(p.review).toBe(false);
+      expect(WORDS.find((w) => w.id === p.wordId)!.level).toBe('basic');
+    }
+  });
+
+  it('does not bring back a review word before it is due', () => {
+    let s = recordAnswer(emptyStudy(), id('agenda'), false, NOW);
+    s = recordAnswer(s, id('agenda'), true, NOW);
+    const picks = pickSession(s, WORDS, 'core', 5, NOW + DAY, seeded(2));
+    expect(picks.map((p) => p.wordId)).not.toContain(id('agenda'));
+    expect(dueCount(s, NOW + DAY)).toBe(0);
+    expect(dueCount(s, addDays(startOfDay(NOW), 3))).toBe(1);
+  });
+
+  it('moves to the nearest level when the chosen one runs out', () => {
+    let s = emptyStudy();
+    for (const w of WORDS.filter((x) => x.level === 'basic')) s = recordAnswer(s, w.id, true, NOW);
+    const picks = pickSession(s, WORDS, 'basic', 5, NOW, seeded(3));
+    for (const p of picks) expect(WORDS.find((w) => w.id === p.wordId)!.level).toBe('core');
+  });
+
+  it('never repeats a word and still fills the session when everything is learned', () => {
+    let s = emptyStudy();
+    for (const w of WORDS) s = recordAnswer(s, w.id, true, NOW);
+    const picks = pickSession(s, WORDS, 'core', 10, NOW, seeded(4));
+    expect(picks).toHaveLength(10);
+    expect(new Set(picks.map((p) => p.wordId)).size).toBe(10);
+  });
+
+  it('a missed word is due right away, even against an older clock', () => {
+    const s = recordAnswer(emptyStudy(), id('agenda'), false, NOW);
+    expect(dueCount(s, NOW - 60_000)).toBe(1);
+  });
+
+  it('can leave out words that were just shown', () => {
+    const first = pickSession(emptyStudy(), WORDS, 'basic', 5, NOW, seeded(6));
+    const next = pickSession(emptyStudy(), WORDS, 'basic', 5, NOW, seeded(6), new Set(first.map((p) => p.wordId)));
+    expect(next.filter((p) => first.some((f) => f.wordId === p.wordId))).toEqual([]);
+  });
+
+  it('ignores review entries for words no longer in the list', () => {
+    const s = recordAnswer(emptyStudy(), 'w9999', false, NOW);
+    const picks = pickSession(s, WORDS, 'basic', 5, NOW, seeded(5));
+    expect(picks.map((p) => p.wordId)).not.toContain('w9999');
+  });
+});
