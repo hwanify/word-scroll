@@ -4,7 +4,7 @@
 
 | 항목 | 값 |
 |---|---|
-| 앱 이름 | `brand.json`의 `name` (지금 "단어 충전") |
+| 앱 이름 | `brand.json`의 `name` (지금 "워드락") |
 | 번들 ID | `com.hwanify.wordscroll` (출시 후에는 바꿀 수 없어요) |
 | 확장 3개 | `com.hwanify.wordscroll.ActivityMonitorExtension`, `com.hwanify.wordscroll.ShieldAction`, `com.hwanify.wordscroll.ShieldConfiguration` |
 | App Group | `group.com.hwanify.wordscroll` |
@@ -56,7 +56,7 @@ Settings → Secrets and variables → Actions. 하고봐와 **같은 값**을 �
 
 ## 3. App Store Connect에 앱 만들기
 
-- 앱 → `+` → 신규 앱: iOS, 이름 "단어 충전"(이미 있으면 다른 이름), 한국어, 번들 ID `com.hwanify.wordscroll`, SKU `wordscroll`
+- 앱 → `+` → 신규 앱: iOS, 이름 "워드락"(이미 있으면 다른 이름), 한국어, 번들 ID `com.hwanify.wordscroll`, SKU `wordscroll`
 - 앱 정보 → Apple ID 숫자를 GitHub Variables `ASC_APP_ID`에 넣기
 - 개인정보처리방침 URL: `https://hwanify.github.io/word-scroll/privacy/`
   (저장소 Settings → Pages → Source: GitHub Actions 로 한 번 켜 두면 `site/`가 자동 배포돼요. 문의 이메일은 하고봐와 같은 주소로 넣어 뒀어요. 다르면 `site/privacy/index.html`에서 바꿔 주세요.)
