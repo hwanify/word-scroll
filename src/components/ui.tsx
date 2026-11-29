@@ -79,7 +79,7 @@ export function Button({
 }: {
   label: string;
   onPress: () => void;
-  variant?: 'primary' | 'quiet' | 'ink' | 'paper' | 'ghost';
+  variant?: 'primary' | 'quiet' | 'ink' | 'paper' | 'ghost' | 'dark';
   disabled?: boolean;
   icon?: ReactNode;
   style?: StyleProp<ViewStyle>;
@@ -112,6 +112,7 @@ const BUTTON = {
   ink: { bg: colors.ink, fg: colors.white },
   paper: { bg: colors.paper, fg: colors.ink },
   ghost: { bg: 'transparent', fg: colors.mute },
+  dark: { bg: '#262A33', fg: colors.white },
 } as const;
 
 export function Chip({
@@ -144,6 +145,7 @@ export function Segmented<T extends string>({
   onChange,
   stretch,
   plain,
+  dark,
 }: {
   options: { id: T; label: string }[];
   value: T;
@@ -152,9 +154,18 @@ export function Segmented<T extends string>({
   stretch?: boolean;
   /** No grey track behind the options; only the active one is filled. */
   plain?: boolean;
+  /** On a dark screen: dark track, white active option. */
+  dark?: boolean;
 }) {
   return (
-    <View style={[styles.segment, stretch && { alignSelf: 'stretch' }, plain && { backgroundColor: 'transparent', padding: 0, gap: 4 }]}>
+    <View
+      style={[
+        styles.segment,
+        stretch && { alignSelf: 'stretch' },
+        plain && { backgroundColor: 'transparent', padding: 0, gap: 4 },
+        dark && { backgroundColor: '#262A33' },
+      ]}
+    >
       {options.map((o) => {
         const active = o.id === value;
         return (
@@ -163,9 +174,9 @@ export function Segmented<T extends string>({
             accessibilityRole="button"
             accessibilityState={{ selected: active }}
             onPress={() => onChange(o.id)}
-            style={[styles.segmentItem, stretch && { flex: 1, alignItems: 'center' }, active && { backgroundColor: colors.ink }]}
+            style={[styles.segmentItem, stretch && { flex: 1, alignItems: 'center' }, active && { backgroundColor: dark ? colors.white : colors.ink }]}
           >
-            <Text style={[styles.text, styles.chipText, { color: active ? colors.paper : colors.mute }]}>{o.label}</Text>
+            <Text style={[styles.text, styles.chipText, { color: active ? (dark ? colors.night : colors.paper) : dark ? colors.nightMute : colors.mute }]}>{o.label}</Text>
           </Pressable>
         );
       })}

@@ -3,7 +3,6 @@ import { useEffect, useState, useSyncExternalStore } from 'react';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
-import { DEFAULT_QUESTIONS } from '@/constants';
 import { applyEmergency, chargeAnswer, emptyTime, type TimeState } from '@/core/charge';
 import type { LockBook } from '@/core/lockPlan';
 import { emptyStudy, recordAnswer, type StudyState } from '@/core/review';
@@ -15,7 +14,6 @@ export interface Settings {
   /** TOEIC target score picked in onboarding. */
   targetScore: number;
   level: Level;
-  questionsPerSession: number;
 }
 
 interface Data {
@@ -45,7 +43,6 @@ const defaults: Settings & Data & LockSync = {
   onboarded: false,
   targetScore: 700,
   level: 'core',
-  questionsPerSession: DEFAULT_QUESTIONS,
   study: emptyStudy(),
   time: emptyTime(),
 };
@@ -81,14 +78,13 @@ export const useAppStore = create<AppState>()(
       name: 'wordscroll-v1',
       version: 1,
       storage: createJSONStorage(() => AsyncStorage),
-      partialize: ({ onboarded, targetScore, level, questionsPerSession, study, time, lockSince, lockCounted, lockUntil }) => ({
+      partialize: ({ onboarded, targetScore, level, study, time, lockSince, lockCounted, lockUntil }) => ({
         lockSince,
         lockCounted,
         lockUntil,
         onboarded,
         targetScore,
         level,
-        questionsPerSession,
         study,
         time,
       }),

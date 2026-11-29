@@ -3,12 +3,12 @@ import { useCallback, useRef, useState } from 'react';
 import { FlatList, StyleSheet, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { BottomBar } from '@/components/BottomBar';
 import { Row, T } from '@/components/ui';
 import { streakDays } from '@/core/charge';
 import { BatchSummary } from '@/features/feed/BatchSummary';
 import { TimePill } from '@/features/feed/TimePill';
 import { useFeed, type FeedItem } from '@/features/feed/useFeed';
+import { LockedCard } from '@/features/feed/LockedCard';
 import { WordCard } from '@/features/feed/WordCard';
 import { useAppStore, useNow } from '@/store/app-store';
 import { colors, MAX_WIDTH } from '@/theme';
@@ -49,10 +49,22 @@ function Feed() {
     }, [index, pageH]),
   );
 
-  const onScrollEnd = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
+  // Where the list comes to rest. Resting on the locked card (or past it) springs back to the
+  // card that still needs an answer. Debounced so it works for touch, momentum and mouse wheel.
+  const settle = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
     if (!pageH) return;
-    const i = Math.round(e.nativeEvent.contentOffset.y / pageH);
-    if (i !== feed.index) feed.setIndex(i);
+    const y = e.nativeEvent.contentOffset.y;
+    if (settle.current) clearTimeout(settle.current);
+    settle.current = setTimeout(() => {
+      const i = Math.round(y / pageH);
+      if (i > feed.lastOpen) {
+        list.current?.scrollToOffset({ offset: feed.lastOpen * pageH, animated: true });
+        if (feed.index !== feed.lastOpen) feed.setIndex(feed.lastOpen);
+      } else if (i !== feed.index) {
+        feed.setIndex(i);
+      }
+    }, 140);
   };
 
   return (
@@ -74,15 +86,17 @@ function Feed() {
               snapToInterval={pageH}
               decelerationRate="fast"
               showsVerticalScrollIndicator={false}
-              onMomentumScrollEnd={onScrollEnd}
-              onScrollEndDrag={onScrollEnd}
+              onScroll={onScroll}
+              scrollEventThrottle={32}
               getItemLayout={(_, i) => ({ length: pageH, offset: pageH * i, index: i })}
               renderItem={({ item, index }) => (
                 <View style={{ height: pageH, paddingHorizontal: 14, paddingTop: 6, paddingBottom: PEEK }}>
                   {item.kind === 'word' ? (
                     <WordCard item={item} onChoose={(c) => feed.choose(index, c)} onNext={() => goTo(index + 1)} />
-                  ) : (
+                  ) : item.kind === 'summary' ? (
                     <BatchSummary item={item} onNext={() => goTo(index + 1)} />
+                  ) : (
+                    <LockedCard />
                   )}
                 </View>
               )}
@@ -90,7 +104,6 @@ function Feed() {
           )}
         </View>
       </View>
-      <BottomBar />
     </SafeAreaView>
   );
 }

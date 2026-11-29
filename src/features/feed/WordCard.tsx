@@ -90,7 +90,7 @@ export function WordCard({ item, onChoose, onNext }: { item: WordItem; onChoose:
           <View style={styles.example}>
             <Example sentence={word.example} word={word.word} color={colors.white} strong="#FFE27A" />
           </View>
-          {!right && <T style={styles.note}>이 단어는 다음 세션에 다시 나와요</T>}
+          {!right && <T style={styles.note}>이 단어는 조금 뒤에 다시 나와요</T>}
           <View style={{ flex: 1 }} />
           {right && <T style={styles.plus}>{item.added > 0 ? `+${formatMinutes(item.added)}` : '시간이 가득 찼어요'}</T>}
           <Pressable accessibilityRole="button" accessibilityLabel="다음 단어" onPress={onNext} style={styles.next} hitSlop={8}>
