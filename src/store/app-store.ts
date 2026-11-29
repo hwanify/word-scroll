@@ -1,10 +1,11 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
 import { DEFAULT_QUESTIONS } from '@/constants';
 import { applyEmergency, chargeAnswer, emptyTime, type TimeState } from '@/core/charge';
+import type { LockBook } from '@/core/lockPlan';
 import { emptyStudy, recordAnswer, type StudyState } from '@/core/review';
 import { levelForScore, type Level } from '@/core/words';
 
@@ -22,15 +23,8 @@ interface Data {
   time: TimeState;
 }
 
-/** Screen Time bookkeeping (see src/lock/sync.ts). */
-export interface LockSync {
-  /** When the OS usage monitor was last (re)started. */
-  lockSince: number;
-  /** Seconds of that monitor's usage already taken off the remaining time. */
-  lockCounted: number;
-  /** When the usage window ends (0 = none running, -1 = unknown, e.g. after an update). */
-  lockUntil: number;
-}
+/** Screen Time bookkeeping (see src/core/lockPlan.ts and src/lock/sync.ts). */
+export type LockSync = LockBook;
 
 interface Actions {
   completeOnboarding(input: { targetScore: number }): void;
@@ -104,13 +98,10 @@ export const useAppStore = create<AppState>()(
 
 /** True once saved state has been loaded from storage. */
 export function useHydrated(): boolean {
-  const [hydrated, setHydrated] = useState(() => useAppStore.persist.hasHydrated());
-  useEffect(() => {
-    const unsub = useAppStore.persist.onFinishHydration(() => setHydrated(true));
-    setHydrated(useAppStore.persist.hasHydrated());
-    return unsub;
-  }, []);
-  return hydrated;
+  return useSyncExternalStore(
+    (onChange) => useAppStore.persist.onFinishHydration(onChange),
+    () => useAppStore.persist.hasHydrated(),
+  );
 }
 
 /** Re-render every `ms` milliseconds; returns the current time. */

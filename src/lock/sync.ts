@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { AppState } from 'react-native';
 
-import { spendUsage } from '@/core/charge';
+import { planSync } from '@/core/lockPlan';
 import { useAppStore } from '@/store/app-store';
 
 import { blocker } from './blocker';
@@ -29,17 +29,10 @@ async function syncOnce({ restart = true }: { restart?: boolean } = {}): Promise
   const { getState: get, setState: set } = useAppStore;
   const now = Date.now();
   const s = get();
-  // Usage is cumulative since the monitor started, so short visits add up (30s + 30s = 1 min).
   const used = s.lockSince > 0 ? blocker.usedSecondsSince(s.lockSince) : 0;
-  const time = spendUsage(s.time, Math.max(0, used - s.lockCounted), now);
-  // Restarting drops the partial minute in progress, so only restart when needed.
-  const until = s.lockUntil ?? -1;
-  const stale = until < 0 || (until > 0 && now > until - 15 * 60_000);
-  if (!restart && !stale) {
-    set({ time, lockCounted: Math.max(s.lockCounted, used) });
-    return;
-  }
-  set({ time, lockSince: now, lockCounted: 0 });
+  const plan = planSync(s.time, { lockSince: s.lockSince, lockCounted: s.lockCounted, lockUntil: s.lockUntil }, used, now, restart);
+  set({ time: plan.time, ...plan.book });
+  if (!plan.restart) return;
   try {
     const ends = await blocker.apply(get().time.remainingSec);
     set({ lockUntil: ends });

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useState } from 'react';
 import { Animated, StyleSheet } from 'react-native';
 
 import { T } from '@/components/ui';
@@ -6,7 +6,7 @@ import { colors } from '@/theme';
 
 /** "+1분 충전" floating up and fading out after a right answer. */
 export function ChargeBurst({ text }: { text: string }) {
-  const t = useRef(new Animated.Value(0)).current;
+  const [t] = useState(() => new Animated.Value(0));
   useEffect(() => {
     Animated.timing(t, { toValue: 1, duration: 850, useNativeDriver: true }).start();
   }, [t]);

@@ -88,7 +88,7 @@ export function pickSession(state: StudyState, words: readonly Word[], level: Le
   const reviewIds = Object.entries(state.review)
     .filter(([id]) => known.has(id))
     .sort(([, a], [, b]) => a.due - b.due || b.misses - a.misses);
-  for (const [id, item] of reviewIds) if (item.due <= now) add(id, true);
+  for (const [id, item] of reviewIds) if (item.step === 0 || item.due <= now) add(id, true);
 
   const fresh = words.filter((w) => !state.review[w.id] && state.learned[w.id] === undefined);
   for (const lv of levelOrder(level)) {
@@ -100,7 +100,7 @@ export function pickSession(state: StudyState, words: readonly Word[], level: Le
   return out;
 }
 
-/** Review words due now (shown on the home screen). */
+/** Review words due now (shown on the home screen). Missed words (step 0) are always due. */
 export function dueCount(state: StudyState, now: number): number {
-  return Object.values(state.review).filter((r) => r.due <= now).length;
+  return Object.values(state.review).filter((r) => r.step === 0 || r.due <= now).length;
 }

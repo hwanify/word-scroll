@@ -52,8 +52,8 @@ function pickedCount(): number {
 /** The picked apps, always current across screens. */
 export function usePickedItems(): PickedItem[] {
   const rev = useSelectionRev((s) => s.rev);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  return useMemo(readItems, [rev]);
+  // `rev` changes whenever the selection may have changed; the read itself is outside React.
+  return useMemo(() => (rev >= 0 ? readItems() : []), [rev]);
 }
 
 /** Forget every picked app (data reset). */
@@ -96,8 +96,7 @@ export function removePicked(item: PickedItem): void {
  */
 export function useLockPicker() {
   const rev = useSelectionRev((s) => s.rev);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const count = useMemo(pickedCount, [rev]);
+  const count = useMemo(() => (rev >= 0 ? pickedCount() : 0), [rev]);
   const [session, setSession] = useState<{ initial: string | null; openedAt: number } | null>(null);
   const [saving, setSaving] = useState(false);
   /** Latest selection the sheet reported in this session (undefined = nothing reported). */

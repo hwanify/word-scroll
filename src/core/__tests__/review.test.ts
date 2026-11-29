@@ -90,6 +90,11 @@ describe('picking a session', () => {
     expect(new Set(picks.map((p) => p.wordId)).size).toBe(10);
   });
 
+  it('a missed word is due right away, even against an older clock', () => {
+    const s = recordAnswer(emptyStudy(), id('agenda'), false, NOW);
+    expect(dueCount(s, NOW - 60_000)).toBe(1);
+  });
+
   it('ignores review entries for words no longer in the list', () => {
     const s = recordAnswer(emptyStudy(), 'w9999', false, NOW);
     const picks = pickSession(s, WORDS, 'basic', 5, NOW, seeded(5));

@@ -18,33 +18,44 @@ export function EmergencyUnlock({ showUsed = false }: { showUsed?: boolean }) {
   const now = useNow(30_000);
   const time = useAppStore((s) => s.time);
   const unlock = useAppStore((s) => s.emergencyUnlock);
-  const [wait, setWait] = useState<number | null>(null);
+  /** When the 30-second wait ends (wall clock, so it holds even if the app was in the background). */
+  const [endsAt, setEndsAt] = useState<number | null>(null);
+  const [wait, setWait] = useState(EMERGENCY_WAIT_SEC);
   const [done, setDone] = useState(false);
 
   useEffect(() => {
-    if (wait === null) return;
-    if (wait <= 0) {
-      setWait(null);
+    if (endsAt === null) return;
+    const id = setInterval(() => {
+      const left = Math.ceil((endsAt - Date.now()) / 1000);
+      if (left > 0) {
+        setWait(left);
+        return;
+      }
+      clearInterval(id);
+      setEndsAt(null);
       if (unlock()) {
         setDone(true);
         void syncLock();
       }
-      return;
-    }
-    const id = setTimeout(() => setWait((w) => (w === null ? null : w - 1)), 1000);
-    return () => clearTimeout(id);
-  }, [wait, unlock]);
+    }, 250);
+    return () => clearInterval(id);
+  }, [endsAt, unlock]);
+
+  const start = () => {
+    setWait(EMERGENCY_WAIT_SEC);
+    setEndsAt(Date.now() + EMERGENCY_WAIT_SEC * 1000);
+  };
 
   if (done) return <Muted style={styles.note}>{MINUTES}분 동안 열려요.</Muted>;
   if (emergencyLeft(time, now) <= 0) {
     return showUsed ? <Muted style={styles.note}>오늘 긴급 해제를 이미 썼어요. 내일 다시 쓸 수 있어요.</Muted> : null;
   }
 
-  if (wait !== null) {
+  if (endsAt !== null) {
     return (
       <View style={styles.waitBox}>
         <T style={styles.waitText}>{wait}초 뒤에 {MINUTES}분 열려요</T>
-        <Pressable accessibilityRole="button" onPress={() => setWait(null)} hitSlop={10}>
+        <Pressable accessibilityRole="button" onPress={() => setEndsAt(null)} hitSlop={10}>
           <T style={styles.cancel}>취소</T>
         </Pressable>
       </View>
@@ -52,7 +63,7 @@ export function EmergencyUnlock({ showUsed = false }: { showUsed?: boolean }) {
   }
 
   return (
-    <Pressable accessibilityRole="button" onPress={() => setWait(EMERGENCY_WAIT_SEC)} style={styles.btn}>
+    <Pressable accessibilityRole="button" onPress={start} style={styles.btn}>
       <T style={styles.link}>긴급 해제 ({EMERGENCY_WAIT_SEC}초 기다리면 {MINUTES}분, 하루 1번)</T>
     </Pressable>
   );
