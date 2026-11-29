@@ -34,6 +34,10 @@ jobs:
       - name: Check setup
         run: |
           if [ -z "$ASC_APP_ID" ]; then
+            ASC_APP_ID=$(jq -r '.submit.production.ios.ascAppId // empty' eas.json)
+            echo "ASC_APP_ID=$ASC_APP_ID" >> "$GITHUB_ENV"
+          fi
+          if [ -z "$ASC_APP_ID" ]; then
             echo "::error::ASC_APP_ID is missing (App Store Connect > 앱 > 앱 정보 > Apple ID). See docs/RELEASE.md"
             exit 1
           fi

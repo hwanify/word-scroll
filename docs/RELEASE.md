@@ -45,7 +45,7 @@ Settings → Secrets and variables → Actions. 하고봐와 **같은 값**을 �
 | Variables | |
 |---|---|
 | `APPLE_TEAM_TYPE` | 개인이면 `INDIVIDUAL` (없으면 INDIVIDUAL) |
-| `ASC_APP_ID` | 3단계에서 만든 앱의 Apple ID (숫자) |
+| `ASC_APP_ID` | (선택) 앱 Apple ID. 지금은 eas.json의 ascAppId(6840571239)에 들어 있어서 안 넣어도 돼요 |
 
 ## 2. 1회 설정 워크플로
 
