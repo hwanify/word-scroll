@@ -20,19 +20,42 @@ function answerText(w: Word, direction: Direction): string {
   return direction === 'en-ko' ? w.meaning : w.word;
 }
 
+/** The separate senses of a meaning: "연기하다, 미루다" -> {연기하다, 미루다}. Notes in () are ignored. */
+export function senses(meaning: string): Set<string> {
+  return new Set(
+    meaning
+      .replace(/\([^)]*\)/g, '')
+      .split(/[,;/·]/)
+      .map((x) => x.trim())
+      .filter(Boolean),
+  );
+}
+
+/** True when two words share a sense, so one could pass for the other's answer. */
+export function overlaps(a: Word, b: Word): boolean {
+  if (a.word.toLowerCase() === b.word.toLowerCase()) return true;
+  const sa = senses(a.meaning);
+  for (const x of senses(b.meaning)) if (sa.has(x)) return true;
+  return false;
+}
+
 /**
  * Three wrong choices: random words of the same part of speech. If there aren't enough of
- * those, other words fill the rest. Never two choices with the same text.
+ * those, other words fill the rest. Never two choices with the same text, and never a word
+ * that shares a sense with the answer (postpone / delay both "미루다"), which would make two
+ * choices right.
  */
 export function pickDistractors(word: Word, all: readonly Word[], direction: Direction, rng: Rng): string[] {
   const answer = answerText(word, direction);
   const used = new Set([answer]);
+  const picked: Word[] = [];
   const out: string[] = [];
   const take = (pool: readonly Word[]) => {
     for (const w of shuffle(pool, rng)) {
       if (out.length >= CHOICES - 1) return;
       const text = answerText(w, direction);
-      if (w.id === word.id || used.has(text)) continue;
+      if (w.id === word.id || used.has(text) || overlaps(w, word) || picked.some((p) => overlaps(p, w))) continue;
+      picked.push(w);
       used.add(text);
       out.push(text);
     }

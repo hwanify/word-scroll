@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildQuestion, buildSession, mixedDirections, pickDistractors } from '../quiz';
+import { buildQuestion, buildSession, mixedDirections, pickDistractors, senses } from '../quiz';
 import { seeded } from '../random';
 import { thinPos, validateWords, WORDS, type Word } from '../words';
 
@@ -11,10 +11,28 @@ describe('word list', () => {
     expect(validateWords(WORDS)).toEqual([]);
   });
 
-  it('has 30 sample words, 10 per level, 4+ per part of speech', () => {
-    expect(WORDS).toHaveLength(30);
-    for (const level of ['basic', 'core', 'advanced']) expect(WORDS.filter((w) => w.level === level)).toHaveLength(10);
+  it('has words at every level and 4+ per part of speech', () => {
+    for (const level of ['basic', 'core', 'advanced']) expect(WORDS.filter((w) => w.level === level).length).toBeGreaterThanOrEqual(10);
     expect(thinPos(WORDS)).toEqual([]);
+  });
+
+  it('every example sentence contains its word (so it can be highlighted)', () => {
+    const missing = WORDS.filter((w) => {
+      const stem = w.word.length > 4 && w.word.endsWith('e') ? w.word.slice(0, -1) : w.word;
+      return !new RegExp(`\\b${stem.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`, 'i').test(w.example);
+    });
+    expect(missing.map((w) => w.word)).toEqual([]);
+  });
+
+  it('has no duplicate words', () => {
+    const seen = new Set<string>();
+    const dupes = WORDS.filter((w) => {
+      const k = w.word.toLowerCase();
+      if (seen.has(k)) return true;
+      seen.add(k);
+      return false;
+    });
+    expect(dupes.map((w) => w.word)).toEqual([]);
   });
 
   it('reports broken entries', () => {
@@ -43,6 +61,31 @@ describe('distractors', () => {
     const d = pickDistractors(tiny[0], tiny, 'en-ko', seeded(3));
     expect(d).toHaveLength(3);
     expect(d).toContain(byWord('department').meaning);
+  });
+});
+
+describe('synonyms', () => {
+  it('never offers a wrong choice that shares a sense with the answer', () => {
+    const mk = (id: string, word: string, meaning: string): Word => ({ id, word, meaning, pos: 'verb', example: word, level: 'core', tags: [] });
+    const list = [
+      mk('a', 'postpone', '연기하다, 미루다'),
+      mk('b', 'delay', '미루다, 지연시키다'),
+      mk('c', 'defer', '연기하다(나중으로)'),
+      mk('d', 'attend', '참석하다'),
+      mk('e', 'arrange', '준비하다'),
+      mk('f', 'reserve', '예약하다'),
+    ];
+    for (let seed = 1; seed <= 40; seed++) {
+      const d = pickDistractors(list[0], list, 'ko-en', seeded(seed));
+      expect(d).toHaveLength(3);
+      expect(d).not.toContain('delay');
+      expect(d).not.toContain('defer');
+    }
+  });
+
+  it('splits meanings into senses', () => {
+    expect([...senses('연기하다, 미루다')]).toEqual(['연기하다', '미루다']);
+    expect([...senses('품질 보증(서)')]).toEqual(['품질 보증']);
   });
 });
 
