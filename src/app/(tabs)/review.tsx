@@ -65,7 +65,7 @@ export default function Review() {
       ) : (
         <View style={styles.empty}>
           <View style={styles.emptyIcon}>
-            <Ionicons name="file-tray-outline" size={22} color={dark.mute} />
+            <Ionicons name="checkmark" size={24} color="#0B2A1B" />
           </View>
           <View style={{ flex: 1 }}>
             <DText style={styles.emptyTitle}>지금은 복습할 단어가 없어요</DText>
@@ -186,7 +186,7 @@ const styles = StyleSheet.create({
     padding: 18,
     marginTop: 6,
   },
-  emptyIcon: { width: 44, height: 44, borderRadius: 22, backgroundColor: dark.cardHi, alignItems: 'center', justifyContent: 'center' },
+  emptyIcon: { width: 44, height: 44, borderRadius: 22, backgroundColor: '#3BE08A', alignItems: 'center', justifyContent: 'center' },
   emptyTitle: { fontSize: 17, fontWeight: '900' },
   emptyLink: { flexDirection: 'row', alignItems: 'center', gap: 2, marginTop: 10, alignSelf: 'flex-start' },
   emptyLinkText: { color: colors.accent, fontWeight: '800', fontSize: 14 },
