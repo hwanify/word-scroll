@@ -108,6 +108,7 @@ export function WordCard({
           <T style={styles.backMeaning}>{word.meaning}</T>
           <View style={styles.example}>
             <Example sentence={word.example} word={word.word} color={colors.white} strong="#FFE27A" />
+            {word.exampleKo ? <T style={styles.exampleKo}>{word.exampleKo}</T> : null}
           </View>
           {!right && <T style={styles.note}>이 단어는 조금 뒤에 다시 나와요</T>}
           <View style={{ flex: 1 }} />
@@ -134,6 +135,7 @@ const styles = StyleSheet.create({
   result: { color: 'rgba(255,255,255,0.9)', fontWeight: '900', fontSize: 15 },
   backMeaning: { color: colors.white, fontWeight: '800', fontSize: 20, marginTop: 6 },
   example: { marginTop: 22, backgroundColor: 'rgba(0,0,0,0.18)', borderRadius: radius.md, padding: 14 },
+  exampleKo: { color: 'rgba(255,255,255,0.75)', fontSize: 14, lineHeight: 20, marginTop: 8 },
   note: { color: 'rgba(255,255,255,0.85)', fontWeight: '700', marginTop: 14, fontSize: 13 },
   plus: { color: colors.white, fontSize: 48, fontWeight: '900', textAlign: 'center' },
   next: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, marginTop: 14, paddingVertical: 8 },

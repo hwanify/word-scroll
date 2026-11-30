@@ -1,3 +1,4 @@
+import exampleKo from '../data/examples-ko.json';
 import data from '../data/words.json';
 
 export type Level = 'basic' | 'core' | 'advanced';
@@ -9,6 +10,8 @@ export interface Word {
   meaning: string;
   pos: Pos;
   example: string;
+  /** Korean meaning of the example sentence (src/data/examples-ko.json). */
+  exampleKo?: string;
   level: Level;
   tags: string[];
 }
@@ -81,7 +84,8 @@ export function thinPos(list: Pick<Word, 'pos'>[]): Pos[] {
 }
 
 /** Built-in word list (src/data/words.json). */
-export const WORDS: Word[] = data as Word[];
+const KO = exampleKo as Record<string, string>;
+export const WORDS: Word[] = (data as Word[]).map((w) => (KO[w.id] ? { ...w, exampleKo: KO[w.id] } : w));
 
 const BY_ID = new Map(WORDS.map((w) => [w.id, w]));
 
