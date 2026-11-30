@@ -54,26 +54,27 @@ export default function Review() {
       }
       footer={due.length > 0 ? <Button label={`복습 시작 · ${due.length}개`} onPress={start} /> : null}
     >
-      <Pressable
-        accessibilityRole={due.length > 0 ? 'button' : undefined}
-        onPress={due.length > 0 ? start : undefined}
-        style={[styles.hero, { backgroundColor: due.length > 0 ? colors.accent : dark.card }]}
-      >
-        <DText style={styles.heroLabel}>{due.length > 0 ? '지금 복습할 단어' : '지금 복습할 단어 없음'}</DText>
-        <DText style={styles.heroBig} maxFontSizeMultiplier={1.2}>
-          {due.length > 0 ? `${due.length}개` : '다 풀었어요'}
-        </DText>
-        <DText style={styles.heroSub}>
-          {learnedCount > 0 && due.length === 0 ? `지금까지 외운 단어 ${learnedCount}개 · ` : ''}
-          {due.length > 0
-            ? '틀린 단어만 모아 풀어요 · 맞히면 +1분'
-            : nextDue !== undefined
-              ? `다음 복습: ${dayLabel(nextDue, now)} · ${nextCount}개`
-              : rows.length === 0
-                ? '단어 탭에서 틀린 단어가 여기에 모여요.'
-                : ''}
-        </DText>
-      </Pressable>
+      {due.length > 0 ? (
+        <Pressable accessibilityRole="button" onPress={start} style={[styles.hero, { backgroundColor: colors.accent }]}>
+          <DText style={styles.heroLabel}>지금 복습할 단어</DText>
+          <DText style={styles.heroBig} maxFontSizeMultiplier={1.2}>
+            {due.length}개
+          </DText>
+          <DText style={styles.heroSub}>틀린 단어만 모아 풀어요 · 맞히면 +1분</DText>
+        </Pressable>
+      ) : (
+        <View style={styles.empty}>
+          <View style={styles.emptyIcon}>
+            <Ionicons name="checkmark" size={24} color="#0B2A1B" />
+          </View>
+          <View style={{ flex: 1 }}>
+            <DText style={styles.emptyTitle}>지금은 복습할 단어가 없어요</DText>
+            <DMuted style={{ marginTop: 3 }}>
+              {nextDue !== undefined ? `다음 복습 ${dayLabel(nextDue, now)} · ${nextCount}개` : '틀린 단어가 생기면 여기에 모여요'}
+            </DMuted>
+          </View>
+        </View>
+      )}
 
       {!helpHidden && (
         <DarkCard style={styles.how}>
@@ -94,6 +95,7 @@ export default function Review() {
             ))}
           </View>
           <DMuted style={{ marginTop: 10 }}>세 번 연속 맞히면 외운 단어가 돼요. 중간에 틀리면 처음부터 다시.</DMuted>
+          <DMuted style={{ marginTop: 4 }}>지금까지 외운 단어 {learnedCount}개</DMuted>
           <DMuted style={{ marginTop: 10 }}>닫아도 위의 ? 를 누르면 다시 볼 수 있어요.</DMuted>
         </DarkCard>
       )}
@@ -169,6 +171,19 @@ function dayLabel(ms: number, now: number): string {
 }
 
 const styles = StyleSheet.create({
+  empty: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 14,
+    backgroundColor: dark.card,
+    borderRadius: 24,
+    borderWidth: 1,
+    borderColor: dark.line,
+    padding: 18,
+    marginTop: 6,
+  },
+  emptyIcon: { width: 44, height: 44, borderRadius: 22, backgroundColor: '#3BE08A', alignItems: 'center', justifyContent: 'center' },
+  emptyTitle: { fontSize: 17, fontWeight: '900' },
   hero: { borderRadius: 24, padding: 22, marginTop: 6 },
   heroLabel: {
     fontSize: 14,
