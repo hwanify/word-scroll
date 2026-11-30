@@ -69,7 +69,7 @@ export function WordCard({
             {q.prompt}
           </T>
           <View style={styles.subRow}>
-            <PosBadge pos={word.pos} on="card" />
+            {!enKo && <PosBadge pos={word.pos} on="card" />}
             <T style={styles.subText}>{enKo ? '뜻을 고르세요' : '영어 단어를 고르세요'}</T>
           </View>
           <View style={{ flex: 1 }} />
