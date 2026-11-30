@@ -113,3 +113,36 @@ export function pickSession(
 export function dueCount(state: StudyState, now: number): number {
   return Object.values(state.review).filter((r) => r.step === 0 || r.due <= now).length;
 }
+
+/** Most words one review round asks. */
+export const REVIEW_ROUND_MAX = 10;
+
+/** Review words due now, most urgent first (oldest due, then most missed). */
+export function dueIds(state: StudyState, now: number, max = Infinity): string[] {
+  return Object.entries(state.review)
+    .filter(([, r]) => r.step === 0 || r.due <= now)
+    .sort(([, a], [, b]) => a.due - b.due || b.misses - a.misses)
+    .slice(0, max)
+    .map(([id]) => id);
+}
+
+/** How many more right answers until the word leaves review (3, 2 or 1). */
+export function rightsToGo(item: ReviewItem): number {
+  return 3 - item.step;
+}
+
+export type ReviewOutcome = 'again' | 'in3' | 'in7' | 'done';
+
+/** What happens to a review word after this answer (before it is recorded). */
+export function reviewOutcome(item: ReviewItem | undefined, correct: boolean): ReviewOutcome {
+  if (!correct) return 'again';
+  const step = item?.step ?? 0;
+  return step === 0 ? 'in3' : step === 1 ? 'in7' : 'done';
+}
+
+export const OUTCOME_LABEL: Record<ReviewOutcome, string> = {
+  again: '다음 복습에 또 나와요',
+  in3: '3일 뒤에 한 번 더',
+  in7: '7일 뒤에 한 번 더',
+  done: '외웠어요!',
+};

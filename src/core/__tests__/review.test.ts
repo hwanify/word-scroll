@@ -107,3 +107,31 @@ describe('picking a session', () => {
     expect(picks.map((p) => p.wordId)).not.toContain('w9999');
   });
 });
+
+describe('review round helpers', () => {
+  it('lists due words, most urgent first, and caps the round', async () => {
+    const { dueIds } = await import('../review');
+    const a = id('postpone'), b = id('invoice'), c = id('deadline');
+    const s: StudyState = {
+      review: {
+        [a]: { step: 0, due: NOW - 1000, misses: 1 },
+        [b]: { step: 1, due: NOW + 3 * DAY, misses: 1 },
+        [c]: { step: 0, due: NOW - 5000, misses: 2 },
+      },
+      learned: {},
+    };
+    expect(dueIds(s, NOW)).toEqual([c, a]);
+    expect(dueIds(s, NOW, 1)).toEqual([c]);
+    expect(dueIds(s, NOW + 4 * DAY)).toEqual([c, a, b]);
+  });
+
+  it('tells what an answer does to a review word', async () => {
+    const { reviewOutcome, rightsToGo } = await import('../review');
+    expect(reviewOutcome({ step: 0, due: NOW, misses: 1 }, true)).toBe('in3');
+    expect(reviewOutcome({ step: 1, due: NOW, misses: 1 }, true)).toBe('in7');
+    expect(reviewOutcome({ step: 2, due: NOW, misses: 1 }, true)).toBe('done');
+    expect(reviewOutcome({ step: 2, due: NOW, misses: 1 }, false)).toBe('again');
+    expect(rightsToGo({ step: 0, due: NOW, misses: 1 })).toBe(3);
+    expect(rightsToGo({ step: 2, due: NOW, misses: 1 })).toBe(1);
+  });
+});
