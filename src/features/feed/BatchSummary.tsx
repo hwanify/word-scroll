@@ -5,7 +5,7 @@ import { T } from '@/components/ui';
 import { formatMinutes } from '@/core/format';
 import { colors } from '@/theme';
 
-import type { FeedItem } from './useFeed';
+import type { FeedItem } from '@/core/feed';
 
 /** Shown after each batch: how it went, then the next batch follows below. */
 export function BatchSummary({ item, onNext }: { item: Extract<FeedItem, { kind: 'summary' }>; onNext: () => void }) {

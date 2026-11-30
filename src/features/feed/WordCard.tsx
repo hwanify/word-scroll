@@ -8,7 +8,7 @@ import { LEVEL_LABEL, POS_LABEL, topicOf, wordById } from '@/core/words';
 import { Example } from './Example';
 import { colors, radius } from '@/theme';
 
-import type { FeedItem } from './useFeed';
+import type { FeedItem } from '@/core/feed';
 
 type WordItem = Extract<FeedItem, { kind: 'word' }>;
 
@@ -53,7 +53,9 @@ export function WordCard({ item, onChoose, onNext }: { item: WordItem; onChoose:
 
       {!showBack ? (
         <>
-          <T style={enKo ? [styles.word, { fontSize: wordSize }] : styles.meaning}>{q.prompt}</T>
+          <T style={enKo ? [styles.word, { fontSize: wordSize }] : styles.meaning} maxFontSizeMultiplier={1.2} adjustsFontSizeToFit numberOfLines={enKo ? 1 : 3}>
+            {q.prompt}
+          </T>
           <T style={styles.sub}>
             {POS_LABEL[word.pos]} · {enKo ? '뜻을 고르세요' : '영어 단어를 고르세요'}
           </T>
@@ -66,6 +68,8 @@ export function WordCard({ item, onChoose, onNext }: { item: WordItem; onChoose:
                 <Pressable
                   key={i}
                   accessibilityRole="button"
+                  accessibilityLabel={`${i + 1}번 ${c}`}
+                  accessibilityState={{ disabled: answered, selected: isPicked }}
                   disabled={answered}
                   onPress={() => onChoose(i)}
                   style={({ pressed }) => [
@@ -76,7 +80,9 @@ export function WordCard({ item, onChoose, onNext }: { item: WordItem; onChoose:
                     pressed && { transform: [{ scale: 0.98 }] },
                   ]}
                 >
-                  <T style={[styles.optText, !enKo && { fontSize: 18 }]}>{c}</T>
+                  <T style={[styles.optText, !enKo && { fontSize: 18 }]} maxFontSizeMultiplier={1.4} numberOfLines={2}>
+                    {c}
+                  </T>
                 </Pressable>
               );
             })}
@@ -85,14 +91,16 @@ export function WordCard({ item, onChoose, onNext }: { item: WordItem; onChoose:
       ) : (
         <>
           <T style={styles.result}>{right ? '정답!' : '아쉬워요'}</T>
-          <T style={[styles.word, { fontSize: wordSize }]}>{word.word}</T>
+          <T style={[styles.word, { fontSize: wordSize }]} maxFontSizeMultiplier={1.2} adjustsFontSizeToFit numberOfLines={1}>
+            {word.word}
+          </T>
           <T style={styles.backMeaning}>{word.meaning}</T>
           <View style={styles.example}>
             <Example sentence={word.example} word={word.word} color={colors.white} strong="#FFE27A" />
           </View>
           {!right && <T style={styles.note}>이 단어는 조금 뒤에 다시 나와요</T>}
           <View style={{ flex: 1 }} />
-          {right && <T style={styles.plus}>{item.added > 0 ? `+${formatMinutes(item.added)}` : '시간이 가득 찼어요'}</T>}
+          {right && <T style={styles.plus} maxFontSizeMultiplier={1.2}>{item.added > 0 ? `+${formatMinutes(item.added)}` : '시간이 가득 찼어요'}</T>}
           <Pressable accessibilityRole="button" accessibilityLabel="다음 단어" onPress={onNext} style={styles.next} hitSlop={8}>
             <Ionicons name="arrow-up" size={18} color={colors.white} />
             <T style={styles.nextText}>위로 넘겨서 다음 단어</T>

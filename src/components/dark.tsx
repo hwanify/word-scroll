@@ -40,9 +40,20 @@ export function DarkCard({ children, style }: { children: ReactNode; style?: Sty
   return <View style={[styles.card, style]}>{children}</View>;
 }
 
-export function DText({ children, style, numberOfLines }: { children: ReactNode; style?: StyleProp<TextStyle>; numberOfLines?: number }) {
+export function DText({
+  children,
+  style,
+  numberOfLines,
+  maxFontSizeMultiplier,
+}: {
+  children: ReactNode;
+  style?: StyleProp<TextStyle>;
+  numberOfLines?: number;
+  /** Cap on the phone's text-size setting for big display numbers so they don't overflow. */
+  maxFontSizeMultiplier?: number;
+}) {
   return (
-    <T style={[{ color: dark.text }, style]} numberOfLines={numberOfLines}>
+    <T style={[{ color: dark.text }, style]} numberOfLines={numberOfLines} maxFontSizeMultiplier={maxFontSizeMultiplier}>
       {children}
     </T>
   );
