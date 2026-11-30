@@ -29,6 +29,16 @@ export const POS_LABEL: Record<Pos, string> = {
   conjunction: '접속사',
 };
 
+/** One-letter part of speech for the round badge (명 동 형 부 전 접). */
+export const POS_SHORT: Record<Pos, string> = {
+  noun: '명',
+  verb: '동',
+  adjective: '형',
+  adverb: '부',
+  preposition: '전',
+  conjunction: '접',
+};
+
 /** Korean names for topic tags (unknown tags are shown as they are; 'general' etc. are hidden). */
 export const TAG_LABEL: Record<string, string> = {
   business: '비즈니스', finance: '재무', legal: '규정·계약', daily: '일상', retail: '쇼핑', meeting: '회의',

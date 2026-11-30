@@ -6,7 +6,8 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { DarkCard, DarkScreen, DMuted, DSection, DText, dark } from '@/components/dark';
 import { Button } from '@/components/ui';
 import { rightsToGo, type ReviewItem } from '@/core/review';
-import { POS_LABEL, wordById, type Word } from '@/core/words';
+import { PosBadge } from '@/components/PosBadge';
+import { wordById, type Word } from '@/core/words';
 import { Example } from '@/features/feed/Example';
 import { useAppStore, useNow } from '@/store/app-store';
 import { colors } from '@/theme';
@@ -128,9 +129,12 @@ function WordRow({ row: { w, r }, tag }: { row: Row; tag: string }) {
       <View style={styles.rowTop}>
         <View style={{ flex: 1 }}>
           <DText style={styles.word}>{w.word}</DText>
-          <DMuted numberOfLines={open ? undefined : 1}>
-            {POS_LABEL[w.pos]} · {w.meaning}
-          </DMuted>
+          <View style={styles.meanRow}>
+            <PosBadge pos={w.pos} size={18} />
+            <DMuted style={{ flex: 1 }} numberOfLines={open ? undefined : 1}>
+              {w.meaning}
+            </DMuted>
+          </View>
         </View>
         <View style={{ alignItems: 'flex-end', gap: 6 }}>
           <DText style={styles.tag}>{tag}</DText>
@@ -226,6 +230,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
   },
   rowTop: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  meanRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 3 },
   word: { fontSize: 18, fontWeight: '900', letterSpacing: -0.3 },
   tag: { fontSize: 12, fontWeight: '800', color: dark.mute },
   dots: { flexDirection: 'row', gap: 4 },
