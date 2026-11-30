@@ -72,10 +72,6 @@ export default function Review() {
             <DMuted style={{ marginTop: 3 }}>
               {nextDue !== undefined ? `다음 복습 ${dayLabel(nextDue, now)} · ${nextCount}개` : '틀린 단어가 생기면 여기에 모여요'}
             </DMuted>
-            <Pressable accessibilityRole="button" onPress={() => router.navigate('/')} hitSlop={8} style={styles.emptyLink}>
-              <DText style={styles.emptyLinkText}>단어 풀러 가기</DText>
-              <Ionicons name="chevron-forward" size={14} color={colors.accent} />
-            </Pressable>
           </View>
         </View>
       )}
@@ -188,8 +184,6 @@ const styles = StyleSheet.create({
   },
   emptyIcon: { width: 44, height: 44, borderRadius: 22, backgroundColor: '#3BE08A', alignItems: 'center', justifyContent: 'center' },
   emptyTitle: { fontSize: 17, fontWeight: '900' },
-  emptyLink: { flexDirection: 'row', alignItems: 'center', gap: 2, marginTop: 10, alignSelf: 'flex-start' },
-  emptyLinkText: { color: colors.accent, fontWeight: '800', fontSize: 14 },
   hero: { borderRadius: 24, padding: 22, marginTop: 6 },
   heroLabel: {
     fontSize: 14,
