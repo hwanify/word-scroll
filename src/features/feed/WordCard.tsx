@@ -16,7 +16,18 @@ type WordItem = Extract<FeedItem, { kind: 'word' }>;
  * One word card. Front: the question and 4 choices. Once answered it flips to the back:
  * green with "+1분" for a right answer, red with the right answer and an example otherwise.
  */
-export function WordCard({ item, onChoose, onNext }: { item: WordItem; onChoose: (choice: number) => void; onNext: () => void }) {
+export function WordCard({
+  item,
+  onChoose,
+  onNext,
+  tapNext = false,
+}: {
+  item: WordItem;
+  onChoose: (choice: number) => void;
+  onNext: () => void;
+  /** Not in a swipe feed (review round): show a plain "next" button instead of the swipe hint. */
+  tapNext?: boolean;
+}) {
   const q = item.question;
   const word = wordById(q.wordId)!;
   const answered = item.picked !== null;
@@ -101,9 +112,10 @@ export function WordCard({ item, onChoose, onNext }: { item: WordItem; onChoose:
           {!right && <T style={styles.note}>이 단어는 조금 뒤에 다시 나와요</T>}
           <View style={{ flex: 1 }} />
           {right && <T style={styles.plus} maxFontSizeMultiplier={1.2}>{item.added > 0 ? `+${formatMinutes(item.added)}` : '시간이 가득 찼어요'}</T>}
-          <Pressable accessibilityRole="button" accessibilityLabel="다음 단어" onPress={onNext} style={styles.next} hitSlop={8}>
-            <Ionicons name="arrow-up" size={18} color={colors.white} />
-            <T style={styles.nextText}>위로 넘겨서 다음 단어</T>
+          <Pressable accessibilityRole="button" accessibilityLabel="다음 단어" onPress={onNext} style={[styles.next, tapNext && styles.nextButton]} hitSlop={8}>
+            {!tapNext && <Ionicons name="arrow-up" size={18} color={colors.white} />}
+            <T style={styles.nextText}>{tapNext ? '다음' : '위로 넘겨서 다음 단어'}</T>
+            {tapNext && <Ionicons name="arrow-forward" size={18} color={colors.white} />}
           </Pressable>
         </>
       )}
@@ -125,5 +137,6 @@ const styles = StyleSheet.create({
   note: { color: 'rgba(255,255,255,0.85)', fontWeight: '700', marginTop: 14, fontSize: 13 },
   plus: { color: colors.white, fontSize: 48, fontWeight: '900', textAlign: 'center' },
   next: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, marginTop: 14, paddingVertical: 8 },
+  nextButton: { backgroundColor: 'rgba(255,255,255,0.2)', borderRadius: radius.md, paddingVertical: 14 },
   nextText: { color: 'rgba(255,255,255,0.9)', fontWeight: '800' },
 });
