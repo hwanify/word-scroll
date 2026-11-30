@@ -1,4 +1,4 @@
-import { StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 
 import { POS_LABEL, POS_SHORT, type Pos } from '@/core/words';
 
@@ -20,7 +20,18 @@ export function PosBadge({ pos, on = 'dark', size = 20 }: { pos: Pos; on?: 'card
         card ? { backgroundColor: 'rgba(255,255,255,0.22)' } : { backgroundColor: '#262A33', borderWidth: 1, borderColor: '#363B46' },
       ]}
     >
-      <T style={[styles.text, { fontSize: Math.round(size * 0.55), color: card ? '#FFFFFF' : '#C9CDD6' }]} maxFontSizeMultiplier={1}>
+      <T
+        style={[
+          styles.text,
+          {
+            fontSize: Math.round(size * 0.55),
+            color: card ? '#FFFFFF' : '#C9CDD6',
+            // iOS draws Hangul in the system font a little high in its line box; nudge it down.
+            transform: Platform.OS === 'ios' ? [{ translateY: size * 0.06 }] : undefined,
+          },
+        ]}
+        maxFontSizeMultiplier={1}
+      >
         {POS_SHORT[pos]}
       </T>
     </View>
@@ -29,5 +40,5 @@ export function PosBadge({ pos, on = 'dark', size = 20 }: { pos: Pos; on?: 'card
 
 const styles = StyleSheet.create({
   badge: { alignItems: 'center', justifyContent: 'center' },
-  text: { fontWeight: '900', includeFontPadding: false },
+  text: { fontWeight: '900', textAlign: 'center', includeFontPadding: false },
 });
