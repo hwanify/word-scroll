@@ -4,7 +4,8 @@ import { Animated, Pressable, StyleSheet, View } from 'react-native';
 
 import { T } from '@/components/ui';
 import { formatMinutes } from '@/core/format';
-import { LEVEL_LABEL, POS_LABEL, topicOf, wordById } from '@/core/words';
+import { PosBadge } from '@/components/PosBadge';
+import { LEVEL_LABEL, topicOf, wordById } from '@/core/words';
 import { Example } from './Example';
 import { colors, radius } from '@/theme';
 
@@ -67,9 +68,10 @@ export function WordCard({
           <T style={enKo ? [styles.word, { fontSize: wordSize }] : styles.meaning} maxFontSizeMultiplier={1.2} adjustsFontSizeToFit numberOfLines={enKo ? 1 : 3}>
             {q.prompt}
           </T>
-          <T style={styles.sub}>
-            {POS_LABEL[word.pos]} · {enKo ? '뜻을 고르세요' : '영어 단어를 고르세요'}
-          </T>
+          <View style={styles.subRow}>
+            <PosBadge pos={word.pos} on="card" />
+            <T style={styles.subText}>{enKo ? '뜻을 고르세요' : '영어 단어를 고르세요'}</T>
+          </View>
           <View style={{ flex: 1 }} />
           <View style={{ gap: 9 }}>
             {q.choices.map((c, i) => {
@@ -105,7 +107,10 @@ export function WordCard({
           <T style={[styles.word, { fontSize: wordSize }]} maxFontSizeMultiplier={1.2} adjustsFontSizeToFit numberOfLines={1}>
             {word.word}
           </T>
-          <T style={styles.backMeaning}>{word.meaning}</T>
+          <View style={styles.backRow}>
+            <PosBadge pos={word.pos} on="card" size={22} />
+            <T style={[styles.backMeaning, { flex: 1, marginTop: 0 }]}>{word.meaning}</T>
+          </View>
           <View style={styles.example}>
             <Example sentence={word.example} word={word.word} color={colors.white} strong="#FFE27A" />
             {word.exampleKo ? <T style={styles.exampleKo}>{word.exampleKo}</T> : null}
@@ -129,7 +134,9 @@ const styles = StyleSheet.create({
   meta: { color: 'rgba(255,255,255,0.8)', fontWeight: '800', fontSize: 13 },
   word: { color: colors.white, fontSize: 44, fontWeight: '900', letterSpacing: -1, marginTop: 24 },
   meaning: { color: colors.white, fontSize: 30, fontWeight: '900', letterSpacing: -0.6, marginTop: 24, lineHeight: 38 },
-  sub: { color: 'rgba(255,255,255,0.8)', fontWeight: '700', marginTop: 6 },
+  subRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 8 },
+  subText: { color: 'rgba(255,255,255,0.8)', fontWeight: '700' },
+  backRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 6 },
   opt: { backgroundColor: 'rgba(255,255,255,0.16)', borderRadius: radius.md, paddingVertical: 15, paddingHorizontal: 16 },
   optText: { color: colors.white, fontWeight: '700', fontSize: 16 },
   result: { color: 'rgba(255,255,255,0.9)', fontWeight: '900', fontSize: 15 },

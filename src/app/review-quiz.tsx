@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { DarkScreen, DMuted, DText, dark } from '@/components/dark';
+import { PosBadge } from '@/components/PosBadge';
 import { Button } from '@/components/ui';
 import { applyAnswer, batchItems, type WordItem } from '@/core/feed';
 import { buildSession } from '@/core/quiz';
@@ -81,7 +82,12 @@ export default function ReviewQuiz() {
               <Ionicons name={good ? 'checkmark-circle' : 'close-circle'} size={22} color={good ? colors.charge : colors.wrong} />
               <View style={{ flex: 1 }}>
                 <DText style={styles.word}>{w.word}</DText>
-                <DMuted numberOfLines={1}>{w.meaning}</DMuted>
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 3 }}>
+                  <PosBadge pos={w.pos} size={18} />
+                  <DMuted style={{ flex: 1 }} numberOfLines={1}>
+                    {w.meaning}
+                  </DMuted>
+                </View>
               </View>
               <DText style={[styles.outcome, d.outcome === 'done' && { color: '#3BE08A' }]}>{OUTCOME_LABEL[d.outcome]}</DText>
             </View>
