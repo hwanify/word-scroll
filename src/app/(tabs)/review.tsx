@@ -24,6 +24,8 @@ type Row = { w: Word; r: ReviewItem };
 export default function Review() {
   const now = useNow(60_000);
   const study = useAppStore((s) => s.study);
+  const helpHidden = useAppStore((s) => s.reviewHelpHidden);
+  const setHelpHidden = (hidden: boolean) => useAppStore.getState().updateSettings({ reviewHelpHidden: hidden });
   const learnedCount = Object.keys(study.learned).length;
   const rows: Row[] = Object.entries(study.review)
     .map(([id, r]) => ({ w: wordById(id), r }))
@@ -38,7 +40,20 @@ export default function Review() {
   const start = () => router.push('/review-quiz');
 
   return (
-    <DarkScreen title="복습" footer={due.length > 0 ? <Button label={`복습 시작 · ${due.length}개`} onPress={start} /> : null}>
+    <DarkScreen
+      title="복습"
+      right={
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={helpHidden ? '복습 방식 보기' : '복습 방식 닫기'}
+          onPress={() => setHelpHidden(!helpHidden)}
+          hitSlop={12}
+        >
+          <Ionicons name={helpHidden ? 'help-circle-outline' : 'help-circle'} size={26} color={helpHidden ? dark.mute : dark.text} />
+        </Pressable>
+      }
+      footer={due.length > 0 ? <Button label={`복습 시작 · ${due.length}개`} onPress={start} /> : null}
+    >
       <Pressable
         accessibilityRole={due.length > 0 ? 'button' : undefined}
         onPress={due.length > 0 ? start : undefined}
@@ -49,6 +64,7 @@ export default function Review() {
           {due.length > 0 ? `${due.length}개` : '다 풀었어요'}
         </DText>
         <DText style={styles.heroSub}>
+          {learnedCount > 0 && due.length === 0 ? `지금까지 외운 단어 ${learnedCount}개 · ` : ''}
           {due.length > 0
             ? '틀린 단어만 모아 풀어요 · 맞히면 +1분'
             : nextDue !== undefined
@@ -59,21 +75,28 @@ export default function Review() {
         </DText>
       </Pressable>
 
-      <DarkCard style={styles.how}>
-        <DText style={styles.howTitle}>틀린 단어는 이렇게 외워져요</DText>
-        <View style={styles.steps}>
-          {['틀림', '바로 다시', '3일 뒤', '7일 뒤'].map((s, i) => (
-            <View key={s} style={styles.stepWrap}>
-              {i > 0 && <Ionicons name="chevron-forward" size={14} color={dark.mute} />}
-              <View style={[styles.step, i === 0 && { backgroundColor: 'rgba(224,69,74,0.18)' }]}>
-                <DText style={[styles.stepText, i === 0 && { color: colors.wrong }]}>{s}</DText>
+      {!helpHidden && (
+        <DarkCard style={styles.how}>
+          <View style={styles.howHead}>
+            <DText style={styles.howTitle}>틀린 단어는 이렇게 외워져요</DText>
+            <Pressable accessibilityRole="button" accessibilityLabel="복습 방식 닫기" onPress={() => setHelpHidden(true)} hitSlop={12}>
+              <Ionicons name="close" size={20} color={dark.mute} />
+            </Pressable>
+          </View>
+          <View style={styles.steps}>
+            {['틀림', '바로 다시', '3일 뒤', '7일 뒤'].map((s, i) => (
+              <View key={s} style={styles.stepWrap}>
+                {i > 0 && <Ionicons name="chevron-forward" size={14} color={dark.mute} />}
+                <View style={[styles.step, i === 0 && { backgroundColor: 'rgba(224,69,74,0.18)' }]}>
+                  <DText style={[styles.stepText, i === 0 && { color: colors.wrong }]}>{s}</DText>
+                </View>
               </View>
-            </View>
-          ))}
-        </View>
-        <DMuted style={{ marginTop: 10 }}>세 번 연속 맞히면 외운 단어가 돼요. 중간에 틀리면 처음부터 다시.</DMuted>
-        <DMuted style={{ marginTop: 4 }}>지금까지 외운 단어 {learnedCount}개</DMuted>
-      </DarkCard>
+            ))}
+          </View>
+          <DMuted style={{ marginTop: 10 }}>세 번 연속 맞히면 외운 단어가 돼요. 중간에 틀리면 처음부터 다시.</DMuted>
+          <DMuted style={{ marginTop: 10 }}>닫아도 위의 ? 를 누르면 다시 볼 수 있어요.</DMuted>
+        </DarkCard>
+      )}
 
       {due.length > 0 && (
         <DSection title={`지금 ${due.length}`}>
@@ -97,7 +120,12 @@ function WordRow({ row: { w, r }, tag }: { row: Row; tag: string }) {
   const [open, setOpen] = useState(false);
   const left = rightsToGo(r);
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel={`${w.word}, ${w.meaning}, 외우기까지 ${left}번`} onPress={() => setOpen((o) => !o)} style={styles.row}>
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`${w.word}, ${w.meaning}, 외우기까지 ${left}번`}
+      onPress={() => setOpen((o) => !o)}
+      style={styles.row}
+    >
       <View style={styles.rowTop}>
         <View style={{ flex: 1 }}>
           <DText style={styles.word}>{w.word}</DText>
@@ -142,20 +170,57 @@ function dayLabel(ms: number, now: number): string {
 
 const styles = StyleSheet.create({
   hero: { borderRadius: 24, padding: 22, marginTop: 6 },
-  heroLabel: { fontSize: 14, fontWeight: '800', color: 'rgba(255,255,255,0.85)' },
+  heroLabel: {
+    fontSize: 14,
+    fontWeight: '800',
+    color: 'rgba(255,255,255,0.85)',
+  },
   heroBig: { fontSize: 44, fontWeight: '900', letterSpacing: -1, marginTop: 4 },
-  heroSub: { fontSize: 14, fontWeight: '700', color: 'rgba(255,255,255,0.85)', marginTop: 6 },
+  heroSub: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: 'rgba(255,255,255,0.85)',
+    marginTop: 6,
+  },
   how: { marginTop: 12 },
+  howHead: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
   howTitle: { fontWeight: '900', fontSize: 15 },
-  steps: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', marginTop: 12, rowGap: 6 },
+  steps: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    marginTop: 12,
+    rowGap: 6,
+  },
   stepWrap: { flexDirection: 'row', alignItems: 'center', gap: 2 },
-  step: { backgroundColor: dark.cardHi, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 5 },
+  step: {
+    backgroundColor: dark.cardHi,
+    borderRadius: 999,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+  },
   stepText: { fontSize: 12, fontWeight: '800' },
-  row: { backgroundColor: dark.card, borderRadius: 18, borderWidth: 1, borderColor: dark.line, paddingVertical: 14, paddingHorizontal: 16 },
+  row: {
+    backgroundColor: dark.card,
+    borderRadius: 18,
+    borderWidth: 1,
+    borderColor: dark.line,
+    paddingVertical: 14,
+    paddingHorizontal: 16,
+  },
   rowTop: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   word: { fontSize: 18, fontWeight: '900', letterSpacing: -0.3 },
   tag: { fontSize: 12, fontWeight: '800', color: dark.mute },
   dots: { flexDirection: 'row', gap: 4 },
   dot: { width: 8, height: 8, borderRadius: 4, backgroundColor: dark.cardHi },
-  example: { marginTop: 12, backgroundColor: dark.cardHi, borderRadius: 14, padding: 12 },
+  example: {
+    marginTop: 12,
+    backgroundColor: dark.cardHi,
+    borderRadius: 14,
+    padding: 12,
+  },
 });

@@ -16,6 +16,8 @@ export interface Settings {
   /** TOEIC target score picked in onboarding. */
   targetScore: number;
   level: Level;
+  /** The "how review works" card on the review tab was closed (the ? button shows it again). */
+  reviewHelpHidden: boolean;
 }
 
 interface Data {
@@ -45,6 +47,7 @@ const defaults: Settings & Data & LockSync = {
   onboarded: false,
   targetScore: 700,
   level: 'core',
+  reviewHelpHidden: false,
   study: emptyStudy(),
   time: emptyTime(),
 };
@@ -81,13 +84,14 @@ export const useAppStore = create<AppState>()(
       version: STORE_VERSION,
       migrate: (saved, version) => migrateSaved(saved, version) as unknown as AppState,
       storage: createJSONStorage(() => AsyncStorage),
-      partialize: ({ onboarded, targetScore, level, study, time, lockSince, lockCounted, lockUntil }) => ({
+      partialize: ({ onboarded, targetScore, level, reviewHelpHidden, study, time, lockSince, lockCounted, lockUntil }) => ({
         lockSince,
         lockCounted,
         lockUntil,
         onboarded,
         targetScore,
         level,
+        reviewHelpHidden,
         study,
         time,
       }),
