@@ -26,7 +26,6 @@ export default function Review() {
   const study = useAppStore((s) => s.study);
   const helpHidden = useAppStore((s) => s.reviewHelpHidden);
   const setHelpHidden = (hidden: boolean) => useAppStore.getState().updateSettings({ reviewHelpHidden: hidden });
-  const learnedCount = Object.keys(study.learned).length;
   const rows: Row[] = Object.entries(study.review)
     .map(([id, r]) => ({ w: wordById(id), r }))
     .filter((x): x is Row => !!x.w)
@@ -95,8 +94,6 @@ export default function Review() {
             ))}
           </View>
           <DMuted style={{ marginTop: 10 }}>세 번 연속 맞히면 외운 단어가 돼요. 중간에 틀리면 처음부터 다시.</DMuted>
-          <DMuted style={{ marginTop: 4 }}>지금까지 외운 단어 {learnedCount}개</DMuted>
-          <DMuted style={{ marginTop: 10 }}>닫아도 위의 ? 를 누르면 다시 볼 수 있어요.</DMuted>
         </DarkCard>
       )}
 
