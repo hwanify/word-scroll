@@ -11,6 +11,10 @@ describe('word list', () => {
     expect(validateWords(WORDS)).toEqual([]);
   });
 
+  it('every example sentence has its Korean meaning', () => {
+    expect(WORDS.filter((w) => !w.exampleKo?.trim()).map((w) => w.id)).toEqual([]);
+  });
+
   it('has words at every level and 4+ per part of speech', () => {
     for (const level of ['basic', 'core', 'advanced']) expect(WORDS.filter((w) => w.level === level).length).toBeGreaterThanOrEqual(10);
     expect(thinPos(WORDS)).toEqual([]);

@@ -144,6 +144,7 @@ function WordRow({ row: { w, r }, tag }: { row: Row; tag: string }) {
       {open && (
         <View style={styles.example}>
           <Example sentence={w.example} word={w.word} size={14} color={dark.text} strong="#8FA6FF" />
+          {w.exampleKo ? <DMuted style={{ marginTop: 6 }}>{w.exampleKo}</DMuted> : null}
           <DMuted style={{ marginTop: 8 }}>외우기까지 맞히기 {left}번 남았어요</DMuted>
         </View>
       )}

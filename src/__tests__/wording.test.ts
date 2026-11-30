@@ -7,13 +7,13 @@ import { describe, expect, it } from 'vitest';
  * No word that suggests money may appear in screens, code or comments, and the app has no
  * ads, in-app purchases, subscriptions or donations.
  *
- * Word data (src/data/words.json) is not checked: real exam vocabulary may need such words.
+ * Word data (src/data/words.json, examples-ko.json) is not checked: real exam vocabulary may need such words.
  * This file holds the list itself, so it is skipped too.
  */
 const ROOT = join(__dirname, '..', '..');
 const SCAN_DIRS = ['src', 'modules', 'scripts', 'plugins'];
 const SCAN_FILES = ['app.json', 'app.config.ts', 'brand.json', 'eas.json'];
-const SKIP = new Set(['src/__tests__/wording.test.ts', 'src/data/words.json']);
+const SKIP = new Set(['src/__tests__/wording.test.ts', 'src/data/words.json', 'src/data/examples-ko.json']);
 const EXTENSIONS = /\.(ts|tsx|js|json|swift|py|md)$/;
 
 /** Korean words: matched anywhere in the text. */
