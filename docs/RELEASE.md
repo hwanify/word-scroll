@@ -25,10 +25,18 @@ Family Controls 승인 전에도 TestFlight로 폰에서 테스트할 수 있어
 1. 아래 1~3단계로 번들 ID 4개를 먼저 만들어요 (신청서에 번들 ID를 적어야 해요).
 2. https://developer.apple.com/contact/request/family-controls-distribution 에서 **번들 ID마다** 신청해요.
    본 앱 1개 + 확장 3개 = 4번. (확장도 스크린타임 API를 쓰기 때문에 각각 권한이 필요해요.)
-3. 신청 사유 예시 (영어):
-   > The app lets users lock apps they choose (e.g. social media) with Screen Time and unlock them for a few
-   > minutes by answering English vocabulary quiz questions. It uses AuthorizationCenter.requestAuthorization(for: .individual)
-   > for the user's own device only. No data leaves the device.
+3. 신청서 문구 (영어, 그대로 붙여 넣기). 앱 이름·번들 ID만 확인하세요.
+   - App name: 워드락 (Wordlock)
+   - Bundle IDs: com.hwanify.wordscroll (app), com.hwanify.wordscroll.ActivityMonitorExtension,
+     com.hwanify.wordscroll.ShieldAction, com.hwanify.wordscroll.ShieldConfiguration
+   - How the app uses Family Controls:
+     > Wordlock helps people spend less time on short-form video. The user chooses apps to lock (for example
+     > Instagram or YouTube) in Apple's FamilyActivityPicker. The apps are shielded with ManagedSettings until the user
+     > answers English vocabulary quiz questions; each correct answer opens the chosen apps for one minute, tracked
+     > with a DeviceActivity monitor extension that shields them again when the time is used. We request
+     > authorization with AuthorizationCenter.requestAuthorization(for: .individual), for the user's own device.
+     > The app has no server or account; it only keeps opaque application tokens on the device and never reads
+     > or sends app names or usage data.
 4. 승인 메일이 오면 developer.apple.com → Identifiers → 4개 ID 각각 → **Family Controls (Distribution)** 체크 → 저장.
    (eas-cli는 이 항목을 켜지 못해서 워크플로가 이 항목만 건너뛰어요. 손으로 켜야 해요.)
 
