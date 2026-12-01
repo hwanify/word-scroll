@@ -1,3 +1,4 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { Redirect, useFocusEffect } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 import { FlatList, StyleSheet, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
@@ -73,7 +74,8 @@ function Feed() {
         <Row style={styles.top}>
           <TimePill />
           <View style={styles.streak}>
-            <T style={styles.streakText}>🔥 {streak}일</T>
+            <Ionicons name="flame" size={16} color={colors.accent} />
+            <T style={styles.streakText}>{streak}일</T>
           </View>
         </Row>
         <View style={{ flex: 1 }} onLayout={(e) => setPageH(e.nativeEvent.layout.height)}>
@@ -112,6 +114,6 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.night },
   column: { flex: 1, width: '100%', maxWidth: MAX_WIDTH, alignSelf: 'center' },
   top: { justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 8 },
-  streak: { backgroundColor: 'rgba(255,255,255,0.1)', borderRadius: 999, paddingVertical: 7, paddingHorizontal: 12 },
+  streak: { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: 'rgba(255,255,255,0.1)', borderRadius: 999, paddingVertical: 7, paddingHorizontal: 12 },
   streakText: { color: colors.white, fontWeight: '800', fontSize: 14 },
 });
