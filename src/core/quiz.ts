@@ -1,5 +1,5 @@
 import { shuffle, type Rng } from './random';
-import type { Word } from './words';
+import { WORDS, type Word } from './words';
 
 /** en-ko: show the English word, pick the meaning. ko-en: show the meaning, pick the word. */
 export type Direction = 'en-ko' | 'ko-en';
@@ -31,11 +31,35 @@ export function senses(meaning: string): Set<string> {
   );
 }
 
-/** True when two words share a sense, so one could pass for the other's answer. */
+/** Every sense a spelling has in any word book: "decline" is 거절하다 in 토익 and 감소하다 in 수능. */
+let sensesByText: Map<string, Set<string>> | undefined;
+const sensesCache = new WeakMap<Word, Set<string>>();
+function allSenses(w: Word): Set<string> {
+  const cached = sensesCache.get(w);
+  if (cached) return cached;
+  if (!sensesByText) {
+    sensesByText = new Map();
+    for (const x of WORDS) {
+      const key = x.word.toLowerCase();
+      const set = sensesByText.get(key) ?? new Set<string>();
+      for (const s of senses(x.meaning)) set.add(s);
+      sensesByText.set(key, set);
+    }
+  }
+  const out = new Set([...senses(w.meaning), ...(sensesByText.get(w.word.toLowerCase()) ?? [])]);
+  sensesCache.set(w, out);
+  return out;
+}
+
+/**
+ * True when two words share a sense, so one could pass for the other's answer. Senses from
+ * other word books count too: 수능 "sustain" (지속시키다) is still 유지하다 to someone who
+ * learned it in 토익, so it can't be a wrong choice for "maintain".
+ */
 export function overlaps(a: Word, b: Word): boolean {
   if (a.word.toLowerCase() === b.word.toLowerCase()) return true;
-  const sa = senses(a.meaning);
-  for (const x of senses(b.meaning)) if (sa.has(x)) return true;
+  const sa = allSenses(a);
+  for (const x of allSenses(b)) if (sa.has(x)) return true;
   return false;
 }
 
@@ -105,7 +129,11 @@ export function buildSession(
   const pools = new Map<string, Word[]>();
   const poolOf = (w: Word) => {
     const key = w.deck ?? '';
-    if (!pools.has(key)) pools.set(key, all.filter((x) => (x.deck ?? '') === key));
+    if (!pools.has(key))
+      pools.set(
+        key,
+        all.filter((x) => (x.deck ?? '') === key),
+      );
     return pools.get(key)!;
   };
   return order.map(({ w, review }, i) => buildQuestion(w, poolOf(w), directions[i], review, rng));
