@@ -101,5 +101,12 @@ export function buildSession(
   });
   const order = shuffle(words, rng);
   const directions = mixedDirections(order.length, rng);
-  return order.map(({ w, review }, i) => buildQuestion(w, all, directions[i], review, rng));
+  // Wrong choices come from the same word book (a travel word gets travel distractors).
+  const pools = new Map<string, Word[]>();
+  const poolOf = (w: Word) => {
+    const key = w.deck ?? '';
+    if (!pools.has(key)) pools.set(key, all.filter((x) => (x.deck ?? '') === key));
+    return pools.get(key)!;
+  };
+  return order.map(({ w, review }, i) => buildQuestion(w, poolOf(w), directions[i], review, rng));
 }

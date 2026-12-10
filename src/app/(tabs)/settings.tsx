@@ -1,11 +1,13 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
-import { DarkCard, DarkScreen, DMuted, DSection, dark } from '@/components/dark';
+import { DarkCard, DarkScreen, DMuted, DSection, DText, dark } from '@/components/dark';
 import { Button, Mono, Segmented } from '@/components/ui';
 import { MAX_TIME_MIN } from '@/constants';
-import { LEVEL_LABEL, LEVELS, type Level } from '@/core/words';
+import { DECKS } from '@/core/decks';
+import { LEVEL_LABEL, LEVELS, wordsOf, type Level } from '@/core/words';
 import { LockedAppList } from '@/features/lock/LockedAppList';
 import { useLockPicker } from '@/features/lock/LockPicker';
 import { planDailySummaries } from '@/features/summary/schedule';
@@ -19,6 +21,7 @@ import { colors, radius } from '@/theme';
 
 export default function Settings() {
   const level = useAppStore((s) => s.level);
+  const deck = useAppStore((s) => s.deck);
   const update = useAppStore((s) => s.updateSettings);
   const resetAll = useAppStore((s) => s.resetAll);
   const picker = useLockPicker();
@@ -66,6 +69,31 @@ export default function Settings() {
           )}
           {note ? <DMuted style={{ color: colors.wrong }}>{note}</DMuted> : null}
         </DarkCard>
+      </DSection>
+
+      <DSection title="단어장">
+        <DarkCard style={{ gap: 4, paddingVertical: 8 }}>
+          {DECKS.filter((d) => wordsOf(d.id).length > 0).map((d) => {
+            const active = d.id === deck;
+            return (
+              <Pressable
+                key={d.id}
+                accessibilityRole="radio"
+                accessibilityState={{ selected: active }}
+                onPress={() => update({ deck: d.id })}
+                style={styles.deckRow}
+              >
+                <Ionicons name={d.icon as keyof typeof Ionicons.glyphMap} size={20} color={active ? colors.white : dark.mute} />
+                <View style={{ flex: 1 }}>
+                  <DText style={{ fontWeight: '800', color: active ? dark.text : dark.mute }}>{d.name}</DText>
+                  <DMuted style={{ fontSize: 12 }}>{d.desc}</DMuted>
+                </View>
+                {active && <Ionicons name="checkmark-circle" size={22} color={colors.accent} />}
+              </Pressable>
+            );
+          })}
+        </DarkCard>
+        <DMuted style={{ marginHorizontal: 4 }}>바꾸면 새 단어장에서 다음 단어가 나와요. 복습할 단어와 기록은 그대로예요.</DMuted>
       </DSection>
 
       <DSection title="단어 레벨">
@@ -128,3 +156,7 @@ export default function Settings() {
     </DarkScreen>
   );
 }
+
+const styles = StyleSheet.create({
+  deckRow: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 10 },
+});

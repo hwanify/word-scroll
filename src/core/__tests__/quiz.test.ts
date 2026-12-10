@@ -28,10 +28,10 @@ describe('word list', () => {
     expect(missing.map((w) => w.word)).toEqual([]);
   });
 
-  it('has no duplicate words', () => {
+  it('has no duplicate words within a word book', () => {
     const seen = new Set<string>();
     const dupes = WORDS.filter((w) => {
-      const k = w.word.toLowerCase();
+      const k = `${w.deck}:${w.word.toLowerCase()}`;
       if (seen.has(k)) return true;
       seen.add(k);
       return false;
@@ -56,7 +56,7 @@ describe('distractors', () => {
       expect(d).toHaveLength(3);
       expect(new Set(d).size).toBe(3);
       expect(d).not.toContain(word.word);
-      for (const text of d) expect(WORDS.find((w) => w.word === text)!.pos).toBe(word.pos);
+      for (const text of d) expect(WORDS.some((w) => w.word === text && w.pos === word.pos), text).toBe(true);
     }
   });
 

@@ -19,8 +19,10 @@ const PEEK = 14;
 
 export default function Index() {
   const onboarded = useAppStore((s) => s.onboarded);
+  // A new word book starts a fresh feed.
+  const deck = useAppStore((s) => s.deck);
   if (!onboarded) return <Redirect href="/onboarding" />;
-  return <Feed />;
+  return <Feed key={deck} />;
 }
 
 /** The main screen: word cards like a vertical reel. Answer, then swipe up for the next one. */

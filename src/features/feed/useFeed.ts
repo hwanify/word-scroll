@@ -5,7 +5,7 @@ import { DEFAULT_QUESTIONS } from '@/constants';
 import { applyAnswer, batchItems, nextBatchNumber, visibleFeed, type FeedItem } from '@/core/feed';
 import { buildSession } from '@/core/quiz';
 import { pickSession } from '@/core/review';
-import { WORDS } from '@/core/words';
+import { wordsOf } from '@/core/words';
 import { planDailySummaries } from '@/features/summary/schedule';
 import { syncLock } from '@/lock/sync';
 import { answerFeedback } from '@/platform/feedback';
@@ -17,9 +17,10 @@ export type { FeedItem } from '@/core/feed';
 const SYNC_AFTER_MS = 15_000;
 
 function nextBatch(batch: number, shown: ReadonlySet<string>): FeedItem[] {
-  const { study, level } = useAppStore.getState();
-  const picks = pickSession(study, WORDS, level, DEFAULT_QUESTIONS, Date.now(), Math.random, shown);
-  return batchItems(batch, buildSession(picks, WORDS, Math.random));
+  const { study, level, deck } = useAppStore.getState();
+  const words = wordsOf(deck);
+  const picks = pickSession(study, words, level, DEFAULT_QUESTIONS, Date.now(), Math.random, shown);
+  return batchItems(batch, buildSession(picks, words, Math.random));
 }
 
 /**

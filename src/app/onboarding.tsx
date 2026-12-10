@@ -1,10 +1,12 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Button, H1, Muted, Row, Screen, T } from '@/components/ui';
 import { APP_NAME, MAX_TIME_MIN } from '@/constants';
-import { LEVEL_LABEL, levelForScore } from '@/core/words';
+import { DECKS, deckById, type DeckId } from '@/core/decks';
+import { LEVEL_LABEL, wordsOf, type Level } from '@/core/words';
 import { useLockPicker } from '@/features/lock/LockPicker';
 import { planDailySummaries } from '@/features/summary/schedule';
 import { blocker } from '@/lock/blocker';
@@ -13,20 +15,14 @@ import { requestNotifications } from '@/platform/notifications';
 import { useAppStore } from '@/store/app-store';
 import { colors, radius } from '@/theme';
 
-const SCORES = [
-  { score: 600, note: '기초부터 차근차근' },
-  { score: 700, note: '자주 나오는 단어 위주로' },
-  { score: 800, note: '실전 감각 올리기' },
-  { score: 900, note: '고득점 어휘까지' },
-];
+const STEPS = 4;
 
-const STEPS = 3;
-
-/** 1. what it is  2. target score  3. apps to lock + Screen Time permission */
+/** 1. what it is  2. word book  3. starting level  4. apps to lock + Screen Time permission */
 export default function Onboarding() {
   const complete = useAppStore((s) => s.completeOnboarding);
   const [step, setStep] = useState(0);
-  const [score, setScore] = useState(700);
+  const [deck, setDeck] = useState<DeckId>('toeic');
+  const [level, setLevel] = useState<Level>('core');
   const [note, setNote] = useState('');
   const native = blocker.kind === 'ios-screentime';
   const picker = useLockPicker();
@@ -37,7 +33,7 @@ export default function Onboarding() {
   };
 
   const finish = async () => {
-    complete({ targetScore: score });
+    complete({ deck, level });
     // Lock right away: the picked apps start with 0 minutes.
     void syncLock();
     if (native) await requestNotifications();
@@ -50,6 +46,8 @@ export default function Onboarding() {
       <Button label="다음" onPress={() => setStep(1)} />
     ) : step === 1 ? (
       <Button label="다음" onPress={() => setStep(2)} />
+    ) : step === 2 ? (
+      <Button label="다음" onPress={() => setStep(3)} />
     ) : !native ? (
       <Button label="시작하기" onPress={finish} />
     ) : picker.count > 0 ? (
@@ -79,7 +77,7 @@ export default function Onboarding() {
         <View style={{ marginTop: 40 }}>
           <T style={styles.brand}>{APP_NAME}</T>
           <H1 style={{ marginTop: 10 }}>단어 1개 맞히면{'\n'}릴스 1분이 열려요</H1>
-          <Muted style={{ marginTop: 10 }}>인스타·유튜브처럼 손이 먼저 가는 앱을 잠가 두고, 토익 단어를 맞힌 만큼만 열어요.</Muted>
+          <Muted style={{ marginTop: 10 }}>인스타·유튜브처럼 손이 먼저 가는 앱을 잠가 두고, 영어 단어를 맞힌 만큼만 열어요.</Muted>
           <View style={styles.steps}>
             <StepLine n="1" text="잠긴 앱을 열면 잠금 화면이 떠요" />
             <StepLine n="2" text="단어 카드를 넘기며 4지선다로 풀어요" />
@@ -92,23 +90,28 @@ export default function Onboarding() {
 
       {step === 1 && (
         <View style={{ marginTop: 20 }}>
-          <H1>목표 점수가{'\n'}몇 점인가요?</H1>
-          <Muted style={{ marginTop: 8 }}>점수에 맞춰 단어 레벨을 골라 드려요. 설정에서 언제든 바꿀 수 있어요.</Muted>
+          <H1>어떤 단어를{'\n'}외울까요?</H1>
+          <Muted style={{ marginTop: 8 }}>설정에서 언제든 바꿀 수 있어요. 바꿔도 기록은 그대로예요.</Muted>
           <View style={{ marginTop: 24, gap: 10 }}>
-            {SCORES.map((s) => {
-              const active = score === s.score;
+            {DECKS.filter((d) => wordsOf(d.id).length > 0).map((d) => {
+              const active = deck === d.id;
               return (
                 <Pressable
-                  key={s.score}
+                  key={d.id}
                   accessibilityRole="radio"
                   accessibilityState={{ selected: active }}
-                  onPress={() => setScore(s.score)}
-                  style={[styles.option, active && styles.optionOn]}
+                  onPress={() => setDeck(d.id)}
+                  style={[styles.option, styles.deckRow, active && styles.optionOn]}
                 >
-                  <T style={{ fontSize: 17, fontWeight: '800' }}>{s.score}점{s.score === 900 ? ' 이상' : ''}</T>
-                  <Muted style={{ fontSize: 13 }}>
-                    {s.note} · {LEVEL_LABEL[levelForScore(s.score)]} 단어
-                  </Muted>
+                  <View style={[styles.deckIcon, active && { backgroundColor: colors.accent }]}>
+                    <Ionicons name={d.icon as keyof typeof Ionicons.glyphMap} size={20} color={active ? colors.white : colors.ink} />
+                  </View>
+                  <View style={{ flex: 1 }}>
+                    <T style={{ fontSize: 17, fontWeight: '800' }}>{d.name}</T>
+                    <Muted style={{ fontSize: 13 }}>
+                      {d.desc} · {wordsOf(d.id).length}개
+                    </Muted>
+                  </View>
                 </Pressable>
               );
             })}
@@ -117,6 +120,32 @@ export default function Onboarding() {
       )}
 
       {step === 2 && (
+        <View style={{ marginTop: 20 }}>
+          <H1>{deckById(deck).levelQuestion}</H1>
+          <Muted style={{ marginTop: 8 }}>여기에 맞춰 단어 레벨을 골라 드려요. 설정에서 언제든 바꿀 수 있어요.</Muted>
+          <View style={{ marginTop: 24, gap: 10 }}>
+            {deckById(deck).levels.map((o) => {
+              const active = level === o.level;
+              return (
+                <Pressable
+                  key={o.level}
+                  accessibilityRole="radio"
+                  accessibilityState={{ selected: active }}
+                  onPress={() => setLevel(o.level)}
+                  style={[styles.option, active && styles.optionOn]}
+                >
+                  <T style={{ fontSize: 17, fontWeight: '800' }}>{o.title}</T>
+                  <Muted style={{ fontSize: 13 }}>
+                    {o.note} · {LEVEL_LABEL[o.level]} 단어
+                  </Muted>
+                </Pressable>
+              );
+            })}
+          </View>
+        </View>
+      )}
+
+      {step === 3 && (
         <View style={{ marginTop: 20 }}>
           <H1>무엇을 잠글까요?</H1>
           {native ? (
@@ -164,6 +193,8 @@ const styles = StyleSheet.create({
   steps: { marginTop: 28, gap: 14 },
   num: { width: 26, height: 26, borderRadius: 13, backgroundColor: colors.accent, alignItems: 'center', justifyContent: 'center' },
   option: { borderRadius: radius.md, padding: 16, backgroundColor: colors.ground, borderWidth: 2, borderColor: 'transparent', gap: 2 },
+  deckRow: { flexDirection: 'row', alignItems: 'center', gap: 14 },
+  deckIcon: { width: 40, height: 40, borderRadius: 20, backgroundColor: colors.white, alignItems: 'center', justifyContent: 'center' },
   optionOn: { borderColor: colors.accent, backgroundColor: colors.white },
   permCard: { marginTop: 20, borderRadius: radius.md, padding: 16, backgroundColor: colors.ground, gap: 6 },
   note: { marginTop: 14, color: colors.wrong, fontWeight: '600' },

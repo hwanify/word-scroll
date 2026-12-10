@@ -1,5 +1,10 @@
+import business from '../data/decks/business.json';
+import daily from '../data/decks/daily.json';
+import suneung from '../data/decks/suneung.json';
+import travel from '../data/decks/travel.json';
 import exampleKo from '../data/examples-ko.json';
 import data from '../data/words.json';
+import type { DeckId } from './decks';
 
 export type Level = 'basic' | 'core' | 'advanced';
 export type Pos = 'noun' | 'verb' | 'adjective' | 'adverb' | 'preposition' | 'conjunction';
@@ -14,6 +19,8 @@ export interface Word {
   exampleKo?: string;
   level: Level;
   tags: string[];
+  /** Word book it belongs to (set when the lists are loaded). */
+  deck?: DeckId;
 }
 
 export const LEVELS: Level[] = ['basic', 'core', 'advanced'];
@@ -47,6 +54,9 @@ export const TAG_LABEL: Record<string, string> = {
   schedule: '일정', customer: '고객', transport: '교통', realestate: '부동산', food: '식당', health: '건강',
   hotel: '호텔', environment: '환경', rules: '규칙', email: '이메일', product: '제품', planning: '기획',
   report: '보고', contract: '계약',
+  science: '과학', society: '사회', psychology: '심리', nature: '자연', culture: '문화', economy: '경제',
+  education: '교육', history: '역사', language: '언어', art: '예술', philosophy: '생각', airport: '공항',
+  sightseeing: '관광', direction: '길 찾기', home: '집', feeling: '감정',
 };
 const HIDDEN_TAGS = new Set(['general', 'adverb', 'adjective', 'linking']);
 
@@ -93,9 +103,29 @@ export function thinPos(list: Pick<Word, 'pos'>[]): Pos[] {
   return [...count].filter(([, n]) => n < 4).map(([pos]) => pos);
 }
 
-/** Built-in word list (src/data/words.json). */
+/**
+ * All built-in words. TOEIC: src/data/words.json (+ examples-ko.json, ids w0001…);
+ * other word books: src/data/decks/<deck>.json with exampleKo inline (ids s…, t…, b…, d…).
+ */
 const KO = exampleKo as Record<string, string>;
-export const WORDS: Word[] = (data as Word[]).map((w) => (KO[w.id] ? { ...w, exampleKo: KO[w.id] } : w));
+const TOEIC: Word[] = (data as Word[]).map((w) => ({ ...w, deck: 'toeic', ...(KO[w.id] ? { exampleKo: KO[w.id] } : {}) }));
+const OTHER: Record<Exclude<DeckId, 'toeic'>, unknown[]> = { suneung, travel, business, daily };
+export const WORDS: Word[] = [
+  ...TOEIC,
+  ...Object.entries(OTHER).flatMap(([deck, list]) => (list as Word[]).map((w) => ({ ...w, deck: deck as DeckId }))),
+];
+
+const BY_DECK = new Map<DeckId, Word[]>();
+for (const w of WORDS) {
+  const d = w.deck ?? 'toeic';
+  if (!BY_DECK.has(d)) BY_DECK.set(d, []);
+  BY_DECK.get(d)!.push(w);
+}
+
+/** Words of one word book (empty if it has none yet). */
+export function wordsOf(deck: DeckId): Word[] {
+  return BY_DECK.get(deck) ?? [];
+}
 
 const BY_ID = new Map(WORDS.map((w) => [w.id, w]));
 
@@ -103,9 +133,3 @@ export function wordById(id: string): Word | undefined {
   return BY_ID.get(id);
 }
 
-/** TOEIC target score -> starting word level. */
-export function levelForScore(score: number): Level {
-  if (score < 700) return 'basic';
-  if (score < 850) return 'core';
-  return 'advanced';
-}

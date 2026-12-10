@@ -16,7 +16,7 @@ describe('saved data migration', () => {
     expect(out.onboarded).toBe(true);
     expect(out.study).toEqual(v1.study);
     expect((out.time as { remainingSec: number }).remainingSec).toBe(420);
-    expect(STORE_VERSION).toBe(2);
+    expect(STORE_VERSION).toBe(3);
   });
 
   it('repairs missing or broken records instead of crashing', () => {
@@ -25,5 +25,14 @@ describe('saved data migration', () => {
     expect(out.time.remainingSec).toBe(0);
     expect(out.time.days).toEqual({});
     expect(migrateSaved(null, 0)).toMatchObject({ study: { review: {} } });
+  });
+
+  it('2 -> 3: TOEIC users keep studying TOEIC, target score dropped', () => {
+    const out = migrateSaved({ targetScore: 800, level: 'core' }, 2);
+    expect(out.deck).toBe('toeic');
+    expect(out.targetScore).toBeUndefined();
+    expect(out.level).toBe('core');
+    expect(migrateSaved({ deck: 'travel' }, 3).deck).toBe('travel');
+    expect(migrateSaved({ deck: 'nope' }, 3).deck).toBe('toeic');
   });
 });
