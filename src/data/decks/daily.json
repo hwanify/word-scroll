@@ -2330,7 +2330,7 @@
   {
     "id": "d0202",
     "word": "niece",
-    "meaning": "(여자) 조카",
+    "meaning": "조카딸(형제자매의 딸)",
     "pos": "noun",
     "example": "I'm buying a birthday present for my niece.",
     "exampleKo": "조카딸에게 줄 생일 선물을 사고 있어요.",
@@ -7680,18 +7680,6 @@
     ]
   },
   {
-    "id": "d0648",
-    "word": "sofa",
-    "meaning": "소파",
-    "pos": "noun",
-    "example": "My brother fell asleep on the sofa while watching the game.",
-    "exampleKo": "형은 경기를 보다가 소파에서 잠들었어요.",
-    "level": "basic",
-    "tags": [
-      "home"
-    ]
-  },
-  {
     "id": "d0649",
     "word": "carpet",
     "meaning": "카펫",
@@ -8016,18 +8004,6 @@
     ]
   },
   {
-    "id": "d0676",
-    "word": "remote control",
-    "meaning": "리모컨",
-    "pos": "noun",
-    "example": "Has anyone seen the remote control? It's not on the table.",
-    "exampleKo": "리모컨 본 사람? 탁자 위에 없어.",
-    "level": "basic",
-    "tags": [
-      "home"
-    ]
-  },
-  {
     "id": "d0677",
     "word": "headphones",
     "meaning": "헤드폰",
@@ -8298,18 +8274,6 @@
     "pos": "noun",
     "example": "The trash can in the kitchen is full, so please empty it.",
     "exampleKo": "부엌 쓰레기통이 꽉 찼으니 좀 비워 줘.",
-    "level": "basic",
-    "tags": [
-      "home"
-    ]
-  },
-  {
-    "id": "d0700",
-    "word": "plug",
-    "meaning": "플러그를 꽂다",
-    "pos": "verb",
-    "example": "Did you plug the charger into the wall before you went to bed?",
-    "exampleKo": "자기 전에 충전기를 콘센트에 꽂았어?",
     "level": "basic",
     "tags": [
       "home"
@@ -11995,6 +11959,42 @@
     "example": "If you're tardy three times, you have to stay after school.",
     "exampleKo": "세 번 지각하면 방과 후에 남아야 해요.",
     "level": "advanced",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "d1008",
+    "word": "toilet paper",
+    "meaning": "화장지",
+    "pos": "noun",
+    "example": "We're out of toilet paper, so add it to the shopping list.",
+    "exampleKo": "화장지가 다 떨어졌으니 장보기 목록에 적어 줘.",
+    "level": "basic",
+    "tags": [
+      "home"
+    ]
+  },
+  {
+    "id": "d1009",
+    "word": "lid",
+    "meaning": "뚜껑",
+    "pos": "noun",
+    "example": "Put the lid on the pot so the soup stays warm.",
+    "exampleKo": "국이 식지 않게 냄비에 뚜껑을 덮어.",
+    "level": "basic",
+    "tags": [
+      "home"
+    ]
+  },
+  {
+    "id": "d1010",
+    "word": "earphones",
+    "meaning": "이어폰",
+    "pos": "noun",
+    "example": "I always lose one of my earphones somewhere in my bag.",
+    "exampleKo": "나는 늘 가방 어딘가에서 이어폰 한쪽을 잃어버려요.",
+    "level": "basic",
     "tags": [
       "daily"
     ]

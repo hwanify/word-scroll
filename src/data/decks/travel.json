@@ -4518,7 +4518,7 @@
     "pos": "adjective",
     "example": "Solo travel taught me to trust myself.",
     "exampleKo": "혼자 여행하며 나 자신을 믿는 법을 배웠어요.",
-    "level": "advanced",
+    "level": "core",
     "tags": [
       "travel"
     ]
@@ -6204,36 +6204,12 @@
     ]
   },
   {
-    "id": "t0522",
-    "word": "life vest",
-    "meaning": "구명조끼",
-    "pos": "noun",
-    "example": "Your life vest is under your seat in case of an emergency.",
-    "exampleKo": "비상시를 대비해 구명조끼가 좌석 아래에 있어요.",
-    "level": "basic",
-    "tags": [
-      "airport"
-    ]
-  },
-  {
     "id": "t0523",
     "word": "checked bag",
     "meaning": "부치는 짐, 위탁 수하물",
     "pos": "noun",
     "example": "My checked bag didn't arrive, so I went to the service desk.",
     "exampleKo": "부친 짐이 안 나와서 서비스 데스크로 갔어요.",
-    "level": "basic",
-    "tags": [
-      "airport"
-    ]
-  },
-  {
-    "id": "t0524",
-    "word": "security check",
-    "meaning": "보안 검색",
-    "pos": "noun",
-    "example": "Arrive early because the security check can take a long time.",
-    "exampleKo": "보안 검색이 오래 걸릴 수 있으니 일찍 도착하세요.",
     "level": "basic",
     "tags": [
       "airport"
@@ -7338,7 +7314,7 @@
     "pos": "noun",
     "example": "The old funicular carries visitors up the steep hill to the castle.",
     "exampleKo": "오래된 등산 열차가 가파른 언덕 위 성까지 방문객을 실어 날라요.",
-    "level": "core",
+    "level": "advanced",
     "tags": [
       "transport"
     ]
@@ -8232,18 +8208,6 @@
     ]
   },
   {
-    "id": "t0691",
-    "word": "ticket booth",
-    "meaning": "매표소",
-    "pos": "noun",
-    "example": "Line up at the ticket booth near the main gate.",
-    "exampleKo": "정문 근처 매표소에서 줄을 서세요.",
-    "level": "core",
-    "tags": [
-      "sightseeing"
-    ]
-  },
-  {
     "id": "t0692",
     "word": "skip the line",
     "meaning": "줄을 서지 않고 들어가다",
@@ -8424,18 +8388,6 @@
     ]
   },
   {
-    "id": "t0707",
-    "word": "taxi rank",
-    "meaning": "택시 승강장",
-    "pos": "noun",
-    "example": "The taxi rank is right outside the main exit of the station.",
-    "exampleKo": "택시 승강장은 역 정문 바로 밖에 있어요.",
-    "level": "core",
-    "tags": [
-      "transport"
-    ]
-  },
-  {
     "id": "t0708",
     "word": "one-way street",
     "meaning": "일방통행로",
@@ -8550,30 +8502,6 @@
     "pos": "adjective",
     "example": "Traveling at off-peak times means fewer crowds at the sights.",
     "exampleKo": "한가한 시기에 여행하면 명소에 사람이 적어요.",
-    "level": "core",
-    "tags": [
-      "travel"
-    ]
-  },
-  {
-    "id": "t0718",
-    "word": "high season",
-    "meaning": "성수기",
-    "pos": "noun",
-    "example": "Hotels fill up quickly during the high season in summer.",
-    "exampleKo": "여름 성수기에는 호텔이 금방 다 차요.",
-    "level": "core",
-    "tags": [
-      "travel"
-    ]
-  },
-  {
-    "id": "t0719",
-    "word": "low season",
-    "meaning": "비수기",
-    "pos": "noun",
-    "example": "The islands are quiet and peaceful during the low season.",
-    "exampleKo": "비수기에는 섬들이 조용하고 평화로워요.",
     "level": "core",
     "tags": [
       "travel"
@@ -9024,18 +8952,6 @@
     ]
   },
   {
-    "id": "t0757",
-    "word": "overnight flight",
-    "meaning": "야간 비행편",
-    "pos": "noun",
-    "example": "I can never sleep well on an overnight flight.",
-    "exampleKo": "나는 야간 비행기에서는 절대 잠을 잘 못 자요.",
-    "level": "advanced",
-    "tags": [
-      "airport"
-    ]
-  },
-  {
     "id": "t0758",
     "word": "final call",
     "meaning": "최종 탑승 안내",
@@ -9134,7 +9050,7 @@
   {
     "id": "t0766",
     "word": "claim form",
-    "meaning": "(분실·파손) 신고서",
+    "meaning": "(분실·파손) 접수 양식",
     "pos": "noun",
     "example": "Fill out a claim form if your suitcase was damaged during the flight.",
     "exampleKo": "비행 중 가방이 파손되었다면 신고서를 작성하세요.",
@@ -9597,6 +9513,90 @@
     "level": "advanced",
     "tags": [
       "culture"
+    ]
+  },
+  {
+    "id": "t0805",
+    "word": "beach umbrella",
+    "meaning": "비치 파라솔",
+    "pos": "noun",
+    "example": "We rented a beach umbrella to stay out of the hot sun.",
+    "exampleKo": "뜨거운 햇볕을 피하려고 비치 파라솔을 빌렸어요.",
+    "level": "basic",
+    "tags": [
+      "travel"
+    ]
+  },
+  {
+    "id": "t0806",
+    "word": "sun hat",
+    "meaning": "햇빛 가리개 모자",
+    "pos": "noun",
+    "example": "Wear a sun hat because there is no shade on the trail.",
+    "exampleKo": "산길에 그늘이 없으니 햇빛 가리개 모자를 쓰세요.",
+    "level": "basic",
+    "tags": [
+      "travel"
+    ]
+  },
+  {
+    "id": "t0807",
+    "word": "cabin crew",
+    "meaning": "객실 승무원",
+    "pos": "noun",
+    "example": "The cabin crew will come around with drinks after takeoff.",
+    "exampleKo": "이륙 후에 객실 승무원이 음료를 들고 돌 거예요.",
+    "level": "core",
+    "tags": [
+      "airport"
+    ]
+  },
+  {
+    "id": "t0808",
+    "word": "neck pillow",
+    "meaning": "목베개",
+    "pos": "noun",
+    "example": "A neck pillow makes it much easier to sleep on long flights.",
+    "exampleKo": "목베개가 있으면 장거리 비행에서 훨씬 쉽게 잘 수 있어요.",
+    "level": "core",
+    "tags": [
+      "airport"
+    ]
+  },
+  {
+    "id": "t0809",
+    "word": "earplugs",
+    "meaning": "귀마개",
+    "pos": "noun",
+    "example": "The room was next to the street, so I slept with earplugs.",
+    "exampleKo": "방이 길가 쪽이라 귀마개를 끼고 잤어요.",
+    "level": "core",
+    "tags": [
+      "hotel"
+    ]
+  },
+  {
+    "id": "t0810",
+    "word": "ski lift",
+    "meaning": "스키 리프트",
+    "pos": "noun",
+    "example": "The line for the ski lift was short early in the morning.",
+    "exampleKo": "이른 아침에는 스키 리프트 줄이 짧았어요.",
+    "level": "core",
+    "tags": [
+      "sightseeing"
+    ]
+  },
+  {
+    "id": "t0811",
+    "word": "connecting gate",
+    "meaning": "환승 탑승구",
+    "pos": "noun",
+    "example": "Check the screen to find your connecting gate as soon as you land.",
+    "exampleKo": "착륙하자마자 화면에서 환승 탑승구를 확인하세요.",
+    "level": "advanced",
+    "tags": [
+      "airport"
     ]
   }
 ]
