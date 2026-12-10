@@ -3,8 +3,9 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
+import { HowItWorks } from '@/components/HowItWorks';
 import { Button, H1, Muted, Row, Screen, T } from '@/components/ui';
-import { APP_NAME, MAX_TIME_MIN } from '@/constants';
+import { APP_NAME } from '@/constants';
 import { DECKS, deckById, type DeckId } from '@/core/decks';
 import { LEVEL_LABEL, wordsOf, type Level } from '@/core/words';
 import { useLockPicker } from '@/features/lock/LockPicker';
@@ -78,13 +79,9 @@ export default function Onboarding() {
           <T style={styles.brand}>{APP_NAME}</T>
           <H1 style={{ marginTop: 10 }}>단어 1개 맞히면{'\n'}릴스 1분이 열려요</H1>
           <Muted style={{ marginTop: 10 }}>인스타·유튜브처럼 손이 먼저 가는 앱을 잠가 두고, 영어 단어를 맞힌 만큼만 열어요.</Muted>
-          <View style={styles.steps}>
-            <StepLine n="1" text="잠긴 앱을 열면 잠금 화면이 떠요" />
-            <StepLine n="2" text="단어 카드를 넘기며 4지선다로 풀어요" />
-            <StepLine n="3" text="맞힌 개수만큼 분 단위로 충전돼요" />
-            <StepLine n="4" text={`충전한 시간을 다 쓰면 다시 잠겨요 (최대 ${MAX_TIME_MIN}분)`} />
-          </View>
-          <Muted style={{ fontSize: 13, marginTop: 18 }}>틀린 단어는 다음 퀴즈에 다시 나와요. 모든 기록은 이 폰에만 저장돼요.</Muted>
+          <HowItWorks />
+          <View style={styles.rule} />
+          <Muted style={{ fontSize: 14 }}>시간을 다 쓰면 다시 잠겨요. 틀린 단어는 다음 묶음에 다시 나와요. 모든 기록은 이 폰에만 저장돼요.</Muted>
         </View>
       )}
 
@@ -106,7 +103,13 @@ export default function Onboarding() {
           <Muted style={{ marginTop: 8 }}>여기에 맞춰 단어 레벨을 골라 드려요. 설정에서 언제든 바꿀 수 있어요.</Muted>
           <View style={styles.choices}>
             {deckById(deck).levels.map((o) => (
-              <Choice key={o.level} active={level === o.level} onPress={() => setLevel(o.level)} title={o.title} sub={`${o.note} · ${LEVEL_LABEL[o.level]} 단어`} />
+              <Choice
+                key={o.level}
+                active={level === o.level}
+                onPress={() => setLevel(o.level)}
+                title={o.title}
+                sub={`${o.note} · ${LEVEL_LABEL[o.level]} 단어`}
+              />
             ))}
           </View>
         </View>
@@ -122,7 +125,9 @@ export default function Onboarding() {
               </Muted>
               <View style={styles.permCard}>
                 <T style={{ fontWeight: '700' }}>허용하면 이렇게 돼요</T>
-                <Muted>· 고른 앱을 열면 잠금 화면이 떠요{'\n'}· 단어를 맞힌 만큼 열려요{'\n'}· 시간을 다 쓰면 다시 잠겨요</Muted>
+                <Muted>
+                  · 고른 앱을 열면 잠금 화면이 떠요{'\n'}· 단어를 맞힌 만큼 열려요{'\n'}· 시간을 다 쓰면 다시 잠겨요
+                </Muted>
               </View>
               {picker.count > 0 && (
                 <Pressable accessibilityRole="button" onPress={pickApps} style={{ marginTop: 16 }}>
@@ -143,17 +148,6 @@ export default function Onboarding() {
   );
 }
 
-function StepLine({ n, text }: { n: string; text: string }) {
-  return (
-    <Row style={{ gap: 12 }}>
-      <View style={styles.num}>
-        <T style={{ color: colors.white, fontWeight: '800', fontSize: 13 }}>{n}</T>
-      </View>
-      <T style={{ flex: 1, fontWeight: '600' }}>{text}</T>
-    </Row>
-  );
-}
-
 /** One row of a pick-one list: plain line, title + note, radio on the right. */
 function Choice({ active, onPress, title, sub }: { active: boolean; onPress: () => void; title: string; sub: string }) {
   return (
@@ -170,10 +164,17 @@ function Choice({ active, onPress, title, sub }: { active: boolean; onPress: () 
 const styles = StyleSheet.create({
   progress: { flex: 1, height: 4, borderRadius: 2 },
   brand: { color: colors.accent, fontWeight: '800', fontSize: 15 },
-  steps: { marginTop: 28, gap: 14 },
-  num: { width: 26, height: 26, borderRadius: 13, backgroundColor: colors.accent, alignItems: 'center', justifyContent: 'center' },
+  rule: { height: StyleSheet.hairlineWidth, backgroundColor: colors.line, marginTop: 28, marginBottom: 16 },
   choices: { marginTop: 24, borderTopWidth: StyleSheet.hairlineWidth, borderColor: colors.line },
-  choice: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 15, paddingHorizontal: 2, borderBottomWidth: StyleSheet.hairlineWidth, borderColor: colors.line },
+  choice: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 14,
+    paddingVertical: 15,
+    paddingHorizontal: 2,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderColor: colors.line,
+  },
   radio: { width: 22, height: 22, borderRadius: 11, borderWidth: 2, borderColor: colors.line, margin: 1 },
   permCard: { marginTop: 20, borderRadius: radius.md, padding: 16, backgroundColor: colors.ground, gap: 6 },
   note: { marginTop: 14, color: colors.wrong, fontWeight: '600' },

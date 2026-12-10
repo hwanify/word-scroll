@@ -101,7 +101,11 @@ export function pickSession(
 
   const fresh = words.filter((w) => !state.review[w.id] && state.learned[w.id] === undefined);
   for (const lv of levelOrder(level)) {
-    for (const w of shuffle(fresh.filter((x) => x.level === lv), rng)) add(w.id, false);
+    for (const w of shuffle(
+      fresh.filter((x) => x.level === lv),
+      rng,
+    ))
+      add(w.id, false);
   }
 
   for (const id of shuffle(Object.keys(state.learned), rng)) add(id, false);
@@ -118,12 +122,29 @@ export function dueCount(state: StudyState, now: number): number {
 export const REVIEW_ROUND_MAX = 10;
 
 /** Review words due now, most urgent first (oldest due, then most missed). */
-export function dueIds(state: StudyState, now: number, max = Infinity): string[] {
+/**
+ * Every review word in the order the review tab lists them: words due now first, the
+ * shakiest first (most misses, then fewest right answers in a row, then waiting longest),
+ * then the rest by when they come back.
+ */
+export function reviewOrder(state: StudyState, now: number): { id: string; due: boolean }[] {
+  const isDue = (r: ReviewItem) => r.step === 0 || r.due <= now;
   return Object.entries(state.review)
-    .filter(([, r]) => r.step === 0 || r.due <= now)
-    .sort(([, a], [, b]) => a.due - b.due || b.misses - a.misses)
+    .map(([id, r]) => ({ id, r, due: isDue(r) }))
+    .sort((a, b) => {
+      if (a.due !== b.due) return a.due ? -1 : 1;
+      if (a.due) return b.r.misses - a.r.misses || a.r.step - b.r.step || a.r.due - b.r.due;
+      return a.r.due - b.r.due || b.r.misses - a.r.misses;
+    })
+    .map(({ id, due }) => ({ id, due }));
+}
+
+/** Words due now, in the same order the review tab shows them. */
+export function dueIds(state: StudyState, now: number, max = Infinity): string[] {
+  return reviewOrder(state, now)
+    .filter((x) => x.due)
     .slice(0, max)
-    .map(([id]) => id);
+    .map((x) => x.id);
 }
 
 /** How many more right answers until the word leaves review (3, 2 or 1). */
