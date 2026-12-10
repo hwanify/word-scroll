@@ -88,8 +88,8 @@ describe('picking a session', () => {
   });
 
   it('never repeats a word and still fills the session when everything is learned', () => {
-    let s = emptyStudy();
-    for (const w of WORDS) s = recordAnswer(s, w.id, true, NOW);
+    // Same as answering every word right once (recordAnswer copies the state per answer, too slow for the whole list).
+    const s = { ...emptyStudy(), learned: Object.fromEntries(WORDS.map((w) => [w.id, NOW])) };
     const picks = pickSession(s, WORDS, 'core', 10, NOW, seeded(4));
     expect(picks).toHaveLength(10);
     expect(new Set(picks.map((p) => p.wordId)).size).toBe(10);
