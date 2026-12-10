@@ -1864,7 +1864,7 @@
     "word": "approximately",
     "meaning": "약, 대략",
     "pos": "adverb",
-    "example": "The trip from Seoul to Busan takes approximately two and a half hours by train.",
+    "example": "The train from Seoul to Busan takes approximately two and a half hours.",
     "exampleKo": "서울에서 부산까지 기차로 약 두 시간 반 걸려요.",
     "level": "core",
     "tags": [
@@ -8944,8 +8944,8 @@
     "word": "equivalent",
     "meaning": "같은 것, 상당하는 것",
     "pos": "noun",
-    "example": "One cup of coffee is roughly the equivalent of two cups of tea in caffeine.",
-    "exampleKo": "커피 한 잔은 카페인으로 따지면 대략 차 두 잔과 맞먹어요.",
+    "example": "One cup of coffee has the caffeine equivalent of two cups of tea.",
+    "exampleKo": "커피 한 잔에는 차 두 잔과 맞먹는 카페인이 들어 있어요.",
     "level": "core",
     "tags": [
       "science"
@@ -18724,8 +18724,8 @@
     "word": "lament",
     "meaning": "한탄하다, 애통해하다",
     "pos": "verb",
-    "example": "The old man lamented the loss of the forest where he played as a boy.",
-    "exampleKo": "그 노인은 어릴 적 뛰놀던 숲이 사라진 것을 한탄했어요.",
+    "example": "The old man lamented the loss of the forest from his childhood.",
+    "exampleKo": "그 노인은 어린 시절의 숲이 사라진 것을 한탄했어요.",
     "level": "advanced",
     "tags": [
       "feeling"
@@ -20932,7 +20932,7 @@
     "word": "continuity",
     "meaning": "연속성",
     "pos": "noun",
-    "example": "A new teacher in the middle of the year can break the continuity of learning.",
+    "example": "A new teacher in the middle of the year can break learning continuity.",
     "exampleKo": "학년 중간에 선생님이 바뀌면 학습의 연속성이 끊길 수 있어요.",
     "level": "core",
     "tags": [
@@ -28384,7 +28384,7 @@
     "word": "unequivocal",
     "meaning": "분명한, 명확한",
     "pos": "adjective",
-    "example": "When I asked if we could stay up late, the answer was an unequivocal no.",
+    "example": "When I asked to stay up late, the answer was an unequivocal no.",
     "exampleKo": "늦게까지 깨어 있어도 되냐고 묻자 대답은 분명한 '안 돼'였어요.",
     "level": "advanced",
     "tags": [
@@ -42220,7 +42220,7 @@
     "word": "lull",
     "meaning": "잠잠한 시기, 소강상태",
     "pos": "noun",
-    "example": "There was a brief lull in the rain, so we ran to the bus stop.",
+    "example": "During a brief lull in the rain, we ran to the bus stop.",
     "exampleKo": "비가 잠깐 그친 틈에 우리는 버스 정류장으로 뛰어갔어요.",
     "level": "advanced",
     "tags": [
@@ -42352,7 +42352,7 @@
     "word": "misanthrope",
     "meaning": "사람을 싫어하는 사람",
     "pos": "noun",
-    "example": "The old man in the story is a misanthrope who lives alone in the woods.",
+    "example": "The old man in the story is a misanthrope living alone in the woods.",
     "exampleKo": "이야기 속 노인은 숲에서 홀로 사는 사람 혐오자예요.",
     "level": "advanced",
     "tags": [
@@ -44584,7 +44584,7 @@
     "word": "conclusion",
     "meaning": "결론",
     "pos": "noun",
-    "example": "At the end of the essay, write a short conclusion that sums up your ideas.",
+    "example": "End the essay with a short conclusion that sums up your ideas.",
     "exampleKo": "에세이 끝에 생각을 정리하는 짧은 결론을 쓰세요.",
     "level": "basic",
     "tags": [
