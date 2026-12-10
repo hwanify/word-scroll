@@ -52798,5 +52798,7205 @@
     "tags": [
       "education"
     ]
+  },
+  {
+    "id": "s4404",
+    "word": "control",
+    "meaning": "통제하다, 조절하다",
+    "pos": "verb",
+    "example": "You can control the room temperature with this small switch.",
+    "exampleKo": "이 작은 스위치로 방 온도를 조절할 수 있어요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4405",
+    "word": "matter",
+    "meaning": "중요하다",
+    "pos": "verb",
+    "example": "It doesn't matter if you win; what matters is that you try.",
+    "exampleKo": "이기는 건 중요하지 않아요, 중요한 건 시도하는 거예요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4406",
+    "word": "human",
+    "meaning": "인간",
+    "pos": "noun",
+    "example": "Dogs can hear sounds that humans cannot hear at all.",
+    "exampleKo": "개는 인간이 전혀 듣지 못하는 소리를 들을 수 있어요.",
+    "level": "basic",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4407",
+    "word": "future",
+    "meaning": "미래",
+    "pos": "noun",
+    "example": "Nobody knows exactly what the future will bring.",
+    "exampleKo": "미래에 무슨 일이 생길지 정확히 아는 사람은 없어요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4408",
+    "word": "political",
+    "meaning": "정치의, 정치적인",
+    "pos": "adjective",
+    "example": "Students discussed political issues in their social studies class.",
+    "exampleKo": "학생들은 사회 시간에 정치 문제를 토론했어요.",
+    "level": "basic",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s4409",
+    "word": "chance",
+    "meaning": "기회; 가능성",
+    "pos": "noun",
+    "example": "This trip is a great chance to practice your English.",
+    "exampleKo": "이번 여행은 영어를 연습할 좋은 기회예요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4410",
+    "word": "action",
+    "meaning": "행동, 조치",
+    "pos": "noun",
+    "example": "We need to take action now to protect the river.",
+    "exampleKo": "강을 지키려면 지금 행동해야 해요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4411",
+    "word": "period",
+    "meaning": "기간, 시대",
+    "pos": "noun",
+    "example": "The Joseon period lasted for more than five hundred years.",
+    "exampleKo": "조선 시대는 500년 넘게 이어졌어요.",
+    "level": "basic",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "id": "s4412",
+    "word": "original",
+    "meaning": "원래의; 독창적인",
+    "pos": "adjective",
+    "example": "The museum keeps the original painting in a special room.",
+    "exampleKo": "박물관은 원본 그림을 특별한 방에 보관해요.",
+    "level": "basic",
+    "tags": [
+      "art"
+    ]
+  },
+  {
+    "id": "s4413",
+    "word": "value",
+    "meaning": "가치",
+    "pos": "noun",
+    "example": "Honesty is a value that my parents taught me from childhood.",
+    "exampleKo": "정직은 부모님이 어릴 때부터 가르쳐 주신 가치예요.",
+    "level": "basic",
+    "tags": [
+      "philosophy"
+    ]
+  },
+  {
+    "id": "s4414",
+    "word": "attention",
+    "meaning": "주의, 관심",
+    "pos": "noun",
+    "example": "The teacher asked us to give our full attention to the safety rules.",
+    "exampleKo": "선생님은 안전 수칙에 온전히 주의를 기울이라고 하셨어요.",
+    "level": "basic",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s4415",
+    "word": "stage",
+    "meaning": "단계; 무대",
+    "pos": "noun",
+    "example": "The project is still in its early stage, so changes are possible.",
+    "exampleKo": "프로젝트가 아직 초기 단계라서 바뀔 수 있어요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4416",
+    "word": "choice",
+    "meaning": "선택",
+    "pos": "noun",
+    "example": "You have a choice between soup and salad with your meal.",
+    "exampleKo": "식사에 수프와 샐러드 중 하나를 선택할 수 있어요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4417",
+    "word": "code",
+    "meaning": "암호, 코드; 규범",
+    "pos": "noun",
+    "example": "Programmers write code that tells computers what to do.",
+    "exampleKo": "프로그래머는 컴퓨터에 할 일을 알려 주는 코드를 써요.",
+    "level": "basic",
+    "tags": [
+      "tech"
+    ]
+  },
+  {
+    "id": "s4418",
+    "word": "union",
+    "meaning": "연합, 조합",
+    "pos": "noun",
+    "example": "The workers formed a union to protect their rights.",
+    "exampleKo": "노동자들은 권리를 지키려고 조합을 만들었어요.",
+    "level": "basic",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s4419",
+    "word": "earth",
+    "meaning": "지구; 땅",
+    "pos": "noun",
+    "example": "The Earth travels around the sun once every year.",
+    "exampleKo": "지구는 일 년에 한 번 태양 주위를 돌아요.",
+    "level": "basic",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4420",
+    "word": "piece",
+    "meaning": "조각, 한 개",
+    "pos": "noun",
+    "example": "Could you cut the cake into eight equal pieces?",
+    "exampleKo": "케이크를 똑같이 여덟 조각으로 잘라 줄래요?",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4421",
+    "word": "officer",
+    "meaning": "경찰관; 장교",
+    "pos": "noun",
+    "example": "A police officer helped the lost child find her parents.",
+    "exampleKo": "경찰관이 길 잃은 아이가 부모를 찾도록 도와줬어요.",
+    "level": "basic",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s4422",
+    "word": "pain",
+    "meaning": "고통, 통증",
+    "pos": "noun",
+    "example": "The pain in my back got better after a week of rest.",
+    "exampleKo": "일주일 쉬었더니 허리 통증이 나아졌어요.",
+    "level": "basic",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "s4423",
+    "word": "create",
+    "meaning": "창조하다, 만들어 내다",
+    "pos": "verb",
+    "example": "The students created a short film about their school.",
+    "exampleKo": "학생들은 학교에 관한 짧은 영화를 만들었어요.",
+    "level": "basic",
+    "tags": [
+      "art"
+    ]
+  },
+  {
+    "id": "s4424",
+    "word": "double",
+    "meaning": "두 배가 되다",
+    "pos": "verb",
+    "example": "The number of visitors doubled after the bridge opened.",
+    "exampleKo": "다리가 개통된 뒤 방문객 수가 두 배가 됐어요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4425",
+    "word": "section",
+    "meaning": "부분, 구역",
+    "pos": "noun",
+    "example": "The science section of the library is on the second floor.",
+    "exampleKo": "도서관 과학 코너는 2층에 있어요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4426",
+    "word": "unit",
+    "meaning": "단위; 단원",
+    "pos": "noun",
+    "example": "The meter is the basic unit of length in science.",
+    "exampleKo": "미터는 과학에서 길이의 기본 단위예요.",
+    "level": "basic",
+    "tags": [
+      "education"
+    ]
+  },
+  {
+    "id": "s4427",
+    "word": "master",
+    "meaning": "숙달하다, 통달하다",
+    "pos": "verb",
+    "example": "It takes years to master a musical instrument.",
+    "exampleKo": "악기 하나를 완전히 익히려면 여러 해가 걸려요.",
+    "level": "basic",
+    "tags": [
+      "education"
+    ]
+  },
+  {
+    "id": "s4428",
+    "word": "touch",
+    "meaning": "만지다; 감동시키다",
+    "pos": "verb",
+    "example": "Please do not touch the paintings in the gallery.",
+    "exampleKo": "미술관의 그림을 만지지 마세요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4429",
+    "word": "machine",
+    "meaning": "기계",
+    "pos": "noun",
+    "example": "This machine can sort thousands of letters in an hour.",
+    "exampleKo": "이 기계는 한 시간에 편지 수천 통을 분류할 수 있어요.",
+    "level": "basic",
+    "tags": [
+      "tech"
+    ]
+  },
+  {
+    "id": "s4430",
+    "word": "drug",
+    "meaning": "약, 약물; 마약",
+    "pos": "noun",
+    "example": "Scientists are testing a new drug for the disease.",
+    "exampleKo": "과학자들은 그 병에 쓸 새 약을 시험하고 있어요.",
+    "level": "basic",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "s4431",
+    "word": "heat",
+    "meaning": "열, 더위",
+    "pos": "noun",
+    "example": "The heat from the sun warms the surface of the ocean.",
+    "exampleKo": "태양열이 바다 표면을 데워요.",
+    "level": "basic",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4432",
+    "word": "library",
+    "meaning": "도서관",
+    "pos": "noun",
+    "example": "I borrowed three novels from the school library this week.",
+    "exampleKo": "이번 주에 학교 도서관에서 소설 세 권을 빌렸어요.",
+    "level": "basic",
+    "tags": [
+      "education"
+    ]
+  },
+  {
+    "id": "s4433",
+    "word": "speech",
+    "meaning": "연설, 말",
+    "pos": "noun",
+    "example": "She gave a short speech at her grandfather's birthday party.",
+    "exampleKo": "그녀는 할아버지 생신 잔치에서 짧은 연설을 했어요.",
+    "level": "basic",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "s4434",
+    "word": "engine",
+    "meaning": "엔진",
+    "pos": "noun",
+    "example": "The car's engine made a strange noise on the highway.",
+    "exampleKo": "고속 도로에서 자동차 엔진이 이상한 소리를 냈어요.",
+    "level": "basic",
+    "tags": [
+      "tech"
+    ]
+  },
+  {
+    "id": "s4435",
+    "word": "regional",
+    "meaning": "지역의",
+    "pos": "adjective",
+    "example": "Each regional festival celebrates its own local food.",
+    "exampleKo": "지역 축제마다 그 고장 음식을 기념해요.",
+    "level": "basic",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s4436",
+    "word": "plenty",
+    "meaning": "풍부한 양, 많음",
+    "pos": "noun",
+    "example": "Drink plenty of water when you exercise in hot weather.",
+    "exampleKo": "더운 날 운동할 때는 물을 충분히 마시세요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4437",
+    "word": "upper",
+    "meaning": "위쪽의, 상부의",
+    "pos": "adjective",
+    "example": "The upper shelves are too high for young children to reach.",
+    "exampleKo": "위쪽 선반은 어린아이들 손이 닿기엔 너무 높아요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4438",
+    "word": "soil",
+    "meaning": "흙, 토양",
+    "pos": "noun",
+    "example": "Rich soil helps vegetables grow quickly in spring.",
+    "exampleKo": "비옥한 흙은 봄에 채소가 빨리 자라게 도와요.",
+    "level": "basic",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s4439",
+    "word": "stomach",
+    "meaning": "위, 배",
+    "pos": "noun",
+    "example": "I have a stomach ache after eating too much spicy food.",
+    "exampleKo": "매운 음식을 너무 많이 먹었더니 배가 아파요.",
+    "level": "basic",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "s4440",
+    "word": "virus",
+    "meaning": "바이러스",
+    "pos": "noun",
+    "example": "The flu virus spreads easily in crowded places.",
+    "exampleKo": "독감 바이러스는 붐비는 곳에서 쉽게 퍼져요.",
+    "level": "basic",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "s4441",
+    "word": "acid",
+    "meaning": "산(酸)",
+    "pos": "noun",
+    "example": "Lemons contain an acid that gives them a sour taste.",
+    "exampleKo": "레몬에는 신맛을 내는 산이 들어 있어요.",
+    "level": "basic",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4442",
+    "word": "sword",
+    "meaning": "칼, 검",
+    "pos": "noun",
+    "example": "The museum displays an old sword used by a famous general.",
+    "exampleKo": "박물관에는 유명한 장군이 쓰던 옛 칼이 전시돼 있어요.",
+    "level": "basic",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "id": "s4443",
+    "word": "flesh",
+    "meaning": "살, 과육",
+    "pos": "noun",
+    "example": "The flesh of the peach is soft, sweet, and juicy.",
+    "exampleKo": "복숭아 과육은 부드럽고 달고 즙이 많아요.",
+    "level": "basic",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4444",
+    "word": "spell",
+    "meaning": "철자를 말하다, 쓰다",
+    "pos": "verb",
+    "example": "Can you spell your last name for me, please?",
+    "exampleKo": "성의 철자를 불러 주실 수 있어요?",
+    "level": "basic",
+    "tags": [
+      "language"
+    ]
+  },
+  {
+    "id": "s4445",
+    "word": "ease",
+    "meaning": "편안함, 쉬움",
+    "pos": "noun",
+    "example": "She answered every question with ease during the interview.",
+    "exampleKo": "그녀는 면접에서 모든 질문에 쉽게 대답했어요.",
+    "level": "basic",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s4446",
+    "word": "tune",
+    "meaning": "곡조, 선율",
+    "pos": "noun",
+    "example": "He hummed a happy tune while he washed the dishes.",
+    "exampleKo": "그는 설거지를 하면서 즐거운 곡조를 흥얼거렸어요.",
+    "level": "basic",
+    "tags": [
+      "art"
+    ]
+  },
+  {
+    "id": "s4447",
+    "word": "trap",
+    "meaning": "덫, 함정",
+    "pos": "noun",
+    "example": "The farmer set a trap to catch the fox stealing his chickens.",
+    "exampleKo": "농부는 닭을 훔쳐 가는 여우를 잡으려고 덫을 놓았어요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4448",
+    "word": "filter",
+    "meaning": "거르다, 여과하다",
+    "pos": "verb",
+    "example": "Plants in the wetland filter dirty water before it reaches the river.",
+    "exampleKo": "습지 식물은 더러운 물이 강에 닿기 전에 걸러 줘요.",
+    "level": "basic",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4449",
+    "word": "tool",
+    "meaning": "도구",
+    "pos": "noun",
+    "example": "Early humans made simple tools out of stone and bone.",
+    "exampleKo": "초기 인류는 돌과 뼈로 간단한 도구를 만들었어요.",
+    "level": "basic",
+    "tags": [
+      "tech"
+    ]
+  },
+  {
+    "id": "s4450",
+    "word": "gear",
+    "meaning": "장비; (기계의) 기어",
+    "pos": "noun",
+    "example": "Pack your hiking gear the night before the trip.",
+    "exampleKo": "여행 전날 밤에 등산 장비를 챙기세요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4451",
+    "word": "shock",
+    "meaning": "충격",
+    "pos": "noun",
+    "example": "The news of the accident came as a shock to everyone.",
+    "exampleKo": "사고 소식은 모두에게 충격이었어요.",
+    "level": "basic",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s4452",
+    "word": "wire",
+    "meaning": "철사, 전선",
+    "pos": "noun",
+    "example": "Never touch a broken electric wire on the ground.",
+    "exampleKo": "땅에 떨어진 끊어진 전선은 절대 만지지 마세요.",
+    "level": "basic",
+    "tags": [
+      "tech"
+    ]
+  },
+  {
+    "id": "s4453",
+    "word": "prayer",
+    "meaning": "기도",
+    "pos": "noun",
+    "example": "The villagers said a prayer for rain during the long drought.",
+    "exampleKo": "긴 가뭄 동안 마을 사람들은 비를 내려 달라고 기도했어요.",
+    "level": "basic",
+    "tags": [
+      "culture"
+    ]
+  },
+  {
+    "id": "s4454",
+    "word": "laser",
+    "meaning": "레이저",
+    "pos": "noun",
+    "example": "Doctors use a laser to fix some eye problems.",
+    "exampleKo": "의사들은 일부 눈 질환을 고치는 데 레이저를 써요.",
+    "level": "basic",
+    "tags": [
+      "tech"
+    ]
+  },
+  {
+    "id": "s4455",
+    "word": "diamond",
+    "meaning": "다이아몬드",
+    "pos": "noun",
+    "example": "A diamond is the hardest natural material on Earth.",
+    "exampleKo": "다이아몬드는 지구에서 가장 단단한 천연 물질이에요.",
+    "level": "basic",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4456",
+    "word": "copper",
+    "meaning": "구리",
+    "pos": "noun",
+    "example": "Copper is often used in electric wires because it carries current well.",
+    "exampleKo": "구리는 전류가 잘 흘러서 전선에 자주 쓰여요.",
+    "level": "basic",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4457",
+    "word": "rubber",
+    "meaning": "고무",
+    "pos": "noun",
+    "example": "The soles of these shoes are made of natural rubber.",
+    "exampleKo": "이 신발 밑창은 천연고무로 만들었어요.",
+    "level": "basic",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4458",
+    "word": "snake",
+    "meaning": "뱀",
+    "pos": "noun",
+    "example": "A snake was sunbathing on a warm rock by the path.",
+    "exampleKo": "뱀 한 마리가 길가 따뜻한 바위 위에서 햇볕을 쬐고 있었어요.",
+    "level": "basic",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s4459",
+    "word": "spider",
+    "meaning": "거미",
+    "pos": "noun",
+    "example": "A spider spun a huge web between two trees overnight.",
+    "exampleKo": "거미 한 마리가 밤새 두 나무 사이에 커다란 거미줄을 쳤어요.",
+    "level": "basic",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s4460",
+    "word": "wolf",
+    "meaning": "늑대",
+    "pos": "noun",
+    "example": "The wolf howled at the full moon from the top of the hill.",
+    "exampleKo": "늑대가 언덕 꼭대기에서 보름달을 보며 울부짖었어요.",
+    "level": "basic",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s4461",
+    "word": "palm",
+    "meaning": "손바닥; 야자나무",
+    "pos": "noun",
+    "example": "The fortune teller looked closely at the lines on my palm.",
+    "exampleKo": "점쟁이가 내 손바닥의 손금을 자세히 들여다봤어요.",
+    "level": "basic",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "s4462",
+    "word": "knee",
+    "meaning": "무릎",
+    "pos": "noun",
+    "example": "He hurt his knee while playing soccer in the rain.",
+    "exampleKo": "그는 빗속에서 축구를 하다가 무릎을 다쳤어요.",
+    "level": "basic",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "s4463",
+    "word": "finger",
+    "meaning": "손가락",
+    "pos": "noun",
+    "example": "She cut her finger while chopping onions for dinner.",
+    "exampleKo": "그녀는 저녁 준비로 양파를 썰다가 손가락을 베었어요.",
+    "level": "basic",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "s4464",
+    "word": "tooth",
+    "meaning": "이, 치아",
+    "pos": "noun",
+    "example": "My little brother lost his first tooth last night.",
+    "exampleKo": "남동생이 어젯밤 첫 이가 빠졌어요.",
+    "level": "basic",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "s4465",
+    "word": "neck",
+    "meaning": "목",
+    "pos": "noun",
+    "example": "Looking down at your phone for hours can hurt your neck.",
+    "exampleKo": "몇 시간씩 휴대폰을 내려다보면 목이 아플 수 있어요.",
+    "level": "basic",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "s4466",
+    "word": "sand",
+    "meaning": "모래",
+    "pos": "noun",
+    "example": "The children built a castle out of wet sand on the beach.",
+    "exampleKo": "아이들은 해변에서 젖은 모래로 성을 쌓았어요.",
+    "level": "basic",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s4467",
+    "word": "cotton",
+    "meaning": "면, 목화",
+    "pos": "noun",
+    "example": "Cotton shirts are cool and comfortable in summer.",
+    "exampleKo": "면 셔츠는 여름에 시원하고 편해요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4468",
+    "word": "leather",
+    "meaning": "가죽",
+    "pos": "noun",
+    "example": "My father has used the same leather bag for twenty years.",
+    "exampleKo": "아버지는 같은 가죽 가방을 20년째 쓰고 계세요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4469",
+    "word": "death",
+    "meaning": "죽음",
+    "pos": "noun",
+    "example": "The novel is about a family dealing with the death of a grandmother.",
+    "exampleKo": "그 소설은 할머니의 죽음을 겪는 가족에 관한 이야기예요.",
+    "level": "basic",
+    "tags": [
+      "philosophy"
+    ]
+  },
+  {
+    "id": "s4470",
+    "word": "large",
+    "meaning": "큰, 많은",
+    "pos": "adjective",
+    "example": "A large number of birds gather at the lake in winter.",
+    "exampleKo": "겨울에는 많은 새가 호수에 모여요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4471",
+    "word": "university",
+    "meaning": "대학교",
+    "pos": "noun",
+    "example": "My sister wants to study biology at a university in Busan.",
+    "exampleKo": "언니는 부산에 있는 대학에서 생물학을 공부하고 싶어 해요.",
+    "level": "basic",
+    "tags": [
+      "education"
+    ]
+  },
+  {
+    "id": "s4472",
+    "word": "space",
+    "meaning": "우주; 공간",
+    "pos": "noun",
+    "example": "The astronauts stayed in space for six months.",
+    "exampleKo": "우주 비행사들은 여섯 달 동안 우주에 머물렀어요.",
+    "level": "basic",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4473",
+    "word": "land",
+    "meaning": "땅, 육지",
+    "pos": "noun",
+    "example": "Turtles lay their eggs on land but live in the sea.",
+    "exampleKo": "거북은 땅에 알을 낳지만 바다에서 살아요.",
+    "level": "basic",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s4474",
+    "word": "perfect",
+    "meaning": "완벽한",
+    "pos": "adjective",
+    "example": "Nobody is perfect, so don't be too hard on yourself.",
+    "exampleKo": "완벽한 사람은 없으니 자신에게 너무 엄격하지 마세요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4475",
+    "word": "sense",
+    "meaning": "감각; 의미",
+    "pos": "noun",
+    "example": "Dogs have a much better sense of smell than people.",
+    "exampleKo": "개는 사람보다 후각이 훨씬 뛰어나요.",
+    "level": "basic",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s4476",
+    "word": "medical",
+    "meaning": "의학의, 의료의",
+    "pos": "adjective",
+    "example": "She plans to go to medical school to become a surgeon.",
+    "exampleKo": "그녀는 외과 의사가 되려고 의대에 갈 계획이에요.",
+    "level": "basic",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "s4477",
+    "word": "science",
+    "meaning": "과학",
+    "pos": "noun",
+    "example": "Science helps us understand how the natural world works.",
+    "exampleKo": "과학은 자연 세계가 어떻게 돌아가는지 이해하게 해 줘요.",
+    "level": "basic",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4478",
+    "word": "poor",
+    "meaning": "가난한; 형편없는",
+    "pos": "adjective",
+    "example": "The charity helps poor families get warm clothes in winter.",
+    "exampleKo": "그 자선 단체는 가난한 가정이 겨울에 따뜻한 옷을 얻도록 도와요.",
+    "level": "basic",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s4479",
+    "word": "race",
+    "meaning": "경주; 인종",
+    "pos": "noun",
+    "example": "The whole school came to watch the relay race on sports day.",
+    "exampleKo": "체육 대회 날 전교생이 계주를 보러 왔어요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4480",
+    "word": "army",
+    "meaning": "군대, 육군",
+    "pos": "noun",
+    "example": "The army built a bridge across the river in one night.",
+    "exampleKo": "군대는 하룻밤 사이에 강을 가로지르는 다리를 놓았어요.",
+    "level": "basic",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "id": "s4481",
+    "word": "wall",
+    "meaning": "벽, 담",
+    "pos": "noun",
+    "example": "The children painted a colorful picture on the school wall.",
+    "exampleKo": "아이들이 학교 담벼락에 알록달록한 그림을 그렸어요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4482",
+    "word": "river",
+    "meaning": "강",
+    "pos": "noun",
+    "example": "The river flooded the fields after a week of heavy rain.",
+    "exampleKo": "일주일 동안 폭우가 내리자 강이 넘쳐 들판이 잠겼어요.",
+    "level": "basic",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s4483",
+    "word": "radio",
+    "meaning": "라디오",
+    "pos": "noun",
+    "example": "My grandfather listens to the news on the radio every morning.",
+    "exampleKo": "할아버지는 매일 아침 라디오로 뉴스를 들으세요.",
+    "level": "basic",
+    "tags": [
+      "tech"
+    ]
+  },
+  {
+    "id": "s4484",
+    "word": "scene",
+    "meaning": "장면; 현장",
+    "pos": "noun",
+    "example": "The last scene of the movie made everyone in the theater cry.",
+    "exampleKo": "영화 마지막 장면에 극장 안의 모두가 울었어요.",
+    "level": "basic",
+    "tags": [
+      "art"
+    ]
+  },
+  {
+    "id": "s4485",
+    "word": "generally",
+    "meaning": "일반적으로, 대개",
+    "pos": "adverb",
+    "example": "Children generally learn new languages faster than adults.",
+    "exampleKo": "아이들은 대개 어른보다 새 언어를 빨리 배워요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4486",
+    "word": "highly",
+    "meaning": "매우, 높이",
+    "pos": "adverb",
+    "example": "This book is highly recommended for students who love history.",
+    "exampleKo": "이 책은 역사를 좋아하는 학생들에게 강력히 추천돼요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4487",
+    "word": "northern",
+    "meaning": "북쪽의",
+    "pos": "adjective",
+    "example": "Snow falls earlier in the northern part of the country.",
+    "exampleKo": "그 나라 북부 지역에는 눈이 더 일찍 내려요.",
+    "level": "basic",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s4488",
+    "word": "wind",
+    "meaning": "바람",
+    "pos": "noun",
+    "example": "A strong wind blew the leaves across the playground.",
+    "exampleKo": "센 바람이 운동장 위로 낙엽을 날려 보냈어요.",
+    "level": "basic",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s4489",
+    "word": "hill",
+    "meaning": "언덕",
+    "pos": "noun",
+    "example": "Our school stands on a small hill above the town.",
+    "exampleKo": "우리 학교는 마을 위 작은 언덕에 서 있어요.",
+    "level": "basic",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s4490",
+    "word": "artist",
+    "meaning": "예술가, 화가",
+    "pos": "noun",
+    "example": "The artist spent three years painting the huge ceiling.",
+    "exampleKo": "그 화가는 거대한 천장에 그림을 그리는 데 3년을 보냈어요.",
+    "level": "basic",
+    "tags": [
+      "art"
+    ]
+  },
+  {
+    "id": "s4491",
+    "word": "silver",
+    "meaning": "은",
+    "pos": "noun",
+    "example": "The bride wore a necklace made of silver and small pearls.",
+    "exampleKo": "신부는 은과 작은 진주로 만든 목걸이를 했어요.",
+    "level": "basic",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4492",
+    "word": "stone",
+    "meaning": "돌",
+    "pos": "noun",
+    "example": "The old bridge was built from stone more than three hundred years ago.",
+    "exampleKo": "그 옛 다리는 300여 년 전에 돌로 지어졌어요.",
+    "level": "basic",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s4493",
+    "word": "magic",
+    "meaning": "마법, 마술",
+    "pos": "noun",
+    "example": "The magician's magic tricks amazed the children at the party.",
+    "exampleKo": "마술사의 마술에 파티에 온 아이들이 깜짝 놀랐어요.",
+    "level": "basic",
+    "tags": [
+      "culture"
+    ]
+  },
+  {
+    "id": "s4494",
+    "word": "farm",
+    "meaning": "농장",
+    "pos": "noun",
+    "example": "My uncle grows apples and keeps chickens on his farm.",
+    "exampleKo": "삼촌은 농장에서 사과를 기르고 닭을 키워요.",
+    "level": "basic",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s4495",
+    "word": "taste",
+    "meaning": "맛; 취향",
+    "pos": "noun",
+    "example": "This soup has a slightly sour taste from the tomatoes.",
+    "exampleKo": "이 수프는 토마토 때문에 약간 신맛이 나요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4496",
+    "word": "flat",
+    "meaning": "평평한",
+    "pos": "adjective",
+    "example": "People once believed that the Earth was flat.",
+    "exampleKo": "사람들은 한때 지구가 평평하다고 믿었어요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4497",
+    "word": "storm",
+    "meaning": "폭풍",
+    "pos": "noun",
+    "example": "The storm knocked down power lines across the city.",
+    "exampleKo": "폭풍 때문에 도시 곳곳의 전선이 끊어졌어요.",
+    "level": "basic",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s4498",
+    "word": "actor",
+    "meaning": "배우",
+    "pos": "noun",
+    "example": "The young actor practiced his lines every night for a month.",
+    "exampleKo": "그 젊은 배우는 한 달 동안 매일 밤 대사를 연습했어요.",
+    "level": "basic",
+    "tags": [
+      "art"
+    ]
+  },
+  {
+    "id": "s4499",
+    "word": "prize",
+    "meaning": "상, 상품",
+    "pos": "noun",
+    "example": "Her short story won first prize in the writing contest.",
+    "exampleKo": "그녀의 단편 소설이 글짓기 대회에서 1등 상을 받았어요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4500",
+    "word": "heaven",
+    "meaning": "천국, 하늘",
+    "pos": "noun",
+    "example": "In many stories, good people go to heaven after they die.",
+    "exampleKo": "많은 이야기에서 착한 사람은 죽은 뒤 천국에 가요.",
+    "level": "basic",
+    "tags": [
+      "culture"
+    ]
+  },
+  {
+    "id": "s4501",
+    "word": "fruit",
+    "meaning": "과일, 열매",
+    "pos": "noun",
+    "example": "Eating fresh fruit every day is good for your health.",
+    "exampleKo": "매일 신선한 과일을 먹으면 건강에 좋아요.",
+    "level": "basic",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "s4502",
+    "word": "motor",
+    "meaning": "모터, 전동기",
+    "pos": "noun",
+    "example": "A small electric motor turns the blades of the fan.",
+    "exampleKo": "작은 전기 모터가 선풍기 날개를 돌려요.",
+    "level": "basic",
+    "tags": [
+      "tech"
+    ]
+  },
+  {
+    "id": "s4503",
+    "word": "fantasy",
+    "meaning": "공상, 판타지",
+    "pos": "noun",
+    "example": "She loves fantasy novels full of dragons and magic.",
+    "exampleKo": "그녀는 용과 마법이 가득한 판타지 소설을 좋아해요.",
+    "level": "basic",
+    "tags": [
+      "art"
+    ]
+  },
+  {
+    "id": "s4504",
+    "word": "monster",
+    "meaning": "괴물",
+    "pos": "noun",
+    "example": "The children drew a friendly monster with three eyes.",
+    "exampleKo": "아이들은 눈이 세 개인 친근한 괴물을 그렸어요.",
+    "level": "basic",
+    "tags": [
+      "culture"
+    ]
+  },
+  {
+    "id": "s4505",
+    "word": "worker",
+    "meaning": "노동자, 일하는 사람",
+    "pos": "noun",
+    "example": "Factory workers wear helmets and gloves for safety.",
+    "exampleKo": "공장 노동자들은 안전을 위해 헬멧과 장갑을 착용해요.",
+    "level": "basic",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s4506",
+    "word": "hunter",
+    "meaning": "사냥꾼",
+    "pos": "noun",
+    "example": "Early hunters followed herds of animals across the plains.",
+    "exampleKo": "초기 사냥꾼들은 평원을 가로질러 동물 무리를 따라다녔어요.",
+    "level": "basic",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "id": "s4507",
+    "word": "dozen",
+    "meaning": "12개, 다스",
+    "pos": "noun",
+    "example": "We baked a dozen cookies for the class party.",
+    "exampleKo": "학급 파티를 위해 쿠키 12개를 구웠어요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4508",
+    "word": "tail",
+    "meaning": "꼬리",
+    "pos": "noun",
+    "example": "The dog wagged its tail happily when we came home.",
+    "exampleKo": "우리가 집에 오자 개가 신나서 꼬리를 흔들었어요.",
+    "level": "basic",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s4509",
+    "word": "rocket",
+    "meaning": "로켓",
+    "pos": "noun",
+    "example": "The rocket carried a weather satellite into space.",
+    "exampleKo": "로켓은 기상 위성을 싣고 우주로 날아갔어요.",
+    "level": "basic",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4510",
+    "word": "alien",
+    "meaning": "외계인; 외국인",
+    "pos": "noun",
+    "example": "The movie is about a friendly alien who lands in a small town.",
+    "exampleKo": "그 영화는 작은 마을에 내려온 친절한 외계인에 관한 이야기예요.",
+    "level": "basic",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4511",
+    "word": "autumn",
+    "meaning": "가을",
+    "pos": "noun",
+    "example": "In autumn, the mountains turn red and yellow.",
+    "exampleKo": "가을이 되면 산이 빨갛고 노랗게 물들어요.",
+    "level": "basic",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s4512",
+    "word": "pipe",
+    "meaning": "관, 파이프",
+    "pos": "noun",
+    "example": "A frozen pipe burst in the basement during the cold night.",
+    "exampleKo": "추운 밤에 지하실의 언 배관이 터졌어요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4513",
+    "word": "dirt",
+    "meaning": "흙, 먼지",
+    "pos": "noun",
+    "example": "The kids came home covered in dirt after playing outside.",
+    "exampleKo": "아이들은 밖에서 놀다가 흙투성이가 되어 집에 왔어요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4514",
+    "word": "mouth",
+    "meaning": "입",
+    "pos": "noun",
+    "example": "Cover your mouth with your elbow when you cough.",
+    "exampleKo": "기침할 때는 팔꿈치로 입을 가리세요.",
+    "level": "basic",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "s4515",
+    "word": "nose",
+    "meaning": "코",
+    "pos": "noun",
+    "example": "My nose gets red and runny when it's very cold.",
+    "exampleKo": "아주 추우면 코가 빨개지고 콧물이 나요.",
+    "level": "basic",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "s4516",
+    "word": "tiger",
+    "meaning": "호랑이",
+    "pos": "noun",
+    "example": "The tiger appears in many old Korean folk tales.",
+    "exampleKo": "호랑이는 많은 한국 옛이야기에 등장해요.",
+    "level": "basic",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s4517",
+    "word": "lion",
+    "meaning": "사자",
+    "pos": "noun",
+    "example": "A lion can sleep for up to twenty hours a day.",
+    "exampleKo": "사자는 하루에 스무 시간까지 잘 수 있어요.",
+    "level": "basic",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s4518",
+    "word": "whale",
+    "meaning": "고래",
+    "pos": "noun",
+    "example": "A blue whale is longer than two buses parked end to end.",
+    "exampleKo": "대왕고래는 버스 두 대를 이어 세운 것보다 길어요.",
+    "level": "basic",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s4519",
+    "word": "ankle",
+    "meaning": "발목",
+    "pos": "noun",
+    "example": "She twisted her ankle while running down the stairs.",
+    "exampleKo": "그녀는 계단을 뛰어 내려가다가 발목을 삐었어요.",
+    "level": "basic",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "s4520",
+    "word": "cheek",
+    "meaning": "뺨, 볼",
+    "pos": "noun",
+    "example": "My grandmother kissed me on the cheek when I arrived.",
+    "exampleKo": "제가 도착하자 할머니가 볼에 뽀뽀해 주셨어요.",
+    "level": "basic",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "s4521",
+    "word": "butterfly",
+    "meaning": "나비",
+    "pos": "noun",
+    "example": "A yellow butterfly landed gently on the flower in the garden.",
+    "exampleKo": "노란 나비 한 마리가 정원의 꽃에 살포시 앉았어요.",
+    "level": "basic",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s4522",
+    "word": "triangle",
+    "meaning": "삼각형",
+    "pos": "noun",
+    "example": "A triangle has three sides and three corners.",
+    "exampleKo": "삼각형에는 변이 셋, 꼭짓점이 셋 있어요.",
+    "level": "basic",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4523",
+    "word": "elbow",
+    "meaning": "팔꿈치",
+    "pos": "noun",
+    "example": "He leaned on his elbow and listened to the story.",
+    "exampleKo": "그는 팔꿈치를 괴고 이야기를 들었어요.",
+    "level": "basic",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "s4524",
+    "word": "cemetery",
+    "meaning": "묘지",
+    "pos": "noun",
+    "example": "Families visit the cemetery every autumn to honor their ancestors.",
+    "exampleKo": "가족들은 매년 가을 조상을 기리려고 묘지를 찾아요.",
+    "level": "core",
+    "tags": [
+      "culture"
+    ]
+  },
+  {
+    "id": "s4525",
+    "word": "detection",
+    "meaning": "발견, 탐지",
+    "pos": "noun",
+    "example": "Early detection of the disease makes treatment much easier.",
+    "exampleKo": "병을 일찍 발견하면 치료가 훨씬 쉬워져요.",
+    "level": "core",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4526",
+    "word": "measurement",
+    "meaning": "측정, 치수",
+    "pos": "noun",
+    "example": "Careful measurement is the first step of every experiment.",
+    "exampleKo": "꼼꼼한 측정은 모든 실험의 첫 단계예요.",
+    "level": "core",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4527",
+    "word": "withdrawal",
+    "meaning": "철수, 철회; 금단",
+    "pos": "noun",
+    "example": "The withdrawal of the troops took place over six months.",
+    "exampleKo": "군대 철수는 여섯 달에 걸쳐 이루어졌어요.",
+    "level": "core",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s4528",
+    "word": "uncertainty",
+    "meaning": "불확실성",
+    "pos": "noun",
+    "example": "Many young people feel uncertainty about their future careers.",
+    "exampleKo": "많은 젊은이가 앞날의 진로에 대해 불확실함을 느껴요.",
+    "level": "core",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s4529",
+    "word": "consistency",
+    "meaning": "일관성; 농도",
+    "pos": "noun",
+    "example": "Consistency in practice matters more than practicing for long hours.",
+    "exampleKo": "연습은 오래 하는 것보다 꾸준히 하는 것이 더 중요해요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4530",
+    "word": "interference",
+    "meaning": "간섭, 방해",
+    "pos": "noun",
+    "example": "The children wanted to solve the problem without adult interference.",
+    "exampleKo": "아이들은 어른의 간섭 없이 문제를 풀고 싶어 했어요.",
+    "level": "core",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s4531",
+    "word": "rehabilitation",
+    "meaning": "재활; 갱생",
+    "pos": "noun",
+    "example": "After the accident, he spent months in rehabilitation learning to walk.",
+    "exampleKo": "사고 후 그는 걷는 법을 다시 배우며 몇 달간 재활했어요.",
+    "level": "core",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "s4532",
+    "word": "explosive",
+    "meaning": "폭발성의; 폭발적인",
+    "pos": "adjective",
+    "example": "Gas leaks are dangerous because the gas is highly explosive.",
+    "exampleKo": "가스는 폭발성이 강해서 가스 누출은 위험해요.",
+    "level": "core",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4533",
+    "word": "tactical",
+    "meaning": "전술의, 전술적인",
+    "pos": "adjective",
+    "example": "Moving the army at night was a clever tactical decision.",
+    "exampleKo": "밤에 군대를 움직인 것은 영리한 전술적 결정이었어요.",
+    "level": "core",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "id": "s4534",
+    "word": "architectural",
+    "meaning": "건축의",
+    "pos": "adjective",
+    "example": "The old palace is famous for its architectural beauty.",
+    "exampleKo": "그 옛 궁궐은 건축미로 유명해요.",
+    "level": "core",
+    "tags": [
+      "art"
+    ]
+  },
+  {
+    "id": "s4535",
+    "word": "circular",
+    "meaning": "원형의, 순환하는",
+    "pos": "adjective",
+    "example": "The ancient theater has a circular stage surrounded by stone seats.",
+    "exampleKo": "그 고대 극장에는 돌 좌석으로 둘러싸인 원형 무대가 있어요.",
+    "level": "core",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4536",
+    "word": "correction",
+    "meaning": "수정, 정정",
+    "pos": "noun",
+    "example": "The teacher marked each correction on my essay in red ink.",
+    "exampleKo": "선생님은 내 에세이의 고칠 부분마다 빨간 잉크로 표시했어요.",
+    "level": "core",
+    "tags": [
+      "education"
+    ]
+  },
+  {
+    "id": "s4537",
+    "word": "collision",
+    "meaning": "충돌",
+    "pos": "noun",
+    "example": "Scientists believe a collision with an asteroid killed the dinosaurs.",
+    "exampleKo": "과학자들은 소행성과의 충돌로 공룡이 멸종했다고 믿어요.",
+    "level": "core",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4538",
+    "word": "supervision",
+    "meaning": "감독, 관리",
+    "pos": "noun",
+    "example": "Young children should swim only under adult supervision.",
+    "exampleKo": "어린아이는 어른의 감독 아래에서만 수영해야 해요.",
+    "level": "core",
+    "tags": [
+      "education"
+    ]
+  },
+  {
+    "id": "s4539",
+    "word": "elimination",
+    "meaning": "제거, 탈락",
+    "pos": "noun",
+    "example": "The elimination of plastic straws has reduced beach litter.",
+    "exampleKo": "플라스틱 빨대를 없애서 해변 쓰레기가 줄었어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4540",
+    "word": "conjunction",
+    "meaning": "접속사; 결합",
+    "pos": "noun",
+    "example": "\"Because\" is a conjunction that connects a cause and a result.",
+    "exampleKo": "\"because\"는 원인과 결과를 잇는 접속사예요.",
+    "level": "core",
+    "tags": [
+      "language"
+    ]
+  },
+  {
+    "id": "s4541",
+    "word": "delegation",
+    "meaning": "대표단; 위임",
+    "pos": "noun",
+    "example": "A delegation of students met the mayor to discuss school safety.",
+    "exampleKo": "학생 대표단이 학교 안전 문제를 논의하려고 시장을 만났어요.",
+    "level": "core",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s4542",
+    "word": "liberation",
+    "meaning": "해방",
+    "pos": "noun",
+    "example": "The country celebrates its liberation from foreign rule every August.",
+    "exampleKo": "그 나라는 매년 8월 외국 지배로부터의 해방을 기념해요.",
+    "level": "core",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "id": "s4543",
+    "word": "territorial",
+    "meaning": "영토의; 텃세가 있는",
+    "pos": "adjective",
+    "example": "Many birds become territorial and chase others away in spring.",
+    "exampleKo": "많은 새가 봄이 되면 텃세를 부리며 다른 새를 쫓아내요.",
+    "level": "core",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s4544",
+    "word": "humanitarian",
+    "meaning": "인도주의적인",
+    "pos": "adjective",
+    "example": "The group sends humanitarian aid to areas hit by war.",
+    "exampleKo": "그 단체는 전쟁 피해 지역에 인도주의적 지원을 보내요.",
+    "level": "core",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s4545",
+    "word": "recreational",
+    "meaning": "오락의, 여가의",
+    "pos": "adjective",
+    "example": "The park offers recreational activities like boating and cycling.",
+    "exampleKo": "그 공원에는 보트 타기와 자전거 타기 같은 여가 활동이 있어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4546",
+    "word": "persistent",
+    "meaning": "끈질긴; 지속되는",
+    "pos": "adjective",
+    "example": "A persistent cough that lasts for weeks should be checked by a doctor.",
+    "exampleKo": "몇 주씩 이어지는 기침은 병원에서 검사받아야 해요.",
+    "level": "core",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s4547",
+    "word": "progression",
+    "meaning": "진행, 진전",
+    "pos": "noun",
+    "example": "The game becomes harder with each level, so progression is slow.",
+    "exampleKo": "그 게임은 단계마다 어려워져서 진행이 느려요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4548",
+    "word": "destructive",
+    "meaning": "파괴적인",
+    "pos": "adjective",
+    "example": "Destructive fishing methods can ruin coral reefs in a few years.",
+    "exampleKo": "파괴적인 어업 방식은 몇 년 만에 산호초를 망칠 수 있어요.",
+    "level": "core",
+    "tags": [
+      "environment"
+    ]
+  },
+  {
+    "id": "s4549",
+    "word": "imprisonment",
+    "meaning": "투옥, 징역",
+    "pos": "noun",
+    "example": "The judge sentenced the thief to two years' imprisonment.",
+    "exampleKo": "판사는 그 도둑에게 징역 2년을 선고했어요.",
+    "level": "core",
+    "tags": [
+      "rules"
+    ]
+  },
+  {
+    "id": "s4550",
+    "word": "nursery",
+    "meaning": "어린이집; 묘목장",
+    "pos": "noun",
+    "example": "My little sister goes to a nursery near our apartment.",
+    "exampleKo": "여동생은 우리 아파트 근처 어린이집에 다녀요.",
+    "level": "core",
+    "tags": [
+      "education"
+    ]
+  },
+  {
+    "id": "s4551",
+    "word": "confession",
+    "meaning": "고백, 자백",
+    "pos": "noun",
+    "example": "In a surprising confession, he admitted he had broken the window.",
+    "exampleKo": "그는 뜻밖에도 자기가 창문을 깼다고 고백했어요.",
+    "level": "core",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "s4552",
+    "word": "socialism",
+    "meaning": "사회주의",
+    "pos": "noun",
+    "example": "Socialism and capitalism offer different ideas about how to share resources.",
+    "exampleKo": "사회주의와 자본주의는 자원을 나누는 방식에 대해 서로 다른 생각을 내놓아요.",
+    "level": "core",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s4553",
+    "word": "unstable",
+    "meaning": "불안정한",
+    "pos": "adjective",
+    "example": "The old ladder is unstable, so please don't climb it.",
+    "exampleKo": "오래된 사다리가 불안정하니 올라가지 마세요.",
+    "level": "core",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4554",
+    "word": "correspondent",
+    "meaning": "특파원, 통신원",
+    "pos": "noun",
+    "example": "The news correspondent reported live from the flooded city.",
+    "exampleKo": "뉴스 특파원이 물에 잠긴 도시에서 생중계로 보도했어요.",
+    "level": "core",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "s4555",
+    "word": "compilation",
+    "meaning": "모음집, 편집",
+    "pos": "noun",
+    "example": "The album is a compilation of the band's best songs.",
+    "exampleKo": "그 앨범은 밴드의 대표곡을 모은 모음집이에요.",
+    "level": "core",
+    "tags": [
+      "art"
+    ]
+  },
+  {
+    "id": "s4556",
+    "word": "favorable",
+    "meaning": "유리한, 호의적인",
+    "pos": "adjective",
+    "example": "The new film received favorable reviews from critics.",
+    "exampleKo": "새 영화는 평론가들에게 호의적인 평을 받았어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4557",
+    "word": "feminism",
+    "meaning": "페미니즘, 여성주의",
+    "pos": "noun",
+    "example": "The book traces the history of feminism over two centuries.",
+    "exampleKo": "그 책은 두 세기에 걸친 여성주의의 역사를 따라가요.",
+    "level": "core",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s4558",
+    "word": "geographical",
+    "meaning": "지리적인",
+    "pos": "adjective",
+    "example": "The country's geographical location makes it a center of trade.",
+    "exampleKo": "그 나라의 지리적 위치 덕분에 무역의 중심지가 돼요.",
+    "level": "core",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s4559",
+    "word": "manipulation",
+    "meaning": "조작, 교묘한 조종",
+    "pos": "noun",
+    "example": "Photo manipulation can make fake news look very real.",
+    "exampleKo": "사진 조작은 가짜 뉴스를 아주 진짜처럼 보이게 할 수 있어요.",
+    "level": "core",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s4560",
+    "word": "proposition",
+    "meaning": "명제; 제안",
+    "pos": "noun",
+    "example": "The proposition that all swans are white was proven false.",
+    "exampleKo": "모든 백조가 희다는 명제는 거짓으로 밝혀졌어요.",
+    "level": "core",
+    "tags": [
+      "philosophy"
+    ]
+  },
+  {
+    "id": "s4561",
+    "word": "atmospheric",
+    "meaning": "대기의; 분위기 있는",
+    "pos": "adjective",
+    "example": "Atmospheric pressure drops as you climb higher up a mountain.",
+    "exampleKo": "산을 높이 오를수록 대기압이 낮아져요.",
+    "level": "core",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4562",
+    "word": "dominance",
+    "meaning": "우세, 지배",
+    "pos": "noun",
+    "example": "The oldest wolf shows its dominance by eating first.",
+    "exampleKo": "가장 나이 많은 늑대가 먼저 먹으며 우위를 드러내요.",
+    "level": "core",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s4563",
+    "word": "justification",
+    "meaning": "정당화, 정당한 이유",
+    "pos": "noun",
+    "example": "There is no justification for treating people unfairly.",
+    "exampleKo": "사람을 부당하게 대할 정당한 이유는 없어요.",
+    "level": "core",
+    "tags": [
+      "philosophy"
+    ]
+  },
+  {
+    "id": "s4564",
+    "word": "nationalism",
+    "meaning": "민족주의, 국가주의",
+    "pos": "noun",
+    "example": "Nationalism grew stronger in Europe during the nineteenth century.",
+    "exampleKo": "19세기 유럽에서 민족주의가 더 강해졌어요.",
+    "level": "core",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "id": "s4565",
+    "word": "citation",
+    "meaning": "인용(문); 출처 표시",
+    "pos": "noun",
+    "example": "Every citation in your report must include the author's name.",
+    "exampleKo": "보고서의 인용마다 저자 이름을 꼭 넣어야 해요.",
+    "level": "core",
+    "tags": [
+      "education"
+    ]
+  },
+  {
+    "id": "s4566",
+    "word": "compression",
+    "meaning": "압축",
+    "pos": "noun",
+    "example": "File compression makes large videos easier to send.",
+    "exampleKo": "파일 압축을 하면 큰 동영상을 보내기 쉬워져요.",
+    "level": "core",
+    "tags": [
+      "tech"
+    ]
+  },
+  {
+    "id": "s4567",
+    "word": "redemption",
+    "meaning": "구원; 만회",
+    "pos": "noun",
+    "example": "The story is about a criminal's long journey toward redemption.",
+    "exampleKo": "그 이야기는 한 범죄자가 구원을 향해 가는 긴 여정을 다뤄요.",
+    "level": "core",
+    "tags": [
+      "philosophy"
+    ]
+  },
+  {
+    "id": "s4568",
+    "word": "assurance",
+    "meaning": "확언, 보장; 자신감",
+    "pos": "noun",
+    "example": "The teacher gave us her assurance that the test would be fair.",
+    "exampleKo": "선생님은 시험이 공정할 거라고 우리에게 확언했어요.",
+    "level": "core",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "s4569",
+    "word": "infectious",
+    "meaning": "전염성의",
+    "pos": "adjective",
+    "example": "Measles is a highly infectious disease that spreads quickly in schools.",
+    "exampleKo": "홍역은 학교에서 빠르게 퍼지는 전염성이 아주 강한 병이에요.",
+    "level": "core",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "s4570",
+    "word": "decorative",
+    "meaning": "장식용의",
+    "pos": "adjective",
+    "example": "The decorative patterns on the old vase are painted by hand.",
+    "exampleKo": "오래된 꽃병의 장식 무늬는 손으로 그린 거예요.",
+    "level": "core",
+    "tags": [
+      "art"
+    ]
+  },
+  {
+    "id": "s4571",
+    "word": "extraction",
+    "meaning": "추출; (이를) 뽑음",
+    "pos": "noun",
+    "example": "The extraction of oil from the seeds takes several steps.",
+    "exampleKo": "씨앗에서 기름을 추출하는 데는 여러 단계가 걸려요.",
+    "level": "core",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4572",
+    "word": "inheritance",
+    "meaning": "유전; 상속",
+    "pos": "noun",
+    "example": "Eye color is passed down through genetic inheritance.",
+    "exampleKo": "눈 색깔은 유전으로 물려받아요.",
+    "level": "core",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4573",
+    "word": "reproductive",
+    "meaning": "생식의, 번식의",
+    "pos": "adjective",
+    "example": "Flowers are the reproductive parts of many plants.",
+    "exampleKo": "꽃은 많은 식물의 생식 기관이에요.",
+    "level": "core",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4574",
+    "word": "righteous",
+    "meaning": "의로운, 정당한",
+    "pos": "adjective",
+    "example": "The hero of the story is a righteous man who protects the weak.",
+    "exampleKo": "그 이야기의 주인공은 약한 사람을 지키는 의로운 사람이에요.",
+    "level": "core",
+    "tags": [
+      "philosophy"
+    ]
+  },
+  {
+    "id": "s4575",
+    "word": "unpleasant",
+    "meaning": "불쾌한, 싫은",
+    "pos": "adjective",
+    "example": "The smell from the garbage truck was very unpleasant.",
+    "exampleKo": "쓰레기차에서 나는 냄새는 아주 불쾌했어요.",
+    "level": "core",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s4576",
+    "word": "encouragement",
+    "meaning": "격려",
+    "pos": "noun",
+    "example": "With her coach's encouragement, she tried the high jump again.",
+    "exampleKo": "코치의 격려를 받고 그녀는 높이뛰기에 다시 도전했어요.",
+    "level": "core",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s4577",
+    "word": "oppression",
+    "meaning": "억압",
+    "pos": "noun",
+    "example": "The poem expresses the people's anger at years of oppression.",
+    "exampleKo": "그 시는 오랜 억압에 대한 민중의 분노를 표현해요.",
+    "level": "core",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "id": "s4578",
+    "word": "probable",
+    "meaning": "있을 법한, 개연성 있는",
+    "pos": "adjective",
+    "example": "The most probable cause of the fire was a broken heater.",
+    "exampleKo": "화재의 가장 그럴 법한 원인은 고장 난 난로였어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4579",
+    "word": "distraction",
+    "meaning": "주의를 흐트러뜨리는 것",
+    "pos": "noun",
+    "example": "Phones are the biggest distraction when you are studying.",
+    "exampleKo": "공부할 때는 휴대폰이 가장 큰 방해 요소예요.",
+    "level": "core",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s4580",
+    "word": "fertility",
+    "meaning": "비옥함; 생식력",
+    "pos": "noun",
+    "example": "The fertility of the river valley attracted early farmers.",
+    "exampleKo": "강 유역의 비옥함이 초기 농부들을 끌어들였어요.",
+    "level": "core",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s4581",
+    "word": "questionable",
+    "meaning": "의심스러운",
+    "pos": "adjective",
+    "example": "The study used questionable methods, so few experts trusted it.",
+    "exampleKo": "그 연구는 미심쩍은 방법을 써서 믿는 전문가가 거의 없었어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4582",
+    "word": "visibility",
+    "meaning": "가시성, 시야",
+    "pos": "noun",
+    "example": "Visibility was so poor in the fog that flights were canceled.",
+    "exampleKo": "안개로 시야가 너무 나빠서 항공편이 취소됐어요.",
+    "level": "core",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s4583",
+    "word": "comparative",
+    "meaning": "비교의, 상대적인",
+    "pos": "adjective",
+    "example": "The professor teaches a course in comparative literature.",
+    "exampleKo": "그 교수는 비교 문학 강의를 해요.",
+    "level": "core",
+    "tags": [
+      "education"
+    ]
+  },
+  {
+    "id": "s4584",
+    "word": "ideological",
+    "meaning": "이념적인",
+    "pos": "adjective",
+    "example": "The two parties have deep ideological differences on education.",
+    "exampleKo": "두 정당은 교육에 대해 이념적으로 크게 달라요.",
+    "level": "core",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s4585",
+    "word": "modification",
+    "meaning": "수정, 변경",
+    "pos": "noun",
+    "example": "A small modification to the design made the bridge much stronger.",
+    "exampleKo": "설계를 조금 수정했더니 다리가 훨씬 튼튼해졌어요.",
+    "level": "core",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4586",
+    "word": "outrageous",
+    "meaning": "터무니없는, 너무나 충격적인",
+    "pos": "adjective",
+    "example": "It is outrageous that the factory still dumps waste in the river.",
+    "exampleKo": "그 공장이 아직도 강에 폐기물을 버린다니 기가 막혀요.",
+    "level": "core",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s4587",
+    "word": "prohibition",
+    "meaning": "금지(령)",
+    "pos": "noun",
+    "example": "The prohibition of smoking in parks has made them cleaner.",
+    "exampleKo": "공원 내 흡연 금지 이후 공원이 더 깨끗해졌어요.",
+    "level": "core",
+    "tags": [
+      "rules"
+    ]
+  },
+  {
+    "id": "s4588",
+    "word": "sustainability",
+    "meaning": "지속 가능성",
+    "pos": "noun",
+    "example": "The city is planting trees to improve its long-term sustainability.",
+    "exampleKo": "그 도시는 장기적인 지속 가능성을 높이려고 나무를 심고 있어요.",
+    "level": "core",
+    "tags": [
+      "environment"
+    ]
+  },
+  {
+    "id": "s4589",
+    "word": "calculation",
+    "meaning": "계산",
+    "pos": "noun",
+    "example": "A small error in the calculation sent the rocket off course.",
+    "exampleKo": "계산에서 작은 실수가 생겨 로켓이 경로를 벗어났어요.",
+    "level": "core",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4590",
+    "word": "designation",
+    "meaning": "지정, 명칭",
+    "pos": "noun",
+    "example": "The forest received its designation as a national park in 1970.",
+    "exampleKo": "그 숲은 1970년에 국립 공원으로 지정됐어요.",
+    "level": "core",
+    "tags": [
+      "rules"
+    ]
+  },
+  {
+    "id": "s4591",
+    "word": "spatial",
+    "meaning": "공간의, 공간적인",
+    "pos": "adjective",
+    "example": "Playing with blocks helps young children develop spatial skills.",
+    "exampleKo": "블록 놀이는 어린아이들의 공간 능력 발달에 도움이 돼요.",
+    "level": "core",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4592",
+    "word": "conception",
+    "meaning": "개념, 생각; 구상",
+    "pos": "noun",
+    "example": "Children have a simple conception of time as \"now\" and \"later.\"",
+    "exampleKo": "아이들은 시간을 '지금'과 '나중'이라는 단순한 개념으로 이해해요.",
+    "level": "core",
+    "tags": [
+      "philosophy"
+    ]
+  },
+  {
+    "id": "s4593",
+    "word": "disciplinary",
+    "meaning": "징계의; 학문 분야의",
+    "pos": "adjective",
+    "example": "The school took disciplinary action against the students who cheated.",
+    "exampleKo": "학교는 부정행위를 한 학생들을 징계했어요.",
+    "level": "core",
+    "tags": [
+      "rules"
+    ]
+  },
+  {
+    "id": "s4594",
+    "word": "allocation",
+    "meaning": "할당, 배분",
+    "pos": "noun",
+    "example": "The allocation of classrooms changes every new school year.",
+    "exampleKo": "교실 배정은 매 학년 초에 바뀌어요.",
+    "level": "core",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s4595",
+    "word": "anticipation",
+    "meaning": "기대, 예상",
+    "pos": "noun",
+    "example": "The children waited for the holiday with great anticipation.",
+    "exampleKo": "아이들은 큰 기대를 품고 방학을 기다렸어요.",
+    "level": "core",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s4596",
+    "word": "acceleration",
+    "meaning": "가속(도)",
+    "pos": "noun",
+    "example": "The car's quick acceleration pushed us back into our seats.",
+    "exampleKo": "차가 빠르게 가속하자 우리 몸이 좌석 뒤로 쏠렸어요.",
+    "level": "core",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4597",
+    "word": "analytical",
+    "meaning": "분석적인",
+    "pos": "adjective",
+    "example": "Solving logic puzzles helps students develop strong analytical skills.",
+    "exampleKo": "논리 퍼즐을 풀면 학생들의 분석력이 길러져요.",
+    "level": "core",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s4598",
+    "word": "bacterial",
+    "meaning": "세균의",
+    "pos": "adjective",
+    "example": "Some bacterial infections can be treated with antibiotics.",
+    "exampleKo": "일부 세균 감염은 항생제로 치료할 수 있어요.",
+    "level": "core",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "s4599",
+    "word": "contention",
+    "meaning": "논쟁; 주장",
+    "pos": "noun",
+    "example": "The location of the new school is a source of contention in town.",
+    "exampleKo": "새 학교 위치는 마을에서 논쟁거리예요.",
+    "level": "core",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "s4600",
+    "word": "ethnicity",
+    "meaning": "민족성, 민족",
+    "pos": "noun",
+    "example": "The survey asked about age, gender, and ethnicity.",
+    "exampleKo": "그 설문은 나이, 성별, 민족을 물었어요.",
+    "level": "core",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s4601",
+    "word": "inflammation",
+    "meaning": "염증",
+    "pos": "noun",
+    "example": "Ice can reduce the inflammation around a sprained ankle.",
+    "exampleKo": "얼음찜질은 삔 발목 주변의 염증을 줄일 수 있어요.",
+    "level": "core",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "s4602",
+    "word": "termination",
+    "meaning": "종료, 해지",
+    "pos": "noun",
+    "example": "The termination of the old program surprised the parents.",
+    "exampleKo": "옛 프로그램이 종료되어 학부모들이 놀랐어요.",
+    "level": "core",
+    "tags": [
+      "rules"
+    ]
+  },
+  {
+    "id": "s4603",
+    "word": "incapable",
+    "meaning": "~할 수 없는, 무능한",
+    "pos": "adjective",
+    "example": "Penguins are incapable of flying, but they swim very well.",
+    "exampleKo": "펭귄은 날지 못하지만 수영은 아주 잘해요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4604",
+    "word": "persecution",
+    "meaning": "박해",
+    "pos": "noun",
+    "example": "Many families left their homeland to escape religious persecution.",
+    "exampleKo": "많은 가족이 종교 박해를 피해 고향을 떠났어요.",
+    "level": "core",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "id": "s4605",
+    "word": "radioactive",
+    "meaning": "방사성의",
+    "pos": "adjective",
+    "example": "Radioactive waste must be stored safely for thousands of years.",
+    "exampleKo": "방사성 폐기물은 수천 년 동안 안전하게 보관해야 해요.",
+    "level": "core",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4606",
+    "word": "realization",
+    "meaning": "깨달음, 인식; 실현",
+    "pos": "noun",
+    "example": "The sudden realization that he was lost made him panic.",
+    "exampleKo": "길을 잃었다는 걸 갑자기 깨닫자 그는 당황했어요.",
+    "level": "core",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s4607",
+    "word": "reconciliation",
+    "meaning": "화해",
+    "pos": "noun",
+    "example": "After years of silence, the two brothers reached a reconciliation.",
+    "exampleKo": "여러 해 말없이 지내다가 두 형제는 화해했어요.",
+    "level": "core",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s4608",
+    "word": "continuation",
+    "meaning": "계속, 연속",
+    "pos": "noun",
+    "example": "The new book is a continuation of the story from the first one.",
+    "exampleKo": "새 책은 첫 권의 이야기를 이어 가요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4609",
+    "word": "directive",
+    "meaning": "지시, 명령",
+    "pos": "noun",
+    "example": "The principal issued a directive banning phones in class.",
+    "exampleKo": "교장은 수업 중 휴대폰 사용을 금지하는 지시를 내렸어요.",
+    "level": "core",
+    "tags": [
+      "rules"
+    ]
+  },
+  {
+    "id": "s4610",
+    "word": "induction",
+    "meaning": "귀납(법); 유도",
+    "pos": "noun",
+    "example": "Scientists use induction to form general rules from many observations.",
+    "exampleKo": "과학자들은 많은 관찰로부터 일반 법칙을 세울 때 귀납법을 써요.",
+    "level": "core",
+    "tags": [
+      "philosophy"
+    ]
+  },
+  {
+    "id": "s4611",
+    "word": "respectable",
+    "meaning": "존경할 만한, 괜찮은",
+    "pos": "adjective",
+    "example": "He wanted a respectable job that would make his parents proud.",
+    "exampleKo": "그는 부모님이 자랑스러워할 만한 번듯한 직업을 원했어요.",
+    "level": "core",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s4612",
+    "word": "severity",
+    "meaning": "심각성, 엄격함",
+    "pos": "noun",
+    "example": "The doctor asked about the severity of my headaches.",
+    "exampleKo": "의사가 내 두통이 얼마나 심한지 물었어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4613",
+    "word": "contamination",
+    "meaning": "오염",
+    "pos": "noun",
+    "example": "Water contamination near the factory made many residents sick.",
+    "exampleKo": "공장 근처의 물 오염으로 많은 주민이 병에 걸렸어요.",
+    "level": "core",
+    "tags": [
+      "environment"
+    ]
+  },
+  {
+    "id": "s4614",
+    "word": "dissertation",
+    "meaning": "학위 논문",
+    "pos": "noun",
+    "example": "She spent three years writing her dissertation on sea turtles.",
+    "exampleKo": "그녀는 바다거북에 관한 학위 논문을 쓰는 데 3년을 보냈어요.",
+    "level": "core",
+    "tags": [
+      "education"
+    ]
+  },
+  {
+    "id": "s4615",
+    "word": "domination",
+    "meaning": "지배",
+    "pos": "noun",
+    "example": "The small kingdom fought for decades to end foreign domination.",
+    "exampleKo": "그 작은 왕국은 외국의 지배를 끝내려고 수십 년 동안 싸웠어요.",
+    "level": "core",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "id": "s4616",
+    "word": "rabbit",
+    "meaning": "토끼",
+    "pos": "noun",
+    "example": "The rabbit hid in the tall grass when it heard the dog.",
+    "exampleKo": "토끼는 개 소리를 듣자 키 큰 풀숲에 숨었어요.",
+    "level": "core",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s4617",
+    "word": "collar",
+    "meaning": "옷깃; (개) 목걸이",
+    "pos": "noun",
+    "example": "The lost dog had a red collar with its owner's phone number.",
+    "exampleKo": "길 잃은 개는 주인 전화번호가 적힌 빨간 목걸이를 하고 있었어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4618",
+    "word": "sketch",
+    "meaning": "스케치, 밑그림",
+    "pos": "noun",
+    "example": "The artist made a quick sketch before starting the oil painting.",
+    "exampleKo": "화가는 유화를 시작하기 전에 빠르게 밑그림을 그렸어요.",
+    "level": "core",
+    "tags": [
+      "art"
+    ]
+  },
+  {
+    "id": "s4619",
+    "word": "paragraph",
+    "meaning": "단락, 문단",
+    "pos": "noun",
+    "example": "Each paragraph in your essay should focus on one main idea.",
+    "exampleKo": "에세이의 문단마다 하나의 중심 생각에 집중해야 해요.",
+    "level": "core",
+    "tags": [
+      "language"
+    ]
+  },
+  {
+    "id": "s4620",
+    "word": "semester",
+    "meaning": "학기",
+    "pos": "noun",
+    "example": "The new semester starts in March in Korean schools.",
+    "exampleKo": "한국 학교에서는 새 학기가 3월에 시작돼요.",
+    "level": "core",
+    "tags": [
+      "education"
+    ]
+  },
+  {
+    "id": "s4621",
+    "word": "trunk",
+    "meaning": "나무줄기; (코끼리) 코",
+    "pos": "noun",
+    "example": "The trunk of the old oak tree was too wide to hug.",
+    "exampleKo": "오래된 참나무 줄기는 너무 굵어서 끌어안을 수 없었어요.",
+    "level": "core",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s4622",
+    "word": "width",
+    "meaning": "폭, 너비",
+    "pos": "noun",
+    "example": "Measure the width of the window before buying curtains.",
+    "exampleKo": "커튼을 사기 전에 창문 너비를 재세요.",
+    "level": "core",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4623",
+    "word": "orchestra",
+    "meaning": "관현악단, 오케스트라",
+    "pos": "noun",
+    "example": "The school orchestra played a concert for the parents in May.",
+    "exampleKo": "학교 오케스트라가 5월에 학부모들을 위해 연주회를 열었어요.",
+    "level": "core",
+    "tags": [
+      "art"
+    ]
+  },
+  {
+    "id": "s4624",
+    "word": "cottage",
+    "meaning": "작은 시골집",
+    "pos": "noun",
+    "example": "We stayed in a small cottage by the lake for a week.",
+    "exampleKo": "우리는 일주일 동안 호숫가 작은 시골집에서 지냈어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4625",
+    "word": "flour",
+    "meaning": "밀가루",
+    "pos": "noun",
+    "example": "Mix the flour, sugar, and eggs to make the pancake batter.",
+    "exampleKo": "밀가루, 설탕, 달걀을 섞어 팬케이크 반죽을 만드세요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4626",
+    "word": "vaccine",
+    "meaning": "백신",
+    "pos": "noun",
+    "example": "Scientists developed the new vaccine in less than a year.",
+    "exampleKo": "과학자들은 새 백신을 1년도 안 되어 개발했어요.",
+    "level": "core",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "s4627",
+    "word": "slice",
+    "meaning": "(얇은) 조각",
+    "pos": "noun",
+    "example": "Could I have another slice of that warm apple pie?",
+    "exampleKo": "그 따뜻한 사과파이 한 조각 더 먹어도 될까요?",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4628",
+    "word": "cylinder",
+    "meaning": "원기둥, 실린더",
+    "pos": "noun",
+    "example": "A can of soup is a good example of a cylinder.",
+    "exampleKo": "수프 통조림은 원기둥의 좋은 예예요.",
+    "level": "core",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4629",
+    "word": "canvas",
+    "meaning": "캔버스, 화폭",
+    "pos": "noun",
+    "example": "The painter stretched a large canvas across the wooden frame.",
+    "exampleKo": "화가는 나무 틀에 큰 캔버스를 팽팽하게 씌웠어요.",
+    "level": "core",
+    "tags": [
+      "art"
+    ]
+  },
+  {
+    "id": "s4630",
+    "word": "pencil",
+    "meaning": "연필",
+    "pos": "noun",
+    "example": "Please use a pencil so you can erase your mistakes.",
+    "exampleKo": "실수를 지울 수 있게 연필을 쓰세요.",
+    "level": "core",
+    "tags": [
+      "education"
+    ]
+  },
+  {
+    "id": "s4631",
+    "word": "garlic",
+    "meaning": "마늘",
+    "pos": "noun",
+    "example": "Korean food often uses a lot of garlic and green onion.",
+    "exampleKo": "한국 음식에는 마늘과 파가 많이 들어가요.",
+    "level": "core",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "s4632",
+    "word": "vegetable",
+    "meaning": "채소",
+    "pos": "noun",
+    "example": "Try to eat a different vegetable with every meal.",
+    "exampleKo": "끼니마다 다른 채소를 먹어 보세요.",
+    "level": "core",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "s4633",
+    "word": "airplane",
+    "meaning": "비행기",
+    "pos": "noun",
+    "example": "The Wright brothers flew the first airplane in 1903.",
+    "exampleKo": "라이트 형제는 1903년에 최초의 비행기를 띄웠어요.",
+    "level": "core",
+    "tags": [
+      "tech"
+    ]
+  },
+  {
+    "id": "s4634",
+    "word": "choir",
+    "meaning": "합창단, 성가대",
+    "pos": "noun",
+    "example": "She sings in the school choir every Wednesday afternoon.",
+    "exampleKo": "그녀는 수요일 오후마다 학교 합창단에서 노래해요.",
+    "level": "core",
+    "tags": [
+      "art"
+    ]
+  },
+  {
+    "id": "s4635",
+    "word": "corridor",
+    "meaning": "복도",
+    "pos": "noun",
+    "example": "Students are not allowed to run in the school corridor.",
+    "exampleKo": "학생들은 학교 복도에서 뛰면 안 돼요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4636",
+    "word": "sadness",
+    "meaning": "슬픔",
+    "pos": "noun",
+    "example": "The song captures the sadness of saying goodbye to old friends.",
+    "exampleKo": "그 노래는 오랜 친구들과 작별하는 슬픔을 담고 있어요.",
+    "level": "core",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s4637",
+    "word": "forehead",
+    "meaning": "이마",
+    "pos": "noun",
+    "example": "My mother touched my forehead to check if I had a fever.",
+    "exampleKo": "엄마는 열이 있는지 보려고 내 이마를 만져 보셨어요.",
+    "level": "core",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "s4638",
+    "word": "forgiveness",
+    "meaning": "용서",
+    "pos": "noun",
+    "example": "He asked his friend for forgiveness after breaking her phone.",
+    "exampleKo": "그는 친구의 휴대폰을 망가뜨린 뒤 용서를 구했어요.",
+    "level": "core",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s4639",
+    "word": "ruler",
+    "meaning": "통치자; 자",
+    "pos": "noun",
+    "example": "The young ruler brought peace to the kingdom after years of war.",
+    "exampleKo": "젊은 통치자는 여러 해의 전쟁 끝에 왕국에 평화를 가져왔어요.",
+    "level": "core",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "id": "s4640",
+    "word": "rainfall",
+    "meaning": "강우량, 강수",
+    "pos": "noun",
+    "example": "Annual rainfall in the desert is less than ten centimeters.",
+    "exampleKo": "그 사막의 연간 강우량은 10센티미터도 안 돼요.",
+    "level": "core",
+    "tags": [
+      "environment"
+    ]
+  },
+  {
+    "id": "s4641",
+    "word": "tornado",
+    "meaning": "토네이도",
+    "pos": "noun",
+    "example": "The tornado destroyed dozens of houses in just a few minutes.",
+    "exampleKo": "토네이도가 몇 분 만에 집 수십 채를 부쉈어요.",
+    "level": "core",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s4642",
+    "word": "ribbon",
+    "meaning": "리본, 띠",
+    "pos": "noun",
+    "example": "She tied a red ribbon around the gift box.",
+    "exampleKo": "그녀는 선물 상자에 빨간 리본을 묶었어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4643",
+    "word": "submarine",
+    "meaning": "잠수함",
+    "pos": "noun",
+    "example": "The submarine can stay under the sea for several months.",
+    "exampleKo": "그 잠수함은 바닷속에서 몇 달 동안 머물 수 있어요.",
+    "level": "core",
+    "tags": [
+      "tech"
+    ]
+  },
+  {
+    "id": "s4644",
+    "word": "coffin",
+    "meaning": "관(棺)",
+    "pos": "noun",
+    "example": "The ancient king's coffin was covered with gold and jewels.",
+    "exampleKo": "고대 왕의 관은 금과 보석으로 덮여 있었어요.",
+    "level": "core",
+    "tags": [
+      "culture"
+    ]
+  },
+  {
+    "id": "s4645",
+    "word": "kindergarten",
+    "meaning": "유치원",
+    "pos": "noun",
+    "example": "My cousin started kindergarten this spring and loves it.",
+    "exampleKo": "사촌은 올봄 유치원에 다니기 시작했는데 아주 좋아해요.",
+    "level": "core",
+    "tags": [
+      "education"
+    ]
+  },
+  {
+    "id": "s4646",
+    "word": "playground",
+    "meaning": "놀이터, 운동장",
+    "pos": "noun",
+    "example": "The children ran to the playground as soon as class ended.",
+    "exampleKo": "수업이 끝나자마자 아이들은 운동장으로 달려갔어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4647",
+    "word": "sailor",
+    "meaning": "선원",
+    "pos": "noun",
+    "example": "The sailors used the stars to find their way at night.",
+    "exampleKo": "선원들은 밤에 별을 보고 길을 찾았어요.",
+    "level": "core",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "id": "s4648",
+    "word": "penguin",
+    "meaning": "펭귄",
+    "pos": "noun",
+    "example": "Emperor penguins keep their eggs warm on their feet.",
+    "exampleKo": "황제펭귄은 알을 발 위에 올려 따뜻하게 지켜요.",
+    "level": "core",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s4649",
+    "word": "algebra",
+    "meaning": "대수학",
+    "pos": "noun",
+    "example": "In algebra, letters like x and y stand for unknown numbers.",
+    "exampleKo": "대수학에서 x나 y 같은 문자는 모르는 수를 나타내요.",
+    "level": "core",
+    "tags": [
+      "education"
+    ]
+  },
+  {
+    "id": "s4650",
+    "word": "antenna",
+    "meaning": "안테나; 더듬이",
+    "pos": "noun",
+    "example": "The beetle moved one antenna slowly to feel the leaf in front of it.",
+    "exampleKo": "딱정벌레는 더듬이 하나를 천천히 움직여 앞의 잎을 더듬었어요.",
+    "level": "core",
+    "tags": [
+      "tech"
+    ]
+  },
+  {
+    "id": "s4651",
+    "word": "digit",
+    "meaning": "숫자, 자릿수",
+    "pos": "noun",
+    "example": "Your password must have at least one digit and one capital letter.",
+    "exampleKo": "비밀번호에는 숫자와 대문자가 적어도 하나씩 있어야 해요.",
+    "level": "core",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4652",
+    "word": "drainage",
+    "meaning": "배수",
+    "pos": "noun",
+    "example": "Poor drainage caused the streets to flood after the rain.",
+    "exampleKo": "배수가 잘 안 돼서 비가 온 뒤 거리가 물에 잠겼어요.",
+    "level": "core",
+    "tags": [
+      "environment"
+    ]
+  },
+  {
+    "id": "s4653",
+    "word": "textbook",
+    "meaning": "교과서",
+    "pos": "noun",
+    "example": "Please open your science textbook to page forty-two now.",
+    "exampleKo": "이제 과학 교과서 42쪽을 펴세요.",
+    "level": "core",
+    "tags": [
+      "education"
+    ]
+  },
+  {
+    "id": "s4654",
+    "word": "nitrogen",
+    "meaning": "질소",
+    "pos": "noun",
+    "example": "Nitrogen makes up about seventy-eight percent of the air we breathe.",
+    "exampleKo": "질소는 우리가 숨 쉬는 공기의 약 78퍼센트를 차지해요.",
+    "level": "core",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4655",
+    "word": "thickness",
+    "meaning": "두께",
+    "pos": "noun",
+    "example": "The thickness of the ice must be checked before people skate on it.",
+    "exampleKo": "사람들이 스케이트를 타기 전에 얼음 두께를 확인해야 해요.",
+    "level": "core",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4656",
+    "word": "compass",
+    "meaning": "나침반",
+    "pos": "noun",
+    "example": "Hikers should carry a compass in case their phones stop working.",
+    "exampleKo": "등산객은 휴대폰이 안 될 때를 대비해 나침반을 챙겨야 해요.",
+    "level": "core",
+    "tags": [
+      "tech"
+    ]
+  },
+  {
+    "id": "s4657",
+    "word": "violin",
+    "meaning": "바이올린",
+    "pos": "noun",
+    "example": "She has practiced the violin for an hour every day since she was six.",
+    "exampleKo": "그녀는 여섯 살 때부터 매일 한 시간씩 바이올린을 연습했어요.",
+    "level": "core",
+    "tags": [
+      "art"
+    ]
+  },
+  {
+    "id": "s4658",
+    "word": "glove",
+    "meaning": "장갑",
+    "pos": "noun",
+    "example": "I lost one glove on the bus and now my hand is cold.",
+    "exampleKo": "버스에서 장갑 한 짝을 잃어버려서 손이 시려요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4659",
+    "word": "thigh",
+    "meaning": "허벅지",
+    "pos": "noun",
+    "example": "Running uphill makes the muscles in your thighs stronger.",
+    "exampleKo": "오르막을 달리면 허벅지 근육이 튼튼해져요.",
+    "level": "core",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "s4660",
+    "word": "alphabet",
+    "meaning": "알파벳, 문자 체계",
+    "pos": "noun",
+    "example": "The Korean alphabet was created in the fifteenth century.",
+    "exampleKo": "한글은 15세기에 만들어졌어요.",
+    "level": "core",
+    "tags": [
+      "language"
+    ]
+  },
+  {
+    "id": "s4661",
+    "word": "prairie",
+    "meaning": "대초원",
+    "pos": "noun",
+    "example": "Herds of buffalo once roamed across the wide prairie.",
+    "exampleKo": "한때 들소 떼가 넓은 대초원을 누비고 다녔어요.",
+    "level": "core",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s4662",
+    "word": "gravel",
+    "meaning": "자갈",
+    "pos": "noun",
+    "example": "The path to the temple is covered with small gravel.",
+    "exampleKo": "절로 가는 길은 작은 자갈로 덮여 있어요.",
+    "level": "core",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s4663",
+    "word": "chalk",
+    "meaning": "분필",
+    "pos": "noun",
+    "example": "The teacher wrote the date on the board with white chalk.",
+    "exampleKo": "선생님이 하얀 분필로 칠판에 날짜를 썼어요.",
+    "level": "core",
+    "tags": [
+      "education"
+    ]
+  },
+  {
+    "id": "s4664",
+    "word": "talkative",
+    "meaning": "수다스러운, 말이 많은",
+    "pos": "adjective",
+    "example": "My talkative little sister tells me everything about her day.",
+    "exampleKo": "수다스러운 여동생은 하루 일을 전부 나에게 이야기해요.",
+    "level": "core",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s4665",
+    "word": "achievable",
+    "meaning": "달성할 수 있는",
+    "pos": "adjective",
+    "example": "Break big goals into small, achievable steps you can take each day.",
+    "exampleKo": "큰 목표를 매일 할 수 있는 작고 이룰 만한 단계로 나누세요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4666",
+    "word": "avoidable",
+    "meaning": "피할 수 있는",
+    "pos": "adjective",
+    "example": "Most kitchen fires are avoidable if you never leave the stove alone.",
+    "exampleKo": "가스레인지를 지키고 있으면 부엌 화재는 대부분 피할 수 있어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4667",
+    "word": "unimportant",
+    "meaning": "중요하지 않은",
+    "pos": "adjective",
+    "example": "Don't waste your time worrying about small, unimportant details.",
+    "exampleKo": "작고 중요하지 않은 세부 사항을 걱정하느라 시간을 낭비하지 마세요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4668",
+    "word": "lovable",
+    "meaning": "사랑스러운",
+    "pos": "adjective",
+    "example": "The lovable puppy became the star of the whole neighborhood.",
+    "exampleKo": "그 사랑스러운 강아지는 동네 전체의 스타가 됐어요.",
+    "level": "core",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s4669",
+    "word": "agreeable",
+    "meaning": "기분 좋은, 선뜻 동의하는",
+    "pos": "adjective",
+    "example": "The weather was agreeable, so we ate lunch outside.",
+    "exampleKo": "날씨가 기분 좋아서 밖에서 점심을 먹었어요.",
+    "level": "core",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s4670",
+    "word": "flammable",
+    "meaning": "불에 잘 타는, 가연성의",
+    "pos": "adjective",
+    "example": "Keep flammable materials like paper away from the heater.",
+    "exampleKo": "종이처럼 불에 잘 타는 물건은 난로에서 멀리 두세요.",
+    "level": "core",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4671",
+    "word": "preventable",
+    "meaning": "예방할 수 있는",
+    "pos": "adjective",
+    "example": "Many common diseases are preventable with clean water and vaccines.",
+    "exampleKo": "많은 흔한 병은 깨끗한 물과 백신으로 예방할 수 있어요.",
+    "level": "core",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "s4672",
+    "word": "believable",
+    "meaning": "믿을 수 있는, 그럴듯한",
+    "pos": "adjective",
+    "example": "The characters in the novel are so believable that they feel real.",
+    "exampleKo": "그 소설의 인물들은 너무 그럴듯해서 진짜처럼 느껴져요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4673",
+    "word": "impatience",
+    "meaning": "조바심, 성급함",
+    "pos": "noun",
+    "example": "In his impatience, he opened the oven too early and the cake fell.",
+    "exampleKo": "그는 조바심에 오븐을 너무 일찍 열어서 케이크가 꺼졌어요.",
+    "level": "core",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s4674",
+    "word": "amazement",
+    "meaning": "경탄, 몹시 놀람",
+    "pos": "noun",
+    "example": "The crowd watched in amazement as the acrobat walked on the rope.",
+    "exampleKo": "곡예사가 밧줄 위를 걷자 관중은 놀라워하며 지켜봤어요.",
+    "level": "core",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s4675",
+    "word": "astonishment",
+    "meaning": "깜짝 놀람",
+    "pos": "noun",
+    "example": "To our astonishment, the tiny dog chased away the big cat.",
+    "exampleKo": "놀랍게도 그 작은 개가 큰 고양이를 쫓아냈어요.",
+    "level": "core",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s4676",
+    "word": "inexperience",
+    "meaning": "경험 부족, 미숙",
+    "pos": "noun",
+    "example": "The young driver's inexperience led to a minor accident.",
+    "exampleKo": "그 젊은 운전자는 경험이 부족해서 가벼운 사고를 냈어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4677",
+    "word": "apologetic",
+    "meaning": "미안해하는",
+    "pos": "adjective",
+    "example": "The waiter was very apologetic about bringing the wrong order.",
+    "exampleKo": "웨이터는 주문을 잘못 가져온 것을 무척 미안해했어요.",
+    "level": "core",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s4678",
+    "word": "insistent",
+    "meaning": "고집하는, 끈질긴",
+    "pos": "adjective",
+    "example": "My mother was insistent that I wear a coat in the cold.",
+    "exampleKo": "엄마는 추우니 꼭 코트를 입으라고 고집하셨어요.",
+    "level": "core",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "s4679",
+    "word": "comical",
+    "meaning": "웃기는, 익살스러운",
+    "pos": "adjective",
+    "example": "The puppy's comical attempts to climb the stairs made us laugh.",
+    "exampleKo": "강아지가 계단을 오르려고 애쓰는 우스꽝스러운 모습에 우리는 웃었어요.",
+    "level": "core",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s4680",
+    "word": "unthinkable",
+    "meaning": "상상할 수 없는",
+    "pos": "adjective",
+    "example": "A hundred years ago, flying to the moon was unthinkable.",
+    "exampleKo": "100년 전에는 달에 간다는 건 상상도 할 수 없었어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4681",
+    "word": "unbreakable",
+    "meaning": "깨지지 않는",
+    "pos": "adjective",
+    "example": "These plastic cups are unbreakable, so they are safe for children.",
+    "exampleKo": "이 플라스틱 컵은 깨지지 않아서 아이들에게 안전해요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4682",
+    "word": "illogical",
+    "meaning": "비논리적인",
+    "pos": "adjective",
+    "example": "It is illogical to expect better grades without studying more.",
+    "exampleKo": "공부를 더 하지 않고 성적이 오르길 기대하는 건 비논리적이에요.",
+    "level": "core",
+    "tags": [
+      "philosophy"
+    ]
+  },
+  {
+    "id": "s4683",
+    "word": "conceivable",
+    "meaning": "상상할 수 있는, 생각할 수 있는",
+    "pos": "adjective",
+    "example": "It is conceivable that life exists on other planets.",
+    "exampleKo": "다른 행성에 생명체가 있을 수도 있다고 생각할 수 있어요.",
+    "level": "core",
+    "tags": [
+      "philosophy"
+    ]
+  },
+  {
+    "id": "s4684",
+    "word": "uncontrollable",
+    "meaning": "억제할 수 없는",
+    "pos": "adjective",
+    "example": "The joke was so funny that we burst into uncontrollable laughter.",
+    "exampleKo": "농담이 너무 웃겨서 우리는 걷잡을 수 없이 웃음을 터뜨렸어요.",
+    "level": "core",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s4685",
+    "word": "unforgivable",
+    "meaning": "용서할 수 없는",
+    "pos": "adjective",
+    "example": "Lying to your best friend about something serious is unforgivable.",
+    "exampleKo": "중대한 일로 가장 친한 친구에게 거짓말하는 것은 용서할 수 없어요.",
+    "level": "core",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s4686",
+    "word": "irreplaceable",
+    "meaning": "대체할 수 없는",
+    "pos": "adjective",
+    "example": "Old family photos are irreplaceable, so keep copies in a safe place.",
+    "exampleKo": "옛 가족사진은 대체할 수 없으니 복사본을 안전한 곳에 두세요.",
+    "level": "core",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s4687",
+    "word": "unfavorable",
+    "meaning": "불리한, 호의적이지 않은",
+    "pos": "adjective",
+    "example": "Unfavorable weather forced the climbers to turn back.",
+    "exampleKo": "날씨가 나빠서 등반가들은 돌아설 수밖에 없었어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4688",
+    "word": "symmetrical",
+    "meaning": "대칭의",
+    "pos": "adjective",
+    "example": "A butterfly's wings are symmetrical, with the same pattern on each side.",
+    "exampleKo": "나비 날개는 양쪽 무늬가 같은 대칭이에요.",
+    "level": "core",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4689",
+    "word": "nonfiction",
+    "meaning": "논픽션, 실화 문학",
+    "pos": "noun",
+    "example": "She prefers nonfiction, especially books about science and history.",
+    "exampleKo": "그녀는 논픽션, 특히 과학과 역사책을 더 좋아해요.",
+    "level": "core",
+    "tags": [
+      "art"
+    ]
+  },
+  {
+    "id": "s4690",
+    "word": "multiplication",
+    "meaning": "곱셈; 증식",
+    "pos": "noun",
+    "example": "Children learn multiplication tables in the second grade.",
+    "exampleKo": "아이들은 2학년 때 구구단을 배워요.",
+    "level": "core",
+    "tags": [
+      "education"
+    ]
+  },
+  {
+    "id": "s4691",
+    "word": "emigration",
+    "meaning": "(타국으로의) 이민, 이주",
+    "pos": "noun",
+    "example": "Emigration from the village increased after the factory closed.",
+    "exampleKo": "공장이 문을 닫은 뒤 마을을 떠나 해외로 이주하는 사람이 늘었어요.",
+    "level": "core",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s4692",
+    "word": "fictitious",
+    "meaning": "허구의, 가짜의",
+    "pos": "adjective",
+    "example": "The town in the novel is fictitious, but it feels very real.",
+    "exampleKo": "그 소설 속 마을은 허구지만 아주 실감 나요.",
+    "level": "core",
+    "tags": [
+      "art"
+    ]
+  },
+  {
+    "id": "s4693",
+    "word": "glossary",
+    "meaning": "용어집",
+    "pos": "noun",
+    "example": "Difficult words are explained in the glossary at the back of the book.",
+    "exampleKo": "어려운 단어는 책 뒤쪽 용어집에 설명돼 있어요.",
+    "level": "core",
+    "tags": [
+      "language"
+    ]
+  },
+  {
+    "id": "s4694",
+    "word": "intensify",
+    "meaning": "강해지다, 강화하다",
+    "pos": "verb",
+    "example": "The storm is expected to intensify as it moves toward the coast.",
+    "exampleKo": "폭풍은 해안 쪽으로 이동하면서 더 강해질 것으로 보여요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4695",
+    "word": "visualize",
+    "meaning": "마음속에 그리다, 시각화하다",
+    "pos": "verb",
+    "example": "Athletes often visualize the race before it begins.",
+    "exampleKo": "운동선수들은 경기가 시작되기 전에 머릿속으로 경기를 그려 보곤 해요.",
+    "level": "core",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s4696",
+    "word": "complicate",
+    "meaning": "복잡하게 하다",
+    "pos": "verb",
+    "example": "Adding more rules will only complicate the game.",
+    "exampleKo": "규칙을 더 넣으면 게임만 복잡해질 거예요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4697",
+    "word": "solidify",
+    "meaning": "굳다, 굳히다",
+    "pos": "verb",
+    "example": "Melted chocolate will solidify again when it cools down.",
+    "exampleKo": "녹은 초콜릿은 식으면 다시 굳어요.",
+    "level": "core",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4698",
+    "word": "glorify",
+    "meaning": "미화하다, 찬양하다",
+    "pos": "verb",
+    "example": "Some films glorify war instead of showing its true horror.",
+    "exampleKo": "어떤 영화들은 전쟁의 진짜 참상을 보여 주는 대신 전쟁을 미화해요.",
+    "level": "core",
+    "tags": [
+      "culture"
+    ]
+  },
+  {
+    "id": "s4699",
+    "word": "rationalize",
+    "meaning": "합리화하다",
+    "pos": "verb",
+    "example": "People often rationalize bad habits with clever excuses.",
+    "exampleKo": "사람들은 흔히 그럴듯한 변명으로 나쁜 습관을 합리화해요.",
+    "level": "core",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s4700",
+    "word": "procrastination",
+    "meaning": "미루는 버릇, 지연",
+    "pos": "noun",
+    "example": "Procrastination before exams often leads to stress and poor sleep.",
+    "exampleKo": "시험 전에 할 일을 미루면 스트레스와 수면 부족으로 이어지기 쉬워요.",
+    "level": "core",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s4701",
+    "word": "hallucination",
+    "meaning": "환각",
+    "pos": "noun",
+    "example": "Extreme lack of sleep can cause hallucinations in some people.",
+    "exampleKo": "잠이 극도로 부족하면 어떤 사람은 환각을 겪을 수 있어요.",
+    "level": "core",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s4702",
+    "word": "fluctuation",
+    "meaning": "변동, 오르내림",
+    "pos": "noun",
+    "example": "Daily fluctuation in temperature is large in the desert.",
+    "exampleKo": "사막에서는 하루 기온 변동이 커요.",
+    "level": "core",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4703",
+    "word": "inferiority",
+    "meaning": "열등함, 열등감",
+    "pos": "noun",
+    "example": "Comparing yourself to others can create feelings of inferiority.",
+    "exampleKo": "자신을 남과 비교하면 열등감이 생길 수 있어요.",
+    "level": "core",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s4704",
+    "word": "invisibility",
+    "meaning": "눈에 보이지 않음",
+    "pos": "noun",
+    "example": "In the story, the boy finds a cloak of invisibility in the attic.",
+    "exampleKo": "그 이야기에서 소년은 다락방에서 투명 망토를 찾아요.",
+    "level": "core",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4705",
+    "word": "impossibility",
+    "meaning": "불가능(한 일)",
+    "pos": "noun",
+    "example": "Finishing the whole book in one night was an impossibility.",
+    "exampleKo": "하룻밤 만에 책 한 권을 다 끝내는 것은 불가능한 일이었어요.",
+    "level": "core",
+    "tags": [
+      "philosophy"
+    ]
+  },
+  {
+    "id": "s4706",
+    "word": "urbanization",
+    "meaning": "도시화",
+    "pos": "noun",
+    "example": "Rapid urbanization has made housing in big cities very crowded.",
+    "exampleKo": "빠른 도시화로 대도시 주거가 아주 붐비게 됐어요.",
+    "level": "core",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s4707",
+    "word": "industrialization",
+    "meaning": "산업화",
+    "pos": "noun",
+    "example": "Industrialization changed farming villages into busy factory towns.",
+    "exampleKo": "산업화는 농촌 마을을 붐비는 공장 도시로 바꿨어요.",
+    "level": "core",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "id": "s4708",
+    "word": "consumerism",
+    "meaning": "소비주의",
+    "pos": "noun",
+    "example": "The documentary criticizes consumerism and the waste it creates.",
+    "exampleKo": "그 다큐멘터리는 소비주의와 그것이 만드는 쓰레기를 비판해요.",
+    "level": "core",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s4709",
+    "word": "minimalism",
+    "meaning": "미니멀리즘, 최소주의",
+    "pos": "noun",
+    "example": "Minimalism in design uses simple shapes and very few colors.",
+    "exampleKo": "디자인의 미니멀리즘은 단순한 형태와 아주 적은 색을 써요.",
+    "level": "core",
+    "tags": [
+      "art"
+    ]
+  },
+  {
+    "id": "s4710",
+    "word": "romanticism",
+    "meaning": "낭만주의",
+    "pos": "noun",
+    "example": "Romanticism in art celebrated strong emotions and wild nature.",
+    "exampleKo": "미술의 낭만주의는 강렬한 감정과 거친 자연을 찬미했어요.",
+    "level": "core",
+    "tags": [
+      "art"
+    ]
+  },
+  {
+    "id": "s4711",
+    "word": "appreciative",
+    "meaning": "감사하는, 진가를 알아보는",
+    "pos": "adjective",
+    "example": "The audience was very appreciative and clapped for several minutes.",
+    "exampleKo": "관객들은 무척 고마워하며 몇 분 동안 박수를 쳤어요.",
+    "level": "core",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s4712",
+    "word": "judgmental",
+    "meaning": "남을 쉽게 판단하는",
+    "pos": "adjective",
+    "example": "Try not to be judgmental when a friend shares a problem.",
+    "exampleKo": "친구가 고민을 털어놓으면 섣불리 판단하지 않으려고 해 보세요.",
+    "level": "core",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s4713",
+    "word": "mischievous",
+    "meaning": "장난기 많은, 짓궂은",
+    "pos": "adjective",
+    "example": "The mischievous boy hid his sister's shoes before school.",
+    "exampleKo": "장난기 많은 소년은 등교 전에 누나의 신발을 숨겼어요.",
+    "level": "core",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s4714",
+    "word": "unsustainable",
+    "meaning": "지속 불가능한",
+    "pos": "adjective",
+    "example": "Cutting trees faster than they grow is unsustainable.",
+    "exampleKo": "나무가 자라는 것보다 빨리 베는 것은 지속 불가능해요.",
+    "level": "core",
+    "tags": [
+      "environment"
+    ]
+  },
+  {
+    "id": "s4715",
+    "word": "idealistic",
+    "meaning": "이상주의적인",
+    "pos": "adjective",
+    "example": "The idealistic young teacher wanted to change every student's life.",
+    "exampleKo": "이상주의적인 젊은 교사는 모든 학생의 삶을 바꾸고 싶어 했어요.",
+    "level": "core",
+    "tags": [
+      "philosophy"
+    ]
+  },
+  {
+    "id": "s4716",
+    "word": "inseparable",
+    "meaning": "떼려야 뗄 수 없는",
+    "pos": "adjective",
+    "example": "The two friends have been inseparable since kindergarten.",
+    "exampleKo": "두 친구는 유치원 때부터 떼려야 뗄 수 없는 사이예요.",
+    "level": "core",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s4717",
+    "word": "puddle",
+    "meaning": "물웅덩이",
+    "pos": "noun",
+    "example": "The kids jumped in every puddle on the way home from school.",
+    "exampleKo": "아이들은 하굣길에 물웅덩이마다 뛰어들었어요.",
+    "level": "core",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s4718",
+    "word": "beak",
+    "meaning": "부리",
+    "pos": "noun",
+    "example": "The bird used its sharp beak to crack open the seed.",
+    "exampleKo": "새는 날카로운 부리로 씨앗을 깨뜨렸어요.",
+    "level": "core",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s4719",
+    "word": "claw",
+    "meaning": "발톱, 집게발",
+    "pos": "noun",
+    "example": "The crab raised its claw to protect itself from the gull.",
+    "exampleKo": "게는 갈매기로부터 몸을 지키려고 집게발을 쳐들었어요.",
+    "level": "core",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s4720",
+    "word": "fur",
+    "meaning": "털, 모피",
+    "pos": "noun",
+    "example": "Arctic foxes grow thick white fur to survive the winter.",
+    "exampleKo": "북극여우는 겨울을 나려고 두껍고 하얀 털이 자라요.",
+    "level": "core",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s4721",
+    "word": "hive",
+    "meaning": "벌집, 벌통",
+    "pos": "noun",
+    "example": "Thousands of bees work together inside a single hive.",
+    "exampleKo": "벌 수천 마리가 벌집 하나 안에서 함께 일해요.",
+    "level": "core",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s4722",
+    "word": "thunderstorm",
+    "meaning": "뇌우",
+    "pos": "noun",
+    "example": "The thunderstorm knocked out the power in our neighborhood last night.",
+    "exampleKo": "어젯밤 뇌우로 우리 동네가 정전됐어요.",
+    "level": "core",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s4723",
+    "word": "asteroid",
+    "meaning": "소행성",
+    "pos": "noun",
+    "example": "Scientists track every large asteroid that passes near the Earth.",
+    "exampleKo": "과학자들은 지구 근처를 지나는 큰 소행성을 모두 추적해요.",
+    "level": "core",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4724",
+    "word": "helmet",
+    "meaning": "헬멧, 투구",
+    "pos": "noun",
+    "example": "Always wear a helmet when you ride a bike or a scooter.",
+    "exampleKo": "자전거나 킥보드를 탈 때는 항상 헬멧을 쓰세요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4725",
+    "word": "capitulate",
+    "meaning": "항복하다, 굴복하다",
+    "pos": "verb",
+    "example": "After a long siege, the city finally capitulated to the enemy.",
+    "exampleKo": "오랜 포위 끝에 그 도시는 마침내 적에게 항복했어요.",
+    "level": "advanced",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "id": "s4726",
+    "word": "ferment",
+    "meaning": "발효하다",
+    "pos": "verb",
+    "example": "Kimchi ferments slowly in a cool place and becomes more sour.",
+    "exampleKo": "김치는 서늘한 곳에서 천천히 발효하며 더 시어져요.",
+    "level": "advanced",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4727",
+    "word": "muster",
+    "meaning": "(용기 등을) 끌어모으다",
+    "pos": "verb",
+    "example": "She mustered the courage to sing alone in front of the school.",
+    "exampleKo": "그녀는 용기를 끌어모아 전교생 앞에서 혼자 노래했어요.",
+    "level": "advanced",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s4728",
+    "word": "plunder",
+    "meaning": "약탈하다",
+    "pos": "verb",
+    "example": "Pirates plundered the coastal villages and burned their boats.",
+    "exampleKo": "해적들은 해안 마을을 약탈하고 배를 불태웠어요.",
+    "level": "advanced",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "id": "s4729",
+    "word": "recoil",
+    "meaning": "움찔하다, 물러서다",
+    "pos": "verb",
+    "example": "She recoiled in fear when the snake moved toward her foot.",
+    "exampleKo": "뱀이 발 쪽으로 움직이자 그녀는 겁에 질려 움찔 물러섰어요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s4730",
+    "word": "retract",
+    "meaning": "철회하다; 집어넣다",
+    "pos": "verb",
+    "example": "The newspaper retracted the story after finding several errors.",
+    "exampleKo": "신문사는 여러 오류를 발견한 뒤 그 기사를 철회했어요.",
+    "level": "advanced",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "s4731",
+    "word": "shun",
+    "meaning": "피하다, 멀리하다",
+    "pos": "verb",
+    "example": "In the story, the villagers shun the stranger because he looks different.",
+    "exampleKo": "그 이야기에서 마을 사람들은 생김새가 다르다는 이유로 이방인을 멀리해요.",
+    "level": "advanced",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s4732",
+    "word": "acrimonious",
+    "meaning": "신랄한, 험악한",
+    "pos": "adjective",
+    "example": "The acrimonious debate ended with both sides refusing to speak.",
+    "exampleKo": "험악한 토론은 양쪽 모두 말하기를 거부하며 끝났어요.",
+    "level": "advanced",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "s4733",
+    "word": "daunting",
+    "meaning": "벅찬, 기가 꺾이는",
+    "pos": "adjective",
+    "example": "Moving to a new country alone can be a daunting experience.",
+    "exampleKo": "혼자 새 나라로 이사하는 것은 벅찬 경험일 수 있어요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s4734",
+    "word": "enigmatic",
+    "meaning": "수수께끼 같은",
+    "pos": "adjective",
+    "example": "The Mona Lisa is famous for her enigmatic smile.",
+    "exampleKo": "모나리자는 수수께끼 같은 미소로 유명해요.",
+    "level": "advanced",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s4735",
+    "word": "garrulous",
+    "meaning": "수다스러운, 말이 많은",
+    "pos": "adjective",
+    "example": "The garrulous old man told us stories for two hours.",
+    "exampleKo": "말 많은 노인은 두 시간 동안 우리에게 이야기를 들려줬어요.",
+    "level": "advanced",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "s4736",
+    "word": "paltry",
+    "meaning": "보잘것없는, 쥐꼬리만 한",
+    "pos": "adjective",
+    "example": "After all that work, we got only a paltry amount of honey.",
+    "exampleKo": "그렇게 애썼는데 꿀은 쥐꼬리만큼밖에 얻지 못했어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4737",
+    "word": "raucous",
+    "meaning": "요란한, 시끄러운",
+    "pos": "adjective",
+    "example": "Raucous laughter from the next room kept the baby awake.",
+    "exampleKo": "옆방의 요란한 웃음소리 때문에 아기가 잠들지 못했어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4738",
+    "word": "reclusive",
+    "meaning": "은둔하는, 사람을 피하는",
+    "pos": "adjective",
+    "example": "The reclusive writer rarely left his small house in the mountains.",
+    "exampleKo": "은둔하는 그 작가는 산속 작은 집을 좀처럼 떠나지 않았어요.",
+    "level": "advanced",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s4739",
+    "word": "alacrity",
+    "meaning": "민첩함, 선뜻 나섬",
+    "pos": "noun",
+    "example": "She accepted the invitation to travel with great alacrity.",
+    "exampleKo": "그녀는 여행 초대를 아주 선뜻 받아들였어요.",
+    "level": "advanced",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s4740",
+    "word": "ardor",
+    "meaning": "열정, 열의",
+    "pos": "noun",
+    "example": "The young scientist pursued her research with great ardor.",
+    "exampleKo": "그 젊은 과학자는 대단한 열정으로 연구에 매달렸어요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s4741",
+    "word": "artifice",
+    "meaning": "기교, 술책",
+    "pos": "noun",
+    "example": "The actor's performance felt natural, without any artifice.",
+    "exampleKo": "그 배우의 연기는 아무런 꾸밈없이 자연스러웠어요.",
+    "level": "advanced",
+    "tags": [
+      "art"
+    ]
+  },
+  {
+    "id": "s4742",
+    "word": "assent",
+    "meaning": "동의, 찬성",
+    "pos": "noun",
+    "example": "The teacher nodded her assent to our plan for the trip.",
+    "exampleKo": "선생님은 고개를 끄덕여 우리 여행 계획에 동의했어요.",
+    "level": "advanced",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "s4743",
+    "word": "audacity",
+    "meaning": "대담함, 뻔뻔함",
+    "pos": "noun",
+    "example": "He had the audacity to ask for more cake after eating half of it.",
+    "exampleKo": "그는 케이크를 반이나 먹고도 뻔뻔하게 더 달라고 했어요.",
+    "level": "advanced",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s4744",
+    "word": "bravado",
+    "meaning": "허세",
+    "pos": "noun",
+    "example": "His bravado disappeared the moment he saw the huge wave.",
+    "exampleKo": "거대한 파도를 본 순간 그의 허세는 사라졌어요.",
+    "level": "advanced",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s4745",
+    "word": "clemency",
+    "meaning": "관용, 자비",
+    "pos": "noun",
+    "example": "The king showed clemency and released the young prisoners.",
+    "exampleKo": "왕은 관용을 베풀어 어린 죄수들을 풀어 주었어요.",
+    "level": "advanced",
+    "tags": [
+      "rules"
+    ]
+  },
+  {
+    "id": "s4746",
+    "word": "diatribe",
+    "meaning": "혹평, 통렬한 비난",
+    "pos": "noun",
+    "example": "The critic wrote a long diatribe against the new building's design.",
+    "exampleKo": "그 평론가는 새 건물 디자인을 통렬하게 비난하는 긴 글을 썼어요.",
+    "level": "advanced",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "s4747",
+    "word": "eloquence",
+    "meaning": "웅변, 유창함",
+    "pos": "noun",
+    "example": "The speaker's eloquence moved many people in the audience to tears.",
+    "exampleKo": "연사의 유창한 말솜씨에 청중 여럿이 눈물을 흘렸어요.",
+    "level": "advanced",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "s4748",
+    "word": "finesse",
+    "meaning": "섬세한 솜씨, 기교",
+    "pos": "noun",
+    "example": "The chef decorated the cake with great finesse.",
+    "exampleKo": "요리사는 섬세한 솜씨로 케이크를 장식했어요.",
+    "level": "advanced",
+    "tags": [
+      "art"
+    ]
+  },
+  {
+    "id": "s4749",
+    "word": "frugality",
+    "meaning": "검소함, 절약",
+    "pos": "noun",
+    "example": "My grandparents' frugality helped them survive hard times.",
+    "exampleKo": "조부모님은 검소함 덕분에 어려운 시절을 버텨 내셨어요.",
+    "level": "advanced",
+    "tags": [
+      "economy"
+    ]
+  },
+  {
+    "id": "s4750",
+    "word": "hindrance",
+    "meaning": "방해(물), 장애",
+    "pos": "noun",
+    "example": "The heavy backpack was more of a hindrance than a help on the climb.",
+    "exampleKo": "무거운 배낭은 산을 오를 때 도움보다 짐이 됐어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4751",
+    "word": "intrigue",
+    "meaning": "흥미; 음모",
+    "pos": "noun",
+    "example": "The novel is full of mystery and political intrigue.",
+    "exampleKo": "그 소설은 수수께끼와 정치적 음모로 가득해요.",
+    "level": "advanced",
+    "tags": [
+      "art"
+    ]
+  },
+  {
+    "id": "s4752",
+    "word": "juxtaposition",
+    "meaning": "병치, 나란히 놓기",
+    "pos": "noun",
+    "example": "The photo shows a juxtaposition of old houses and new towers.",
+    "exampleKo": "그 사진은 오래된 집들과 새 고층 건물을 나란히 보여 줘요.",
+    "level": "advanced",
+    "tags": [
+      "art"
+    ]
+  },
+  {
+    "id": "s4753",
+    "word": "lethargy",
+    "meaning": "무기력, 나른함",
+    "pos": "noun",
+    "example": "Lack of sleep can cause lethargy and poor concentration.",
+    "exampleKo": "잠이 부족하면 무기력해지고 집중력이 떨어질 수 있어요.",
+    "level": "advanced",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "s4754",
+    "word": "malice",
+    "meaning": "악의",
+    "pos": "noun",
+    "example": "He broke the vase by accident, not out of malice.",
+    "exampleKo": "그는 악의가 아니라 실수로 꽃병을 깼어요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s4755",
+    "word": "mayhem",
+    "meaning": "대혼란, 아수라장",
+    "pos": "noun",
+    "example": "When the power went out, the crowded mall turned into mayhem.",
+    "exampleKo": "정전이 되자 붐비던 쇼핑몰이 아수라장이 됐어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4756",
+    "word": "rebuttal",
+    "meaning": "반박",
+    "pos": "noun",
+    "example": "Each team has two minutes for its rebuttal in the debate.",
+    "exampleKo": "토론에서 팀마다 반박할 시간이 2분씩 있어요.",
+    "level": "advanced",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "s4757",
+    "word": "reverie",
+    "meaning": "몽상, 공상",
+    "pos": "noun",
+    "example": "The bell woke him from a pleasant reverie about summer.",
+    "exampleKo": "종소리에 그는 여름에 관한 즐거운 공상에서 깨어났어요.",
+    "level": "advanced",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s4758",
+    "word": "whim",
+    "meaning": "일시적 기분, 변덕",
+    "pos": "noun",
+    "example": "On a whim, we took the train to the sea without any plan.",
+    "exampleKo": "우리는 즉흥적으로 아무 계획 없이 기차를 타고 바다로 갔어요.",
+    "level": "advanced",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s4759",
+    "word": "improbable",
+    "meaning": "일어날 것 같지 않은",
+    "pos": "adjective",
+    "example": "It seems improbable that it will snow in May.",
+    "exampleKo": "5월에 눈이 올 것 같지는 않아요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4760",
+    "word": "disapproval",
+    "meaning": "못마땅함, 반대",
+    "pos": "noun",
+    "example": "My father shook his head in disapproval when I came home late.",
+    "exampleKo": "내가 늦게 귀가하자 아버지는 못마땅해하며 고개를 저으셨어요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s4761",
+    "word": "disobedience",
+    "meaning": "불복종, 반항",
+    "pos": "noun",
+    "example": "The student was punished for disobedience during the field trip.",
+    "exampleKo": "그 학생은 현장 학습 중 말을 듣지 않아서 벌을 받았어요.",
+    "level": "advanced",
+    "tags": [
+      "rules"
+    ]
+  },
+  {
+    "id": "s4762",
+    "word": "impractical",
+    "meaning": "비실용적인",
+    "pos": "adjective",
+    "example": "High heels are impractical for a long walk around the city.",
+    "exampleKo": "하이힐은 도시를 오래 걷기에 실용적이지 않아요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4763",
+    "word": "scandalous",
+    "meaning": "수치스러운, 충격적인",
+    "pos": "adjective",
+    "example": "The way the company treated its workers was scandalous.",
+    "exampleKo": "그 회사가 직원들을 대한 방식은 충격적이었어요.",
+    "level": "advanced",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s4764",
+    "word": "barbaric",
+    "meaning": "야만적인",
+    "pos": "adjective",
+    "example": "Many people now see the old punishment as barbaric.",
+    "exampleKo": "많은 사람이 이제 그 옛 형벌을 야만적이라고 여겨요.",
+    "level": "advanced",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "id": "s4765",
+    "word": "formative",
+    "meaning": "형성의, 발달에 중요한",
+    "pos": "adjective",
+    "example": "The years from three to seven are a formative period for language.",
+    "exampleKo": "세 살부터 일곱 살까지는 언어가 형성되는 중요한 시기예요.",
+    "level": "advanced",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s4766",
+    "word": "gratification",
+    "meaning": "만족(감), 충족",
+    "pos": "noun",
+    "example": "Social media offers instant gratification with every new like.",
+    "exampleKo": "소셜 미디어는 '좋아요'를 받을 때마다 즉각적인 만족감을 줘요.",
+    "level": "advanced",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s4767",
+    "word": "misinformation",
+    "meaning": "잘못된 정보",
+    "pos": "noun",
+    "example": "During a crisis, misinformation spreads quickly on social media.",
+    "exampleKo": "위기 상황에서는 잘못된 정보가 소셜 미디어에서 빠르게 퍼져요.",
+    "level": "advanced",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "s4768",
+    "word": "parasitic",
+    "meaning": "기생하는",
+    "pos": "adjective",
+    "example": "Some parasitic plants grow on other trees and steal their water.",
+    "exampleKo": "어떤 기생 식물은 다른 나무에 붙어 자라며 물을 빼앗아요.",
+    "level": "advanced",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4769",
+    "word": "reassurance",
+    "meaning": "안심시키는 말, 안심",
+    "pos": "noun",
+    "example": "The nervous patient needed reassurance from the doctor.",
+    "exampleKo": "불안해하는 환자는 의사의 안심시키는 말이 필요했어요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s4770",
+    "word": "redistribution",
+    "meaning": "재분배",
+    "pos": "noun",
+    "example": "The new policy calls for a redistribution of land to small farmers.",
+    "exampleKo": "새 정책은 땅을 소농들에게 재분배할 것을 요구해요.",
+    "level": "advanced",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s4771",
+    "word": "sophistication",
+    "meaning": "세련됨, 정교함",
+    "pos": "noun",
+    "example": "The sophistication of ancient Roman roads still amazes engineers.",
+    "exampleKo": "고대 로마 도로의 정교함은 지금도 엔지니어들을 놀라게 해요.",
+    "level": "advanced",
+    "tags": [
+      "culture"
+    ]
+  },
+  {
+    "id": "s4772",
+    "word": "culmination",
+    "meaning": "정점, 최고조",
+    "pos": "noun",
+    "example": "The final concert was the culmination of a year of practice.",
+    "exampleKo": "마지막 공연은 1년 연습의 정점이었어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4773",
+    "word": "decomposition",
+    "meaning": "분해, 부패",
+    "pos": "noun",
+    "example": "Worms speed up the decomposition of leaves in the soil.",
+    "exampleKo": "지렁이는 흙 속 낙엽의 분해를 빠르게 해요.",
+    "level": "advanced",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4774",
+    "word": "dissemination",
+    "meaning": "보급, 전파",
+    "pos": "noun",
+    "example": "The internet allows the rapid dissemination of new ideas.",
+    "exampleKo": "인터넷 덕분에 새로운 생각이 빠르게 전파돼요.",
+    "level": "advanced",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "s4775",
+    "word": "hierarchical",
+    "meaning": "계층적인, 위계적인",
+    "pos": "adjective",
+    "example": "The army has a strict hierarchical structure of ranks.",
+    "exampleKo": "군대에는 엄격한 위계적 계급 구조가 있어요.",
+    "level": "advanced",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s4776",
+    "word": "inventive",
+    "meaning": "창의적인, 발명의 재능이 있는",
+    "pos": "adjective",
+    "example": "The inventive student built a robot out of old toys.",
+    "exampleKo": "창의적인 그 학생은 낡은 장난감으로 로봇을 만들었어요.",
+    "level": "advanced",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s4777",
+    "word": "inversion",
+    "meaning": "역전, 뒤바뀜",
+    "pos": "noun",
+    "example": "A temperature inversion traps polluted air close to the ground.",
+    "exampleKo": "기온 역전 현상은 오염된 공기를 지면 가까이에 가둬요.",
+    "level": "advanced",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4778",
+    "word": "paternal",
+    "meaning": "아버지의, 친가 쪽의",
+    "pos": "adjective",
+    "example": "My paternal grandparents live in a village near the sea.",
+    "exampleKo": "친할아버지와 친할머니는 바다 근처 마을에 사세요.",
+    "level": "advanced",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s4779",
+    "word": "polarization",
+    "meaning": "양극화",
+    "pos": "noun",
+    "example": "Social media may increase political polarization among young people.",
+    "exampleKo": "소셜 미디어가 젊은이들 사이의 정치적 양극화를 키울 수 있어요.",
+    "level": "advanced",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s4780",
+    "word": "secretive",
+    "meaning": "비밀스러운, 숨기는",
+    "pos": "adjective",
+    "example": "My brother has been secretive about his plans for the weekend.",
+    "exampleKo": "형은 주말 계획에 대해 계속 숨기고 있어요.",
+    "level": "advanced",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s4781",
+    "word": "sociological",
+    "meaning": "사회학의",
+    "pos": "adjective",
+    "example": "The sociological study looked at how families spend weekends.",
+    "exampleKo": "그 사회학 연구는 가족들이 주말을 어떻게 보내는지 살펴봤어요.",
+    "level": "advanced",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s4782",
+    "word": "cessation",
+    "meaning": "중단, 중지",
+    "pos": "noun",
+    "example": "The cessation of fighting allowed aid to reach the villages.",
+    "exampleKo": "전투가 멈추자 구호품이 마을에 닿을 수 있었어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4783",
+    "word": "intolerant",
+    "meaning": "참지 못하는; 편협한",
+    "pos": "adjective",
+    "example": "Many adults are intolerant of milk and feel sick after drinking it.",
+    "exampleKo": "많은 어른은 우유를 잘 소화하지 못해서 마시면 속이 안 좋아요.",
+    "level": "advanced",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "s4784",
+    "word": "manipulative",
+    "meaning": "사람을 조종하는",
+    "pos": "adjective",
+    "example": "The manipulative character in the play lies to everyone around him.",
+    "exampleKo": "그 연극의 조종하는 인물은 주변 모두에게 거짓말을 해요.",
+    "level": "advanced",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s4785",
+    "word": "submissive",
+    "meaning": "순종적인, 복종하는",
+    "pos": "adjective",
+    "example": "The young wolf lowered its head in a submissive way.",
+    "exampleKo": "어린 늑대가 순종하듯 머리를 숙였어요.",
+    "level": "advanced",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s4786",
+    "word": "affirmation",
+    "meaning": "긍정, 확언",
+    "pos": "noun",
+    "example": "Daily affirmations like \"I can do this\" can build confidence.",
+    "exampleKo": "\"나는 할 수 있어\" 같은 매일의 다짐은 자신감을 키울 수 있어요.",
+    "level": "advanced",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s4787",
+    "word": "recurrent",
+    "meaning": "되풀이되는, 재발하는",
+    "pos": "adjective",
+    "example": "She has recurrent headaches whenever she sleeps too little.",
+    "exampleKo": "그녀는 잠을 너무 적게 자면 두통이 되풀이돼요.",
+    "level": "advanced",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "s4788",
+    "word": "aristocratic",
+    "meaning": "귀족의, 귀족적인",
+    "pos": "adjective",
+    "example": "The aristocratic family lived in a castle with fifty rooms.",
+    "exampleKo": "그 귀족 가문은 방이 50개인 성에서 살았어요.",
+    "level": "advanced",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "id": "s4789",
+    "word": "commemorative",
+    "meaning": "기념하는",
+    "pos": "adjective",
+    "example": "The city built a commemorative statue for the brave firefighters.",
+    "exampleKo": "시는 용감한 소방관들을 기리는 기념 동상을 세웠어요.",
+    "level": "advanced",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "id": "s4790",
+    "word": "fragmentation",
+    "meaning": "분열, 단편화",
+    "pos": "noun",
+    "example": "Roads cause the fragmentation of forests into small, isolated patches.",
+    "exampleKo": "도로가 숲을 작고 고립된 조각들로 쪼개요.",
+    "level": "advanced",
+    "tags": [
+      "environment"
+    ]
+  },
+  {
+    "id": "s4791",
+    "word": "inorganic",
+    "meaning": "무기물의, 무생물의",
+    "pos": "adjective",
+    "example": "Rocks and metals are inorganic materials that do not come from living things.",
+    "exampleKo": "바위와 금속은 생물에서 나오지 않은 무기물이에요.",
+    "level": "advanced",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4792",
+    "word": "accompaniment",
+    "meaning": "반주; 곁들임",
+    "pos": "noun",
+    "example": "She sang a folk song with piano accompaniment.",
+    "exampleKo": "그녀는 피아노 반주에 맞춰 민요를 불렀어요.",
+    "level": "advanced",
+    "tags": [
+      "art"
+    ]
+  },
+  {
+    "id": "s4793",
+    "word": "annihilation",
+    "meaning": "전멸, 완전한 파괴",
+    "pos": "noun",
+    "example": "The small army retreated into the hills to avoid total annihilation.",
+    "exampleKo": "작은 군대는 전멸을 피하려고 산속으로 후퇴했어요.",
+    "level": "advanced",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "id": "s4794",
+    "word": "curvature",
+    "meaning": "곡률, 휘어짐",
+    "pos": "noun",
+    "example": "From a high plane, you can see the curvature of the Earth.",
+    "exampleKo": "높이 나는 비행기에서는 지구가 휘어진 모습을 볼 수 있어요.",
+    "level": "advanced",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4795",
+    "word": "diversification",
+    "meaning": "다각화, 다양화",
+    "pos": "noun",
+    "example": "Crop diversification protects farmers if one harvest fails.",
+    "exampleKo": "작물을 다양화하면 한 작물이 흉작이어도 농부들이 버틸 수 있어요.",
+    "level": "advanced",
+    "tags": [
+      "economy"
+    ]
+  },
+  {
+    "id": "s4796",
+    "word": "fruition",
+    "meaning": "결실, 실현",
+    "pos": "noun",
+    "example": "After ten years of planning, the dream finally came to fruition.",
+    "exampleKo": "10년 동안 계획한 끝에 그 꿈은 마침내 결실을 맺었어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4797",
+    "word": "metaphysical",
+    "meaning": "형이상학적인",
+    "pos": "adjective",
+    "example": "The class discussed metaphysical questions about the nature of time.",
+    "exampleKo": "수업에서 시간의 본질에 관한 형이상학적 질문을 토론했어요.",
+    "level": "advanced",
+    "tags": [
+      "philosophy"
+    ]
+  },
+  {
+    "id": "s4798",
+    "word": "narcissistic",
+    "meaning": "자기도취적인",
+    "pos": "adjective",
+    "example": "The narcissistic king cared only about his own image.",
+    "exampleKo": "자기도취에 빠진 왕은 자기 이미지에만 신경 썼어요.",
+    "level": "advanced",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s4799",
+    "word": "pictorial",
+    "meaning": "그림의, 그림으로 나타낸",
+    "pos": "adjective",
+    "example": "The guidebook includes a pictorial map of the old town.",
+    "exampleKo": "안내서에는 구시가지의 그림 지도가 들어 있어요.",
+    "level": "advanced",
+    "tags": [
+      "art"
+    ]
+  },
+  {
+    "id": "s4800",
+    "word": "presumption",
+    "meaning": "추정, 가정; 주제넘음",
+    "pos": "noun",
+    "example": "The law works on the presumption that people are innocent until proven guilty.",
+    "exampleKo": "법은 유죄가 입증될 때까지 무죄라는 추정에 따라 작동해요.",
+    "level": "advanced",
+    "tags": [
+      "philosophy"
+    ]
+  },
+  {
+    "id": "s4801",
+    "word": "reactionary",
+    "meaning": "반동적인, 보수 반동의",
+    "pos": "adjective",
+    "example": "Reactionary leaders tried to bring back the old system.",
+    "exampleKo": "반동적인 지도자들은 옛 체제를 되돌리려 했어요.",
+    "level": "advanced",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s4802",
+    "word": "anatomical",
+    "meaning": "해부학적인",
+    "pos": "adjective",
+    "example": "The museum has anatomical models of the human heart.",
+    "exampleKo": "박물관에는 사람 심장의 해부 모형이 있어요.",
+    "level": "advanced",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4803",
+    "word": "defiant",
+    "meaning": "반항적인, 도전적인",
+    "pos": "adjective",
+    "example": "The defiant child crossed his arms and refused to apologize.",
+    "exampleKo": "반항적인 아이는 팔짱을 끼고 사과를 거부했어요.",
+    "level": "advanced",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s4804",
+    "word": "eminence",
+    "meaning": "명성, 저명함",
+    "pos": "noun",
+    "example": "The scientist rose to eminence after her discovery about stars.",
+    "exampleKo": "그 과학자는 별에 관한 발견 이후 명성을 얻었어요.",
+    "level": "advanced",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s4805",
+    "word": "generalization",
+    "meaning": "일반화",
+    "pos": "noun",
+    "example": "It is a generalization to say that all teenagers are lazy.",
+    "exampleKo": "십 대가 모두 게으르다고 말하는 것은 일반화예요.",
+    "level": "advanced",
+    "tags": [
+      "philosophy"
+    ]
+  },
+  {
+    "id": "s4806",
+    "word": "philanthropic",
+    "meaning": "자선의, 박애주의의",
+    "pos": "adjective",
+    "example": "The philanthropic group builds libraries in poor villages.",
+    "exampleKo": "그 자선 단체는 가난한 마을에 도서관을 지어요.",
+    "level": "advanced",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s4807",
+    "word": "subversive",
+    "meaning": "체제 전복적인",
+    "pos": "adjective",
+    "example": "The government banned the subversive book for decades.",
+    "exampleKo": "정부는 그 체제 전복적인 책을 수십 년 동안 금지했어요.",
+    "level": "advanced",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s4808",
+    "word": "suggestive",
+    "meaning": "암시하는, 시사하는",
+    "pos": "adjective",
+    "example": "The dark clouds were suggestive of a coming storm.",
+    "exampleKo": "먹구름은 폭풍이 다가온다는 것을 암시했어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4809",
+    "word": "deplorable",
+    "meaning": "개탄스러운",
+    "pos": "adjective",
+    "example": "The living conditions in the old prison were deplorable.",
+    "exampleKo": "옛 감옥의 생활 환경은 개탄스러웠어요.",
+    "level": "advanced",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s4810",
+    "word": "enlargement",
+    "meaning": "확대, 증대",
+    "pos": "noun",
+    "example": "The photo shop made an enlargement of our family picture.",
+    "exampleKo": "사진관에서 가족사진을 크게 확대해 줬어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4811",
+    "word": "permissible",
+    "meaning": "허용되는",
+    "pos": "adjective",
+    "example": "Is it permissible to use a calculator on this test?",
+    "exampleKo": "이 시험에서 계산기를 써도 되나요?",
+    "level": "advanced",
+    "tags": [
+      "rules"
+    ]
+  },
+  {
+    "id": "s4812",
+    "word": "recurrence",
+    "meaning": "재발, 되풀이",
+    "pos": "noun",
+    "example": "Regular checkups help prevent a recurrence of the illness.",
+    "exampleKo": "정기 검진은 병의 재발을 막는 데 도움이 돼요.",
+    "level": "advanced",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "s4813",
+    "word": "refinement",
+    "meaning": "세련, 개선; 정제",
+    "pos": "noun",
+    "example": "The second version of the design showed great refinement.",
+    "exampleKo": "두 번째 디자인은 훨씬 세련되게 다듬어졌어요.",
+    "level": "advanced",
+    "tags": [
+      "culture"
+    ]
+  },
+  {
+    "id": "s4814",
+    "word": "agitation",
+    "meaning": "동요, 불안",
+    "pos": "noun",
+    "example": "The patient's agitation grew as the wait got longer.",
+    "exampleKo": "기다림이 길어지자 환자의 불안이 커졌어요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s4815",
+    "word": "assertive",
+    "meaning": "자기주장이 강한, 단호한",
+    "pos": "adjective",
+    "example": "Being assertive means expressing your needs clearly and politely.",
+    "exampleKo": "자기주장을 한다는 것은 원하는 바를 분명하고 정중하게 표현하는 거예요.",
+    "level": "advanced",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s4816",
+    "word": "assimilation",
+    "meaning": "동화, 흡수",
+    "pos": "noun",
+    "example": "Language plays a big role in the assimilation of immigrants.",
+    "exampleKo": "언어는 이민자들이 동화되는 데 큰 역할을 해요.",
+    "level": "advanced",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s4817",
+    "word": "imposition",
+    "meaning": "부과; 폐, 부담",
+    "pos": "noun",
+    "example": "The imposition of a curfew kept everyone indoors after ten.",
+    "exampleKo": "통행금지가 시행되어 모두 열 시 이후엔 실내에 머물렀어요.",
+    "level": "advanced",
+    "tags": [
+      "rules"
+    ]
+  },
+  {
+    "id": "s4818",
+    "word": "indulgence",
+    "meaning": "탐닉, 사치; 관대함",
+    "pos": "noun",
+    "example": "A slice of chocolate cake is my weekend indulgence.",
+    "exampleKo": "초콜릿 케이크 한 조각은 나만의 주말 사치예요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s4819",
+    "word": "nonexistent",
+    "meaning": "존재하지 않는",
+    "pos": "adjective",
+    "example": "Internet access in the remote village was almost nonexistent.",
+    "exampleKo": "그 외딴 마을에서는 인터넷이 거의 안 됐어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4820",
+    "word": "provocation",
+    "meaning": "도발, 자극",
+    "pos": "noun",
+    "example": "The dog bit the mailman without any provocation.",
+    "exampleKo": "그 개는 아무 자극도 없었는데 집배원을 물었어요.",
+    "level": "advanced",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "s4821",
+    "word": "repentance",
+    "meaning": "회개, 뉘우침",
+    "pos": "noun",
+    "example": "The thief showed true repentance and returned the stolen goods.",
+    "exampleKo": "도둑은 진심으로 뉘우치고 훔친 물건을 돌려줬어요.",
+    "level": "advanced",
+    "tags": [
+      "philosophy"
+    ]
+  },
+  {
+    "id": "s4822",
+    "word": "restitution",
+    "meaning": "배상, 반환",
+    "pos": "noun",
+    "example": "The court ordered restitution of the land to its original owners.",
+    "exampleKo": "법원은 그 땅을 원래 주인에게 돌려주라고 명령했어요.",
+    "level": "advanced",
+    "tags": [
+      "rules"
+    ]
+  },
+  {
+    "id": "s4823",
+    "word": "dispersion",
+    "meaning": "분산, 확산",
+    "pos": "noun",
+    "example": "Wind helps the dispersion of seeds across wide areas.",
+    "exampleKo": "바람은 씨앗이 넓은 지역으로 퍼지는 것을 도와요.",
+    "level": "advanced",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4824",
+    "word": "grievous",
+    "meaning": "심각한, 비통한",
+    "pos": "adjective",
+    "example": "Losing the old forest to fire was a grievous blow to the town.",
+    "exampleKo": "오래된 숲이 불에 탄 것은 마을에 큰 타격이었어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4825",
+    "word": "perilous",
+    "meaning": "아주 위험한",
+    "pos": "adjective",
+    "example": "The sailors made a perilous journey through icy seas.",
+    "exampleKo": "선원들은 얼음 바다를 건너는 위험천만한 항해를 했어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4826",
+    "word": "repulsive",
+    "meaning": "역겨운, 혐오스러운",
+    "pos": "adjective",
+    "example": "The smell of the rotten fish was repulsive.",
+    "exampleKo": "썩은 생선 냄새는 역겨웠어요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s4827",
+    "word": "anecdotal",
+    "meaning": "일화적인, 개인 경험에 의한",
+    "pos": "adjective",
+    "example": "Anecdotal evidence from a few people is not enough to prove a theory.",
+    "exampleKo": "몇 사람의 일화적 증거로는 이론을 증명하기에 부족해요.",
+    "level": "advanced",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4828",
+    "word": "disarmament",
+    "meaning": "군비 축소, 무장 해제",
+    "pos": "noun",
+    "example": "World leaders met in Geneva to discuss nuclear disarmament and peace.",
+    "exampleKo": "세계 지도자들이 핵무기 축소와 평화를 논의하려고 제네바에 모였어요.",
+    "level": "advanced",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s4829",
+    "word": "divergence",
+    "meaning": "분기, 차이",
+    "pos": "noun",
+    "example": "There is a growing divergence between the two groups' opinions.",
+    "exampleKo": "두 집단의 의견 차이가 점점 커지고 있어요.",
+    "level": "advanced",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4830",
+    "word": "equivalence",
+    "meaning": "동등함, 등가",
+    "pos": "noun",
+    "example": "The experiment showed the equivalence of the two methods.",
+    "exampleKo": "그 실험은 두 방법이 동등하다는 것을 보여 줬어요.",
+    "level": "advanced",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4831",
+    "word": "incomprehensible",
+    "meaning": "이해할 수 없는",
+    "pos": "adjective",
+    "example": "The instructions were written in incomprehensible technical language.",
+    "exampleKo": "설명서는 이해할 수 없는 전문 용어로 쓰여 있었어요.",
+    "level": "advanced",
+    "tags": [
+      "language"
+    ]
+  },
+  {
+    "id": "s4832",
+    "word": "intolerable",
+    "meaning": "참을 수 없는",
+    "pos": "adjective",
+    "example": "The noise from the construction site became intolerable by noon.",
+    "exampleKo": "공사장 소음은 정오가 되자 참을 수 없을 정도가 됐어요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s4833",
+    "word": "stereotypical",
+    "meaning": "고정 관념의, 판에 박힌",
+    "pos": "adjective",
+    "example": "The movie shows a stereotypical image of a lazy teenager.",
+    "exampleKo": "그 영화는 게으른 십 대라는 판에 박힌 모습을 보여 줘요.",
+    "level": "advanced",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s4834",
+    "word": "cyclical",
+    "meaning": "순환하는, 주기적인",
+    "pos": "adjective",
+    "example": "The seasons follow a cyclical pattern every year.",
+    "exampleKo": "계절은 해마다 순환하는 양상을 따라요.",
+    "level": "advanced",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4835",
+    "word": "contemplation",
+    "meaning": "사색, 숙고",
+    "pos": "noun",
+    "example": "The quiet garden is a place for prayer and contemplation.",
+    "exampleKo": "그 조용한 정원은 기도와 사색을 위한 곳이에요.",
+    "level": "advanced",
+    "tags": [
+      "philosophy"
+    ]
+  },
+  {
+    "id": "s4836",
+    "word": "formality",
+    "meaning": "형식(적 절차), 격식",
+    "pos": "noun",
+    "example": "The interview is just a formality; you already have the job.",
+    "exampleKo": "면접은 형식적인 절차일 뿐이고 이미 합격이에요.",
+    "level": "advanced",
+    "tags": [
+      "rules"
+    ]
+  },
+  {
+    "id": "s4837",
+    "word": "atrocious",
+    "meaning": "극악한, 형편없는",
+    "pos": "adjective",
+    "example": "The weather on our camping trip was atrocious from start to end.",
+    "exampleKo": "캠핑 여행 날씨는 처음부터 끝까지 최악이었어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4838",
+    "word": "inexplicable",
+    "meaning": "설명할 수 없는",
+    "pos": "adjective",
+    "example": "For some inexplicable reason, the lights kept turning on and off.",
+    "exampleKo": "설명할 수 없는 이유로 불이 계속 켜졌다 꺼졌다 했어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4839",
+    "word": "proverbial",
+    "meaning": "속담에 나오는, 잘 알려진",
+    "pos": "adjective",
+    "example": "Finding my ring in the sand was like the proverbial needle in a haystack.",
+    "exampleKo": "모래 속에서 반지를 찾는 건 속담 속 모래사장에서 바늘 찾기 같았어요.",
+    "level": "advanced",
+    "tags": [
+      "language"
+    ]
+  },
+  {
+    "id": "s4840",
+    "word": "resonant",
+    "meaning": "울려 퍼지는, 낭랑한",
+    "pos": "adjective",
+    "example": "The singer has a deep, resonant voice that fills the hall.",
+    "exampleKo": "그 가수는 공연장을 가득 채우는 깊고 낭랑한 목소리를 지녔어요.",
+    "level": "advanced",
+    "tags": [
+      "art"
+    ]
+  },
+  {
+    "id": "s4841",
+    "word": "altercation",
+    "meaning": "언쟁, 말다툼",
+    "pos": "noun",
+    "example": "An altercation between two drivers stopped traffic for ten minutes.",
+    "exampleKo": "운전자 두 명의 언쟁 때문에 교통이 10분간 멈췄어요.",
+    "level": "advanced",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "s4842",
+    "word": "atypical",
+    "meaning": "이례적인, 비전형적인",
+    "pos": "adjective",
+    "example": "Such warm weather is atypical for December in this region.",
+    "exampleKo": "이 지역에서 12월에 이렇게 따뜻한 날씨는 이례적이에요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4843",
+    "word": "condensation",
+    "meaning": "응결, 결로",
+    "pos": "noun",
+    "example": "Condensation formed on the cold glass of lemonade.",
+    "exampleKo": "차가운 레모네이드 잔에 물방울이 맺혔어요.",
+    "level": "advanced",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4844",
+    "word": "eradication",
+    "meaning": "근절, 박멸",
+    "pos": "noun",
+    "example": "The eradication of the disease took decades of global effort.",
+    "exampleKo": "그 병을 근절하는 데 수십 년간 전 세계가 노력했어요.",
+    "level": "advanced",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "s4845",
+    "word": "mediocrity",
+    "meaning": "평범함, 보통",
+    "pos": "noun",
+    "example": "The coach told us not to settle for mediocrity.",
+    "exampleKo": "코치는 평범함에 만족하지 말라고 했어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4846",
+    "word": "unintentional",
+    "meaning": "의도하지 않은, 고의가 아닌",
+    "pos": "adjective",
+    "example": "His rude comment was unintentional, but it still hurt her.",
+    "exampleKo": "그의 무례한 말은 의도한 게 아니었지만 그래도 그녀는 상처받았어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4847",
+    "word": "unspeakable",
+    "meaning": "말로 다 할 수 없는",
+    "pos": "adjective",
+    "example": "The refugees suffered unspeakable hardship during the war.",
+    "exampleKo": "피난민들은 전쟁 중 말로 다 할 수 없는 고난을 겪었어요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s4848",
+    "word": "wondrous",
+    "meaning": "경이로운",
+    "pos": "adjective",
+    "example": "The deep sea is full of wondrous creatures we have never seen.",
+    "exampleKo": "깊은 바다에는 우리가 본 적 없는 경이로운 생물이 가득해요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s4849",
+    "word": "adoration",
+    "meaning": "흠모, 숭배",
+    "pos": "noun",
+    "example": "The young fans looked at the singer with pure adoration.",
+    "exampleKo": "어린 팬들은 순수한 흠모의 눈빛으로 가수를 바라봤어요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s4850",
+    "word": "affliction",
+    "meaning": "고통, 고난",
+    "pos": "noun",
+    "example": "Poor eyesight was a common affliction among old sailors.",
+    "exampleKo": "시력 저하는 늙은 선원들에게 흔한 고통이었어요.",
+    "level": "advanced",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "s4851",
+    "word": "causality",
+    "meaning": "인과 관계",
+    "pos": "noun",
+    "example": "Scientists study causality to learn what really causes a disease.",
+    "exampleKo": "과학자들은 병의 진짜 원인을 알아내려고 인과 관계를 연구해요.",
+    "level": "advanced",
+    "tags": [
+      "philosophy"
+    ]
+  },
+  {
+    "id": "s4852",
+    "word": "compulsion",
+    "meaning": "강박, 강요",
+    "pos": "noun",
+    "example": "He felt a strange compulsion to check the door lock again.",
+    "exampleKo": "그는 문이 잠겼는지 다시 확인하고 싶은 이상한 강박을 느꼈어요.",
+    "level": "advanced",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s4853",
+    "word": "elasticity",
+    "meaning": "탄성, 신축성",
+    "pos": "noun",
+    "example": "Rubber bands lose their elasticity after many years.",
+    "exampleKo": "고무줄은 여러 해가 지나면 탄성을 잃어요.",
+    "level": "advanced",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4854",
+    "word": "improvisation",
+    "meaning": "즉흥 연주, 즉흥",
+    "pos": "noun",
+    "example": "Jazz musicians are famous for their improvisation on stage.",
+    "exampleKo": "재즈 음악가들은 무대 위 즉흥 연주로 유명해요.",
+    "level": "advanced",
+    "tags": [
+      "art"
+    ]
+  },
+  {
+    "id": "s4855",
+    "word": "parable",
+    "meaning": "우화, 비유담",
+    "pos": "noun",
+    "example": "The teacher told a parable about a lost sheep and a shepherd.",
+    "exampleKo": "선생님은 길 잃은 양과 목자에 관한 비유담을 들려줬어요.",
+    "level": "advanced",
+    "tags": [
+      "culture"
+    ]
+  },
+  {
+    "id": "s4856",
+    "word": "rationality",
+    "meaning": "합리성, 이성",
+    "pos": "noun",
+    "example": "In a crisis, fear can easily overcome rationality.",
+    "exampleKo": "위기 상황에서는 두려움이 쉽게 이성을 압도할 수 있어요.",
+    "level": "advanced",
+    "tags": [
+      "philosophy"
+    ]
+  },
+  {
+    "id": "s4857",
+    "word": "susceptibility",
+    "meaning": "민감성, 취약함",
+    "pos": "noun",
+    "example": "Too much stress can increase your susceptibility to colds and flu.",
+    "exampleKo": "스트레스가 너무 많으면 감기와 독감에 걸리기 쉬워질 수 있어요.",
+    "level": "advanced",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "s4858",
+    "word": "unproductive",
+    "meaning": "비생산적인",
+    "pos": "adjective",
+    "example": "The meeting was unproductive because nobody had prepared.",
+    "exampleKo": "아무도 준비하지 않아서 회의는 비생산적이었어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4859",
+    "word": "articulation",
+    "meaning": "(생각의) 표현; 똑똑한 발음",
+    "pos": "noun",
+    "example": "Clear articulation is important for actors on a large stage.",
+    "exampleKo": "큰 무대에 서는 배우에게는 또렷한 발음이 중요해요.",
+    "level": "advanced",
+    "tags": [
+      "language"
+    ]
+  },
+  {
+    "id": "s4860",
+    "word": "emphatic",
+    "meaning": "단호한, 강조하는",
+    "pos": "adjective",
+    "example": "She gave an emphatic \"no\" when asked to skip practice.",
+    "exampleKo": "연습을 빠지자는 말에 그녀는 단호하게 \"싫어\"라고 했어요.",
+    "level": "advanced",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "s4861",
+    "word": "indulgent",
+    "meaning": "관대한, 제멋대로 하게 두는",
+    "pos": "adjective",
+    "example": "Indulgent grandparents often give children whatever they want.",
+    "exampleKo": "관대한 조부모는 흔히 아이들에게 원하는 걸 다 줘요.",
+    "level": "advanced",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s4862",
+    "word": "pleasurable",
+    "meaning": "즐거운, 기분 좋은",
+    "pos": "adjective",
+    "example": "Reading in a warm bath is a pleasurable way to end the day.",
+    "exampleKo": "따뜻한 욕조에서 책을 읽는 건 하루를 마무리하는 즐거운 방법이에요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s4863",
+    "word": "remedial",
+    "meaning": "보충의, 치료의",
+    "pos": "adjective",
+    "example": "The school offers remedial classes for students who fall behind.",
+    "exampleKo": "학교는 뒤처진 학생들을 위해 보충 수업을 열어요.",
+    "level": "advanced",
+    "tags": [
+      "education"
+    ]
+  },
+  {
+    "id": "s4864",
+    "word": "commendable",
+    "meaning": "칭찬할 만한",
+    "pos": "adjective",
+    "example": "Her effort to help the new students was truly commendable.",
+    "exampleKo": "새로 온 학생들을 도우려는 그녀의 노력은 정말 칭찬할 만했어요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s4865",
+    "word": "impenetrable",
+    "meaning": "뚫을 수 없는, 이해할 수 없는",
+    "pos": "adjective",
+    "example": "The jungle was so thick that it seemed impenetrable.",
+    "exampleKo": "정글이 너무 빽빽해서 뚫고 지나갈 수 없을 것 같았어요.",
+    "level": "advanced",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s4866",
+    "word": "objectionable",
+    "meaning": "불쾌한, 못마땅한",
+    "pos": "adjective",
+    "example": "Some parents found the language in the movie objectionable.",
+    "exampleKo": "일부 부모들은 그 영화의 언어가 불쾌하다고 느꼈어요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s4867",
+    "word": "opportunistic",
+    "meaning": "기회주의적인",
+    "pos": "adjective",
+    "example": "Crows are opportunistic feeders that eat almost anything.",
+    "exampleKo": "까마귀는 거의 무엇이든 먹는 기회주의적인 먹이 습성을 지녔어요.",
+    "level": "advanced",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s4868",
+    "word": "outlandish",
+    "meaning": "이상한, 기이한",
+    "pos": "adjective",
+    "example": "He wore an outlandish costume with feathers to the party.",
+    "exampleKo": "그는 깃털 달린 기이한 옷을 입고 파티에 왔어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4869",
+    "word": "pompous",
+    "meaning": "거만한, 젠체하는",
+    "pos": "adjective",
+    "example": "The pompous speaker used big words just to sound smart.",
+    "exampleKo": "거만한 연사는 똑똑해 보이려고 어려운 말만 골라 썼어요.",
+    "level": "advanced",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s4870",
+    "word": "regenerative",
+    "meaning": "재생의, 재생시키는",
+    "pos": "adjective",
+    "example": "Starfish have regenerative powers and can grow new arms.",
+    "exampleKo": "불가사리는 재생 능력이 있어서 새 팔이 자라요.",
+    "level": "advanced",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4871",
+    "word": "skirmish",
+    "meaning": "작은 충돌, 소규모 전투",
+    "pos": "noun",
+    "example": "A brief skirmish broke out near the border last night.",
+    "exampleKo": "어젯밤 국경 근처에서 짧은 충돌이 벌어졌어요.",
+    "level": "advanced",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "id": "s4872",
+    "word": "tumultuous",
+    "meaning": "격동의, 떠들썩한",
+    "pos": "adjective",
+    "example": "The country went through a tumultuous decade of change.",
+    "exampleKo": "그 나라는 격동의 변화를 겪은 10년을 지나왔어요.",
+    "level": "advanced",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "id": "s4873",
+    "word": "counterproductive",
+    "meaning": "역효과를 낳는",
+    "pos": "adjective",
+    "example": "Studying all night before a test can be counterproductive.",
+    "exampleKo": "시험 전에 밤새 공부하는 것은 역효과를 낼 수 있어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4874",
+    "word": "dismissive",
+    "meaning": "무시하는, 경멸적인",
+    "pos": "adjective",
+    "example": "He was dismissive of my idea before he even heard it.",
+    "exampleKo": "그는 내 아이디어를 듣기도 전에 무시했어요.",
+    "level": "advanced",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "s4875",
+    "word": "impediment",
+    "meaning": "장애(물); 언어 장애",
+    "pos": "noun",
+    "example": "Lack of transportation is a major impediment to finding work.",
+    "exampleKo": "교통수단이 없는 것이 일자리를 구하는 데 큰 장애예요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4876",
+    "word": "observant",
+    "meaning": "관찰력 있는, 눈치 빠른",
+    "pos": "adjective",
+    "example": "An observant student noticed the mistake on the board.",
+    "exampleKo": "관찰력 좋은 학생이 칠판의 실수를 알아챘어요.",
+    "level": "advanced",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s4877",
+    "word": "evasive",
+    "meaning": "얼버무리는, 회피하는",
+    "pos": "adjective",
+    "example": "The politician gave an evasive answer to the reporter's question.",
+    "exampleKo": "그 정치인은 기자의 질문에 얼버무리는 대답을 했어요.",
+    "level": "advanced",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "s4878",
+    "word": "radiance",
+    "meaning": "광채, 빛남",
+    "pos": "noun",
+    "example": "The radiance of the morning sun filled the small room.",
+    "exampleKo": "아침 햇살의 광채가 작은 방을 가득 채웠어요.",
+    "level": "advanced",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s4879",
+    "word": "reciprocity",
+    "meaning": "상호성, 호혜",
+    "pos": "noun",
+    "example": "True friendship depends on reciprocity and respect for each other.",
+    "exampleKo": "진정한 우정은 서로 주고받는 것과 상호 존중에 달려 있어요.",
+    "level": "advanced",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s4880",
+    "word": "sanctity",
+    "meaning": "신성함, 존엄",
+    "pos": "noun",
+    "example": "The law protects the sanctity of human life.",
+    "exampleKo": "법은 인간 생명의 존엄을 보호해요.",
+    "level": "advanced",
+    "tags": [
+      "philosophy"
+    ]
+  },
+  {
+    "id": "s4881",
+    "word": "stalemate",
+    "meaning": "교착 상태, 막다름",
+    "pos": "noun",
+    "example": "The chess game ended in a stalemate after three hours.",
+    "exampleKo": "체스 경기는 세 시간 만에 비긴 채 끝났어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4882",
+    "word": "civility",
+    "meaning": "정중함, 예의",
+    "pos": "noun",
+    "example": "Even during a heated debate, we should keep our civility.",
+    "exampleKo": "열띤 토론 중에도 예의를 지켜야 해요.",
+    "level": "advanced",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s4883",
+    "word": "desolation",
+    "meaning": "황량함, 쓸쓸함",
+    "pos": "noun",
+    "example": "After the fire, the forest was a scene of desolation.",
+    "exampleKo": "화재 뒤 숲은 황량한 풍경이었어요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s4884",
+    "word": "evocative",
+    "meaning": "(감정·기억을) 불러일으키는",
+    "pos": "adjective",
+    "example": "The smell of rain is evocative of my childhood summers.",
+    "exampleKo": "비 냄새를 맡으면 어린 시절 여름이 떠올라요.",
+    "level": "advanced",
+    "tags": [
+      "art"
+    ]
+  },
+  {
+    "id": "s4885",
+    "word": "incurable",
+    "meaning": "불치의, 고칠 수 없는",
+    "pos": "adjective",
+    "example": "The disease was incurable a century ago, but now it can be treated.",
+    "exampleKo": "그 병은 100년 전에는 불치병이었지만 지금은 치료할 수 있어요.",
+    "level": "advanced",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "s4886",
+    "word": "innumerable",
+    "meaning": "셀 수 없이 많은",
+    "pos": "adjective",
+    "example": "Innumerable stars filled the sky above the desert.",
+    "exampleKo": "사막 위 하늘에 셀 수 없이 많은 별이 가득했어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4887",
+    "word": "methodical",
+    "meaning": "체계적인, 꼼꼼한",
+    "pos": "adjective",
+    "example": "She is methodical and plans every step of her projects.",
+    "exampleKo": "그녀는 꼼꼼해서 프로젝트의 모든 단계를 계획해요.",
+    "level": "advanced",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s4888",
+    "word": "betterment",
+    "meaning": "개선, 향상",
+    "pos": "noun",
+    "example": "The volunteers work for the betterment of their community.",
+    "exampleKo": "자원봉사자들은 지역 사회를 더 낫게 만들려고 일해요.",
+    "level": "advanced",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s4889",
+    "word": "disintegration",
+    "meaning": "붕괴, 분해",
+    "pos": "noun",
+    "example": "The disintegration of the old empire took several centuries.",
+    "exampleKo": "그 옛 제국이 무너지는 데는 몇 세기가 걸렸어요.",
+    "level": "advanced",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4890",
+    "word": "fanatical",
+    "meaning": "광적인, 열광적인",
+    "pos": "adjective",
+    "example": "He is a fanatical soccer fan who never misses a game.",
+    "exampleKo": "그는 경기를 한 번도 놓치지 않는 광적인 축구 팬이에요.",
+    "level": "advanced",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s4891",
+    "word": "illustrative",
+    "meaning": "예시가 되는, 설명적인",
+    "pos": "adjective",
+    "example": "The teacher gave an illustrative example to explain the rule.",
+    "exampleKo": "선생님은 규칙을 설명하려고 이해를 돕는 예를 들었어요.",
+    "level": "advanced",
+    "tags": [
+      "language"
+    ]
+  },
+  {
+    "id": "s4892",
+    "word": "veritable",
+    "meaning": "진정한, 그야말로",
+    "pos": "adjective",
+    "example": "After the rain, the garden became a veritable jungle.",
+    "exampleKo": "비가 온 뒤 정원은 그야말로 정글이 됐어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4893",
+    "word": "indiscriminate",
+    "meaning": "무차별적인, 가리지 않는",
+    "pos": "adjective",
+    "example": "The indiscriminate use of pesticides harms helpful insects too.",
+    "exampleKo": "농약을 무차별적으로 쓰면 이로운 곤충까지 해쳐요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4894",
+    "word": "incomparable",
+    "meaning": "비할 데 없는",
+    "pos": "adjective",
+    "example": "The view from the summit was incomparable to anything I had seen.",
+    "exampleKo": "정상에서 본 풍경은 내가 본 어떤 것과도 비할 데가 없었어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4895",
+    "word": "infrequent",
+    "meaning": "드문, 잦지 않은",
+    "pos": "adjective",
+    "example": "Buses to the village are infrequent, so check the schedule.",
+    "exampleKo": "그 마을로 가는 버스는 드무니 시간표를 확인하세요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4896",
+    "word": "materialistic",
+    "meaning": "물질주의적인",
+    "pos": "adjective",
+    "example": "The film criticizes a materialistic family that loves only possessions.",
+    "exampleKo": "그 영화는 소유물만 사랑하는 물질주의적인 가족을 비판해요.",
+    "level": "advanced",
+    "tags": [
+      "philosophy"
+    ]
+  },
+  {
+    "id": "s4897",
+    "word": "perceptive",
+    "meaning": "통찰력 있는, 지각이 예민한",
+    "pos": "adjective",
+    "example": "The perceptive teacher noticed that I was upset.",
+    "exampleKo": "통찰력 있는 선생님은 내가 속상하다는 걸 알아차리셨어요.",
+    "level": "advanced",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s4898",
+    "word": "rigidity",
+    "meaning": "경직성, 엄격함",
+    "pos": "noun",
+    "example": "The rigidity of the old rules made it hard to try new ideas.",
+    "exampleKo": "옛 규칙이 경직돼서 새로운 생각을 시도하기 어려웠어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4899",
+    "word": "enchantment",
+    "meaning": "매혹, 황홀함",
+    "pos": "noun",
+    "example": "The children watched the puppet show with pure enchantment.",
+    "exampleKo": "아이들은 넋을 잃고 인형극을 봤어요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s4900",
+    "word": "fragility",
+    "meaning": "연약함, 부서지기 쉬움",
+    "pos": "noun",
+    "example": "The fragility of the coral reef makes it easy to damage.",
+    "exampleKo": "산호초는 연약해서 쉽게 훼손돼요.",
+    "level": "advanced",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s4901",
+    "word": "instructive",
+    "meaning": "교훈적인, 유익한",
+    "pos": "adjective",
+    "example": "The museum visit was both fun and instructive for the students.",
+    "exampleKo": "박물관 견학은 학생들에게 재미있고 유익했어요.",
+    "level": "advanced",
+    "tags": [
+      "education"
+    ]
+  },
+  {
+    "id": "s4902",
+    "word": "nonsensical",
+    "meaning": "터무니없는, 말도 안 되는",
+    "pos": "adjective",
+    "example": "The child told a nonsensical story about a flying elephant.",
+    "exampleKo": "아이는 하늘을 나는 코끼리에 관한 말도 안 되는 이야기를 했어요.",
+    "level": "advanced",
+    "tags": [
+      "language"
+    ]
+  },
+  {
+    "id": "s4903",
+    "word": "abhorrent",
+    "meaning": "혐오스러운",
+    "pos": "adjective",
+    "example": "Cruelty to animals is abhorrent to most people.",
+    "exampleKo": "동물 학대는 대부분의 사람에게 혐오스러운 일이에요.",
+    "level": "advanced",
+    "tags": [
+      "philosophy"
+    ]
+  },
+  {
+    "id": "s4904",
+    "word": "discernible",
+    "meaning": "식별할 수 있는",
+    "pos": "adjective",
+    "example": "There was no discernible difference between the two paintings.",
+    "exampleKo": "두 그림 사이에 알아볼 수 있는 차이가 없었어요.",
+    "level": "advanced",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4905",
+    "word": "posthumous",
+    "meaning": "사후의",
+    "pos": "adjective",
+    "example": "The poet became famous through a posthumous collection of her work.",
+    "exampleKo": "그 시인은 사후에 나온 작품집으로 유명해졌어요.",
+    "level": "advanced",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "id": "s4906",
+    "word": "tyrannical",
+    "meaning": "폭군 같은, 압제적인",
+    "pos": "adjective",
+    "example": "The tyrannical ruler threw his critics into prison.",
+    "exampleKo": "폭군 같은 통치자는 자기를 비판하는 사람들을 감옥에 가뒀어요.",
+    "level": "advanced",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "id": "s4907",
+    "word": "futility",
+    "meaning": "헛됨, 무익함",
+    "pos": "noun",
+    "example": "He realized the futility of arguing with someone who never listens.",
+    "exampleKo": "그는 절대 듣지 않는 사람과 논쟁하는 게 헛되다는 걸 깨달았어요.",
+    "level": "advanced",
+    "tags": [
+      "philosophy"
+    ]
+  },
+  {
+    "id": "s4908",
+    "word": "inescapable",
+    "meaning": "피할 수 없는",
+    "pos": "adjective",
+    "example": "The conclusion was inescapable: the plan had failed.",
+    "exampleKo": "결론은 피할 수 없었어요, 계획은 실패했어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4909",
+    "word": "regrettable",
+    "meaning": "유감스러운",
+    "pos": "adjective",
+    "example": "It is regrettable that the old theater had to close.",
+    "exampleKo": "오래된 극장이 문을 닫아야 했다니 유감이에요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s4910",
+    "word": "altruistic",
+    "meaning": "이타적인",
+    "pos": "adjective",
+    "example": "Donating blood is an altruistic act that saves lives.",
+    "exampleKo": "헌혈은 생명을 구하는 이타적인 행동이에요.",
+    "level": "advanced",
+    "tags": [
+      "philosophy"
+    ]
+  },
+  {
+    "id": "s4911",
+    "word": "coincidental",
+    "meaning": "우연의 일치인",
+    "pos": "adjective",
+    "example": "Their meeting at the airport was purely coincidental.",
+    "exampleKo": "그들이 공항에서 만난 것은 순전히 우연이었어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4912",
+    "word": "allusion",
+    "meaning": "암시, 넌지시 언급함",
+    "pos": "noun",
+    "example": "The poem makes an allusion to an old Greek myth.",
+    "exampleKo": "그 시는 옛 그리스 신화를 넌지시 언급해요.",
+    "level": "advanced",
+    "tags": [
+      "language"
+    ]
+  },
+  {
+    "id": "s4913",
+    "word": "anomalous",
+    "meaning": "변칙적인, 이례적인",
+    "pos": "adjective",
+    "example": "The scientists rechecked the anomalous results from the test.",
+    "exampleKo": "과학자들은 시험에서 나온 이례적인 결과를 다시 확인했어요.",
+    "level": "advanced",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4914",
+    "word": "abysmal",
+    "meaning": "최악의, 바닥 수준의",
+    "pos": "adjective",
+    "example": "The team's performance in the first half was abysmal.",
+    "exampleKo": "그 팀의 전반전 경기력은 바닥 수준이었어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4915",
+    "word": "implausible",
+    "meaning": "믿기 어려운, 그럴듯하지 않은",
+    "pos": "adjective",
+    "example": "His excuse about a dog eating his homework sounded implausible.",
+    "exampleKo": "개가 숙제를 먹었다는 그의 변명은 믿기 어려웠어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4916",
+    "word": "boisterous",
+    "meaning": "떠들썩한, 활기 넘치는",
+    "pos": "adjective",
+    "example": "A boisterous group of children ran through the museum hall.",
+    "exampleKo": "떠들썩한 아이들 무리가 박물관 복도를 뛰어다녔어요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s4917",
+    "word": "depravity",
+    "meaning": "타락, 부패",
+    "pos": "noun",
+    "example": "The novel describes the depravity of a corrupt king's court.",
+    "exampleKo": "그 소설은 부패한 왕실의 타락상을 그려요.",
+    "level": "advanced",
+    "tags": [
+      "philosophy"
+    ]
+  },
+  {
+    "id": "s4918",
+    "word": "indisputable",
+    "meaning": "반박할 수 없는, 명백한",
+    "pos": "adjective",
+    "example": "The video provided indisputable proof that the goal was valid.",
+    "exampleKo": "그 영상은 골이 유효하다는 반박할 수 없는 증거가 됐어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4919",
+    "word": "immeasurable",
+    "meaning": "헤아릴 수 없는, 막대한",
+    "pos": "adjective",
+    "example": "Her kindness had an immeasurable effect on my life.",
+    "exampleKo": "그녀의 친절은 내 삶에 헤아릴 수 없는 영향을 줬어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4920",
+    "word": "immorality",
+    "meaning": "부도덕, 비도덕성",
+    "pos": "noun",
+    "example": "The preacher warned the crowd about the immorality of lying.",
+    "exampleKo": "설교자는 군중에게 거짓말의 부도덕함을 경고했어요.",
+    "level": "advanced",
+    "tags": [
+      "philosophy"
+    ]
+  },
+  {
+    "id": "s4921",
+    "word": "imperfection",
+    "meaning": "결함, 불완전함",
+    "pos": "noun",
+    "example": "Small imperfections make handmade cups feel more personal.",
+    "exampleKo": "작은 결함이 수제 컵을 더 정감 있게 만들어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4922",
+    "word": "unambiguous",
+    "meaning": "분명한, 모호하지 않은",
+    "pos": "adjective",
+    "example": "The rules must be written in clear and unambiguous language.",
+    "exampleKo": "규칙은 명확하고 모호하지 않은 말로 쓰여야 해요.",
+    "level": "advanced",
+    "tags": [
+      "language"
+    ]
+  },
+  {
+    "id": "s4923",
+    "word": "inflexible",
+    "meaning": "융통성 없는, 굽힐 수 없는",
+    "pos": "adjective",
+    "example": "My old boss was inflexible about the time we started work.",
+    "exampleKo": "예전 상사는 출근 시간에 대해 융통성이 없었어요.",
+    "level": "advanced",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s4924",
+    "word": "pluralism",
+    "meaning": "다원주의",
+    "pos": "noun",
+    "example": "Pluralism allows many religions and cultures to live side by side.",
+    "exampleKo": "다원주의는 여러 종교와 문화가 나란히 공존하게 해요.",
+    "level": "advanced",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s4925",
+    "word": "derision",
+    "meaning": "조롱, 비웃음",
+    "pos": "noun",
+    "example": "His strange idea was met with derision from the audience.",
+    "exampleKo": "그의 이상한 아이디어는 청중의 비웃음을 샀어요.",
+    "level": "advanced",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "s4926",
+    "word": "jovial",
+    "meaning": "쾌활한, 명랑한",
+    "pos": "adjective",
+    "example": "The jovial old man greeted every customer with a joke.",
+    "exampleKo": "쾌활한 노인은 손님마다 농담으로 인사했어요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s4927",
+    "word": "unscathed",
+    "meaning": "다치지 않은, 무사한",
+    "pos": "adjective",
+    "example": "Amazingly, the driver walked away from the crash unscathed.",
+    "exampleKo": "놀랍게도 운전자는 사고 현장에서 다친 데 없이 걸어 나왔어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4928",
+    "word": "ovation",
+    "meaning": "열렬한 박수",
+    "pos": "noun",
+    "example": "The pianist received a standing ovation at the end of the concert.",
+    "exampleKo": "연주회가 끝나자 피아니스트는 기립 박수를 받았어요.",
+    "level": "advanced",
+    "tags": [
+      "art"
+    ]
+  },
+  {
+    "id": "s4929",
+    "word": "rupture",
+    "meaning": "파열, 결렬",
+    "pos": "noun",
+    "example": "A rupture in the water pipe flooded the basement overnight.",
+    "exampleKo": "수도관이 파열되어 밤새 지하실이 물에 잠겼어요.",
+    "level": "advanced",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "s4930",
+    "word": "visceral",
+    "meaning": "본능적인, 직감적인",
+    "pos": "adjective",
+    "example": "Many people have a visceral fear of snakes and spiders.",
+    "exampleKo": "많은 사람이 뱀과 거미에 본능적인 두려움을 느껴요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s4931",
+    "word": "relive",
+    "meaning": "(기억 속에서) 다시 체험하다",
+    "pos": "verb",
+    "example": "Looking at old photos lets us relive happy moments from the past.",
+    "exampleKo": "옛 사진을 보면 지난날의 행복한 순간을 다시 느낄 수 있어요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s4932",
+    "word": "puncture",
+    "meaning": "구멍을 내다, 펑크 내다",
+    "pos": "verb",
+    "example": "A sharp nail on the road can puncture a bicycle tire.",
+    "exampleKo": "길 위의 날카로운 못은 자전거 타이어에 구멍을 낼 수 있어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4933",
+    "word": "familial",
+    "meaning": "가족의, 가족 간의",
+    "pos": "adjective",
+    "example": "Familial love helped her get through the difficult year.",
+    "exampleKo": "가족 간의 사랑 덕분에 그녀는 힘든 한 해를 견뎠어요.",
+    "level": "advanced",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s4934",
+    "word": "gallant",
+    "meaning": "용감한, 정중한",
+    "pos": "adjective",
+    "example": "The gallant knight rode out to protect the village.",
+    "exampleKo": "용감한 기사는 마을을 지키려고 말을 타고 나섰어요.",
+    "level": "advanced",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "id": "s4935",
+    "word": "remission",
+    "meaning": "(병의) 차도, 완화",
+    "pos": "noun",
+    "example": "After a year of treatment, her illness is now in remission.",
+    "exampleKo": "1년간 치료한 끝에 그녀의 병은 지금 차도를 보이고 있어요.",
+    "level": "advanced",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "s4936",
+    "word": "horticulture",
+    "meaning": "원예(학)",
+    "pos": "noun",
+    "example": "She studied horticulture and now grows rare flowers in a greenhouse.",
+    "exampleKo": "그녀는 원예학을 공부했고 지금은 온실에서 희귀한 꽃을 길러요.",
+    "level": "advanced",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s4937",
+    "word": "infestation",
+    "meaning": "(해충 등의) 들끓음, 만연",
+    "pos": "noun",
+    "example": "The old house had a serious infestation of termites.",
+    "exampleKo": "그 오래된 집에는 흰개미가 심하게 들끓었어요.",
+    "level": "advanced",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s4938",
+    "word": "insurrection",
+    "meaning": "반란, 폭동",
+    "pos": "noun",
+    "example": "The army quickly put down the insurrection in the capital.",
+    "exampleKo": "군대는 수도에서 일어난 반란을 재빨리 진압했어요.",
+    "level": "advanced",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "id": "s4939",
+    "word": "indistinguishable",
+    "meaning": "구별할 수 없는",
+    "pos": "adjective",
+    "example": "The twins are almost indistinguishable to people who just met them.",
+    "exampleKo": "처음 만난 사람에게 그 쌍둥이는 거의 구별이 안 돼요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4940",
+    "word": "embankment",
+    "meaning": "둑, 제방",
+    "pos": "noun",
+    "example": "The river rose until it nearly broke through the embankment.",
+    "exampleKo": "강물이 불어나 둑이 거의 무너질 뻔했어요.",
+    "level": "advanced",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s4941",
+    "word": "adhesion",
+    "meaning": "부착, 접착(력)",
+    "pos": "noun",
+    "example": "Geckos climb walls thanks to the strong adhesion of their feet.",
+    "exampleKo": "도마뱀붙이는 발의 강한 부착력 덕분에 벽을 기어올라요.",
+    "level": "advanced",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4942",
+    "word": "displeasure",
+    "meaning": "불쾌감, 불만",
+    "pos": "noun",
+    "example": "The teacher showed her displeasure by frowning at the noisy class.",
+    "exampleKo": "선생님은 시끄러운 반을 보며 얼굴을 찌푸려 불쾌감을 드러냈어요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s4943",
+    "word": "commotion",
+    "meaning": "소동, 소란",
+    "pos": "noun",
+    "example": "We heard a commotion outside and ran to the window.",
+    "exampleKo": "밖에서 소란이 들려서 우리는 창가로 달려갔어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4944",
+    "word": "duality",
+    "meaning": "이중성, 양면성",
+    "pos": "noun",
+    "example": "The poem explores the duality of human nature, good and evil.",
+    "exampleKo": "그 시는 선과 악이라는 인간 본성의 이중성을 탐구해요.",
+    "level": "advanced",
+    "tags": [
+      "philosophy"
+    ]
+  },
+  {
+    "id": "s4945",
+    "word": "hypnotic",
+    "meaning": "최면의, 최면을 거는 듯한",
+    "pos": "adjective",
+    "example": "The slow, steady sound of the waves was almost hypnotic.",
+    "exampleKo": "느리고 일정한 파도 소리는 거의 최면을 거는 듯했어요.",
+    "level": "advanced",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s4946",
+    "word": "inaction",
+    "meaning": "무대책, 아무것도 하지 않음",
+    "pos": "noun",
+    "example": "Government inaction made the flooding problem much worse.",
+    "exampleKo": "정부가 손을 놓고 있어서 홍수 문제가 훨씬 심해졌어요.",
+    "level": "advanced",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s4947",
+    "word": "inconclusive",
+    "meaning": "결론에 이르지 못한, 결정적이지 않은",
+    "pos": "adjective",
+    "example": "The results of the first study were inconclusive, so more tests are needed.",
+    "exampleKo": "첫 연구 결과가 결정적이지 않아서 추가 실험이 필요해요.",
+    "level": "advanced",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4948",
+    "word": "viscosity",
+    "meaning": "점성, 끈적임",
+    "pos": "noun",
+    "example": "Honey has a much higher viscosity than water.",
+    "exampleKo": "꿀은 물보다 점성이 훨씬 높아요.",
+    "level": "advanced",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4949",
+    "word": "intoxication",
+    "meaning": "(술·약물에) 취함, 중독",
+    "pos": "noun",
+    "example": "Driving under intoxication is dangerous and against the law.",
+    "exampleKo": "술에 취한 상태로 운전하는 건 위험하고 불법이에요.",
+    "level": "advanced",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "s4950",
+    "word": "untouchable",
+    "meaning": "건드릴 수 없는, 무적의",
+    "pos": "adjective",
+    "example": "The champion seemed untouchable until a young player beat him.",
+    "exampleKo": "그 챔피언은 어린 선수에게 지기 전까지 무적처럼 보였어요.",
+    "level": "advanced",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s4951",
+    "word": "exclamation",
+    "meaning": "감탄(사), 외침",
+    "pos": "noun",
+    "example": "She let out an exclamation of surprise when she opened the box.",
+    "exampleKo": "그녀는 상자를 열고 놀라서 탄성을 질렀어요.",
+    "level": "advanced",
+    "tags": [
+      "language"
+    ]
+  },
+  {
+    "id": "s4952",
+    "word": "interlude",
+    "meaning": "막간, 사이 (시간)",
+    "pos": "noun",
+    "example": "A short musical interlude separated the two acts of the play.",
+    "exampleKo": "짧은 음악 간주가 연극의 두 막 사이를 이어 줬어요.",
+    "level": "advanced",
+    "tags": [
+      "art"
+    ]
+  },
+  {
+    "id": "s4953",
+    "word": "dreary",
+    "meaning": "음울한, 따분한",
+    "pos": "adjective",
+    "example": "The dreary winter days made everyone want to stay inside.",
+    "exampleKo": "음울한 겨울날에는 모두가 집 안에만 있고 싶어 했어요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s4954",
+    "word": "unmistakable",
+    "meaning": "틀림없는, 오해의 여지가 없는",
+    "pos": "adjective",
+    "example": "The smell of fresh bread in the morning is unmistakable.",
+    "exampleKo": "아침에 갓 구운 빵 냄새는 틀림없이 알아챌 수 있어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4955",
+    "word": "venomous",
+    "meaning": "독이 있는",
+    "pos": "adjective",
+    "example": "Only a few kinds of spiders are truly venomous to humans.",
+    "exampleKo": "사람에게 정말 독이 있는 거미는 몇 종류뿐이에요.",
+    "level": "advanced",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s4956",
+    "word": "nonviolent",
+    "meaning": "비폭력의",
+    "pos": "adjective",
+    "example": "The leader called for a nonviolent protest in the city square.",
+    "exampleKo": "지도자는 도시 광장에서 비폭력 시위를 하자고 촉구했어요.",
+    "level": "advanced",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s4957",
+    "word": "palatable",
+    "meaning": "맛있는; 받아들일 만한",
+    "pos": "adjective",
+    "example": "Adding a little sugar made the bitter medicine more palatable.",
+    "exampleKo": "설탕을 조금 넣자 쓴 약이 먹기 한결 나아졌어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s4958",
+    "word": "acquittal",
+    "meaning": "무죄 판결, 석방",
+    "pos": "noun",
+    "example": "The jury's decision led to the acquittal of the accused man.",
+    "exampleKo": "배심원단의 결정으로 피고인은 무죄 판결을 받았어요.",
+    "level": "advanced",
+    "tags": [
+      "rules"
+    ]
+  },
+  {
+    "id": "s4959",
+    "word": "multilingual",
+    "meaning": "여러 언어를 하는, 다국어의",
+    "pos": "adjective",
+    "example": "Many children in Switzerland grow up multilingual at home and at school.",
+    "exampleKo": "스위스의 많은 아이들은 집과 학교에서 여러 언어를 쓰며 자라요.",
+    "level": "advanced",
+    "tags": [
+      "language"
+    ]
+  },
+  {
+    "id": "s4960",
+    "word": "deciduous",
+    "meaning": "낙엽성의",
+    "pos": "adjective",
+    "example": "Deciduous trees like maples lose their leaves every autumn.",
+    "exampleKo": "단풍나무 같은 낙엽수는 가을마다 잎을 떨궈요.",
+    "level": "advanced",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s4961",
+    "word": "intermission",
+    "meaning": "(공연의) 휴식 시간",
+    "pos": "noun",
+    "example": "We bought snacks during the intermission between the two halves of the show.",
+    "exampleKo": "우리는 공연 중간 휴식 시간에 간식을 샀어요.",
+    "level": "advanced",
+    "tags": [
+      "art"
+    ]
+  },
+  {
+    "id": "s4962",
+    "word": "gestation",
+    "meaning": "임신 (기간); (생각의) 숙성",
+    "pos": "noun",
+    "example": "An elephant's gestation lasts nearly two years before the baby is born.",
+    "exampleKo": "코끼리는 새끼가 태어나기까지 임신 기간이 거의 2년이에요.",
+    "level": "advanced",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s4963",
+    "word": "schism",
+    "meaning": "분열, 분립",
+    "pos": "noun",
+    "example": "A schism within the church created two separate groups.",
+    "exampleKo": "교회 안의 분열로 두 개의 다른 집단이 생겼어요.",
+    "level": "advanced",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "id": "s4964",
+    "word": "neolithic",
+    "meaning": "신석기 시대의",
+    "pos": "adjective",
+    "example": "Neolithic people began farming and living in small villages.",
+    "exampleKo": "신석기 시대 사람들은 농사를 짓고 작은 마을에 살기 시작했어요.",
+    "level": "advanced",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "id": "s4965",
+    "word": "pollination",
+    "meaning": "수분(꽃가루받이)",
+    "pos": "noun",
+    "example": "Bees play a key role in the pollination of many crops.",
+    "exampleKo": "벌은 많은 작물의 꽃가루받이에서 중요한 역할을 해요.",
+    "level": "advanced",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s4966",
+    "word": "conscription",
+    "meaning": "징병(제)",
+    "pos": "noun",
+    "example": "Some countries still use conscription to fill their armies.",
+    "exampleKo": "어떤 나라들은 여전히 징병제로 군대를 채워요.",
+    "level": "advanced",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s4967",
+    "word": "deterrence",
+    "meaning": "억제, 저지",
+    "pos": "noun",
+    "example": "Bright street lights are a simple form of crime deterrence.",
+    "exampleKo": "밝은 가로등은 범죄를 막는 간단한 수단이에요.",
+    "level": "advanced",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s4968",
+    "word": "servitude",
+    "meaning": "예속, 노예 상태",
+    "pos": "noun",
+    "example": "The workers lived in servitude, unable to leave the farm.",
+    "exampleKo": "일꾼들은 농장을 떠날 수 없는 예속 상태로 살았어요.",
+    "level": "advanced",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "id": "s4969",
+    "word": "melodramatic",
+    "meaning": "멜로드라마 같은, 과장된",
+    "pos": "adjective",
+    "example": "Stop being so melodramatic; it is only a small scratch.",
+    "exampleKo": "너무 호들갑 떨지 마, 그냥 살짝 긁힌 거야.",
+    "level": "advanced",
+    "tags": [
+      "art"
+    ]
+  },
+  {
+    "id": "s4970",
+    "word": "personification",
+    "meaning": "의인화; 화신",
+    "pos": "noun",
+    "example": "The wind in the poem is a personification of a lonely traveler.",
+    "exampleKo": "그 시에서 바람은 외로운 나그네를 의인화한 거예요.",
+    "level": "advanced",
+    "tags": [
+      "language"
+    ]
+  },
+  {
+    "id": "s4971",
+    "word": "tributary",
+    "meaning": "(강의) 지류",
+    "pos": "noun",
+    "example": "This small stream is a tributary of the great river.",
+    "exampleKo": "이 작은 개울은 큰 강의 지류예요.",
+    "level": "advanced",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s4972",
+    "word": "signify",
+    "meaning": "의미하다, 나타내다",
+    "pos": "verb",
+    "example": "In many cultures, a white flag can signify surrender.",
+    "exampleKo": "여러 문화에서 흰 깃발은 항복을 뜻할 수 있어요.",
+    "level": "advanced",
+    "tags": [
+      "language"
+    ]
+  },
+  {
+    "id": "s4973",
+    "word": "tangent",
+    "meaning": "(이야기의) 옆길, 탈선; 접선",
+    "pos": "noun",
+    "example": "The speaker went off on a tangent about his childhood.",
+    "exampleKo": "연사는 어린 시절 이야기로 옆길로 샜어요.",
+    "level": "advanced",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "s4974",
+    "word": "communicative",
+    "meaning": "의사소통의, 말이 많은",
+    "pos": "adjective",
+    "example": "Our new teacher uses a communicative approach to language learning.",
+    "exampleKo": "새로 온 선생님은 의사소통 중심의 언어 학습법을 써요.",
+    "level": "advanced",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "s4975",
+    "word": "inevitability",
+    "meaning": "불가피성, 필연성",
+    "pos": "noun",
+    "example": "He accepted the inevitability of change and moved to a new city.",
+    "exampleKo": "그는 변화의 불가피성을 받아들이고 새 도시로 이사했어요.",
+    "level": "advanced",
+    "tags": [
+      "philosophy"
+    ]
+  },
+  {
+    "id": "s4976",
+    "word": "spontaneity",
+    "meaning": "자발성, 즉흥성",
+    "pos": "noun",
+    "example": "Traveling without a plan adds spontaneity and fun to a trip.",
+    "exampleKo": "계획 없이 떠나면 여행에 즉흥성과 재미가 더해져요.",
+    "level": "advanced",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s4977",
+    "word": "subjectivity",
+    "meaning": "주관성",
+    "pos": "noun",
+    "example": "Judging art always involves some degree of subjectivity.",
+    "exampleKo": "예술을 평가할 때는 늘 어느 정도 주관성이 들어가요.",
+    "level": "advanced",
+    "tags": [
+      "philosophy"
+    ]
+  },
+  {
+    "id": "s4978",
+    "word": "ambivalence",
+    "meaning": "양가감정, 반대 감정의 공존",
+    "pos": "noun",
+    "example": "She felt some ambivalence about leaving her hometown for college.",
+    "exampleKo": "그녀는 대학 때문에 고향을 떠나는 것에 복잡한 감정을 느꼈어요.",
+    "level": "advanced",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s4979",
+    "word": "attainment",
+    "meaning": "성취, 달성",
+    "pos": "noun",
+    "example": "The school measures the attainment of each student every term.",
+    "exampleKo": "학교는 학기마다 학생 개개인의 성취도를 측정해요.",
+    "level": "advanced",
+    "tags": [
+      "education"
+    ]
+  },
+  {
+    "id": "s4980",
+    "word": "depletion",
+    "meaning": "고갈, 감소",
+    "pos": "noun",
+    "example": "Overfishing has led to the depletion of fish in the sea.",
+    "exampleKo": "남획으로 바다의 물고기가 고갈됐어요.",
+    "level": "advanced",
+    "tags": [
+      "environment"
+    ]
+  },
+  {
+    "id": "s4981",
+    "word": "preoccupation",
+    "meaning": "몰두, 집착",
+    "pos": "noun",
+    "example": "His preoccupation with video games hurt his school grades.",
+    "exampleKo": "비디오 게임에 대한 집착이 그의 학교 성적을 떨어뜨렸어요.",
+    "level": "advanced",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s4982",
+    "word": "eccentricity",
+    "meaning": "기벽, 별남",
+    "pos": "noun",
+    "example": "The artist was known for his eccentricity and colorful hats.",
+    "exampleKo": "그 화가는 별난 성격과 화려한 모자로 유명했어요.",
+    "level": "advanced",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s4983",
+    "word": "elaboration",
+    "meaning": "상술, 부연 설명",
+    "pos": "noun",
+    "example": "The teacher asked for more elaboration on my main argument.",
+    "exampleKo": "선생님은 내 주장에 대해 더 자세한 설명을 요구했어요.",
+    "level": "advanced",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "s4984",
+    "word": "paradoxical",
+    "meaning": "역설적인",
+    "pos": "adjective",
+    "example": "It is paradoxical that the busiest people often find the most time to read.",
+    "exampleKo": "가장 바쁜 사람이 오히려 책 읽을 시간을 더 낸다는 건 역설적이에요.",
+    "level": "advanced",
+    "tags": [
+      "philosophy"
+    ]
+  },
+  {
+    "id": "s4985",
+    "word": "categorical",
+    "meaning": "단정적인, 절대적인",
+    "pos": "adjective",
+    "example": "The minister gave a categorical denial of the rumor.",
+    "exampleKo": "장관은 그 소문을 단호하게 부인했어요.",
+    "level": "advanced",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "s4986",
+    "word": "argumentative",
+    "meaning": "논쟁적인, 따지기 좋아하는",
+    "pos": "adjective",
+    "example": "He becomes argumentative when he is tired and hungry.",
+    "exampleKo": "그는 피곤하고 배고프면 따지기 좋아해져요.",
+    "level": "advanced",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "s4987",
+    "word": "impressionable",
+    "meaning": "쉽게 영향받는, 감수성이 예민한",
+    "pos": "adjective",
+    "example": "Young children are impressionable and copy what adults do.",
+    "exampleKo": "어린아이들은 쉽게 영향을 받아서 어른들의 행동을 따라 해요.",
+    "level": "advanced",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s4988",
+    "word": "predation",
+    "meaning": "포식, 잡아먹음",
+    "pos": "noun",
+    "example": "Small fish hide in coral to escape predation by larger fish.",
+    "exampleKo": "작은 물고기는 큰 물고기에게 잡아먹히지 않으려고 산호 속에 숨어요.",
+    "level": "advanced",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s4989",
+    "word": "ferocity",
+    "meaning": "사나움, 맹렬함",
+    "pos": "noun",
+    "example": "The ferocity of the storm surprised even the experienced sailors.",
+    "exampleKo": "폭풍의 맹렬함에 노련한 선원들조차 놀랐어요.",
+    "level": "advanced",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s4990",
+    "word": "transgression",
+    "meaning": "위반, (도덕적) 잘못",
+    "pos": "noun",
+    "example": "The student apologized for his transgression against the school rules.",
+    "exampleKo": "그 학생은 교칙을 어긴 잘못을 사과했어요.",
+    "level": "advanced",
+    "tags": [
+      "rules"
+    ]
+  },
+  {
+    "id": "s4991",
+    "word": "encroachment",
+    "meaning": "침해, 잠식",
+    "pos": "noun",
+    "example": "The encroachment of cities into forests threatens many wild animals.",
+    "exampleKo": "도시가 숲을 잠식하면서 많은 야생 동물이 위협받고 있어요.",
+    "level": "advanced",
+    "tags": [
+      "environment"
+    ]
+  },
+  {
+    "id": "s4992",
+    "word": "disillusionment",
+    "meaning": "환멸",
+    "pos": "noun",
+    "example": "After years of broken promises, voters felt deep disillusionment.",
+    "exampleKo": "수년간 약속이 깨지자 유권자들은 깊은 환멸을 느꼈어요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s4993",
+    "word": "benevolence",
+    "meaning": "자비심, 선의",
+    "pos": "noun",
+    "example": "The old king was remembered for his benevolence toward the poor.",
+    "exampleKo": "그 옛 왕은 가난한 이들에게 베푼 자비로 기억됐어요.",
+    "level": "advanced",
+    "tags": [
+      "philosophy"
+    ]
+  },
+  {
+    "id": "s4994",
+    "word": "trivialize",
+    "meaning": "하찮게 여기다, 경시하다",
+    "pos": "verb",
+    "example": "We should not trivialize the feelings of people who are grieving.",
+    "exampleKo": "슬퍼하는 사람들의 감정을 하찮게 여겨서는 안 돼요.",
+    "level": "advanced",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "s4995",
+    "word": "commemoration",
+    "meaning": "기념(식)",
+    "pos": "noun",
+    "example": "A statue was built in commemoration of the brave firefighters.",
+    "exampleKo": "용감한 소방관들을 기리려고 동상이 세워졌어요.",
+    "level": "advanced",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "id": "s4996",
+    "word": "purification",
+    "meaning": "정화",
+    "pos": "noun",
+    "example": "The water goes through several stages of purification before we drink it.",
+    "exampleKo": "물은 우리가 마시기 전에 여러 단계의 정화를 거쳐요.",
+    "level": "advanced",
+    "tags": [
+      "environment"
+    ]
+  },
+  {
+    "id": "s4997",
+    "word": "immersive",
+    "meaning": "몰입형의, 몰입감 있는",
+    "pos": "adjective",
+    "example": "The museum offers an immersive experience using virtual reality.",
+    "exampleKo": "그 박물관은 가상 현실을 이용한 몰입형 체험을 제공해요.",
+    "level": "advanced",
+    "tags": [
+      "tech"
+    ]
+  },
+  {
+    "id": "s4998",
+    "word": "fatality",
+    "meaning": "사망자, 사망 사고",
+    "pos": "noun",
+    "example": "Every traffic fatality is a terrible loss for a family and a community.",
+    "exampleKo": "교통사고 사망은 한 가족과 지역 사회에 끔찍한 상실이에요.",
+    "level": "advanced",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "s4999",
+    "word": "justifiable",
+    "meaning": "정당한, 이유 있는",
+    "pos": "adjective",
+    "example": "Her anger at the unfair decision was completely justifiable.",
+    "exampleKo": "불공정한 결정에 대한 그녀의 분노는 전적으로 정당했어요.",
+    "level": "advanced",
+    "tags": [
+      "philosophy"
+    ]
+  },
+  {
+    "id": "s5000",
+    "word": "habitable",
+    "meaning": "거주할 수 있는",
+    "pos": "adjective",
+    "example": "Scientists are searching for habitable planets outside our solar system.",
+    "exampleKo": "과학자들은 태양계 밖에서 생명이 살 수 있는 행성을 찾고 있어요.",
+    "level": "advanced",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s5001",
+    "word": "adaptable",
+    "meaning": "적응력 있는",
+    "pos": "adjective",
+    "example": "Rats are highly adaptable animals that live almost everywhere.",
+    "exampleKo": "쥐는 적응력이 아주 뛰어나서 거의 모든 곳에서 살아요.",
+    "level": "advanced",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s5002",
+    "word": "hibernation",
+    "meaning": "겨울잠, 동면",
+    "pos": "noun",
+    "example": "Bears eat a lot in autumn to prepare for hibernation.",
+    "exampleKo": "곰은 겨울잠에 대비해서 가을에 많이 먹어요.",
+    "level": "advanced",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s5003",
+    "word": "circumstantial",
+    "meaning": "정황적인, 상황에 따른",
+    "pos": "adjective",
+    "example": "The case against him was based only on circumstantial evidence.",
+    "exampleKo": "그에 대한 혐의는 정황 증거에만 근거했어요.",
+    "level": "advanced",
+    "tags": [
+      "rules"
+    ]
   }
 ]
