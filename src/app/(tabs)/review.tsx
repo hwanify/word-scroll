@@ -3,9 +3,9 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { DarkCard, DarkScreen, DMuted, DSection, DText, dark } from '@/components/dark';
+import { DarkCard, DarkScreen, DMuted, DText, dark } from '@/components/dark';
 import { Button } from '@/components/ui';
-import { rightsToGo, type ReviewItem } from '@/core/review';
+import { reviewOrder, rightsToGo, type ReviewItem } from '@/core/review';
 import { PosBadge } from '@/components/PosBadge';
 import { wordById, type Word } from '@/core/words';
 import { Example } from '@/features/feed/Example';
@@ -13,28 +13,25 @@ import { useAppStore, useNow } from '@/store/app-store';
 import { colors } from '@/theme';
 
 const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
-const DONE_GREEN = '#3BE08A';
 
-type Row = { w: Word; r: ReviewItem };
+type Row = { w: Word; r: ReviewItem; due: boolean };
 
 /**
  * Missed words. Top: how many are waiting now and one button to review them right here.
- * Below: every word with how many more right answers it needs (3 → learned), tap to see
- * its meaning and example.
+ * Below: one plain list, words to review now first (shakiest first), then the ones coming
+ * back later, dimmed. Tap a word to see its example.
  */
 export default function Review() {
   const now = useNow(60_000);
   const study = useAppStore((s) => s.study);
   const helpHidden = useAppStore((s) => s.reviewHelpHidden);
   const setHelpHidden = (hidden: boolean) => useAppStore.getState().updateSettings({ reviewHelpHidden: hidden });
-  const rows: Row[] = Object.entries(study.review)
-    .map(([id, r]) => ({ w: wordById(id), r }))
-    .filter((x): x is Row => !!x.w)
-    .sort((a, b) => a.r.due - b.r.due || b.r.misses - a.r.misses);
-  const isDue = (r: ReviewItem) => r.step === 0 || r.due <= now;
-  const due = rows.filter((x) => isDue(x.r));
-  const later = rows.filter((x) => !isDue(x.r));
-  const nextDue = later[0]?.r.due;
+  const rows: Row[] = reviewOrder(study, now)
+    .map(({ id, due }) => ({ w: wordById(id), r: study.review[id], due }))
+    .filter((x): x is Row => !!x.w);
+  const due = rows.filter((x) => x.due);
+  const later = rows.filter((x) => !x.due);
+  const nextDue = later.reduce<number | undefined>((m, x) => (m === undefined || x.r.due < m ? x.r.due : m), undefined);
   const nextCount = nextDue === undefined ? 0 : later.filter((x) => sameDay(x.r.due, nextDue)).length;
 
   const start = () => router.push('/review-quiz');
@@ -98,35 +95,28 @@ export default function Review() {
         </DarkCard>
       )}
 
-      {due.length > 0 && (
-        <DSection title={`지금 ${due.length}`}>
-          {due.map((x) => (
-            <WordRow key={x.w.id} row={x} tag={`틀림 ${x.r.misses}번`} />
+      {rows.length > 0 && (
+        <View style={styles.list}>
+          {rows.map((x) => (
+            <WordRow key={x.w.id} row={x} />
           ))}
-        </DSection>
-      )}
-      {later.length > 0 && (
-        <DSection title={`다음에 ${later.length}`}>
-          {later.map((x) => (
-            <WordRow key={x.w.id} row={x} tag={dayLabel(x.r.due, now)} />
-          ))}
-        </DSection>
+        </View>
       )}
     </DarkScreen>
   );
 }
 
-function WordRow({ row: { w, r }, tag }: { row: Row; tag: string }) {
+function WordRow({ row: { w, r, due } }: { row: Row }) {
   const [open, setOpen] = useState(false);
   const left = rightsToGo(r);
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`${w.word}, ${w.meaning}, 외우기까지 ${left}번`}
+      accessibilityLabel={`${w.word}, ${w.meaning}, 외우기까지 ${left}번${due ? '' : ', 나중에 복습'}`}
       onPress={() => setOpen((o) => !o)}
       style={styles.row}
     >
-      <View style={styles.rowTop}>
+      <View style={[styles.rowTop, !due && !open && { opacity: 0.45 }]}>
         <View style={{ flex: 1 }}>
           <DText style={styles.word}>{w.word}</DText>
           <View style={styles.meanRow}>
@@ -136,13 +126,10 @@ function WordRow({ row: { w, r }, tag }: { row: Row; tag: string }) {
             </DMuted>
           </View>
         </View>
-        <View style={{ alignItems: 'flex-end', gap: 6 }}>
-          <DText style={styles.tag}>{tag}</DText>
-          <View style={styles.dots} accessibilityElementsHidden>
-            {[0, 1, 2].map((i) => (
-              <View key={i} style={[styles.dot, i < r.step && { backgroundColor: DONE_GREEN }]} />
-            ))}
-          </View>
+        <View style={styles.bars} accessibilityElementsHidden>
+          {[0, 1, 2].map((i) => (
+            <View key={i} style={[styles.bar, i < r.step && { backgroundColor: colors.accent }]} />
+          ))}
         </View>
       </View>
       {open && (
@@ -220,20 +207,13 @@ const styles = StyleSheet.create({
     paddingVertical: 5,
   },
   stepText: { fontSize: 12, fontWeight: '800' },
-  row: {
-    backgroundColor: dark.card,
-    borderRadius: 18,
-    borderWidth: 1,
-    borderColor: dark.line,
-    paddingVertical: 14,
-    paddingHorizontal: 16,
-  },
+  list: { marginTop: 12, borderTopWidth: StyleSheet.hairlineWidth, borderColor: dark.line },
+  row: { paddingVertical: 14, paddingHorizontal: 4, borderBottomWidth: StyleSheet.hairlineWidth, borderColor: dark.line },
   rowTop: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  meanRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 3 },
-  word: { fontSize: 18, fontWeight: '900', letterSpacing: -0.3 },
-  tag: { fontSize: 12, fontWeight: '800', color: dark.mute },
-  dots: { flexDirection: 'row', gap: 4 },
-  dot: { width: 8, height: 8, borderRadius: 4, backgroundColor: dark.cardHi },
+  meanRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 4 },
+  word: { fontSize: 20, fontWeight: '900', letterSpacing: -0.4 },
+  bars: { flexDirection: 'row', gap: 3 },
+  bar: { width: 14, height: 4, borderRadius: 2, backgroundColor: '#333845' },
   example: {
     marginTop: 12,
     backgroundColor: dark.cardHi,

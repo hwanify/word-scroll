@@ -58,7 +58,12 @@ describe('picking a session', () => {
     s = recordAnswer(s, id('agenda'), false, NOW);
     const picks = pickSession(s, WORDS, 'basic', 5, NOW + 1000, seeded(1));
     expect(picks).toHaveLength(5);
-    expect(picks.slice(0, 2).map((p) => p.wordId).sort()).toEqual([id('agenda'), id('liaison')].sort());
+    expect(
+      picks
+        .slice(0, 2)
+        .map((p) => p.wordId)
+        .sort(),
+    ).toEqual([id('agenda'), id('liaison')].sort());
     expect(picks.slice(0, 2).every((p) => p.review)).toBe(true);
     for (const p of picks.slice(2)) {
       expect(p.review).toBe(false);
@@ -111,7 +116,9 @@ describe('picking a session', () => {
 describe('review round helpers', () => {
   it('lists due words, most urgent first, and caps the round', async () => {
     const { dueIds } = await import('../review');
-    const a = id('postpone'), b = id('invoice'), c = id('deadline');
+    const a = id('postpone'),
+      b = id('invoice'),
+      c = id('deadline');
     const s: StudyState = {
       review: {
         [a]: { step: 0, due: NOW - 1000, misses: 1 },
@@ -123,6 +130,28 @@ describe('review round helpers', () => {
     expect(dueIds(s, NOW)).toEqual([c, a]);
     expect(dueIds(s, NOW, 1)).toEqual([c]);
     expect(dueIds(s, NOW + 4 * DAY)).toEqual([c, a, b]);
+  });
+
+  it('orders the review list: shakiest due words first, then the rest by return date', async () => {
+    const { reviewOrder } = await import('../review');
+    const [a, b, c, d, e] = ['postpone', 'invoice', 'deadline', 'schedule', 'deliver'].map(id);
+    const s: StudyState = {
+      review: {
+        [a]: { step: 1, due: NOW - 1000, misses: 1 },
+        [b]: { step: 0, due: NOW - 500, misses: 1 },
+        [c]: { step: 0, due: NOW, misses: 3 },
+        [d]: { step: 2, due: NOW + 7 * DAY, misses: 1 },
+        [e]: { step: 1, due: NOW + 3 * DAY, misses: 2 },
+      },
+      learned: {},
+    };
+    expect(reviewOrder(s, NOW)).toEqual([
+      { id: c, due: true },
+      { id: b, due: true },
+      { id: a, due: true },
+      { id: e, due: false },
+      { id: d, due: false },
+    ]);
   });
 
   it('tells what an answer does to a review word', async () => {
