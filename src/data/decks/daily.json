@@ -6662,7 +6662,7 @@
   {
     "id": "d0563",
     "word": "throw out",
-    "meaning": "버리다",
+    "meaning": "버리다; (사람을) 내쫓다",
     "pos": "verb",
     "example": "It's time to throw out these old magazines.",
     "exampleKo": "이 오래된 잡지들은 이제 버릴 때가 됐어요.",
@@ -11430,18 +11430,6 @@
     "pos": "adverb",
     "example": "I've seen that movie so many times that I know the lines by heart.",
     "exampleKo": "그 영화를 너무 많이 봐서 대사를 다 외워요.",
-    "level": "advanced",
-    "tags": [
-      "daily"
-    ]
-  },
-  {
-    "id": "d0964",
-    "word": "call it a night",
-    "meaning": "(밤에) 그만 끝내다",
-    "pos": "verb",
-    "example": "It's almost midnight, so let's call it a night.",
-    "exampleKo": "자정이 다 됐으니 오늘은 이만 끝내자.",
     "level": "advanced",
     "tags": [
       "daily"
@@ -17994,6 +17982,18 @@
     "pos": "verb",
     "example": "I wanted to ride the roller coaster, but I was afraid I'd chicken out.",
     "exampleKo": "롤러코스터를 타고 싶었는데 겁먹고 포기할까 봐 걱정됐어요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "d1511",
+    "word": "in a pickle",
+    "meaning": "곤란한 처지에 빠진",
+    "pos": "adverb",
+    "example": "I locked my keys in the car and was really in a pickle.",
+    "exampleKo": "열쇠를 차 안에 두고 문을 잠가서 정말 곤란한 처지가 됐어요.",
     "level": "advanced",
     "tags": [
       "feeling"
