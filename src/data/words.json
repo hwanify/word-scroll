@@ -11143,17 +11143,6 @@
     ]
   },
   {
-    "id": "w1016",
-    "word": "lab",
-    "meaning": "실험실",
-    "pos": "noun",
-    "example": "Only trained staff wearing safety glasses may enter the lab.",
-    "level": "core",
-    "tags": [
-      "science"
-    ]
-  },
-  {
     "id": "w1017",
     "word": "layout",
     "meaning": "배치, 구성",
@@ -13087,17 +13076,6 @@
     "level": "basic",
     "tags": [
       "event"
-    ]
-  },
-  {
-    "id": "w1193",
-    "word": "copier",
-    "meaning": "복사기",
-    "pos": "noun",
-    "example": "The copier on the second floor is out of toner.",
-    "level": "basic",
-    "tags": [
-      "office"
     ]
   },
   {
@@ -21197,17 +21175,6 @@
     ]
   },
   {
-    "id": "w1933",
-    "word": "specifications",
-    "meaning": "사양, 명세",
-    "pos": "noun",
-    "example": "Please check the technical specifications before you place the order.",
-    "level": "core",
-    "tags": [
-      "product"
-    ]
-  },
-  {
     "id": "w1935",
     "word": "accessory",
     "meaning": "부속품, 액세서리",
@@ -21359,17 +21326,6 @@
     "level": "core",
     "tags": [
       "travel"
-    ]
-  },
-  {
-    "id": "w1949",
-    "word": "ID badge",
-    "meaning": "사원증, 출입증",
-    "pos": "noun",
-    "example": "Wear your ID badge at all times while you are in the building.",
-    "level": "core",
-    "tags": [
-      "office"
     ]
   },
   {
@@ -24629,17 +24585,6 @@
     ]
   },
   {
-    "id": "w2250",
-    "word": "functionality",
-    "meaning": "기능(성)",
-    "pos": "noun",
-    "example": "The new version adds functionality for sharing files with clients.",
-    "level": "core",
-    "tags": [
-      "tech"
-    ]
-  },
-  {
     "id": "w2251",
     "word": "energy-efficient",
     "meaning": "에너지 효율이 높은",
@@ -26012,17 +25957,6 @@
     "level": "advanced",
     "tags": [
       "work"
-    ]
-  },
-  {
-    "id": "w2379",
-    "word": "dispose",
-    "meaning": "(dispose of) 처리하다, 버리다",
-    "pos": "verb",
-    "example": "Please dispose of old batteries in the special bin by the exit.",
-    "level": "advanced",
-    "tags": [
-      "environment"
     ]
   },
   {
@@ -27445,17 +27379,6 @@
     ]
   },
   {
-    "id": "w2512",
-    "word": "probationary period",
-    "meaning": "수습 기간",
-    "pos": "noun",
-    "example": "New hires go through a three-month probationary period before full employment.",
-    "level": "advanced",
-    "tags": [
-      "hr"
-    ]
-  },
-  {
     "id": "w2513",
     "word": "byline",
     "meaning": "(기사의) 필자 이름",
@@ -27497,6 +27420,83 @@
     "level": "advanced",
     "tags": [
       "food"
+    ]
+  },
+  {
+    "id": "w2517",
+    "word": "first aid kit",
+    "meaning": "구급상자",
+    "pos": "noun",
+    "example": "There is a first aid kit on the wall next to the kitchen.",
+    "level": "basic",
+    "tags": [
+      "facility"
+    ]
+  },
+  {
+    "id": "w2518",
+    "word": "maintenance crew",
+    "meaning": "(시설) 정비반, 보수 팀",
+    "pos": "noun",
+    "example": "The maintenance crew will repair the elevator over the weekend.",
+    "level": "core",
+    "tags": [
+      "facility"
+    ]
+  },
+  {
+    "id": "w2519",
+    "word": "revolving door",
+    "meaning": "회전문",
+    "pos": "noun",
+    "example": "Visitors enter the hotel lobby through a large revolving door.",
+    "level": "core",
+    "tags": [
+      "facility"
+    ]
+  },
+  {
+    "id": "w2520",
+    "word": "printer cartridge",
+    "meaning": "프린터 잉크 카트리지",
+    "pos": "noun",
+    "example": "Please replace the printer cartridge when the colors start to fade.",
+    "level": "core",
+    "tags": [
+      "office"
+    ]
+  },
+  {
+    "id": "w2521",
+    "word": "press kit",
+    "meaning": "(기자용) 홍보 자료 묶음",
+    "pos": "noun",
+    "example": "Each reporter received a press kit with photos and product details.",
+    "level": "core",
+    "tags": [
+      "media"
+    ]
+  },
+  {
+    "id": "w2522",
+    "word": "teleconference",
+    "meaning": "원격 회의, 전화 회의",
+    "pos": "noun",
+    "example": "The directors in three countries joined the teleconference at nine.",
+    "level": "advanced",
+    "tags": [
+      "meeting"
+    ]
+  },
+  {
+    "id": "w2523",
+    "word": "swivel chair",
+    "meaning": "회전의자",
+    "pos": "noun",
+    "example": "Each desk in the new office comes with an adjustable swivel chair.",
+    "level": "advanced",
+    "tags": [
+      "office"
     ]
   }
 ]

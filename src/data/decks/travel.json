@@ -3264,18 +3264,6 @@
     ]
   },
   {
-    "id": "t0277",
-    "word": "guest house",
-    "meaning": "게스트하우스, 민박",
-    "pos": "noun",
-    "example": "The guest house was small but very clean.",
-    "exampleKo": "그 게스트하우스는 작지만 아주 깨끗했어요.",
-    "level": "basic",
-    "tags": [
-      "hotel"
-    ]
-  },
-  {
     "id": "t0278",
     "word": "bed",
     "meaning": "침대",
@@ -4068,18 +4056,6 @@
     ]
   },
   {
-    "id": "t0344",
-    "word": "shuttle",
-    "meaning": "셔틀버스, 왕복 운행 차량",
-    "pos": "noun",
-    "example": "The hotel shuttle leaves for the airport every hour.",
-    "exampleKo": "호텔 셔틀은 매시간 공항으로 출발해요.",
-    "level": "core",
-    "tags": [
-      "transport"
-    ]
-  },
-  {
     "id": "t0345",
     "word": "highway",
     "meaning": "고속도로",
@@ -4842,18 +4818,6 @@
     "pos": "verb",
     "example": "A week by the sea really rejuvenated me.",
     "exampleKo": "바닷가에서 보낸 일주일 덕분에 활력을 되찾았어요.",
-    "level": "advanced",
-    "tags": [
-      "health"
-    ]
-  },
-  {
-    "id": "t0409",
-    "word": "acclimatize",
-    "meaning": "(새 환경에) 적응하다",
-    "pos": "verb",
-    "example": "Take a day to acclimatize before climbing higher.",
-    "exampleKo": "더 높이 오르기 전에 하루 동안 적응하세요.",
     "level": "advanced",
     "tags": [
       "health"
@@ -9744,18 +9708,6 @@
     ]
   },
   {
-    "id": "t0824",
-    "word": "main dish",
-    "meaning": "주요리",
-    "pos": "noun",
-    "example": "Each set menu includes soup, a main dish, and dessert.",
-    "exampleKo": "세트 메뉴마다 수프, 주요리, 디저트가 포함돼요.",
-    "level": "basic",
-    "tags": [
-      "food"
-    ]
-  },
-  {
     "id": "t0825",
     "word": "soft drink",
     "meaning": "탄산음료, 청량음료",
@@ -9846,18 +9798,6 @@
     "pos": "noun",
     "example": "The local train stops at every small village along the coast.",
     "exampleKo": "완행열차는 해안을 따라 작은 마을마다 서요.",
-    "level": "basic",
-    "tags": [
-      "transport"
-    ]
-  },
-  {
-    "id": "t0833",
-    "word": "high-speed train",
-    "meaning": "고속 열차",
-    "pos": "noun",
-    "example": "The high-speed train gets you to the capital in two hours.",
-    "exampleKo": "고속 열차를 타면 두 시간 만에 수도에 도착해요.",
     "level": "basic",
     "tags": [
       "transport"
@@ -11280,18 +11220,6 @@
     ]
   },
   {
-    "id": "t0952",
-    "word": "overhead compartment",
-    "meaning": "(기내) 머리 위 짐칸",
-    "pos": "noun",
-    "example": "Please place your bag in the overhead compartment or under the seat.",
-    "exampleKo": "가방은 머리 위 짐칸이나 좌석 밑에 두세요.",
-    "level": "advanced",
-    "tags": [
-      "airport"
-    ]
-  },
-  {
     "id": "t0953",
     "word": "gangway",
     "meaning": "(배의) 승강용 통로, 트랩",
@@ -11370,18 +11298,6 @@
     "pos": "noun",
     "example": "You will need a wetsuit because the water is quite cold.",
     "exampleKo": "물이 꽤 차가워서 잠수복이 필요할 거예요.",
-    "level": "advanced",
-    "tags": [
-      "nature"
-    ]
-  },
-  {
-    "id": "t0960",
-    "word": "sand dune",
-    "meaning": "모래 언덕, 사구",
-    "pos": "noun",
-    "example": "We climbed a huge sand dune to watch the sunset.",
-    "exampleKo": "해 지는 걸 보려고 커다란 모래 언덕에 올랐어요.",
     "level": "advanced",
     "tags": [
       "nature"
@@ -14397,6 +14313,90 @@
     "level": "advanced",
     "tags": [
       "transport"
+    ]
+  },
+  {
+    "id": "t1212",
+    "word": "handshake",
+    "meaning": "악수",
+    "pos": "noun",
+    "example": "In some countries, a light bow is more common than a handshake.",
+    "exampleKo": "어떤 나라에서는 악수보다 가볍게 고개 숙이는 인사가 더 흔해요.",
+    "level": "basic",
+    "tags": [
+      "culture"
+    ]
+  },
+  {
+    "id": "t1213",
+    "word": "starfish",
+    "meaning": "불가사리",
+    "pos": "noun",
+    "example": "My daughter found a bright orange starfish on the rocks.",
+    "exampleKo": "딸이 바위 위에서 밝은 주황색 불가사리를 찾았어요.",
+    "level": "basic",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "t1214",
+    "word": "sailboat",
+    "meaning": "돛단배, 요트",
+    "pos": "noun",
+    "example": "We rented a small sailboat and spent the afternoon on the lake.",
+    "exampleKo": "작은 돛단배를 빌려 호수에서 오후를 보냈어요.",
+    "level": "basic",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "t1215",
+    "word": "jellyfish",
+    "meaning": "해파리",
+    "pos": "noun",
+    "example": "Watch out for jellyfish, because their sting really hurts.",
+    "exampleKo": "해파리에 쏘이면 정말 아프니 조심하세요.",
+    "level": "core",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "t1216",
+    "word": "catamaran",
+    "meaning": "쌍동선(선체가 두 개인 배)",
+    "pos": "noun",
+    "example": "We took a catamaran tour around the island to watch dolphins.",
+    "exampleKo": "돌고래를 보려고 쌍동선을 타고 섬 주변을 돌았어요.",
+    "level": "advanced",
+    "tags": [
+      "transport"
+    ]
+  },
+  {
+    "id": "t1217",
+    "word": "houseboat",
+    "meaning": "하우스보트(숙박할 수 있는 배)",
+    "pos": "noun",
+    "example": "We spent two nights on a houseboat floating along the river.",
+    "exampleKo": "강 위에 떠 있는 하우스보트에서 이틀 밤을 보냈어요.",
+    "level": "advanced",
+    "tags": [
+      "hotel"
+    ]
+  },
+  {
+    "id": "t1218",
+    "word": "snowshoe",
+    "meaning": "설피를 신고 걷다",
+    "pos": "verb",
+    "example": "In winter, guests can snowshoe through the quiet forest trails.",
+    "exampleKo": "겨울에는 투숙객이 설피를 신고 조용한 숲길을 걸을 수 있어요.",
+    "level": "advanced",
+    "tags": [
+      "nature"
     ]
   }
 ]
