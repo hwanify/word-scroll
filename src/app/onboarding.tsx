@@ -92,29 +92,10 @@ export default function Onboarding() {
         <View style={{ marginTop: 20 }}>
           <H1>어떤 단어를{'\n'}외울까요?</H1>
           <Muted style={{ marginTop: 8 }}>설정에서 언제든 바꿀 수 있어요. 바꿔도 기록은 그대로예요.</Muted>
-          <View style={{ marginTop: 24, gap: 10 }}>
-            {DECKS.filter((d) => wordsOf(d.id).length > 0).map((d) => {
-              const active = deck === d.id;
-              return (
-                <Pressable
-                  key={d.id}
-                  accessibilityRole="radio"
-                  accessibilityState={{ selected: active }}
-                  onPress={() => setDeck(d.id)}
-                  style={[styles.option, styles.deckRow, active && styles.optionOn]}
-                >
-                  <View style={[styles.deckIcon, active && { backgroundColor: colors.accent }]}>
-                    <Ionicons name={d.icon as keyof typeof Ionicons.glyphMap} size={20} color={active ? colors.white : colors.ink} />
-                  </View>
-                  <View style={{ flex: 1 }}>
-                    <T style={{ fontSize: 17, fontWeight: '800' }}>{d.name}</T>
-                    <Muted style={{ fontSize: 13 }}>
-                      {d.desc} · {wordsOf(d.id).length}개
-                    </Muted>
-                  </View>
-                </Pressable>
-              );
-            })}
+          <View style={styles.choices}>
+            {DECKS.filter((d) => wordsOf(d.id).length > 0).map((d) => (
+              <Choice key={d.id} active={deck === d.id} onPress={() => setDeck(d.id)} title={d.name} sub={`${d.desc} · ${wordsOf(d.id).length}개`} />
+            ))}
           </View>
         </View>
       )}
@@ -123,24 +104,10 @@ export default function Onboarding() {
         <View style={{ marginTop: 20 }}>
           <H1>{deckById(deck).levelQuestion}</H1>
           <Muted style={{ marginTop: 8 }}>여기에 맞춰 단어 레벨을 골라 드려요. 설정에서 언제든 바꿀 수 있어요.</Muted>
-          <View style={{ marginTop: 24, gap: 10 }}>
-            {deckById(deck).levels.map((o) => {
-              const active = level === o.level;
-              return (
-                <Pressable
-                  key={o.level}
-                  accessibilityRole="radio"
-                  accessibilityState={{ selected: active }}
-                  onPress={() => setLevel(o.level)}
-                  style={[styles.option, active && styles.optionOn]}
-                >
-                  <T style={{ fontSize: 17, fontWeight: '800' }}>{o.title}</T>
-                  <Muted style={{ fontSize: 13 }}>
-                    {o.note} · {LEVEL_LABEL[o.level]} 단어
-                  </Muted>
-                </Pressable>
-              );
-            })}
+          <View style={styles.choices}>
+            {deckById(deck).levels.map((o) => (
+              <Choice key={o.level} active={level === o.level} onPress={() => setLevel(o.level)} title={o.title} sub={`${o.note} · ${LEVEL_LABEL[o.level]} 단어`} />
+            ))}
           </View>
         </View>
       )}
@@ -187,15 +154,27 @@ function StepLine({ n, text }: { n: string; text: string }) {
   );
 }
 
+/** One row of a pick-one list: plain line, title + note, radio on the right. */
+function Choice({ active, onPress, title, sub }: { active: boolean; onPress: () => void; title: string; sub: string }) {
+  return (
+    <Pressable accessibilityRole="radio" accessibilityState={{ selected: active }} onPress={onPress} style={styles.choice}>
+      <View style={{ flex: 1, gap: 2 }}>
+        <T style={{ fontSize: 17, fontWeight: '800', color: active ? colors.accent : colors.ink }}>{title}</T>
+        <Muted style={{ fontSize: 13 }}>{sub}</Muted>
+      </View>
+      {active ? <Ionicons name="checkmark-circle" size={24} color={colors.accent} /> : <View style={styles.radio} />}
+    </Pressable>
+  );
+}
+
 const styles = StyleSheet.create({
   progress: { flex: 1, height: 4, borderRadius: 2 },
   brand: { color: colors.accent, fontWeight: '800', fontSize: 15 },
   steps: { marginTop: 28, gap: 14 },
   num: { width: 26, height: 26, borderRadius: 13, backgroundColor: colors.accent, alignItems: 'center', justifyContent: 'center' },
-  option: { borderRadius: radius.md, padding: 16, backgroundColor: colors.ground, borderWidth: 2, borderColor: 'transparent', gap: 2 },
-  deckRow: { flexDirection: 'row', alignItems: 'center', gap: 14 },
-  deckIcon: { width: 40, height: 40, borderRadius: 20, backgroundColor: colors.white, alignItems: 'center', justifyContent: 'center' },
-  optionOn: { borderColor: colors.accent, backgroundColor: colors.white },
+  choices: { marginTop: 24, borderTopWidth: StyleSheet.hairlineWidth, borderColor: colors.line },
+  choice: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 15, paddingHorizontal: 2, borderBottomWidth: StyleSheet.hairlineWidth, borderColor: colors.line },
+  radio: { width: 22, height: 22, borderRadius: 11, borderWidth: 2, borderColor: colors.line, margin: 1 },
   permCard: { marginTop: 20, borderRadius: radius.md, padding: 16, backgroundColor: colors.ground, gap: 6 },
   note: { marginTop: 14, color: colors.wrong, fontWeight: '600' },
 });

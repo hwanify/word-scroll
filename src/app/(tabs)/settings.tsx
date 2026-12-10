@@ -72,8 +72,8 @@ export default function Settings() {
       </DSection>
 
       <DSection title="단어장">
-        <DarkCard style={{ gap: 4, paddingVertical: 8 }}>
-          {DECKS.filter((d) => wordsOf(d.id).length > 0).map((d) => {
+        <DarkCard style={{ paddingVertical: 4 }}>
+          {DECKS.filter((d) => wordsOf(d.id).length > 0).map((d, i) => {
             const active = d.id === deck;
             return (
               <Pressable
@@ -81,14 +81,15 @@ export default function Settings() {
                 accessibilityRole="radio"
                 accessibilityState={{ selected: active }}
                 onPress={() => update({ deck: d.id })}
-                style={styles.deckRow}
+                style={[styles.deckRow, i > 0 && styles.deckLine]}
               >
-                <Ionicons name={d.icon as keyof typeof Ionicons.glyphMap} size={20} color={active ? colors.white : dark.mute} />
                 <View style={{ flex: 1 }}>
                   <DText style={{ fontWeight: '800', color: active ? dark.text : dark.mute }}>{d.name}</DText>
-                  <DMuted style={{ fontSize: 12 }}>{d.desc}</DMuted>
+                  <DMuted style={{ fontSize: 12 }}>
+                    {d.desc} · {wordsOf(d.id).length}개
+                  </DMuted>
                 </View>
-                {active && <Ionicons name="checkmark-circle" size={22} color={colors.accent} />}
+                {active ? <Ionicons name="checkmark-circle" size={22} color={colors.accent} /> : <View style={styles.radio} />}
               </Pressable>
             );
           })}
@@ -158,5 +159,7 @@ export default function Settings() {
 }
 
 const styles = StyleSheet.create({
-  deckRow: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 10 },
+  deckRow: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 12 },
+  deckLine: { borderTopWidth: StyleSheet.hairlineWidth, borderColor: dark.line },
+  radio: { width: 20, height: 20, borderRadius: 10, borderWidth: 2, borderColor: dark.cardHi, margin: 1 },
 });

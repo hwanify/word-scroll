@@ -14,8 +14,6 @@ export interface Deck {
   name: string;
   /** One line under the name: what kind of words. */
   desc: string;
-  /** Ionicons name for the deck row. */
-  icon: string;
   /** Onboarding question for the starting level, and its three answers. */
   levelQuestion: string;
   levels: [LevelOption, LevelOption, LevelOption];
@@ -32,7 +30,6 @@ export const DECKS: Deck[] = [
     id: 'toeic',
     name: '토익',
     desc: '회사·업무에 자주 나오는 단어',
-    icon: 'briefcase-outline',
     levelQuestion: '목표 점수가\n몇 점인가요?',
     levels: [
       { level: 'basic', title: '600점대', note: '기초부터 차근차근' },
@@ -44,7 +41,6 @@ export const DECKS: Deck[] = [
     id: 'suneung',
     name: '수능',
     desc: '수능·내신 지문에 자주 나오는 어휘',
-    icon: 'school-outline',
     levelQuestion: '지금 영어 등급이\n어느 정도예요?',
     levels: [
       { level: 'basic', title: '3등급 이하', note: '필수 기본 어휘부터' },
@@ -52,9 +48,9 @@ export const DECKS: Deck[] = [
       { level: 'advanced', title: '1등급', note: '고난도 어휘까지' },
     ],
   },
-  { id: 'travel', name: '여행 영어', desc: '공항·호텔·식당에서 바로 쓰는 말', icon: 'airplane-outline', levelQuestion: '영어로 여행하는 게\n어느 정도 편해요?', levels: PLAIN_LEVELS },
-  { id: 'business', name: '비즈니스', desc: '이메일·회의·보고에 쓰는 말', icon: 'mail-outline', levelQuestion: '영어로 일하는 게\n어느 정도 편해요?', levels: PLAIN_LEVELS },
-  { id: 'daily', name: '일상 회화', desc: '친구와 일상 대화에 자주 쓰는 말', icon: 'chatbubbles-outline', levelQuestion: '영어 대화가\n어느 정도 편해요?', levels: PLAIN_LEVELS },
+  { id: 'travel', name: '여행 영어', desc: '공항·호텔·식당에서 바로 쓰는 말', levelQuestion: '영어로 여행하는 게\n어느 정도 편해요?', levels: PLAIN_LEVELS },
+  { id: 'business', name: '비즈니스', desc: '이메일·회의·보고에 쓰는 말', levelQuestion: '영어로 일하는 게\n어느 정도 편해요?', levels: PLAIN_LEVELS },
+  { id: 'daily', name: '일상 회화', desc: '친구와 일상 대화에 자주 쓰는 말', levelQuestion: '영어 대화가\n어느 정도 편해요?', levels: PLAIN_LEVELS },
 ];
 
 export const DECK_IDS = DECKS.map((d) => d.id);
