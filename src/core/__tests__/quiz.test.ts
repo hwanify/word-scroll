@@ -110,6 +110,13 @@ describe('synonyms', () => {
     expect([...senses('연기하다, 미루다')]).toEqual(['연기하다', '미루다']);
     expect([...senses('품질 보증(서)')]).toEqual(['품질 보증']);
   });
+
+  it('counts senses the same word has in other word books', () => {
+    const inDeck = (w: string, deck: string) => WORDS.find((x) => x.word === w && x.deck === deck)!;
+    // 수능 sustain is 지속시키다, but 토익 sustain is 유지하다: not a fair wrong choice for 수능 maintain.
+    expect(overlaps(inDeck('maintain', 'suneung'), inDeck('sustain', 'suneung'))).toBe(true);
+    expect(overlaps(inDeck('maintain', 'suneung'), inDeck('attend', 'suneung'))).toBe(false);
+  });
 });
 
 describe('questions', () => {
