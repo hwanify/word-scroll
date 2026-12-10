@@ -1098,7 +1098,7 @@
     "pos": "noun",
     "example": "Traffic is heavy in the evening, so let's take the subway.",
     "exampleKo": "저녁에는 교통이 혼잡하니 지하철을 타요.",
-    "level": "core",
+    "level": "basic",
     "tags": [
       "transport"
     ]
@@ -1506,7 +1506,7 @@
     "pos": "adjective",
     "example": "The fish here is very fresh because the boats come in every morning.",
     "exampleKo": "배가 매일 아침 들어와서 이곳 생선은 아주 신선해요.",
-    "level": "core",
+    "level": "basic",
     "tags": [
       "food"
     ]
@@ -6318,7 +6318,7 @@
     "pos": "noun",
     "example": "The hotel gives free toiletries like shampoo and toothpaste.",
     "exampleKo": "그 호텔은 샴푸와 치약 같은 세면도구를 무료로 줘요.",
-    "level": "basic",
+    "level": "core",
     "tags": [
       "hotel"
     ]
@@ -6702,7 +6702,7 @@
     "pos": "noun",
     "example": "New hiking shoes gave me a blister on my heel.",
     "exampleKo": "새 등산화 때문에 발뒤꿈치에 물집이 생겼어요.",
-    "level": "basic",
+    "level": "core",
     "tags": [
       "health"
     ]

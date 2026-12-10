@@ -978,7 +978,7 @@
     "pos": "verb",
     "example": "I promise I'll be there on time, so please wait for me.",
     "exampleKo": "제시간에 꼭 갈 테니 기다려 주세요, 약속해요.",
-    "level": "core",
+    "level": "basic",
     "tags": [
       "communication"
     ]
@@ -1038,7 +1038,7 @@
     "pos": "noun",
     "example": "I have a dentist appointment at two, so I'll leave early.",
     "exampleKo": "두 시에 치과 예약이 있어서 일찍 나갈게요.",
-    "level": "core",
+    "level": "basic",
     "tags": [
       "health"
     ]
@@ -1098,7 +1098,7 @@
     "pos": "noun",
     "example": "Close your eyes for a second; we have a surprise for you.",
     "exampleKo": "잠깐 눈 감아 봐, 너한테 줄 깜짝 선물이 있어.",
-    "level": "core",
+    "level": "basic",
     "tags": [
       "feeling"
     ]
@@ -1110,7 +1110,7 @@
     "pos": "noun",
     "example": "Don't worry, everyone makes a mistake now and then.",
     "exampleKo": "걱정 마요, 누구나 가끔은 실수해요.",
-    "level": "core",
+    "level": "basic",
     "tags": [
       "daily"
     ]
@@ -1182,7 +1182,7 @@
     "pos": "adjective",
     "example": "He loved the book, but he was disappointed with the ending.",
     "exampleKo": "그는 그 책을 좋아했지만 결말에는 실망했어.",
-    "level": "core",
+    "level": "basic",
     "tags": [
       "feeling"
     ]
@@ -1194,7 +1194,7 @@
     "pos": "adjective",
     "example": "I'm confused about the directions, so can you say them again?",
     "exampleKo": "길 안내가 헷갈려서 그러는데 다시 말해 줄 수 있어요?",
-    "level": "core",
+    "level": "basic",
     "tags": [
       "feeling"
     ]
@@ -1254,7 +1254,7 @@
     "pos": "adjective",
     "example": "To be honest, I didn't like the movie.",
     "exampleKo": "솔직히 말하면 그 영화 별로였어요.",
-    "level": "core",
+    "level": "basic",
     "tags": [
       "communication"
     ]
@@ -1326,7 +1326,7 @@
     "pos": "adverb",
     "example": "I'm so sorry; I totally forgot about your birthday.",
     "exampleKo": "정말 미안해, 네 생일을 완전히 잊어버렸어.",
-    "level": "core",
+    "level": "basic",
     "tags": [
       "communication"
     ]
@@ -2550,7 +2550,7 @@
     "pos": "verb",
     "example": "My dad snores so loudly that I can hear him upstairs.",
     "exampleKo": "아빠는 코를 너무 크게 골아서 위층에서도 들려요.",
-    "level": "basic",
+    "level": "core",
     "tags": [
       "home"
     ]
@@ -4470,7 +4470,7 @@
     "pos": "noun",
     "example": "They went on their first date to an art museum.",
     "exampleKo": "그들은 첫 데이트로 미술관에 갔어요.",
-    "level": "core",
+    "level": "basic",
     "tags": [
       "feeling"
     ]
@@ -4482,7 +4482,7 @@
     "pos": "noun",
     "example": "The couple next door just had a baby.",
     "exampleKo": "옆집 부부가 얼마 전에 아기를 낳았어요.",
-    "level": "core",
+    "level": "basic",
     "tags": [
       "feeling"
     ]
@@ -4494,7 +4494,7 @@
     "pos": "noun",
     "example": "My best friend's wedding is in June, and I'm giving a speech.",
     "exampleKo": "가장 친한 친구 결혼식이 6월인데 제가 축사를 해요.",
-    "level": "core",
+    "level": "basic",
     "tags": [
       "event"
     ]
@@ -6198,7 +6198,7 @@
     "pos": "adjective",
     "example": "The noise from the construction next door is really annoying.",
     "exampleKo": "옆집 공사 소음이 정말 짜증 나요.",
-    "level": "core",
+    "level": "basic",
     "tags": [
       "feeling"
     ]
@@ -6210,7 +6210,7 @@
     "pos": "adjective",
     "example": "The view from your new apartment is amazing.",
     "exampleKo": "새 아파트에서 보이는 경치가 정말 굉장해요.",
-    "level": "core",
+    "level": "basic",
     "tags": [
       "feeling"
     ]
@@ -6222,7 +6222,7 @@
     "pos": "adjective",
     "example": "The lecture was so boring that I almost fell asleep.",
     "exampleKo": "강의가 너무 지루해서 거의 잠들 뻔했어요.",
-    "level": "core",
+    "level": "basic",
     "tags": [
       "feeling"
     ]
@@ -6270,7 +6270,7 @@
     "pos": "adjective",
     "example": "I'm pleased with how the cake turned out.",
     "exampleKo": "케이크가 잘 나와서 기뻐요.",
-    "level": "core",
+    "level": "basic",
     "tags": [
       "feeling"
     ]
@@ -6294,7 +6294,7 @@
     "pos": "adjective",
     "example": "My mom gets worried if I don't call her.",
     "exampleKo": "제가 전화를 안 하면 엄마가 걱정하세요.",
-    "level": "core",
+    "level": "basic",
     "tags": [
       "feeling"
     ]
@@ -6342,7 +6342,7 @@
     "pos": "adjective",
     "example": "Is your older brother still single, or is he seeing someone?",
     "exampleKo": "너희 형 아직 혼자야, 아니면 만나는 사람 있어?",
-    "level": "core",
+    "level": "basic",
     "tags": [
       "feeling"
     ]
@@ -6366,7 +6366,7 @@
     "pos": "adjective",
     "example": "We've been close friends since our first day of middle school.",
     "exampleKo": "우리는 중학교 첫날부터 친한 친구였어요.",
-    "level": "core",
+    "level": "basic",
     "tags": [
       "feeling"
     ]
@@ -6450,7 +6450,7 @@
     "pos": "noun",
     "example": "This old song always reminds me of my childhood in the countryside.",
     "exampleKo": "이 옛 노래를 들으면 시골에서 보낸 어린 시절이 늘 떠올라요.",
-    "level": "core",
+    "level": "basic",
     "tags": [
       "daily"
     ]
@@ -6462,7 +6462,7 @@
     "pos": "noun",
     "example": "That trip to the beach is my favorite memory.",
     "exampleKo": "그 바닷가 여행이 제일 좋아하는 추억이에요.",
-    "level": "core",
+    "level": "basic",
     "tags": [
       "feeling"
     ]
@@ -8310,7 +8310,7 @@
     "pos": "noun",
     "example": "My grandmother made this quilt from pieces of our old clothes.",
     "exampleKo": "할머니가 우리 옛날 옷 조각으로 이 누비이불을 만드셨어요.",
-    "level": "basic",
+    "level": "core",
     "tags": [
       "home"
     ]
@@ -8322,7 +8322,7 @@
     "pos": "noun",
     "example": "I always keep a glass of water on my nightstand at night.",
     "exampleKo": "나는 밤마다 침대 옆 탁자에 물 한 잔을 둬요.",
-    "level": "basic",
+    "level": "core",
     "tags": [
       "home"
     ]
@@ -8370,7 +8370,7 @@
     "pos": "noun",
     "example": "I got the hiccups after drinking my soda too fast.",
     "exampleKo": "탄산음료를 너무 빨리 마셨더니 딸꾹질이 났어요.",
-    "level": "basic",
+    "level": "core",
     "tags": [
       "health"
     ]
@@ -8550,7 +8550,7 @@
     "pos": "noun",
     "example": "I have a big bruise on my leg from bumping into the table.",
     "exampleKo": "탁자에 부딪혀서 다리에 큰 멍이 들었어요.",
-    "level": "basic",
+    "level": "core",
     "tags": [
       "health"
     ]
@@ -12414,7 +12414,7 @@
     "pos": "noun",
     "example": "Use the broom and dustpan to clean up the broken glass.",
     "exampleKo": "깨진 유리는 빗자루와 쓰레받기로 치워.",
-    "level": "basic",
+    "level": "core",
     "tags": [
       "home"
     ]
@@ -12486,7 +12486,7 @@
     "pos": "noun",
     "example": "Use the big ladle to serve the soup into the bowls.",
     "exampleKo": "큰 국자로 수프를 그릇에 떠 줘.",
-    "level": "basic",
+    "level": "core",
     "tags": [
       "home"
     ]
@@ -12498,7 +12498,7 @@
     "pos": "noun",
     "example": "Flip the pancake with the spatula when bubbles start to appear.",
     "exampleKo": "거품이 생기기 시작하면 뒤집개로 팬케이크를 뒤집어.",
-    "level": "basic",
+    "level": "core",
     "tags": [
       "home"
     ]
@@ -12522,7 +12522,7 @@
     "pos": "noun",
     "example": "There's an extra bag of rice in the pantry if we need it.",
     "exampleKo": "필요하면 식료품 저장실에 쌀 한 포대가 더 있어.",
-    "level": "basic",
+    "level": "core",
     "tags": [
       "home"
     ]
@@ -12594,7 +12594,7 @@
     "pos": "noun",
     "example": "Please wipe your muddy shoes on the doormat before coming in.",
     "exampleKo": "들어오기 전에 진흙 묻은 신발을 현관 매트에 닦아 줘.",
-    "level": "basic",
+    "level": "core",
     "tags": [
       "home"
     ]
@@ -12702,7 +12702,7 @@
     "pos": "noun",
     "example": "Use a clothespin so the towels don't blow away in the wind.",
     "exampleKo": "수건이 바람에 날아가지 않게 빨래집게로 집어.",
-    "level": "basic",
+    "level": "core",
     "tags": [
       "home"
     ]
@@ -12750,7 +12750,7 @@
     "pos": "noun",
     "example": "I think there's an eyelash in my eye, and it really hurts.",
     "exampleKo": "눈에 속눈썹이 들어간 것 같은데 정말 아파.",
-    "level": "basic",
+    "level": "core",
     "tags": [
       "health"
     ]
@@ -12846,7 +12846,7 @@
     "pos": "noun",
     "example": "I always get a big pimple right before something important.",
     "exampleKo": "중요한 일 직전에는 꼭 커다란 여드름이 나요.",
-    "level": "basic",
+    "level": "core",
     "tags": [
       "health"
     ]
@@ -12858,7 +12858,7 @@
     "pos": "noun",
     "example": "She has a few freckles on her nose that appear in summer.",
     "exampleKo": "그녀는 여름이면 코에 주근깨가 몇 개 생겨요.",
-    "level": "basic",
+    "level": "core",
     "tags": [
       "health"
     ]
@@ -12870,7 +12870,7 @@
     "pos": "noun",
     "example": "My grandpa says every wrinkle on his face tells a story.",
     "exampleKo": "할아버지는 얼굴의 주름 하나하나에 이야기가 담겨 있다고 하세요.",
-    "level": "basic",
+    "level": "core",
     "tags": [
       "health"
     ]
@@ -12942,7 +12942,7 @@
     "pos": "verb",
     "example": "It's rude to burp loudly at the dinner table.",
     "exampleKo": "밥상에서 크게 트림하는 건 예의가 아니야.",
-    "level": "basic",
+    "level": "core",
     "tags": [
       "health"
     ]
@@ -12954,7 +12954,7 @@
     "pos": "noun",
     "example": "I got a nosebleed because the air in my room is so dry.",
     "exampleKo": "방 공기가 너무 건조해서 코피가 났어요.",
-    "level": "basic",
+    "level": "core",
     "tags": [
       "health"
     ]
@@ -13086,7 +13086,7 @@
     "pos": "noun",
     "example": "There's nothing new on TV tonight, just reruns of old shows.",
     "exampleKo": "오늘 밤 TV엔 새로운 게 없고 옛날 프로 재방송뿐이야.",
-    "level": "basic",
+    "level": "core",
     "tags": [
       "daily"
     ]
@@ -13098,7 +13098,7 @@
     "pos": "noun",
     "example": "My dad does the crossword in the newspaper every morning.",
     "exampleKo": "아빠는 매일 아침 신문의 십자말풀이를 하세요.",
-    "level": "basic",
+    "level": "core",
     "tags": [
       "daily"
     ]
@@ -13134,7 +13134,7 @@
     "pos": "noun",
     "example": "My sister is a real bookworm who reads three novels a week.",
     "exampleKo": "우리 언니는 일주일에 소설 세 권을 읽는 진짜 책벌레예요.",
-    "level": "basic",
+    "level": "core",
     "tags": [
       "feeling"
     ]
