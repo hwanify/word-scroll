@@ -75,17 +75,20 @@ describe('whole word list', () => {
     // Like buildSession: wrong choices come from the word's own word book.
     const pools = new Map<string | undefined, Word[]>();
     for (const w of WORDS) pools.set(w.deck, [...(pools.get(w.deck) ?? []), w]);
-    const byText = { 'en-ko': new Map<string, Word>(), 'ko-en': new Map<string, Word>() };
+    // Look choices up in the same word book: another book may use the same text for a different word.
+    const byText = new Map<string | undefined, Record<'en-ko' | 'ko-en', Map<string, Word>>>();
     for (const x of WORDS) {
-      if (!byText['en-ko'].has(x.meaning)) byText['en-ko'].set(x.meaning, x);
-      if (!byText['ko-en'].has(x.word)) byText['ko-en'].set(x.word, x);
+      let m = byText.get(x.deck);
+      if (!m) byText.set(x.deck, (m = { 'en-ko': new Map(), 'ko-en': new Map() }));
+      if (!m['en-ko'].has(x.meaning)) m['en-ko'].set(x.meaning, x);
+      if (!m['ko-en'].has(x.word)) m['ko-en'].set(x.word, x);
     }
     for (const w of WORDS) {
       for (const dir of ['en-ko', 'ko-en'] as const) {
         const q = buildQuestion(w, pools.get(w.deck)!, dir, false, rng);
         const others = q.choices.filter((_, i) => i !== q.answerIndex);
         const clash = others.some((c) => {
-          const o = byText[dir].get(c);
+          const o = byText.get(w.deck)![dir].get(c);
           return !o || overlaps(o, w);
         });
         if (q.choices.length !== 4 || new Set(q.choices).size !== 4 || clash) bad.push(`${w.word} ${dir}`);
