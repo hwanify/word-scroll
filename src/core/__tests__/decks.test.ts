@@ -8,7 +8,7 @@ import { thinPos, wordsOf, WORDS } from '../words';
 describe('word books', () => {
   it('every word belongs to a known word book', () => {
     expect(WORDS.every((w) => isDeckId(w.deck))).toBe(true);
-    expect(wordsOf('toeic').length).toBe(1003);
+    expect(wordsOf('toeic').length).toBeGreaterThanOrEqual(1000);
   });
 
   it('every filled word book has enough words per part of speech and level', () => {

@@ -46,7 +46,9 @@ def save(deck, words):
         ko = {w['id']: w['exampleKo'] for w in words}
         plain = [{k: v for k, v in w.items() if k != 'exampleKo'} for w in words]
         path(deck).write_text(json.dumps(plain, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-        (DATA / 'examples-ko.json').write_text(json.dumps(ko, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        # One entry per line, like the file was first written, so diffs stay small.
+        lines = ',\n'.join(f'{json.dumps(k)}:{json.dumps(v, ensure_ascii=False)}' for k, v in ko.items())
+        (DATA / 'examples-ko.json').write_text('{' + lines + '}\n', encoding='utf-8')
     else:
         path(deck).write_text(json.dumps(words, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 

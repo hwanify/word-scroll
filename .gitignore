@@ -43,3 +43,4 @@ example
 /android
 /targets/
 site/app/
+__pycache__/
