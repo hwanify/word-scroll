@@ -389,7 +389,7 @@
     "word": "position",
     "meaning": "직위, 자리",
     "pos": "noun",
-    "example": "The sales position requires some travel.",
+    "example": "The sales position requires some travel, so you should have a license.",
     "level": "basic",
     "tags": [
       "hr"
@@ -719,7 +719,7 @@
     "word": "recruit",
     "meaning": "모집하다, 채용하다",
     "pos": "verb",
-    "example": "The company recruits graduates every spring.",
+    "example": "The company recruits university graduates every spring and trains them for a year.",
     "level": "core",
     "tags": [
       "hr"
@@ -851,7 +851,7 @@
     "word": "performance",
     "meaning": "성과, 실적; 공연",
     "pos": "noun",
-    "example": "Her performance this quarter was excellent.",
+    "example": "Her performance this quarter was excellent, so she will lead the new team.",
     "level": "core",
     "tags": [
       "hr"
@@ -1038,7 +1038,7 @@
     "word": "dedicated",
     "meaning": "헌신적인, 전념하는",
     "pos": "adjective",
-    "example": "The dedicated volunteers worked all weekend.",
+    "example": "The dedicated volunteers worked all weekend to get the shelter ready.",
     "level": "core",
     "tags": [
       "work"
@@ -1115,7 +1115,7 @@
     "word": "cooperate",
     "meaning": "협조하다",
     "pos": "verb",
-    "example": "Please cooperate with the safety inspectors.",
+    "example": "Please cooperate with the safety inspectors while they visit the factory.",
     "level": "core",
     "tags": [
       "work"
@@ -1137,7 +1137,7 @@
     "word": "coordinator",
     "meaning": "진행 담당자, 코디네이터",
     "pos": "noun",
-    "example": "Contact the event coordinator about parking.",
+    "example": "If you have questions about parking, contact the event coordinator.",
     "level": "core",
     "tags": [
       "work"
@@ -1181,7 +1181,7 @@
     "word": "manage",
     "meaning": "관리하다, 운영하다",
     "pos": "verb",
-    "example": "She manages a team of twelve.",
+    "example": "She manages a team of twelve people at our Busan branch.",
     "level": "basic",
     "tags": [
       "work"
@@ -1192,7 +1192,7 @@
     "word": "management",
     "meaning": "경영(진), 관리",
     "pos": "noun",
-    "example": "Management has approved the new hours.",
+    "example": "Management has approved the new opening hours for the summer.",
     "level": "core",
     "tags": [
       "work"
@@ -1203,7 +1203,7 @@
     "word": "executive",
     "meaning": "임원, 경영진",
     "pos": "noun",
-    "example": "Several executives attended the opening ceremony.",
+    "example": "Several executives attended the opening ceremony of the new factory.",
     "level": "core",
     "tags": [
       "work"
@@ -1214,7 +1214,7 @@
     "word": "board",
     "meaning": "이사회",
     "pos": "noun",
-    "example": "The board meets every three months.",
+    "example": "The board meets every three months to review the company's plans.",
     "level": "core",
     "tags": [
       "work"
@@ -1269,7 +1269,7 @@
     "word": "division",
     "meaning": "(조직의) 부, 부문",
     "pos": "noun",
-    "example": "The sales division reported strong results.",
+    "example": "The sales division reported strong results for the first half of the year.",
     "level": "core",
     "tags": [
       "office"
@@ -1346,7 +1346,7 @@
     "word": "establish",
     "meaning": "설립하다, 확립하다",
     "pos": "verb",
-    "example": "The museum was established in 1965.",
+    "example": "The museum was established in 1965 by a group of local artists.",
     "level": "core",
     "tags": [
       "business"
@@ -1390,7 +1390,7 @@
     "word": "seminar",
     "meaning": "세미나, 연수회",
     "pos": "noun",
-    "example": "The seminar covers basic safety rules.",
+    "example": "The one-day seminar covers basic safety rules for new employees.",
     "level": "basic",
     "tags": [
       "meeting"
@@ -1478,7 +1478,7 @@
     "word": "organize",
     "meaning": "준비하다, 조직하다",
     "pos": "verb",
-    "example": "Who is organizing the farewell dinner?",
+    "example": "Who is organizing the farewell dinner for Ms. Park next Friday?",
     "level": "basic",
     "tags": [
       "event"
@@ -1489,7 +1489,7 @@
     "word": "facilitate",
     "meaning": "용이하게 하다, 진행을 돕다",
     "pos": "verb",
-    "example": "A moderator will facilitate the discussion.",
+    "example": "A moderator will facilitate the discussion and keep it on time.",
     "level": "advanced",
     "tags": [
       "meeting"
@@ -1610,7 +1610,7 @@
     "word": "suggestion",
     "meaning": "제안, 의견",
     "pos": "noun",
-    "example": "Thank you for your helpful suggestion.",
+    "example": "Thank you for your helpful suggestion about the new break room.",
     "level": "basic",
     "tags": [
       "meeting"
@@ -1676,7 +1676,7 @@
     "word": "approve",
     "meaning": "승인하다",
     "pos": "verb",
-    "example": "The director approved the travel request.",
+    "example": "The director approved the travel request, so you can book the flight.",
     "level": "core",
     "tags": [
       "meeting"
@@ -1698,7 +1698,7 @@
     "word": "reject",
     "meaning": "거절하다, 거부하다",
     "pos": "verb",
-    "example": "The client rejected the first design.",
+    "example": "The client rejected the first design, so we are starting over.",
     "level": "core",
     "tags": [
       "meeting"
@@ -1720,7 +1720,7 @@
     "word": "confirm",
     "meaning": "확인하다, 확정하다",
     "pos": "verb",
-    "example": "Please confirm your reservation by phone.",
+    "example": "Please confirm your reservation by phone at least a day in advance.",
     "level": "basic",
     "tags": [
       "schedule"
@@ -1775,7 +1775,7 @@
     "word": "delay",
     "meaning": "지연시키다, 미루다",
     "pos": "verb",
-    "example": "Heavy snow delayed the morning trains.",
+    "example": "Heavy snow delayed the morning trains by more than an hour.",
     "level": "basic",
     "tags": [
       "schedule"
@@ -2083,7 +2083,7 @@
     "word": "acknowledge",
     "meaning": "인정하다; (받았음을) 알리다",
     "pos": "verb",
-    "example": "Please acknowledge receipt of this letter.",
+    "example": "Please acknowledge receipt of this letter by replying to this email.",
     "level": "advanced",
     "tags": [
       "communication"
@@ -2160,7 +2160,7 @@
     "word": "regarding",
     "meaning": "~에 관하여",
     "pos": "preposition",
-    "example": "I'm writing regarding your recent order.",
+    "example": "I'm writing regarding your recent order, which has been shipped today.",
     "level": "core",
     "tags": [
       "communication"
@@ -2259,7 +2259,7 @@
     "word": "within",
     "meaning": "~ 이내에",
     "pos": "preposition",
-    "example": "Returns are accepted within 30 days.",
+    "example": "Returns are accepted within 30 days if you keep the receipt.",
     "level": "basic",
     "tags": [
       "schedule"
@@ -2402,7 +2402,7 @@
     "word": "consumer",
     "meaning": "소비자",
     "pos": "noun",
-    "example": "Consumers are buying more products online.",
+    "example": "More consumers are buying groceries online than five years ago.",
     "level": "core",
     "tags": [
       "marketing"
@@ -2501,7 +2501,7 @@
     "word": "in stock",
     "meaning": "재고가 있는",
     "pos": "adjective",
-    "example": "Is this lamp still in stock?",
+    "example": "Is this desk lamp still in stock, or do I need to order it?",
     "level": "basic",
     "tags": [
       "retail"
@@ -2534,7 +2534,7 @@
     "word": "aisle",
     "meaning": "통로",
     "pos": "noun",
-    "example": "Cleaning products are in aisle seven.",
+    "example": "Cleaning products are in aisle seven, next to the paper towels.",
     "level": "core",
     "tags": [
       "retail"
@@ -2622,7 +2622,7 @@
     "word": "sale",
     "meaning": "판매; 할인 판매",
     "pos": "noun",
-    "example": "The winter sale starts this weekend.",
+    "example": "The winter sale starts this weekend and lasts for two weeks.",
     "level": "basic",
     "tags": [
       "retail"
@@ -2655,7 +2655,7 @@
     "word": "price",
     "meaning": "가격",
     "pos": "noun",
-    "example": "The price includes delivery and setup.",
+    "example": "The price includes delivery, setup, and removal of your old sofa.",
     "level": "basic",
     "tags": [
       "retail"
@@ -2677,7 +2677,7 @@
     "word": "reasonable",
     "meaning": "합리적인, (가격이) 적당한",
     "pos": "adjective",
-    "example": "The repair shop charges reasonable rates.",
+    "example": "The repair shop near our office charges reasonable rates and works fast.",
     "level": "core",
     "tags": [
       "retail"
@@ -2743,7 +2743,7 @@
     "word": "guarantee",
     "meaning": "보장하다, 보증하다",
     "pos": "verb",
-    "example": "We guarantee delivery within three days.",
+    "example": "We guarantee delivery within three days to anywhere in the country.",
     "level": "core",
     "tags": [
       "retail"
@@ -2754,7 +2754,7 @@
     "word": "satisfaction",
     "meaning": "만족",
     "pos": "noun",
-    "example": "Customer satisfaction is our top priority.",
+    "example": "Customer satisfaction is our top priority, so please tell us how we did.",
     "level": "core",
     "tags": [
       "customer"
@@ -2798,7 +2798,7 @@
     "word": "apologize",
     "meaning": "사과하다",
     "pos": "verb",
-    "example": "We apologize for the long wait.",
+    "example": "We apologize for the long wait and thank you for your patience.",
     "level": "basic",
     "tags": [
       "customer"
@@ -2875,7 +2875,7 @@
     "word": "questionnaire",
     "meaning": "설문지",
     "pos": "noun",
-    "example": "The questionnaire takes about five minutes.",
+    "example": "The questionnaire takes about five minutes and helps us improve our service.",
     "level": "core",
     "tags": [
       "marketing"
@@ -2886,7 +2886,7 @@
     "word": "loyal",
     "meaning": "충성스러운, 단골의",
     "pos": "adjective",
-    "example": "Loyal customers receive a birthday gift.",
+    "example": "Loyal customers receive a small gift on their birthday every year.",
     "level": "core",
     "tags": [
       "customer"
@@ -2963,7 +2963,7 @@
     "word": "campaign",
     "meaning": "캠페인, (조직적) 활동",
     "pos": "noun",
-    "example": "The summer campaign targets young travelers.",
+    "example": "The summer campaign targets young travelers who book trips online.",
     "level": "core",
     "tags": [
       "marketing"
@@ -2985,7 +2985,7 @@
     "word": "logo",
     "meaning": "로고",
     "pos": "noun",
-    "example": "Our logo appears on every box.",
+    "example": "Our logo appears on every box, so customers recognize us easily.",
     "level": "basic",
     "tags": [
       "marketing"
@@ -3205,7 +3205,7 @@
     "word": "endorse",
     "meaning": "(공개적으로) 지지하다, 홍보하다",
     "pos": "verb",
-    "example": "A famous chef endorses this cookware.",
+    "example": "A famous chef endorses this cookware on her cooking show.",
     "level": "advanced",
     "tags": [
       "marketing"
@@ -3348,7 +3348,7 @@
     "word": "packaging",
     "meaning": "포장(재)",
     "pos": "noun",
-    "example": "The new packaging uses less plastic.",
+    "example": "The new packaging uses less plastic and is easier to open.",
     "level": "core",
     "tags": [
       "retail"
@@ -3480,7 +3480,7 @@
     "word": "bill",
     "meaning": "청구서, 계산서",
     "pos": "noun",
-    "example": "Could we have the bill, please?",
+    "example": "We're ready to leave, so could we have the bill, please?",
     "level": "basic",
     "tags": [
       "finance"
@@ -3546,7 +3546,7 @@
     "word": "interest",
     "meaning": "이자; 관심",
     "pos": "noun",
-    "example": "The account pays two percent interest.",
+    "example": "The savings account pays two percent interest every year.",
     "level": "core",
     "tags": [
       "finance"
@@ -3557,7 +3557,7 @@
     "word": "rate",
     "meaning": "요금, 비율",
     "pos": "noun",
-    "example": "The exchange rate changes every day.",
+    "example": "The exchange rate changes every day, so check it before you travel.",
     "level": "core",
     "tags": [
       "finance"
@@ -3645,7 +3645,7 @@
     "word": "bonus",
     "meaning": "보너스, 상여금",
     "pos": "noun",
-    "example": "Every worker received a holiday bonus.",
+    "example": "Every worker received a holiday bonus after the record year.",
     "level": "basic",
     "tags": [
       "finance"
@@ -3678,7 +3678,7 @@
     "word": "tax",
     "meaning": "세금",
     "pos": "noun",
-    "example": "Prices on the menu include tax.",
+    "example": "All the prices on the menu already include tax.",
     "level": "basic",
     "tags": [
       "finance"
@@ -3733,7 +3733,7 @@
     "word": "reimbursement",
     "meaning": "상환, 변제",
     "pos": "noun",
-    "example": "Submit your receipts to receive reimbursement.",
+    "example": "Submit your receipts to the office within a week to receive reimbursement.",
     "level": "advanced",
     "tags": [
       "finance"
@@ -3777,7 +3777,7 @@
     "word": "financial",
     "meaning": "재정의, 금융의",
     "pos": "adjective",
-    "example": "The financial report shows steady growth.",
+    "example": "The financial report shows steady growth over the past three years.",
     "level": "core",
     "tags": [
       "finance"
@@ -3788,7 +3788,7 @@
     "word": "fiscal",
     "meaning": "회계의, 재정의",
     "pos": "adjective",
-    "example": "Our fiscal year begins in April.",
+    "example": "Our fiscal year begins in April and ends in March.",
     "level": "advanced",
     "tags": [
       "finance"
@@ -3799,7 +3799,7 @@
     "word": "quarter",
     "meaning": "분기; 4분의 1",
     "pos": "noun",
-    "example": "Sales rose in the third quarter.",
+    "example": "Sales rose in the third quarter thanks to the new product line.",
     "level": "core",
     "tags": [
       "finance"
@@ -3876,7 +3876,7 @@
     "word": "rise",
     "meaning": "오르다, 증가하다",
     "pos": "verb",
-    "example": "Fuel prices rise in the summer.",
+    "example": "Fuel prices usually rise in the summer when more people travel.",
     "level": "basic",
     "tags": [
       "finance"
@@ -3887,7 +3887,7 @@
     "word": "drop",
     "meaning": "떨어지다, 하락하다",
     "pos": "verb",
-    "example": "Ticket sales dropped during the storm.",
+    "example": "Ticket sales dropped sharply during the week of the storm.",
     "level": "basic",
     "tags": [
       "finance"
@@ -3898,7 +3898,7 @@
     "word": "fluctuate",
     "meaning": "(수치가) 오르내리다, 변동하다",
     "pos": "verb",
-    "example": "Vegetable prices fluctuate with the weather.",
+    "example": "Vegetable prices fluctuate with the weather throughout the year.",
     "level": "advanced",
     "tags": [
       "finance"
@@ -4008,7 +4008,7 @@
     "word": "investment",
     "meaning": "투자",
     "pos": "noun",
-    "example": "Training staff is a good investment.",
+    "example": "Training new staff well is a good investment for any company.",
     "level": "core",
     "tags": [
       "finance"
@@ -4162,7 +4162,7 @@
     "word": "negotiation",
     "meaning": "협상",
     "pos": "noun",
-    "example": "Negotiations with the union went smoothly.",
+    "example": "Negotiations with the union went smoothly and ended in one day.",
     "level": "core",
     "tags": [
       "business"
@@ -4294,7 +4294,7 @@
     "word": "anticipate",
     "meaning": "예상하다, 기대하다",
     "pos": "verb",
-    "example": "We anticipate a busy summer season.",
+    "example": "We anticipate a busy summer season, so we are hiring extra staff.",
     "level": "advanced",
     "tags": [
       "business"
@@ -4371,7 +4371,7 @@
     "word": "ship",
     "meaning": "발송하다, 배송하다",
     "pos": "verb",
-    "example": "We ship orders on weekdays only.",
+    "example": "We ship orders on weekdays only, so weekend orders leave on Monday.",
     "level": "basic",
     "tags": [
       "shipping"
@@ -4536,7 +4536,7 @@
     "word": "transportation",
     "meaning": "교통, 운송",
     "pos": "noun",
-    "example": "Public transportation is free on holidays.",
+    "example": "Public transportation is free on national holidays in this city.",
     "level": "core",
     "tags": [
       "shipping"
@@ -4591,7 +4591,7 @@
     "word": "damaged",
     "meaning": "손상된, 파손된",
     "pos": "adjective",
-    "example": "Two of the plates arrived damaged.",
+    "example": "Two of the plates arrived damaged, so we asked for new ones.",
     "level": "basic",
     "tags": [
       "shipping"
@@ -4624,7 +4624,7 @@
     "word": "replace",
     "meaning": "교체하다, 대신하다",
     "pos": "verb",
-    "example": "The technician replaced the broken screen.",
+    "example": "The technician replaced the broken screen in less than an hour.",
     "level": "basic",
     "tags": [
       "shipping"
@@ -4635,7 +4635,7 @@
     "word": "manufacture",
     "meaning": "제조하다",
     "pos": "verb",
-    "example": "The plant manufactures parts for cars.",
+    "example": "The plant on the edge of town manufactures parts for cars.",
     "level": "core",
     "tags": [
       "factory"
@@ -4646,7 +4646,7 @@
     "word": "manufacturer",
     "meaning": "제조업체",
     "pos": "noun",
-    "example": "Contact the manufacturer for repair parts.",
+    "example": "For repair parts, please contact the manufacturer directly.",
     "level": "core",
     "tags": [
       "factory"
@@ -4679,7 +4679,7 @@
     "word": "facility",
     "meaning": "시설",
     "pos": "noun",
-    "example": "The sports facility has two pools.",
+    "example": "The new sports facility has two pools and a large gym.",
     "level": "core",
     "tags": [
       "facility"
@@ -4712,7 +4712,7 @@
     "word": "produce",
     "meaning": "생산하다",
     "pos": "verb",
-    "example": "The farm produces honey and jam.",
+    "example": "The small family farm produces honey, jam, and fresh eggs.",
     "level": "basic",
     "tags": [
       "factory"
@@ -4800,7 +4800,7 @@
     "word": "component",
     "meaning": "부품, 구성 요소",
     "pos": "noun",
-    "example": "Each component is tested before assembly.",
+    "example": "Each component is tested carefully before final assembly.",
     "level": "core",
     "tags": [
       "factory"
@@ -4877,7 +4877,7 @@
     "word": "inspection",
     "meaning": "점검, 검사",
     "pos": "noun",
-    "example": "The kitchen passed its health inspection.",
+    "example": "The restaurant kitchen passed its health inspection without any problems.",
     "level": "core",
     "tags": [
       "factory"
@@ -4888,7 +4888,7 @@
     "word": "inspector",
     "meaning": "조사관, 검사관",
     "pos": "noun",
-    "example": "The inspector checked every fire exit.",
+    "example": "The fire inspector checked every exit in the building this morning.",
     "level": "core",
     "tags": [
       "factory"
@@ -4910,7 +4910,7 @@
     "word": "standard",
     "meaning": "기준, 표준",
     "pos": "noun",
-    "example": "Our products meet international safety standards.",
+    "example": "All our products meet international safety standards for children.",
     "level": "core",
     "tags": [
       "factory"
@@ -5053,7 +5053,7 @@
     "word": "technology",
     "meaning": "기술",
     "pos": "noun",
-    "example": "New technology makes online meetings easy.",
+    "example": "New technology makes online meetings with overseas partners much easier.",
     "level": "basic",
     "tags": [
       "tech"
@@ -5130,7 +5130,7 @@
     "word": "password",
     "meaning": "비밀번호",
     "pos": "noun",
-    "example": "Change your password every three months.",
+    "example": "For security, please change your password every three months.",
     "level": "basic",
     "tags": [
       "tech"
@@ -5141,7 +5141,7 @@
     "word": "log in",
     "meaning": "로그인하다, 접속하다",
     "pos": "verb",
-    "example": "Log in with your employee number.",
+    "example": "Log in with your employee number and the password from your email.",
     "level": "basic",
     "tags": [
       "tech"
@@ -5185,7 +5185,7 @@
     "word": "function",
     "meaning": "기능",
     "pos": "noun",
-    "example": "The printer has a scanning function.",
+    "example": "This printer has a scanning function, so you don't need a separate scanner.",
     "level": "core",
     "tags": [
       "tech"
@@ -5251,7 +5251,7 @@
     "word": "battery",
     "meaning": "배터리, 건전지",
     "pos": "noun",
-    "example": "The remote needs a new battery.",
+    "example": "The remote control stopped working, so it needs a new battery.",
     "level": "basic",
     "tags": [
       "tech"
@@ -5273,7 +5273,7 @@
     "word": "wireless",
     "meaning": "무선의",
     "pos": "adjective",
-    "example": "The café offers free wireless Internet.",
+    "example": "The café offers free wireless Internet to all customers.",
     "level": "core",
     "tags": [
       "tech"
@@ -5306,7 +5306,7 @@
     "word": "instruction",
     "meaning": "설명, 지시",
     "pos": "noun",
-    "example": "Follow the instructions on the box.",
+    "example": "Follow the instructions on the box before you plug in the machine.",
     "level": "basic",
     "tags": [
       "tech"
@@ -5328,7 +5328,7 @@
     "word": "innovation",
     "meaning": "혁신",
     "pos": "noun",
-    "example": "Innovation is key to staying ahead.",
+    "example": "Innovation is key to staying ahead of our competitors.",
     "level": "core",
     "tags": [
       "tech"
@@ -5515,7 +5515,7 @@
     "word": "terminal",
     "meaning": "터미널, 청사",
     "pos": "noun",
-    "example": "International flights leave from terminal two.",
+    "example": "International flights leave from terminal two, which is a short train ride away.",
     "level": "core",
     "tags": [
       "travel"
@@ -5537,7 +5537,7 @@
     "word": "luggage",
     "meaning": "짐, 수하물",
     "pos": "noun",
-    "example": "Please don't leave your luggage unattended.",
+    "example": "Please don't leave your luggage unattended anywhere in the station.",
     "level": "basic",
     "tags": [
       "travel"
@@ -5658,7 +5658,7 @@
     "word": "accommodation",
     "meaning": "숙소, 숙박 시설",
     "pos": "noun",
-    "example": "The price includes flights and accommodation.",
+    "example": "The package includes round-trip flights and four nights of accommodation.",
     "level": "core",
     "tags": [
       "travel"
@@ -5691,7 +5691,7 @@
     "word": "check out",
     "meaning": "체크아웃하다",
     "pos": "verb",
-    "example": "Guests must check out by eleven.",
+    "example": "Guests must check out by eleven, but we can keep your bags.",
     "level": "basic",
     "tags": [
       "hotel"
@@ -5801,7 +5801,7 @@
     "word": "guide",
     "meaning": "안내원; 안내서",
     "pos": "noun",
-    "example": "Our guide spoke English and Chinese.",
+    "example": "Our tour guide spoke English and Chinese and knew a lot of history.",
     "level": "basic",
     "tags": [
       "travel"
@@ -5867,7 +5867,7 @@
     "word": "restaurant",
     "meaning": "식당",
     "pos": "noun",
-    "example": "The restaurant is closed on Mondays.",
+    "example": "The Italian restaurant on Main Street is closed on Mondays.",
     "level": "basic",
     "tags": [
       "food"
@@ -5878,7 +5878,7 @@
     "word": "menu",
     "meaning": "메뉴, 차림표",
     "pos": "noun",
-    "example": "The lunch menu changes every week.",
+    "example": "The lunch menu changes every week, so there is always something new.",
     "level": "basic",
     "tags": [
       "food"
@@ -5944,7 +5944,7 @@
     "word": "ingredient",
     "meaning": "재료, 성분",
     "pos": "noun",
-    "example": "Fresh ingredients make all the difference.",
+    "example": "Our chef says fresh ingredients make all the difference in a simple dish.",
     "level": "core",
     "tags": [
       "food"
@@ -5955,7 +5955,7 @@
     "word": "recipe",
     "meaning": "요리법",
     "pos": "noun",
-    "example": "This recipe calls for two eggs.",
+    "example": "This recipe calls for two eggs and a cup of milk.",
     "level": "basic",
     "tags": [
       "food"
@@ -5988,7 +5988,7 @@
     "word": "appetizer",
     "meaning": "전채 요리",
     "pos": "noun",
-    "example": "We ordered two appetizers to share.",
+    "example": "We ordered two appetizers to share before the main course.",
     "level": "core",
     "tags": [
       "food"
@@ -6065,7 +6065,7 @@
     "word": "celebrate",
     "meaning": "축하하다, 기념하다",
     "pos": "verb",
-    "example": "We celebrated the store's tenth anniversary.",
+    "example": "We celebrated the store's tenth anniversary with a party for customers.",
     "level": "basic",
     "tags": [
       "event"
@@ -6175,7 +6175,7 @@
     "word": "ticket",
     "meaning": "표, 입장권",
     "pos": "noun",
-    "example": "Tickets go on sale this Friday.",
+    "example": "Tickets for the summer concert go on sale this Friday at noon.",
     "level": "basic",
     "tags": [
       "event"
@@ -6186,7 +6186,7 @@
     "word": "register",
     "meaning": "등록하다",
     "pos": "verb",
-    "example": "Please register online before the workshop.",
+    "example": "Please register online before the workshop because seats are limited.",
     "level": "basic",
     "tags": [
       "event"
@@ -6230,7 +6230,7 @@
     "word": "invitation",
     "meaning": "초대(장)",
     "pos": "noun",
-    "example": "Thank you for the kind invitation.",
+    "example": "Thank you for the kind invitation; I'd be happy to come.",
     "level": "basic",
     "tags": [
       "event"
@@ -6252,7 +6252,7 @@
     "word": "audience",
     "meaning": "청중, 관객",
     "pos": "noun",
-    "example": "The audience clapped for several minutes.",
+    "example": "The audience clapped for several minutes after the final song.",
     "level": "core",
     "tags": [
       "event"
@@ -6318,7 +6318,7 @@
     "word": "decorate",
     "meaning": "장식하다",
     "pos": "verb",
-    "example": "Volunteers decorated the hall with flowers.",
+    "example": "Volunteers decorated the hall with flowers before the wedding.",
     "level": "basic",
     "tags": [
       "event"
@@ -6329,7 +6329,7 @@
     "word": "crowded",
     "meaning": "붐비는",
     "pos": "adjective",
-    "example": "The beach gets crowded on weekends.",
+    "example": "The beach gets crowded on weekends, so let's go on Thursday.",
     "level": "basic",
     "tags": [
       "travel"
@@ -6351,7 +6351,7 @@
     "word": "cozy",
     "meaning": "아늑한",
     "pos": "adjective",
-    "example": "The café is small but cozy.",
+    "example": "The café is small but cozy, with soft lights and old books.",
     "level": "core",
     "tags": [
       "hotel"
@@ -6461,7 +6461,7 @@
     "word": "residential",
     "meaning": "주거의",
     "pos": "adjective",
-    "example": "This is a quiet residential area.",
+    "example": "This is a quiet residential area, so please keep the music down.",
     "level": "core",
     "tags": [
       "realestate"
@@ -6494,7 +6494,7 @@
     "word": "commute",
     "meaning": "통근하다",
     "pos": "verb",
-    "example": "He commutes to work by subway.",
+    "example": "He commutes to work by subway and reads on the way.",
     "level": "core",
     "tags": [
       "realestate"
@@ -6538,7 +6538,7 @@
     "word": "construction",
     "meaning": "건설, 공사",
     "pos": "noun",
-    "example": "The road is closed for construction.",
+    "example": "The main road is closed for construction until the end of May.",
     "level": "core",
     "tags": [
       "facility"
@@ -6659,7 +6659,7 @@
     "word": "ventilation",
     "meaning": "환기 (장치)",
     "pos": "noun",
-    "example": "Good ventilation keeps the kitchen cool.",
+    "example": "Good ventilation keeps the kitchen cool even on hot days.",
     "level": "advanced",
     "tags": [
       "facility"
@@ -6692,7 +6692,7 @@
     "word": "exit",
     "meaning": "출구",
     "pos": "noun",
-    "example": "Emergency exits are marked in green.",
+    "example": "Emergency exits are marked in green on every floor.",
     "level": "basic",
     "tags": [
       "facility"
@@ -6813,7 +6813,7 @@
     "word": "condition",
     "meaning": "조건; 상태",
     "pos": "noun",
-    "example": "The car is in excellent condition.",
+    "example": "The used car is in excellent condition and has low mileage.",
     "level": "core",
     "tags": [
       "legal"
@@ -6857,7 +6857,7 @@
     "word": "renewal",
     "meaning": "갱신",
     "pos": "noun",
-    "example": "Contract renewal takes place every January.",
+    "example": "Contract renewal takes place every January for all part-time staff.",
     "level": "core",
     "tags": [
       "legal"
@@ -7000,7 +7000,7 @@
     "word": "authorize",
     "meaning": "권한을 부여하다, 허가하다",
     "pos": "verb",
-    "example": "Only managers can authorize a refund.",
+    "example": "Only store managers can authorize a refund over a certain amount.",
     "level": "advanced",
     "tags": [
       "legal"
@@ -7022,7 +7022,7 @@
     "word": "legal",
     "meaning": "법률의, 합법적인",
     "pos": "adjective",
-    "example": "Our legal team reviewed the contract.",
+    "example": "Our legal team reviewed the contract before we signed it.",
     "level": "core",
     "tags": [
       "legal"
@@ -7110,7 +7110,7 @@
     "word": "settle",
     "meaning": "해결하다; 정착하다",
     "pos": "verb",
-    "example": "They settled the matter over lunch.",
+    "example": "The two managers settled the matter calmly over lunch.",
     "level": "core",
     "tags": [
       "legal"
@@ -7154,7 +7154,7 @@
     "word": "eligibility",
     "meaning": "자격, 적격성",
     "pos": "noun",
-    "example": "Check your eligibility before you apply.",
+    "example": "Check your eligibility on the website before you apply for the program.",
     "level": "advanced",
     "tags": [
       "legal"
@@ -7187,7 +7187,7 @@
     "word": "prohibit",
     "meaning": "금지하다",
     "pos": "verb",
-    "example": "Photography is prohibited inside the museum.",
+    "example": "Photography with a flash is prohibited inside the museum.",
     "level": "core",
     "tags": [
       "legal"
@@ -7319,7 +7319,7 @@
     "word": "accommodate",
     "meaning": "수용하다; (요구를) 들어주다",
     "pos": "verb",
-    "example": "The hall can accommodate 300 guests.",
+    "example": "The main hall can accommodate 300 guests for the conference.",
     "level": "advanced",
     "tags": [
       "general"
@@ -7539,7 +7539,7 @@
     "word": "convey",
     "meaning": "전달하다, 나르다",
     "pos": "verb",
-    "example": "The poster conveys the message clearly.",
+    "example": "The poster conveys the safety message clearly with just a few pictures.",
     "level": "advanced",
     "tags": [
       "general"
@@ -7561,7 +7561,7 @@
     "word": "designate",
     "meaning": "지정하다",
     "pos": "verb",
-    "example": "This area is designated for smoking.",
+    "example": "This area behind the building is designated for deliveries.",
     "level": "advanced",
     "tags": [
       "general"
@@ -7572,7 +7572,7 @@
     "word": "deteriorate",
     "meaning": "악화되다",
     "pos": "verb",
-    "example": "The weather deteriorated in the afternoon.",
+    "example": "The weather deteriorated in the afternoon, so the boat trip was canceled.",
     "level": "advanced",
     "tags": [
       "general"
@@ -7627,7 +7627,7 @@
     "word": "eliminate",
     "meaning": "없애다, 제거하다",
     "pos": "verb",
-    "example": "The new system eliminates paper forms.",
+    "example": "The new online system eliminates the need for paper forms.",
     "level": "advanced",
     "tags": [
       "general"
@@ -7693,7 +7693,7 @@
     "word": "exceed",
     "meaning": "초과하다, 넘다",
     "pos": "verb",
-    "example": "Sales exceeded our expectations this year.",
+    "example": "Sales of the new phone exceeded our expectations this year.",
     "level": "advanced",
     "tags": [
       "general"
@@ -7770,7 +7770,7 @@
     "word": "foster",
     "meaning": "촉진하다, 육성하다",
     "pos": "verb",
-    "example": "The program fosters cooperation between schools.",
+    "example": "The exchange program fosters cooperation between schools in different countries.",
     "level": "advanced",
     "tags": [
       "general"
@@ -7825,7 +7825,7 @@
     "word": "incorporate",
     "meaning": "포함하다, 통합하다",
     "pos": "verb",
-    "example": "The design incorporates ideas from customers.",
+    "example": "The final design incorporates many ideas from our customers.",
     "level": "advanced",
     "tags": [
       "general"
@@ -7847,7 +7847,7 @@
     "word": "inevitable",
     "meaning": "불가피한",
     "pos": "adjective",
-    "example": "Some delays are inevitable during construction.",
+    "example": "Some delays are inevitable during construction, especially in winter.",
     "level": "advanced",
     "tags": [
       "general"
@@ -7891,7 +7891,7 @@
     "word": "intensive",
     "meaning": "집중적인",
     "pos": "adjective",
-    "example": "The intensive course lasts two weeks.",
+    "example": "The intensive English course lasts two weeks, with classes every day.",
     "level": "advanced",
     "tags": [
       "general"
@@ -7913,7 +7913,7 @@
     "word": "justify",
     "meaning": "정당화하다",
     "pos": "verb",
-    "example": "Can you justify the extra cost?",
+    "example": "Can you justify spending three more weeks on this project?",
     "level": "advanced",
     "tags": [
       "general"
@@ -7924,7 +7924,7 @@
     "word": "lengthy",
     "meaning": "긴, 장황한",
     "pos": "adjective",
-    "example": "The meeting was lengthy but useful.",
+    "example": "The meeting was lengthy, but we made several important decisions.",
     "level": "advanced",
     "tags": [
       "general"
@@ -7946,7 +7946,7 @@
     "word": "monitor",
     "meaning": "감시하다, 관찰하다",
     "pos": "verb",
-    "example": "Nurses monitor patients through the night.",
+    "example": "Nurses monitor patients through the night in the intensive care unit.",
     "level": "core",
     "tags": [
       "general"
@@ -7957,7 +7957,7 @@
     "word": "negligible",
     "meaning": "무시해도 될 정도의, 사소한",
     "pos": "adjective",
-    "example": "The difference in price is negligible.",
+    "example": "The difference in quality between the two printers is negligible.",
     "level": "advanced",
     "tags": [
       "general"
@@ -8045,7 +8045,7 @@
     "word": "predominantly",
     "meaning": "대개, 주로",
     "pos": "adverb",
-    "example": "The customers are predominantly young adults.",
+    "example": "The customers at this café are predominantly students from the nearby university.",
     "level": "advanced",
     "tags": [
       "general"
@@ -8100,7 +8100,7 @@
     "word": "procure",
     "meaning": "조달하다, 구하다",
     "pos": "verb",
-    "example": "The office manager procures all supplies.",
+    "example": "The office manager procures all supplies from two local companies.",
     "level": "advanced",
     "tags": [
       "general"
@@ -8210,7 +8210,7 @@
     "word": "subsequent",
     "meaning": "그 다음의, 이후의",
     "pos": "adjective",
-    "example": "Subsequent meetings will be held online.",
+    "example": "The first meeting is in person, but subsequent meetings will be held online.",
     "level": "advanced",
     "tags": [
       "general"
@@ -8232,7 +8232,7 @@
     "word": "supplement",
     "meaning": "보충하다",
     "pos": "verb",
-    "example": "She supplements her income by teaching.",
+    "example": "She supplements her income by teaching piano on weekends.",
     "level": "advanced",
     "tags": [
       "general"
@@ -8342,7 +8342,7 @@
     "word": "yield",
     "meaning": "(결과를) 낳다, 산출하다",
     "pos": "verb",
-    "example": "The new method yielded better results.",
+    "example": "The new farming method yielded better results than we expected.",
     "level": "advanced",
     "tags": [
       "general"
@@ -8463,7 +8463,7 @@
     "word": "platform",
     "meaning": "승강장",
     "pos": "noun",
-    "example": "The train leaves from platform four.",
+    "example": "The express train to the airport leaves from platform four.",
     "level": "basic",
     "tags": [
       "transport"
@@ -8485,7 +8485,7 @@
     "word": "intersection",
     "meaning": "교차로",
     "pos": "noun",
-    "example": "Turn left at the next intersection.",
+    "example": "Turn left at the next intersection, and the hospital is on the right.",
     "level": "core",
     "tags": [
       "transport"
@@ -8595,7 +8595,7 @@
     "word": "exercise",
     "meaning": "운동",
     "pos": "noun",
-    "example": "Regular exercise helps you sleep better.",
+    "example": "Regular exercise helps you sleep better and feel less tired.",
     "level": "basic",
     "tags": [
       "health"
@@ -8628,7 +8628,7 @@
     "word": "patient",
     "meaning": "환자",
     "pos": "noun",
-    "example": "The nurse checked on each patient.",
+    "example": "The night nurse checked on each patient every two hours.",
     "level": "basic",
     "tags": [
       "health"
@@ -8683,7 +8683,7 @@
     "word": "recover",
     "meaning": "회복하다",
     "pos": "verb",
-    "example": "She recovered quickly after the surgery.",
+    "example": "She recovered quickly after the surgery and went back to work.",
     "level": "core",
     "tags": [
       "health"
@@ -8694,7 +8694,7 @@
     "word": "insurance",
     "meaning": "보험",
     "pos": "noun",
-    "example": "Does your insurance cover dental care?",
+    "example": "Before you book the appointment, check whether your insurance covers dental care.",
     "level": "core",
     "tags": [
       "health"
@@ -8738,7 +8738,7 @@
     "word": "environmental",
     "meaning": "환경의",
     "pos": "adjective",
-    "example": "Environmental groups support the new park.",
+    "example": "Several environmental groups support the plan for a new city park.",
     "level": "core",
     "tags": [
       "environment"
@@ -8749,7 +8749,7 @@
     "word": "pollution",
     "meaning": "오염",
     "pos": "noun",
-    "example": "Air pollution is worse in winter.",
+    "example": "Air pollution is usually worse in winter when people heat their homes.",
     "level": "core",
     "tags": [
       "environment"
@@ -8804,7 +8804,7 @@
     "word": "energy",
     "meaning": "에너지, 힘",
     "pos": "noun",
-    "example": "Solar energy powers the whole building.",
+    "example": "Solar panels on the roof provide energy for the whole building.",
     "level": "basic",
     "tags": [
       "environment"
@@ -8826,7 +8826,7 @@
     "word": "emission",
     "meaning": "배출(물), 배기가스",
     "pos": "noun",
-    "example": "The new buses have low emissions.",
+    "example": "The city's new electric buses have very low emissions.",
     "level": "advanced",
     "tags": [
       "environment"
@@ -8870,7 +8870,7 @@
     "word": "daily",
     "meaning": "매일의, 일상의",
     "pos": "adjective",
-    "example": "The daily special is chicken soup.",
+    "example": "The daily special at the café today is chicken soup with bread.",
     "level": "basic",
     "tags": [
       "daily"
@@ -8925,7 +8925,7 @@
     "word": "private",
     "meaning": "개인의, 사적인",
     "pos": "adjective",
-    "example": "The hotel has a private beach.",
+    "example": "The hotel has a private beach that only guests can use.",
     "level": "basic",
     "tags": [
       "daily"
@@ -8936,7 +8936,7 @@
     "word": "community",
     "meaning": "지역 사회, 공동체",
     "pos": "noun",
-    "example": "The community center offers free classes.",
+    "example": "The community center offers cooking and yoga classes for residents.",
     "level": "basic",
     "tags": [
       "daily"
@@ -8947,7 +8947,7 @@
     "word": "volunteer",
     "meaning": "자원봉사자",
     "pos": "noun",
-    "example": "Volunteers cleaned the park on Saturday.",
+    "example": "About fifty volunteers cleaned the park on Saturday morning.",
     "level": "basic",
     "tags": [
       "daily"
@@ -8991,7 +8991,7 @@
     "word": "repairman",
     "meaning": "수리공",
     "pos": "noun",
-    "example": "The repairman fixed the washing machine.",
+    "example": "The repairman fixed the washing machine in about twenty minutes.",
     "level": "core",
     "tags": [
       "daily"
@@ -9057,7 +9057,7 @@
     "word": "clothing",
     "meaning": "의류, 옷",
     "pos": "noun",
-    "example": "The store sells clothing for children.",
+    "example": "The store on the second floor sells clothing for children.",
     "level": "basic",
     "tags": [
       "daily"
@@ -9101,7 +9101,7 @@
     "word": "wear",
     "meaning": "입다, 착용하다",
     "pos": "verb",
-    "example": "Please wear a helmet while riding.",
+    "example": "Please wear a helmet while riding a bicycle in the park.",
     "level": "basic",
     "tags": [
       "daily"
@@ -9112,7 +9112,7 @@
     "word": "carry",
     "meaning": "나르다, 휴대하다",
     "pos": "verb",
-    "example": "I always carry a water bottle.",
+    "example": "I always carry a water bottle and a small umbrella in my bag.",
     "level": "basic",
     "tags": [
       "daily"
@@ -9167,7 +9167,7 @@
     "word": "stack",
     "meaning": "쌓다",
     "pos": "verb",
-    "example": "Chairs are stacked in the corner.",
+    "example": "The folding chairs are stacked in the corner of the hall.",
     "level": "core",
     "tags": [
       "daily"
@@ -9178,7 +9178,7 @@
     "word": "sweep",
     "meaning": "(빗자루로) 쓸다",
     "pos": "verb",
-    "example": "A worker is sweeping the sidewalk.",
+    "example": "A worker is sweeping the sidewalk in front of the shop.",
     "level": "core",
     "tags": [
       "daily"
@@ -9233,7 +9233,7 @@
     "word": "water",
     "meaning": "물을 주다",
     "pos": "verb",
-    "example": "Don't forget to water the plants.",
+    "example": "I'll be away for a week, so please water the plants for me.",
     "level": "basic",
     "tags": [
       "daily"
@@ -9321,7 +9321,7 @@
     "word": "publication",
     "meaning": "출판(물), 발행",
     "pos": "noun",
-    "example": "The report is ready for publication.",
+    "example": "The annual report is finally ready for publication next week.",
     "level": "core",
     "tags": [
       "media"
@@ -9332,7 +9332,7 @@
     "word": "publisher",
     "meaning": "출판사",
     "pos": "noun",
-    "example": "The publisher accepted her second novel.",
+    "example": "The publisher accepted her second novel after reading only three chapters.",
     "level": "core",
     "tags": [
       "media"
@@ -9343,7 +9343,7 @@
     "word": "edition",
     "meaning": "(출판물의) 판, 호",
     "pos": "noun",
-    "example": "The new edition includes updated maps.",
+    "example": "The new edition of the guidebook includes updated maps and photos.",
     "level": "core",
     "tags": [
       "media"
@@ -9497,7 +9497,7 @@
     "word": "proofread",
     "meaning": "교정을 보다",
     "pos": "verb",
-    "example": "Could you proofread my cover letter?",
+    "example": "Could you proofread my cover letter before I send it?",
     "level": "advanced",
     "tags": [
       "media"
@@ -9508,7 +9508,7 @@
     "word": "subscriber",
     "meaning": "구독자, 가입자",
     "pos": "noun",
-    "example": "The newsletter now has 10,000 subscribers.",
+    "example": "The company newsletter now has more than 10,000 subscribers.",
     "level": "core",
     "tags": [
       "media"
@@ -9530,7 +9530,7 @@
     "word": "coverage",
     "meaning": "보도, (보험의) 보장 범위",
     "pos": "noun",
-    "example": "The event received wide media coverage.",
+    "example": "The opening of the new bridge received wide media coverage.",
     "level": "advanced",
     "tags": [
       "media"
@@ -9541,7 +9541,7 @@
     "word": "approximately",
     "meaning": "대략, 약",
     "pos": "adverb",
-    "example": "The tour takes approximately two hours.",
+    "example": "The walking tour takes approximately two hours, including a short break.",
     "level": "core",
     "tags": [
       "adverb"
@@ -9596,7 +9596,7 @@
     "word": "previously",
     "meaning": "이전에",
     "pos": "adverb",
-    "example": "She previously worked at a hotel.",
+    "example": "Before joining our team, she previously worked at a large hotel.",
     "level": "core",
     "tags": [
       "adverb"
@@ -9607,7 +9607,7 @@
     "word": "formerly",
     "meaning": "이전에, 예전에",
     "pos": "adverb",
-    "example": "The café was formerly a bookstore.",
+    "example": "This popular café was formerly a small bookstore.",
     "level": "advanced",
     "tags": [
       "adverb"
@@ -9750,7 +9750,7 @@
     "word": "primarily",
     "meaning": "주로",
     "pos": "adverb",
-    "example": "The shop sells primarily organic food.",
+    "example": "The shop on the corner sells primarily organic food and drinks.",
     "level": "advanced",
     "tags": [
       "adverb"
@@ -9761,7 +9761,7 @@
     "word": "mainly",
     "meaning": "주로, 대개",
     "pos": "adverb",
-    "example": "Our customers are mainly office workers.",
+    "example": "Our customers are mainly office workers who come in at lunchtime.",
     "level": "core",
     "tags": [
       "adverb"
@@ -9816,7 +9816,7 @@
     "word": "slightly",
     "meaning": "약간, 조금",
     "pos": "adverb",
-    "example": "The second design is slightly larger.",
+    "example": "The second design is slightly larger, but it looks much cleaner.",
     "level": "core",
     "tags": [
       "adverb"
@@ -9849,7 +9849,7 @@
     "word": "consistently",
     "meaning": "일관되게, 꾸준하게",
     "pos": "adverb",
-    "example": "The bakery consistently gets top ratings.",
+    "example": "The bakery on Oak Street consistently gets top ratings from customers.",
     "level": "advanced",
     "tags": [
       "adverb"
@@ -9948,7 +9948,7 @@
     "word": "shortly",
     "meaning": "곧, 얼마 안 되어",
     "pos": "adverb",
-    "example": "The doctor will see you shortly.",
+    "example": "Please have a seat; the doctor will see you shortly.",
     "level": "core",
     "tags": [
       "adverb"
@@ -10003,7 +10003,7 @@
     "word": "thoroughly",
     "meaning": "철저히, 꼼꼼히",
     "pos": "adverb",
-    "example": "Wash your hands thoroughly before cooking.",
+    "example": "Wash your hands thoroughly with soap before you start cooking.",
     "level": "advanced",
     "tags": [
       "adverb"
@@ -10058,7 +10058,7 @@
     "word": "accurately",
     "meaning": "정확하게",
     "pos": "adverb",
-    "example": "Please fill out the form accurately.",
+    "example": "Please fill out the form accurately so we can process it quickly.",
     "level": "core",
     "tags": [
       "adverb"
@@ -10069,7 +10069,7 @@
     "word": "accurate",
     "meaning": "정확한",
     "pos": "adjective",
-    "example": "The map is not accurate anymore.",
+    "example": "This map is not accurate anymore because several roads have changed.",
     "level": "core",
     "tags": [
       "adjective"
@@ -10146,7 +10146,7 @@
     "word": "diverse",
     "meaning": "다양한",
     "pos": "adjective",
-    "example": "Our staff come from diverse backgrounds.",
+    "example": "Our staff come from diverse backgrounds and speak many languages.",
     "level": "core",
     "tags": [
       "adjective"
@@ -10190,7 +10190,7 @@
     "word": "previous",
     "meaning": "이전의",
     "pos": "adjective",
-    "example": "The previous owner left the furniture.",
+    "example": "The previous owner left the furniture, so we didn't need to buy much.",
     "level": "core",
     "tags": [
       "adjective"
@@ -10201,7 +10201,7 @@
     "word": "upcoming",
     "meaning": "다가오는, 곧 있을",
     "pos": "adjective",
-    "example": "Check our website for upcoming events.",
+    "example": "Please check our website regularly for upcoming events and workshops.",
     "level": "core",
     "tags": [
       "adjective"
@@ -10256,7 +10256,7 @@
     "word": "permanent",
     "meaning": "영구적인, 정규의",
     "pos": "adjective",
-    "example": "She was offered a permanent position.",
+    "example": "After a year as an intern, she was offered a permanent position.",
     "level": "core",
     "tags": [
       "adjective"
@@ -10388,7 +10388,7 @@
     "word": "portfolio",
     "meaning": "포트폴리오, 작품집",
     "pos": "noun",
-    "example": "Bring your portfolio to the interview.",
+    "example": "Please bring your portfolio and two copies of your résumé to the interview.",
     "level": "advanced",
     "tags": [
       "business"
@@ -10421,7 +10421,7 @@
     "word": "proficient",
     "meaning": "능숙한",
     "pos": "adjective",
-    "example": "She is proficient in three languages.",
+    "example": "She is proficient in three languages, including Japanese and Spanish.",
     "level": "advanced",
     "tags": [
       "business"
@@ -10432,7 +10432,7 @@
     "word": "projection",
     "meaning": "예상, 추정(치)",
     "pos": "noun",
-    "example": "The sales projections were too optimistic.",
+    "example": "The sales projections for next year were too optimistic.",
     "level": "advanced",
     "tags": [
       "business"
@@ -10443,7 +10443,7 @@
     "word": "quota",
     "meaning": "할당량",
     "pos": "noun",
-    "example": "Each salesperson has a monthly quota.",
+    "example": "Each salesperson has a monthly quota of twenty new clients.",
     "level": "advanced",
     "tags": [
       "business"
@@ -10454,7 +10454,7 @@
     "word": "rapport",
     "meaning": "친밀한 관계, 신뢰",
     "pos": "noun",
-    "example": "Good rapport with clients takes time.",
+    "example": "Building good rapport with clients takes time and honest communication.",
     "level": "advanced",
     "tags": [
       "business"
@@ -10465,7 +10465,7 @@
     "word": "recession",
     "meaning": "불황, 경기 침체",
     "pos": "noun",
-    "example": "Many shops closed during the recession.",
+    "example": "Many small shops in our neighborhood closed during the recession.",
     "level": "advanced",
     "tags": [
       "business"
@@ -10476,7 +10476,7 @@
     "word": "reconcile",
     "meaning": "조정하다, (기록을) 맞추다",
     "pos": "verb",
-    "example": "Accountants reconcile the records every month.",
+    "example": "Our accountants reconcile the records at the end of every month.",
     "level": "advanced",
     "tags": [
       "business"
@@ -10509,7 +10509,7 @@
     "word": "stringent",
     "meaning": "엄격한",
     "pos": "adjective",
-    "example": "The lab follows stringent safety rules.",
+    "example": "The lab follows stringent safety rules, so everyone wears goggles.",
     "level": "advanced",
     "tags": [
       "business"
@@ -10520,7 +10520,7 @@
     "word": "subordinate",
     "meaning": "부하 (직원)",
     "pos": "noun",
-    "example": "A good manager listens to subordinates.",
+    "example": "A good manager listens carefully to subordinates and gives clear feedback.",
     "level": "advanced",
     "tags": [
       "business"
@@ -10619,7 +10619,7 @@
     "word": "collaborative",
     "meaning": "협력적인",
     "pos": "adjective",
-    "example": "We want a collaborative work environment.",
+    "example": "We want a collaborative work environment where people share ideas freely.",
     "level": "advanced",
     "tags": [
       "business"
@@ -10707,7 +10707,7 @@
     "word": "informative",
     "meaning": "유익한, 정보를 주는",
     "pos": "adjective",
-    "example": "The workshop was short but informative.",
+    "example": "The workshop on time management was short but very informative.",
     "level": "core",
     "tags": [
       "business"
@@ -10784,7 +10784,7 @@
     "word": "productive",
     "meaning": "생산적인",
     "pos": "adjective",
-    "example": "It was a very productive meeting.",
+    "example": "It was a very productive meeting, and we agreed on the next steps.",
     "level": "core",
     "tags": [
       "business"
@@ -10795,7 +10795,7 @@
     "word": "rigorous",
     "meaning": "엄격한, 철저한",
     "pos": "adjective",
-    "example": "All products go through rigorous testing.",
+    "example": "All our products go through rigorous testing before they reach stores.",
     "level": "advanced",
     "tags": [
       "business"
@@ -10828,7 +10828,7 @@
     "word": "tedious",
     "meaning": "지루한, 싫증나는",
     "pos": "adjective",
-    "example": "Data entry can be tedious work.",
+    "example": "Data entry can be tedious work, so we take short breaks often.",
     "level": "advanced",
     "tags": [
       "business"
@@ -10894,7 +10894,7 @@
     "word": "among",
     "meaning": "~ 사이에, ~ 중에",
     "pos": "preposition",
-    "example": "The book is popular among students.",
+    "example": "The new graphic novel is especially popular among high school students.",
     "level": "basic",
     "tags": [
       "linking"
@@ -10905,7 +10905,7 @@
     "word": "beyond",
     "meaning": "~을 넘어서, ~ 이후에",
     "pos": "preposition",
-    "example": "The project ran beyond its deadline.",
+    "example": "The project ran two weeks beyond its original deadline.",
     "level": "core",
     "tags": [
       "linking"
@@ -11345,7 +11345,7 @@
     "word": "preference",
     "meaning": "선호",
     "pos": "noun",
-    "example": "Please tell us your seating preference.",
+    "example": "When you book your ticket, please tell us your seating preference.",
     "level": "core",
     "tags": [
       "customer"
@@ -11356,7 +11356,7 @@
     "word": "prestigious",
     "meaning": "명망 있는",
     "pos": "adjective",
-    "example": "She graduated from a prestigious university.",
+    "example": "She graduated from a prestigious university and joined a law firm.",
     "level": "core",
     "tags": [
       "business"
@@ -11433,7 +11433,7 @@
     "word": "reputable",
     "meaning": "평판이 좋은",
     "pos": "adjective",
-    "example": "Always buy from a reputable dealer.",
+    "example": "When you buy a used car, always go to a reputable dealer.",
     "level": "core",
     "tags": [
       "business"
@@ -11499,7 +11499,7 @@
     "word": "specialize",
     "meaning": "전문으로 하다",
     "pos": "verb",
-    "example": "Our firm specializes in office design.",
+    "example": "Our small firm specializes in office design for startups.",
     "level": "core",
     "tags": [
       "business"
@@ -11543,7 +11543,7 @@
     "word": "timely",
     "meaning": "시기적절한, 때맞춘",
     "pos": "adjective",
-    "example": "Thank you for your timely reply.",
+    "example": "Thank you for your timely reply; it helped us finish on schedule.",
     "level": "core",
     "tags": [
       "schedule"
@@ -11576,7 +11576,7 @@
     "word": "unavailable",
     "meaning": "이용할 수 없는, 부재중인",
     "pos": "adjective",
-    "example": "Mr. Park is unavailable until Monday.",
+    "example": "Mr. Park is unavailable until Monday, but his assistant can help you.",
     "level": "core",
     "tags": [
       "schedule"
@@ -11972,7 +11972,7 @@
     "word": "entitle",
     "meaning": "자격을 주다",
     "pos": "verb",
-    "example": "Members are entitled to free parking.",
+    "example": "Members are entitled to free parking and early entry to all events.",
     "level": "advanced",
     "tags": [
       "rules"
@@ -12192,7 +12192,7 @@
     "word": "patronage",
     "meaning": "애용, 후원",
     "pos": "noun",
-    "example": "Thank you for your continued patronage.",
+    "example": "Thank you for your continued patronage over the past ten years.",
     "level": "advanced",
     "tags": [
       "customer"
@@ -12335,7 +12335,7 @@
     "word": "fence",
     "meaning": "울타리",
     "pos": "noun",
-    "example": "A wooden fence surrounds the garden.",
+    "example": "A low wooden fence surrounds the garden behind the house.",
     "level": "basic",
     "tags": [
       "facility"
@@ -12390,7 +12390,7 @@
     "word": "curtain",
     "meaning": "커튼",
     "pos": "noun",
-    "example": "The curtains have been pulled open.",
+    "example": "The curtains have been pulled open to let the sunlight in.",
     "level": "basic",
     "tags": [
       "home"
@@ -12423,7 +12423,7 @@
     "word": "ceiling",
     "meaning": "천장",
     "pos": "noun",
-    "example": "Lights are hanging from the ceiling.",
+    "example": "Several lamps are hanging from the ceiling above the long table.",
     "level": "basic",
     "tags": [
       "facility"
@@ -12577,7 +12577,7 @@
     "word": "shredder",
     "meaning": "문서 파쇄기",
     "pos": "noun",
-    "example": "Put old documents in the shredder.",
+    "example": "Please put old documents with personal details in the shredder.",
     "level": "basic",
     "tags": [
       "office"
@@ -12643,7 +12643,7 @@
     "word": "examine",
     "meaning": "검토하다, 살펴보다",
     "pos": "verb",
-    "example": "A man is examining some papers.",
+    "example": "A man is examining some papers at a desk by the window.",
     "level": "basic",
     "tags": [
       "work"
@@ -12830,7 +12830,7 @@
     "word": "overseas",
     "meaning": "해외의",
     "pos": "adjective",
-    "example": "Our overseas customers can order online.",
+    "example": "Our overseas customers can order online and receive items within a week.",
     "level": "basic",
     "tags": [
       "travel"
@@ -12852,7 +12852,7 @@
     "word": "downtown",
     "meaning": "시내에, 시내로",
     "pos": "adverb",
-    "example": "Our new office is located downtown.",
+    "example": "Our new office is located downtown, close to the subway station.",
     "level": "basic",
     "tags": [
       "transport"
@@ -13006,7 +13006,7 @@
     "word": "sidewalk",
     "meaning": "보도, 인도",
     "pos": "noun",
-    "example": "People are walking along the sidewalk.",
+    "example": "People are walking along the sidewalk under colorful umbrellas.",
     "level": "basic",
     "tags": [
       "transport"
@@ -13072,7 +13072,7 @@
     "word": "microphone",
     "meaning": "마이크",
     "pos": "noun",
-    "example": "The speaker is adjusting the microphone.",
+    "example": "The speaker is adjusting the microphone before she begins her talk.",
     "level": "basic",
     "tags": [
       "event"
@@ -13413,7 +13413,7 @@
     "word": "committee",
     "meaning": "위원회",
     "pos": "noun",
-    "example": "The committee will meet next Monday.",
+    "example": "The hiring committee will meet next Monday to choose the final candidate.",
     "level": "core",
     "tags": [
       "meeting"
@@ -13600,7 +13600,7 @@
     "word": "domestic",
     "meaning": "국내의",
     "pos": "adjective",
-    "example": "Domestic sales rose sharply last quarter.",
+    "example": "Domestic sales rose sharply last quarter, while exports stayed flat.",
     "level": "core",
     "tags": [
       "business"
@@ -13633,7 +13633,7 @@
     "word": "enclosed",
     "meaning": "동봉된",
     "pos": "adjective",
-    "example": "Please read the enclosed form carefully.",
+    "example": "Please read the enclosed form carefully and return it by Friday.",
     "level": "core",
     "tags": [
       "email"
@@ -13875,7 +13875,7 @@
     "word": "replenish",
     "meaning": "다시 채우다",
     "pos": "verb",
-    "example": "Staff replenish the shelves every morning.",
+    "example": "Staff replenish the shelves every morning before the store opens.",
     "level": "advanced",
     "tags": [
       "retail"
@@ -13886,7 +13886,7 @@
     "word": "reside",
     "meaning": "거주하다",
     "pos": "verb",
-    "example": "Applicants must reside in the city.",
+    "example": "Applicants for the program must reside in the city for at least a year.",
     "level": "advanced",
     "tags": [
       "realestate"
@@ -13930,7 +13930,7 @@
     "word": "succinct",
     "meaning": "간결한",
     "pos": "adjective",
-    "example": "Her report was clear and succinct.",
+    "example": "Her report was clear and succinct, so the board read it quickly.",
     "level": "advanced",
     "tags": [
       "communication"
@@ -13941,7 +13941,7 @@
     "word": "supersede",
     "meaning": "대체하다",
     "pos": "verb",
-    "example": "This version supersedes all earlier versions.",
+    "example": "This version of the manual supersedes all earlier versions.",
     "level": "advanced",
     "tags": [
       "rules"
@@ -14073,7 +14073,7 @@
     "word": "aspiring",
     "meaning": "~이 되려는, 장차 ~을 꿈꾸는",
     "pos": "adjective",
-    "example": "The workshop is for aspiring chefs.",
+    "example": "The weekend workshop is designed for aspiring chefs and bakers.",
     "level": "advanced",
     "tags": [
       "hr"
@@ -14095,7 +14095,7 @@
     "word": "clientele",
     "meaning": "고객층",
     "pos": "noun",
-    "example": "The restaurant has a loyal clientele.",
+    "example": "The small restaurant has a loyal clientele from the nearby offices.",
     "level": "advanced",
     "tags": [
       "customer"
@@ -15085,7 +15085,7 @@
     "word": "understaffed",
     "meaning": "직원이 부족한",
     "pos": "adjective",
-    "example": "The clinic is understaffed on weekends.",
+    "example": "The clinic is understaffed on weekends, so the wait is often long.",
     "level": "core",
     "tags": [
       "hr"
@@ -15118,7 +15118,7 @@
     "word": "waterproof",
     "meaning": "방수의",
     "pos": "adjective",
-    "example": "This jacket is light and waterproof.",
+    "example": "This jacket is light and waterproof, so it's perfect for hiking.",
     "level": "core",
     "tags": [
       "product"
@@ -15338,7 +15338,7 @@
     "word": "customs form",
     "meaning": "세관 신고서",
     "pos": "noun",
-    "example": "International packages need a customs form.",
+    "example": "All international packages need a customs form attached to the box.",
     "level": "core",
     "tags": [
       "shipping"
@@ -15778,7 +15778,7 @@
     "word": "erroneous",
     "meaning": "잘못된",
     "pos": "adjective",
-    "example": "The report contained some erroneous figures.",
+    "example": "The first report contained some erroneous figures, so we sent a new one.",
     "level": "advanced",
     "tags": [
       "report"
@@ -15789,7 +15789,7 @@
     "word": "excel",
     "meaning": "뛰어나다",
     "pos": "verb",
-    "example": "She excels at solving technical problems.",
+    "example": "She excels at solving technical problems that confuse everyone else.",
     "level": "advanced",
     "tags": [
       "hr"
@@ -15932,7 +15932,7 @@
     "word": "intricate",
     "meaning": "복잡한, 정교한",
     "pos": "adjective",
-    "example": "The watch has an intricate design.",
+    "example": "The old watch has an intricate design with dozens of tiny parts.",
     "level": "advanced",
     "tags": [
       "product"
@@ -16009,7 +16009,7 @@
     "word": "opt",
     "meaning": "선택하다",
     "pos": "verb",
-    "example": "Many customers opt for home delivery.",
+    "example": "Many customers opt for home delivery instead of picking up their orders.",
     "level": "advanced",
     "tags": [
       "customer"
@@ -16086,7 +16086,7 @@
     "word": "preclude",
     "meaning": "막다, 불가능하게 하다",
     "pos": "verb",
-    "example": "Bad weather may preclude outdoor activities.",
+    "example": "Bad weather may preclude outdoor activities on the second day of the trip.",
     "level": "advanced",
     "tags": [
       "rules"
@@ -16130,7 +16130,7 @@
     "word": "reinstate",
     "meaning": "복직시키다, 복원하다",
     "pos": "verb",
-    "example": "The airline reinstated the canceled flights.",
+    "example": "The airline reinstated the canceled flights once the storm had passed.",
     "level": "advanced",
     "tags": [
       "hr"
@@ -16141,7 +16141,7 @@
     "word": "render",
     "meaning": "(서비스를) 제공하다, ~하게 만들다",
     "pos": "verb",
-    "example": "The storm rendered the road unusable.",
+    "example": "The storm rendered the mountain road unusable for three days.",
     "level": "advanced",
     "tags": [
       "work"
@@ -16152,7 +16152,7 @@
     "word": "repercussion",
     "meaning": "(좋지 않은) 영향, 파장",
     "pos": "noun",
-    "example": "The decision may have serious repercussions.",
+    "example": "The decision to close the factory may have serious repercussions for the town.",
     "level": "advanced",
     "tags": [
       "business"
@@ -16163,7 +16163,7 @@
     "word": "rescind",
     "meaning": "철회하다, 폐지하다",
     "pos": "verb",
-    "example": "The city rescinded the parking ban.",
+    "example": "After many complaints, the city rescinded the overnight parking ban.",
     "level": "advanced",
     "tags": [
       "legal"
@@ -16207,7 +16207,7 @@
     "word": "sequential",
     "meaning": "순차적인",
     "pos": "adjective",
-    "example": "Follow the steps in sequential order.",
+    "example": "Follow the steps in sequential order, or the machine will not start.",
     "level": "advanced",
     "tags": [
       "work"
@@ -16306,7 +16306,7 @@
     "word": "transcribe",
     "meaning": "(녹음을) 글로 옮기다",
     "pos": "verb",
-    "example": "Please transcribe the interview by tomorrow.",
+    "example": "Please transcribe the recorded interview by tomorrow afternoon.",
     "level": "advanced",
     "tags": [
       "office"
@@ -16317,7 +16317,7 @@
     "word": "unequivocal",
     "meaning": "명백한, 분명한",
     "pos": "adjective",
-    "example": "The director gave an unequivocal answer.",
+    "example": "When we asked about the delay, the director gave an unequivocal answer.",
     "level": "advanced",
     "tags": [
       "communication"
@@ -16416,7 +16416,7 @@
     "word": "hamper",
     "meaning": "방해하다",
     "pos": "verb",
-    "example": "Heavy rain hampered the construction work.",
+    "example": "Heavy rain hampered the construction work for most of the week.",
     "level": "advanced",
     "tags": [
       "work"
@@ -16427,7 +16427,7 @@
     "word": "inadvertently",
     "meaning": "무심코, 실수로",
     "pos": "adverb",
-    "example": "I inadvertently deleted the shared folder.",
+    "example": "I inadvertently deleted the shared folder while I was cleaning up my files.",
     "level": "advanced",
     "tags": [
       "office"
@@ -16508,6 +16508,3977 @@
     "level": "advanced",
     "tags": [
       "legal"
+    ]
+  },
+  {
+    "id": "w1504",
+    "word": "printer",
+    "meaning": "프린터, 인쇄기",
+    "pos": "noun",
+    "example": "The printer on the third floor is out of paper again.",
+    "level": "basic",
+    "tags": [
+      "office"
+    ]
+  },
+  {
+    "id": "w1505",
+    "word": "laptop",
+    "meaning": "노트북 컴퓨터",
+    "pos": "noun",
+    "example": "Please bring your laptop to the training session tomorrow.",
+    "level": "basic",
+    "tags": [
+      "office"
+    ]
+  },
+  {
+    "id": "w1506",
+    "word": "drawer",
+    "meaning": "서랍",
+    "pos": "noun",
+    "example": "The spare keys are in the top drawer of my desk.",
+    "level": "basic",
+    "tags": [
+      "office"
+    ]
+  },
+  {
+    "id": "w1507",
+    "word": "calculator",
+    "meaning": "계산기",
+    "pos": "noun",
+    "example": "She used a calculator to check the totals on the order form.",
+    "level": "basic",
+    "tags": [
+      "office"
+    ]
+  },
+  {
+    "id": "w1508",
+    "word": "binder",
+    "meaning": "바인더, 서류철",
+    "pos": "noun",
+    "example": "All the safety rules are kept in a blue binder by the door.",
+    "level": "basic",
+    "tags": [
+      "office"
+    ]
+  },
+  {
+    "id": "w1509",
+    "word": "badge",
+    "meaning": "출입증, 배지",
+    "pos": "noun",
+    "example": "Visitors must wear a badge at all times inside the building.",
+    "level": "basic",
+    "tags": [
+      "office"
+    ]
+  },
+  {
+    "id": "w1510",
+    "word": "uniform",
+    "meaning": "유니폼, 제복",
+    "pos": "noun",
+    "example": "New staff will receive two uniforms on their first day.",
+    "level": "basic",
+    "tags": [
+      "hr"
+    ]
+  },
+  {
+    "id": "w1511",
+    "word": "locker",
+    "meaning": "사물함",
+    "pos": "noun",
+    "example": "Employees can keep their bags in the lockers near the entrance.",
+    "level": "basic",
+    "tags": [
+      "facility"
+    ]
+  },
+  {
+    "id": "w1512",
+    "word": "break room",
+    "meaning": "휴게실",
+    "pos": "noun",
+    "example": "Coffee and tea are available in the break room all day.",
+    "level": "basic",
+    "tags": [
+      "office"
+    ]
+  },
+  {
+    "id": "w1513",
+    "word": "basement",
+    "meaning": "지하실, 지하층",
+    "pos": "noun",
+    "example": "Extra chairs and tables are stored in the basement.",
+    "level": "basic",
+    "tags": [
+      "facility"
+    ]
+  },
+  {
+    "id": "w1514",
+    "word": "rooftop",
+    "meaning": "옥상",
+    "pos": "noun",
+    "example": "The company holds a small party on the rooftop every summer.",
+    "level": "basic",
+    "tags": [
+      "facility"
+    ]
+  },
+  {
+    "id": "w1515",
+    "word": "security",
+    "meaning": "보안, 경비",
+    "pos": "noun",
+    "example": "For security reasons, the main door locks at eight every night.",
+    "level": "basic",
+    "tags": [
+      "facility"
+    ]
+  },
+  {
+    "id": "w1516",
+    "word": "visitor",
+    "meaning": "방문객",
+    "pos": "noun",
+    "example": "All visitors must sign in at the front desk when they arrive.",
+    "level": "basic",
+    "tags": [
+      "office"
+    ]
+  },
+  {
+    "id": "w1517",
+    "word": "crew",
+    "meaning": "작업반, (함께 일하는) 팀",
+    "pos": "noun",
+    "example": "A cleaning crew comes in every night after the office closes.",
+    "level": "basic",
+    "tags": [
+      "work"
+    ]
+  },
+  {
+    "id": "w1518",
+    "word": "shopper",
+    "meaning": "쇼핑객",
+    "pos": "noun",
+    "example": "Holiday shoppers filled the mall on Saturday afternoon.",
+    "level": "basic",
+    "tags": [
+      "retail"
+    ]
+  },
+  {
+    "id": "w1519",
+    "word": "pilot",
+    "meaning": "조종사, 기장",
+    "pos": "noun",
+    "example": "The pilot announced that we would land twenty minutes early.",
+    "level": "basic",
+    "tags": [
+      "travel"
+    ]
+  },
+  {
+    "id": "w1520",
+    "word": "flight attendant",
+    "meaning": "승무원",
+    "pos": "noun",
+    "example": "A flight attendant helped the elderly man find his seat.",
+    "level": "basic",
+    "tags": [
+      "travel"
+    ]
+  },
+  {
+    "id": "w1521",
+    "word": "carpenter",
+    "meaning": "목수",
+    "pos": "noun",
+    "example": "The carpenter built new shelves for the storage room.",
+    "level": "basic",
+    "tags": [
+      "work"
+    ]
+  },
+  {
+    "id": "w1522",
+    "word": "photographer",
+    "meaning": "사진작가, 사진사",
+    "pos": "noun",
+    "example": "A photographer will take pictures at the awards ceremony.",
+    "level": "basic",
+    "tags": [
+      "media"
+    ]
+  },
+  {
+    "id": "w1523",
+    "word": "dentist",
+    "meaning": "치과 의사",
+    "pos": "noun",
+    "example": "I have an appointment with the dentist on Thursday morning.",
+    "level": "basic",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "w1524",
+    "word": "secretary",
+    "meaning": "비서",
+    "pos": "noun",
+    "example": "If I'm out of the office, please leave a message with my secretary.",
+    "level": "basic",
+    "tags": [
+      "office"
+    ]
+  },
+  {
+    "id": "w1525",
+    "word": "consultant",
+    "meaning": "컨설턴트, 자문 위원",
+    "pos": "noun",
+    "example": "We hired a consultant to help us improve our hiring process.",
+    "level": "basic",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "w1526",
+    "word": "faucet",
+    "meaning": "수도꼭지",
+    "pos": "noun",
+    "example": "The faucet in the break room has been dripping since Monday.",
+    "level": "basic",
+    "tags": [
+      "facility"
+    ]
+  },
+  {
+    "id": "w1527",
+    "word": "sink",
+    "meaning": "개수대, 싱크대",
+    "pos": "noun",
+    "example": "Please wash your cup and leave it next to the sink.",
+    "level": "basic",
+    "tags": [
+      "facility"
+    ]
+  },
+  {
+    "id": "w1528",
+    "word": "counter",
+    "meaning": "계산대, 판매대",
+    "pos": "noun",
+    "example": "Please take a number at the counter and wait to be called.",
+    "level": "basic",
+    "tags": [
+      "retail"
+    ]
+  },
+  {
+    "id": "w1529",
+    "word": "stove",
+    "meaning": "가스레인지, 난로",
+    "pos": "noun",
+    "example": "Don't leave the stove on when you leave the kitchen.",
+    "level": "basic",
+    "tags": [
+      "home"
+    ]
+  },
+  {
+    "id": "w1530",
+    "word": "refrigerator",
+    "meaning": "냉장고",
+    "pos": "noun",
+    "example": "Please write your name on your lunch before you put it in the refrigerator.",
+    "level": "basic",
+    "tags": [
+      "office"
+    ]
+  },
+  {
+    "id": "w1531",
+    "word": "microwave",
+    "meaning": "전자레인지",
+    "pos": "noun",
+    "example": "There is always a long line for the microwave at lunchtime.",
+    "level": "basic",
+    "tags": [
+      "office"
+    ]
+  },
+  {
+    "id": "w1532",
+    "word": "hose",
+    "meaning": "호스",
+    "pos": "noun",
+    "example": "A man is watering the flower beds with a garden hose.",
+    "level": "basic",
+    "tags": [
+      "facility"
+    ]
+  },
+  {
+    "id": "w1533",
+    "word": "ferry",
+    "meaning": "여객선, 연락선",
+    "pos": "noun",
+    "example": "The ferry to the island leaves the harbor every hour.",
+    "level": "basic",
+    "tags": [
+      "transport"
+    ]
+  },
+  {
+    "id": "w1534",
+    "word": "van",
+    "meaning": "승합차, 밴",
+    "pos": "noun",
+    "example": "The hotel van picks up guests at the airport every thirty minutes.",
+    "level": "basic",
+    "tags": [
+      "transport"
+    ]
+  },
+  {
+    "id": "w1535",
+    "word": "lane",
+    "meaning": "차선, 좁은 길",
+    "pos": "noun",
+    "example": "The right lane is closed this week because of road work.",
+    "level": "basic",
+    "tags": [
+      "transport"
+    ]
+  },
+  {
+    "id": "w1536",
+    "word": "fountain",
+    "meaning": "분수",
+    "pos": "noun",
+    "example": "Children are playing near the fountain in the middle of the square.",
+    "level": "basic",
+    "tags": [
+      "facility"
+    ]
+  },
+  {
+    "id": "w1537",
+    "word": "pier",
+    "meaning": "부두, 잔교",
+    "pos": "noun",
+    "example": "Several small boats are tied up at the end of the pier.",
+    "level": "core",
+    "tags": [
+      "transport"
+    ]
+  },
+  {
+    "id": "w1538",
+    "word": "kneel",
+    "meaning": "무릎을 꿇다",
+    "pos": "verb",
+    "example": "A woman is kneeling on the grass to plant some flowers.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "w1539",
+    "word": "wipe",
+    "meaning": "닦다, 훔치다",
+    "pos": "verb",
+    "example": "Please wipe the tables before the restaurant opens at eleven.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "w1540",
+    "word": "polish",
+    "meaning": "윤을 내다",
+    "pos": "verb",
+    "example": "Every Friday, a worker polishes the brass handles on the front doors.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "w1541",
+    "word": "mow",
+    "meaning": "(잔디를) 깎다",
+    "pos": "verb",
+    "example": "A gardener is mowing the lawn in front of the building.",
+    "level": "core",
+    "tags": [
+      "facility"
+    ]
+  },
+  {
+    "id": "w1542",
+    "word": "trim",
+    "meaning": "다듬다, 손질하다",
+    "pos": "verb",
+    "example": "Workers are trimming the bushes along the walkway.",
+    "level": "core",
+    "tags": [
+      "facility"
+    ]
+  },
+  {
+    "id": "w1543",
+    "word": "greet",
+    "meaning": "맞이하다, 인사하다",
+    "pos": "verb",
+    "example": "The hotel manager greets every guest personally at the door.",
+    "level": "basic",
+    "tags": [
+      "customer"
+    ]
+  },
+  {
+    "id": "w1544",
+    "word": "adjust",
+    "meaning": "조정하다, 맞추다",
+    "pos": "verb",
+    "example": "You can adjust the height of the chair with this handle.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "w1545",
+    "word": "require",
+    "meaning": "필요로 하다, 요구하다",
+    "pos": "verb",
+    "example": "This job requires at least two years of sales experience.",
+    "level": "basic",
+    "tags": [
+      "rules"
+    ]
+  },
+  {
+    "id": "w1546",
+    "word": "requirement",
+    "meaning": "요건, 필요조건",
+    "pos": "noun",
+    "example": "Fluency in English is a requirement for this position.",
+    "level": "basic",
+    "tags": [
+      "rules"
+    ]
+  },
+  {
+    "id": "w1547",
+    "word": "submit",
+    "meaning": "제출하다",
+    "pos": "verb",
+    "example": "Please submit your application by the end of the month.",
+    "level": "basic",
+    "tags": [
+      "work"
+    ]
+  },
+  {
+    "id": "w1548",
+    "word": "emergency",
+    "meaning": "비상(사태), 응급",
+    "pos": "noun",
+    "example": "In an emergency, use the stairs instead of the elevator.",
+    "level": "basic",
+    "tags": [
+      "facility"
+    ]
+  },
+  {
+    "id": "w1549",
+    "word": "visible",
+    "meaning": "보이는, 눈에 띄는",
+    "pos": "adjective",
+    "example": "Please make sure your name tag is clearly visible during the event.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "w1550",
+    "word": "unexpected",
+    "meaning": "예상치 못한",
+    "pos": "adjective",
+    "example": "An unexpected problem with the machine delayed production for a day.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "w1551",
+    "word": "limited",
+    "meaning": "한정된, 제한된",
+    "pos": "adjective",
+    "example": "Seating at the seminar is limited, so please arrive early.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "w1552",
+    "word": "overall",
+    "meaning": "전반적인, 전체의",
+    "pos": "adjective",
+    "example": "Overall customer satisfaction improved a lot this year.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "w1553",
+    "word": "valuable",
+    "meaning": "귀중한, 소중한",
+    "pos": "adjective",
+    "example": "Thank you for your valuable comments on the first draft.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "w1554",
+    "word": "improvement",
+    "meaning": "개선, 향상",
+    "pos": "noun",
+    "example": "Customers have noticed a big improvement in delivery times.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "w1555",
+    "word": "opportunity",
+    "meaning": "기회",
+    "pos": "noun",
+    "example": "This internship is a great opportunity to learn about marketing.",
+    "level": "basic",
+    "tags": [
+      "hr"
+    ]
+  },
+  {
+    "id": "w1556",
+    "word": "gather",
+    "meaning": "(사람·정보를) 모으다",
+    "pos": "verb",
+    "example": "The director gathered all the staff in the lobby to share the news.",
+    "level": "basic",
+    "tags": [
+      "meeting"
+    ]
+  },
+  {
+    "id": "w1557",
+    "word": "wrap",
+    "meaning": "포장하다, 싸다",
+    "pos": "verb",
+    "example": "Would you like me to wrap this scarf as a gift?",
+    "level": "basic",
+    "tags": [
+      "retail"
+    ]
+  },
+  {
+    "id": "w1558",
+    "word": "edit",
+    "meaning": "편집하다, 수정하다",
+    "pos": "verb",
+    "example": "Please edit the article carefully before it goes on the website.",
+    "level": "basic",
+    "tags": [
+      "media"
+    ]
+  },
+  {
+    "id": "w1559",
+    "word": "likely",
+    "meaning": "~할 것 같은, 가능성 있는",
+    "pos": "adjective",
+    "example": "Traffic is likely to be heavy during the long holiday weekend.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "w1560",
+    "word": "variety",
+    "meaning": "다양성, 여러 가지",
+    "pos": "noun",
+    "example": "The store offers a wide variety of office furniture and lamps.",
+    "level": "basic",
+    "tags": [
+      "retail"
+    ]
+  },
+  {
+    "id": "w1561",
+    "word": "chain",
+    "meaning": "체인점, 사슬",
+    "pos": "noun",
+    "example": "The coffee chain plans to open ten new stores this year.",
+    "level": "basic",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "w1562",
+    "word": "fill out",
+    "meaning": "(서류를) 기입하다",
+    "pos": "verb",
+    "example": "Please fill out this form and return it to the front desk.",
+    "level": "basic",
+    "tags": [
+      "work"
+    ]
+  },
+  {
+    "id": "w1563",
+    "word": "pick up",
+    "meaning": "찾아가다, 데리러 가다",
+    "pos": "verb",
+    "example": "You can pick up your order at the store after three o'clock.",
+    "level": "basic",
+    "tags": [
+      "shipping"
+    ]
+  },
+  {
+    "id": "w1564",
+    "word": "drop off",
+    "meaning": "갖다 두다, 내려 주다",
+    "pos": "verb",
+    "example": "Please drop off the signed contract at my office tomorrow.",
+    "level": "basic",
+    "tags": [
+      "shipping"
+    ]
+  },
+  {
+    "id": "w1565",
+    "word": "in person",
+    "meaning": "직접, 몸소",
+    "pos": "adverb",
+    "example": "I'd prefer to discuss this matter with you in person.",
+    "level": "basic",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "w1566",
+    "word": "out of order",
+    "meaning": "(기계가) 작동하지 않는",
+    "pos": "adjective",
+    "example": "The elevator is out of order, so please use the stairs.",
+    "level": "basic",
+    "tags": [
+      "facility"
+    ]
+  },
+  {
+    "id": "w1567",
+    "word": "under construction",
+    "meaning": "공사 중인",
+    "pos": "adjective",
+    "example": "The new wing of the hospital is still under construction.",
+    "level": "basic",
+    "tags": [
+      "facility"
+    ]
+  },
+  {
+    "id": "w1568",
+    "word": "look into",
+    "meaning": "조사하다, 살펴보다",
+    "pos": "verb",
+    "example": "Our technical team will look into the problem right away.",
+    "level": "core",
+    "tags": [
+      "work"
+    ]
+  },
+  {
+    "id": "w1569",
+    "word": "come up with",
+    "meaning": "(생각을) 떠올리다, 내놓다",
+    "pos": "verb",
+    "example": "We need to come up with a new name for the product by Friday.",
+    "level": "core",
+    "tags": [
+      "planning"
+    ]
+  },
+  {
+    "id": "w1570",
+    "word": "fill in for",
+    "meaning": "~을 대신해 일하다",
+    "pos": "verb",
+    "example": "Can you fill in for Mina while she is on vacation next week?",
+    "level": "core",
+    "tags": [
+      "hr"
+    ]
+  },
+  {
+    "id": "w1571",
+    "word": "run out of",
+    "meaning": "~이 다 떨어지다",
+    "pos": "verb",
+    "example": "We have run out of printer paper, so I ordered more this morning.",
+    "level": "core",
+    "tags": [
+      "office"
+    ]
+  },
+  {
+    "id": "w1572",
+    "word": "check with",
+    "meaning": "~에게 확인하다, 물어보다",
+    "pos": "verb",
+    "example": "Please check with your manager before you book the flight.",
+    "level": "core",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "w1573",
+    "word": "get back to",
+    "meaning": "나중에 다시 연락하다",
+    "pos": "verb",
+    "example": "Let me check the schedule and get back to you this afternoon.",
+    "level": "core",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "w1574",
+    "word": "follow up",
+    "meaning": "후속 조치를 하다, 다시 확인하다",
+    "pos": "verb",
+    "example": "I'm writing to follow up on our phone call last week.",
+    "level": "core",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "w1575",
+    "word": "back up",
+    "meaning": "(파일을) 백업하다",
+    "pos": "verb",
+    "example": "Please back up your files before the system update tonight.",
+    "level": "core",
+    "tags": [
+      "tech"
+    ]
+  },
+  {
+    "id": "w1576",
+    "word": "carry out",
+    "meaning": "수행하다, 해내다",
+    "pos": "verb",
+    "example": "The lab will carry out safety tests on the new heaters next month.",
+    "level": "core",
+    "tags": [
+      "work"
+    ]
+  },
+  {
+    "id": "w1577",
+    "word": "set aside",
+    "meaning": "따로 떼어 두다, 비워 두다",
+    "pos": "verb",
+    "example": "Please set aside an hour on Friday to plan next quarter.",
+    "level": "core",
+    "tags": [
+      "planning"
+    ]
+  },
+  {
+    "id": "w1578",
+    "word": "lay off",
+    "meaning": "해고하다",
+    "pos": "verb",
+    "example": "The factory had to lay off fifty workers after orders fell.",
+    "level": "core",
+    "tags": [
+      "hr"
+    ]
+  },
+  {
+    "id": "w1579",
+    "word": "step down",
+    "meaning": "(직위에서) 물러나다",
+    "pos": "verb",
+    "example": "The chief executive will step down at the end of the year.",
+    "level": "core",
+    "tags": [
+      "hr"
+    ]
+  },
+  {
+    "id": "w1580",
+    "word": "take on",
+    "meaning": "(일을) 맡다, 떠맡다",
+    "pos": "verb",
+    "example": "She agreed to take on the project after Mr. Lee left the company.",
+    "level": "core",
+    "tags": [
+      "work"
+    ]
+  },
+  {
+    "id": "w1581",
+    "word": "draw up",
+    "meaning": "(계약서·계획을) 짜다",
+    "pos": "verb",
+    "example": "Our lawyer will draw up the contract and send it this week.",
+    "level": "core",
+    "tags": [
+      "legal"
+    ]
+  },
+  {
+    "id": "w1582",
+    "word": "cut back on",
+    "meaning": "~을 덜 쓰다, 아끼다",
+    "pos": "verb",
+    "example": "We are trying to cut back on paper use in the office.",
+    "level": "core",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "w1583",
+    "word": "keep up with",
+    "meaning": "~에 뒤처지지 않다, 따라가다",
+    "pos": "verb",
+    "example": "It's hard to keep up with all the changes in technology.",
+    "level": "core",
+    "tags": [
+      "work"
+    ]
+  },
+  {
+    "id": "w1584",
+    "word": "live up to",
+    "meaning": "(기대에) 부응하다",
+    "pos": "verb",
+    "example": "Sadly, the new hotel did not live up to our expectations.",
+    "level": "core",
+    "tags": [
+      "customer"
+    ]
+  },
+  {
+    "id": "w1585",
+    "word": "on short notice",
+    "meaning": "갑자기, 촉박하게",
+    "pos": "adverb",
+    "example": "Thank you for helping us on short notice yesterday.",
+    "level": "core",
+    "tags": [
+      "schedule"
+    ]
+  },
+  {
+    "id": "w1586",
+    "word": "as of",
+    "meaning": "~부로, ~ 현재",
+    "pos": "preposition",
+    "example": "As of next Monday, the office will open at eight instead of nine.",
+    "level": "core",
+    "tags": [
+      "rules"
+    ]
+  },
+  {
+    "id": "w1587",
+    "word": "on behalf of",
+    "meaning": "~을 대신하여, ~을 대표하여",
+    "pos": "preposition",
+    "example": "I'm calling on behalf of Dr. Kim to confirm your appointment.",
+    "level": "core",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "w1588",
+    "word": "in terms of",
+    "meaning": "~ 면에서",
+    "pos": "preposition",
+    "example": "In terms of quality, this supplier is clearly the best choice.",
+    "level": "core",
+    "tags": [
+      "linking"
+    ]
+  },
+  {
+    "id": "w1589",
+    "word": "phase out",
+    "meaning": "단계적으로 없애다",
+    "pos": "verb",
+    "example": "The store will phase out plastic bags by the end of next year.",
+    "level": "advanced",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "w1590",
+    "word": "iron out",
+    "meaning": "(문제를) 매끄럽게 풀다",
+    "pos": "verb",
+    "example": "We still need to iron out a few details before we sign.",
+    "level": "advanced",
+    "tags": [
+      "work"
+    ]
+  },
+  {
+    "id": "w1591",
+    "word": "in light of",
+    "meaning": "~에 비추어, ~을 고려하여",
+    "pos": "preposition",
+    "example": "In light of the recent storms, the festival will be held indoors.",
+    "level": "advanced",
+    "tags": [
+      "linking"
+    ]
+  },
+  {
+    "id": "w1592",
+    "word": "accessible",
+    "meaning": "접근하기 쉬운, 이용 가능한",
+    "pos": "adjective",
+    "example": "The new library is fully accessible to people in wheelchairs.",
+    "level": "core",
+    "tags": [
+      "facility"
+    ]
+  },
+  {
+    "id": "w1593",
+    "word": "adapt",
+    "meaning": "적응하다, 맞추다",
+    "pos": "verb",
+    "example": "It took the new manager a few weeks to adapt to the team.",
+    "level": "core",
+    "tags": [
+      "work"
+    ]
+  },
+  {
+    "id": "w1594",
+    "word": "adjustment",
+    "meaning": "조정, 수정",
+    "pos": "noun",
+    "example": "We made a small adjustment to the schedule so everyone can attend.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "w1595",
+    "word": "administrative",
+    "meaning": "행정의, 관리의",
+    "pos": "adjective",
+    "example": "She handles all the administrative work for the sales team.",
+    "level": "core",
+    "tags": [
+      "office"
+    ]
+  },
+  {
+    "id": "w1596",
+    "word": "advance",
+    "meaning": "진보, 발전",
+    "pos": "noun",
+    "example": "Recent advances in technology have made remote work much easier.",
+    "level": "core",
+    "tags": [
+      "tech"
+    ]
+  },
+  {
+    "id": "w1597",
+    "word": "aggressive",
+    "meaning": "공격적인, 적극적인",
+    "pos": "adjective",
+    "example": "The company launched an aggressive campaign to attract young customers.",
+    "level": "core",
+    "tags": [
+      "marketing"
+    ]
+  },
+  {
+    "id": "w1598",
+    "word": "alert",
+    "meaning": "(위험을) 알리다, 경보를 보내다",
+    "pos": "verb",
+    "example": "The system will alert you by text message if the delivery is late.",
+    "level": "core",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "w1599",
+    "word": "alliance",
+    "meaning": "동맹, 제휴",
+    "pos": "noun",
+    "example": "The two airlines formed an alliance to share routes in Asia.",
+    "level": "core",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "w1600",
+    "word": "alternative",
+    "meaning": "대안",
+    "pos": "noun",
+    "example": "If the hotel is full, we will need to find an alternative.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "w1601",
+    "word": "ambitious",
+    "meaning": "야심 찬",
+    "pos": "adjective",
+    "example": "The city has an ambitious plan to plant a million trees.",
+    "level": "core",
+    "tags": [
+      "planning"
+    ]
+  },
+  {
+    "id": "w1602",
+    "word": "analyze",
+    "meaning": "분석하다",
+    "pos": "verb",
+    "example": "Our team will analyze the survey results and report next week.",
+    "level": "core",
+    "tags": [
+      "report"
+    ]
+  },
+  {
+    "id": "w1603",
+    "word": "analysis",
+    "meaning": "분석",
+    "pos": "noun",
+    "example": "A detailed analysis of the data shows that sales peak in December.",
+    "level": "core",
+    "tags": [
+      "report"
+    ]
+  },
+  {
+    "id": "w1604",
+    "word": "appoint",
+    "meaning": "임명하다, 지명하다",
+    "pos": "verb",
+    "example": "The board appointed Ms. Choi as the new head of marketing.",
+    "level": "core",
+    "tags": [
+      "hr"
+    ]
+  },
+  {
+    "id": "w1605",
+    "word": "approach",
+    "meaning": "접근법, 방식",
+    "pos": "noun",
+    "example": "We need a new approach to attract more young readers.",
+    "level": "core",
+    "tags": [
+      "planning"
+    ]
+  },
+  {
+    "id": "w1606",
+    "word": "assume",
+    "meaning": "(책임·직무를) 맡다",
+    "pos": "verb",
+    "example": "Mr. Han will assume the role of team leader next month.",
+    "level": "core",
+    "tags": [
+      "hr"
+    ]
+  },
+  {
+    "id": "w1607",
+    "word": "automotive",
+    "meaning": "자동차의",
+    "pos": "adjective",
+    "example": "The automotive industry is moving quickly toward electric vehicles.",
+    "level": "core",
+    "tags": [
+      "factory"
+    ]
+  },
+  {
+    "id": "w1608",
+    "word": "bid",
+    "meaning": "입찰, 응찰",
+    "pos": "noun",
+    "example": "Three companies submitted bids to build the new bridge.",
+    "level": "core",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "w1609",
+    "word": "bilingual",
+    "meaning": "두 언어를 하는",
+    "pos": "adjective",
+    "example": "We are looking for a bilingual assistant who speaks Korean and English.",
+    "level": "core",
+    "tags": [
+      "hr"
+    ]
+  },
+  {
+    "id": "w1610",
+    "word": "boost",
+    "meaning": "높이다, 끌어올리다",
+    "pos": "verb",
+    "example": "The new advertisement boosted sales by twenty percent.",
+    "level": "core",
+    "tags": [
+      "marketing"
+    ]
+  },
+  {
+    "id": "w1611",
+    "word": "bound for",
+    "meaning": "~행의",
+    "pos": "adjective",
+    "example": "The train bound for Busan will depart from platform five.",
+    "level": "core",
+    "tags": [
+      "transport"
+    ]
+  },
+  {
+    "id": "w1612",
+    "word": "brainstorm",
+    "meaning": "아이디어를 모으다",
+    "pos": "verb",
+    "example": "Let's brainstorm some ideas for the company picnic.",
+    "level": "core",
+    "tags": [
+      "meeting"
+    ]
+  },
+  {
+    "id": "w1613",
+    "word": "broaden",
+    "meaning": "넓히다",
+    "pos": "verb",
+    "example": "The bookstore wants to broaden its selection of foreign magazines.",
+    "level": "core",
+    "tags": [
+      "planning"
+    ]
+  },
+  {
+    "id": "w1614",
+    "word": "calculate",
+    "meaning": "계산하다, 산출하다",
+    "pos": "verb",
+    "example": "The app calculates how long each delivery will take.",
+    "level": "core",
+    "tags": [
+      "report"
+    ]
+  },
+  {
+    "id": "w1615",
+    "word": "chairperson",
+    "meaning": "의장, 회장",
+    "pos": "noun",
+    "example": "The chairperson opened the meeting with a short welcome speech.",
+    "level": "core",
+    "tags": [
+      "meeting"
+    ]
+  },
+  {
+    "id": "w1616",
+    "word": "characteristic",
+    "meaning": "특징, 특성",
+    "pos": "noun",
+    "example": "Light weight is the main characteristic of our new bicycle.",
+    "level": "core",
+    "tags": [
+      "product"
+    ]
+  },
+  {
+    "id": "w1617",
+    "word": "cite",
+    "meaning": "인용하다, (이유로) 들다",
+    "pos": "verb",
+    "example": "The report cites bad weather as the main cause of the delays.",
+    "level": "core",
+    "tags": [
+      "report"
+    ]
+  },
+  {
+    "id": "w1618",
+    "word": "claim",
+    "meaning": "주장하다",
+    "pos": "verb",
+    "example": "The customer claims that the package never arrived.",
+    "level": "core",
+    "tags": [
+      "customer"
+    ]
+  },
+  {
+    "id": "w1619",
+    "word": "combine",
+    "meaning": "결합하다, 합치다",
+    "pos": "verb",
+    "example": "The new café combines a bookstore with a coffee shop.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "w1620",
+    "word": "commitment",
+    "meaning": "약속, 헌신",
+    "pos": "noun",
+    "example": "Our commitment to quality has not changed in thirty years.",
+    "level": "core",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "w1621",
+    "word": "compact",
+    "meaning": "소형의, 작고 알찬",
+    "pos": "adjective",
+    "example": "This compact printer fits easily on a small desk.",
+    "level": "core",
+    "tags": [
+      "product"
+    ]
+  },
+  {
+    "id": "w1622",
+    "word": "comparable",
+    "meaning": "비슷한, 비교할 만한",
+    "pos": "adjective",
+    "example": "The two laptops are comparable in size and speed.",
+    "level": "core",
+    "tags": [
+      "product"
+    ]
+  },
+  {
+    "id": "w1623",
+    "word": "comparison",
+    "meaning": "비교",
+    "pos": "noun",
+    "example": "The chart shows a comparison of sales in the two regions.",
+    "level": "core",
+    "tags": [
+      "report"
+    ]
+  },
+  {
+    "id": "w1624",
+    "word": "compete",
+    "meaning": "경쟁하다",
+    "pos": "verb",
+    "example": "Small shops find it hard to compete with large online stores.",
+    "level": "core",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "w1625",
+    "word": "complex",
+    "meaning": "단지, 복합 건물",
+    "pos": "noun",
+    "example": "The new apartment complex has a gym and a children's playground.",
+    "level": "core",
+    "tags": [
+      "realestate"
+    ]
+  },
+  {
+    "id": "w1626",
+    "word": "concern",
+    "meaning": "우려, 걱정",
+    "pos": "noun",
+    "example": "Several residents raised concerns about the noise from the factory.",
+    "level": "core",
+    "tags": [
+      "customer"
+    ]
+  },
+  {
+    "id": "w1627",
+    "word": "conflict",
+    "meaning": "(일정의) 겹침, 충돌",
+    "pos": "noun",
+    "example": "I have a scheduling conflict, so I can't attend the Tuesday meeting.",
+    "level": "core",
+    "tags": [
+      "schedule"
+    ]
+  },
+  {
+    "id": "w1628",
+    "word": "consent",
+    "meaning": "동의, 승낙",
+    "pos": "noun",
+    "example": "We need written consent from parents before the school trip.",
+    "level": "core",
+    "tags": [
+      "legal"
+    ]
+  },
+  {
+    "id": "w1629",
+    "word": "considerate",
+    "meaning": "사려 깊은, 배려하는",
+    "pos": "adjective",
+    "example": "It was very considerate of you to call before you came.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "w1630",
+    "word": "consistent",
+    "meaning": "한결같은, 일관된",
+    "pos": "adjective",
+    "example": "Customers return because the quality of our coffee is consistent.",
+    "level": "core",
+    "tags": [
+      "product"
+    ]
+  },
+  {
+    "id": "w1631",
+    "word": "contain",
+    "meaning": "들어 있다, 포함하다",
+    "pos": "verb",
+    "example": "This box contains fragile glass, so please handle it carefully.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "w1632",
+    "word": "contemporary",
+    "meaning": "현대의, 동시대의",
+    "pos": "adjective",
+    "example": "The gallery is showing works by contemporary Korean artists.",
+    "level": "core",
+    "tags": [
+      "event"
+    ]
+  },
+  {
+    "id": "w1633",
+    "word": "contribute",
+    "meaning": "기여하다, 공헌하다",
+    "pos": "verb",
+    "example": "Everyone on the team contributed to the success of the launch.",
+    "level": "core",
+    "tags": [
+      "work"
+    ]
+  },
+  {
+    "id": "w1634",
+    "word": "convince",
+    "meaning": "설득하다, 확신시키다",
+    "pos": "verb",
+    "example": "She convinced the client to try our service for a month.",
+    "level": "core",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "w1635",
+    "word": "core",
+    "meaning": "핵심의, 중심의",
+    "pos": "adjective",
+    "example": "Customer service is one of our core values.",
+    "level": "core",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "w1636",
+    "word": "craft",
+    "meaning": "공예, 기술",
+    "pos": "noun",
+    "example": "The weekend market sells local crafts such as pottery and baskets.",
+    "level": "core",
+    "tags": [
+      "event"
+    ]
+  },
+  {
+    "id": "w1637",
+    "word": "dealership",
+    "meaning": "(자동차) 대리점",
+    "pos": "noun",
+    "example": "The car dealership on Pine Road is open until eight.",
+    "level": "core",
+    "tags": [
+      "retail"
+    ]
+  },
+  {
+    "id": "w1638",
+    "word": "debate",
+    "meaning": "토론, 논쟁",
+    "pos": "noun",
+    "example": "There was a long debate about where to hold the conference.",
+    "level": "core",
+    "tags": [
+      "meeting"
+    ]
+  },
+  {
+    "id": "w1639",
+    "word": "definite",
+    "meaning": "확실한, 분명한",
+    "pos": "adjective",
+    "example": "We don't have a definite date for the opening yet.",
+    "level": "core",
+    "tags": [
+      "schedule"
+    ]
+  },
+  {
+    "id": "w1640",
+    "word": "degree",
+    "meaning": "학위; (온도의) 도",
+    "pos": "noun",
+    "example": "Applicants must have a degree in engineering or a related field.",
+    "level": "core",
+    "tags": [
+      "hr"
+    ]
+  },
+  {
+    "id": "w1641",
+    "word": "demanding",
+    "meaning": "힘든, 요구가 많은",
+    "pos": "adjective",
+    "example": "Working in a busy hospital is demanding but rewarding.",
+    "level": "core",
+    "tags": [
+      "work"
+    ]
+  },
+  {
+    "id": "w1642",
+    "word": "deserve",
+    "meaning": "~을 받을 만하다",
+    "pos": "verb",
+    "example": "After such a busy year, the whole team deserves a long break.",
+    "level": "core",
+    "tags": [
+      "hr"
+    ]
+  },
+  {
+    "id": "w1643",
+    "word": "desirable",
+    "meaning": "바람직한, 갖추면 좋은",
+    "pos": "adjective",
+    "example": "Experience with design software is desirable but not required.",
+    "level": "core",
+    "tags": [
+      "hr"
+    ]
+  },
+  {
+    "id": "w1644",
+    "word": "detach",
+    "meaning": "떼어 내다, 분리하다",
+    "pos": "verb",
+    "example": "Please detach the bottom part of this form and return it to us.",
+    "level": "core",
+    "tags": [
+      "office"
+    ]
+  },
+  {
+    "id": "w1645",
+    "word": "detect",
+    "meaning": "감지하다, 발견하다",
+    "pos": "verb",
+    "example": "The sensor detects smoke and sounds an alarm immediately.",
+    "level": "core",
+    "tags": [
+      "tech"
+    ]
+  },
+  {
+    "id": "w1646",
+    "word": "devote",
+    "meaning": "(시간·노력을) 바치다, 쏟다",
+    "pos": "verb",
+    "example": "She devotes most of her time to training new employees.",
+    "level": "core",
+    "tags": [
+      "work"
+    ]
+  },
+  {
+    "id": "w1647",
+    "word": "dispose of",
+    "meaning": "~을 처리하다, 버리다",
+    "pos": "verb",
+    "example": "Please dispose of used batteries in the special box by the door.",
+    "level": "core",
+    "tags": [
+      "environment"
+    ]
+  },
+  {
+    "id": "w1648",
+    "word": "disruption",
+    "meaning": "지장, 혼란",
+    "pos": "noun",
+    "example": "The subway strike caused major disruption for commuters.",
+    "level": "core",
+    "tags": [
+      "transport"
+    ]
+  },
+  {
+    "id": "w1649",
+    "word": "distract",
+    "meaning": "(주의를) 흐트러뜨리다",
+    "pos": "verb",
+    "example": "Loud phone calls can distract people who are working nearby.",
+    "level": "core",
+    "tags": [
+      "work"
+    ]
+  },
+  {
+    "id": "w1650",
+    "word": "downsize",
+    "meaning": "(인원·규모를) 줄이다",
+    "pos": "verb",
+    "example": "The company decided to downsize its office in Daejeon.",
+    "level": "core",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "w1651",
+    "word": "duration",
+    "meaning": "(지속) 기간",
+    "pos": "noun",
+    "example": "Please stay in your seats for the duration of the flight.",
+    "level": "core",
+    "tags": [
+      "schedule"
+    ]
+  },
+  {
+    "id": "w1652",
+    "word": "electrical",
+    "meaning": "전기의",
+    "pos": "adjective",
+    "example": "An electrical problem caused the lights to go out on the fifth floor.",
+    "level": "core",
+    "tags": [
+      "facility"
+    ]
+  },
+  {
+    "id": "w1653",
+    "word": "employment",
+    "meaning": "고용, 취업",
+    "pos": "noun",
+    "example": "The new factory will provide employment for about 300 people.",
+    "level": "core",
+    "tags": [
+      "hr"
+    ]
+  },
+  {
+    "id": "w1654",
+    "word": "enable",
+    "meaning": "가능하게 하다",
+    "pos": "verb",
+    "example": "The new app enables customers to track their orders in real time.",
+    "level": "core",
+    "tags": [
+      "tech"
+    ]
+  },
+  {
+    "id": "w1655",
+    "word": "engage",
+    "meaning": "(관심을) 끌다, 참여시키다",
+    "pos": "verb",
+    "example": "Short videos are a good way to engage younger customers.",
+    "level": "core",
+    "tags": [
+      "marketing"
+    ]
+  },
+  {
+    "id": "w1656",
+    "word": "enthusiastic",
+    "meaning": "열정적인, 열렬한",
+    "pos": "adjective",
+    "example": "We are looking for an enthusiastic person to lead our tours.",
+    "level": "core",
+    "tags": [
+      "hr"
+    ]
+  },
+  {
+    "id": "w1657",
+    "word": "equip",
+    "meaning": "(장비를) 갖추다",
+    "pos": "verb",
+    "example": "Every meeting room is equipped with a projector and a speaker.",
+    "level": "core",
+    "tags": [
+      "facility"
+    ]
+  },
+  {
+    "id": "w1658",
+    "word": "evacuate",
+    "meaning": "대피시키다",
+    "pos": "verb",
+    "example": "Staff were evacuated from the building during the fire drill.",
+    "level": "core",
+    "tags": [
+      "facility"
+    ]
+  },
+  {
+    "id": "w1659",
+    "word": "exclude",
+    "meaning": "제외하다, 배제하다",
+    "pos": "verb",
+    "example": "The prices on this page exclude delivery to islands and mountain areas.",
+    "level": "core",
+    "tags": [
+      "rules"
+    ]
+  },
+  {
+    "id": "w1660",
+    "word": "expertise",
+    "meaning": "전문 지식, 전문 기술",
+    "pos": "noun",
+    "example": "We need someone with expertise in website design.",
+    "level": "core",
+    "tags": [
+      "hr"
+    ]
+  },
+  {
+    "id": "w1661",
+    "word": "export",
+    "meaning": "수출, 수출품",
+    "pos": "noun",
+    "example": "Coffee is one of the country's most important exports.",
+    "level": "core",
+    "tags": [
+      "economy"
+    ]
+  },
+  {
+    "id": "w1662",
+    "word": "import",
+    "meaning": "수입하다",
+    "pos": "verb",
+    "example": "The shop imports all of its tea from Sri Lanka.",
+    "level": "core",
+    "tags": [
+      "economy"
+    ]
+  },
+  {
+    "id": "w1663",
+    "word": "exposure",
+    "meaning": "노출, 알려짐",
+    "pos": "noun",
+    "example": "Appearing on the TV show gave the restaurant a lot of exposure.",
+    "level": "core",
+    "tags": [
+      "marketing"
+    ]
+  },
+  {
+    "id": "w1664",
+    "word": "fatigue",
+    "meaning": "피로",
+    "pos": "noun",
+    "example": "Long hours at the computer can cause eye fatigue.",
+    "level": "core",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "w1665",
+    "word": "formal",
+    "meaning": "격식을 차린, 공식적인",
+    "pos": "adjective",
+    "example": "Guests are asked to wear formal clothes to the awards dinner.",
+    "level": "core",
+    "tags": [
+      "event"
+    ]
+  },
+  {
+    "id": "w1666",
+    "word": "format",
+    "meaning": "형식, 판형",
+    "pos": "noun",
+    "example": "Please send the report in PDF format, not as a Word file.",
+    "level": "core",
+    "tags": [
+      "office"
+    ]
+  },
+  {
+    "id": "w1667",
+    "word": "franchise",
+    "meaning": "가맹점, 영업권",
+    "pos": "noun",
+    "example": "He owns three franchises of a popular sandwich chain.",
+    "level": "core",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "w1668",
+    "word": "fundamental",
+    "meaning": "근본적인, 기본적인",
+    "pos": "adjective",
+    "example": "Good communication is fundamental to any successful team.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "w1669",
+    "word": "generous",
+    "meaning": "너그러운, 넉넉한",
+    "pos": "adjective",
+    "example": "Thanks to a generous donation, the library bought 500 new books.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "w1670",
+    "word": "genuine",
+    "meaning": "진짜의, 진심 어린",
+    "pos": "adjective",
+    "example": "All our bags are made of genuine leather.",
+    "level": "core",
+    "tags": [
+      "product"
+    ]
+  },
+  {
+    "id": "w1671",
+    "word": "hazardous",
+    "meaning": "위험한, 유해한",
+    "pos": "adjective",
+    "example": "Hazardous chemicals must be stored in a locked room.",
+    "level": "core",
+    "tags": [
+      "factory"
+    ]
+  },
+  {
+    "id": "w1672",
+    "word": "highlight",
+    "meaning": "강조하다, 부각하다",
+    "pos": "verb",
+    "example": "The report highlights the need for more parking spaces.",
+    "level": "core",
+    "tags": [
+      "report"
+    ]
+  },
+  {
+    "id": "w1673",
+    "word": "household",
+    "meaning": "가정, 가구",
+    "pos": "noun",
+    "example": "Nearly every household in the city now has fast Internet.",
+    "level": "core",
+    "tags": [
+      "home"
+    ]
+  },
+  {
+    "id": "w1674",
+    "word": "illegal",
+    "meaning": "불법의",
+    "pos": "adjective",
+    "example": "It is illegal to park in front of a fire hydrant.",
+    "level": "core",
+    "tags": [
+      "rules"
+    ]
+  },
+  {
+    "id": "w1675",
+    "word": "impact",
+    "meaning": "영향, 충격",
+    "pos": "noun",
+    "example": "The new highway had a big impact on local businesses.",
+    "level": "core",
+    "tags": [
+      "report"
+    ]
+  },
+  {
+    "id": "w1676",
+    "word": "inexperienced",
+    "meaning": "경험이 부족한",
+    "pos": "adjective",
+    "example": "Inexperienced drivers should avoid the mountain road at night.",
+    "level": "core",
+    "tags": [
+      "hr"
+    ]
+  },
+  {
+    "id": "w1677",
+    "word": "influential",
+    "meaning": "영향력 있는",
+    "pos": "adjective",
+    "example": "She writes for one of the most influential travel magazines.",
+    "level": "core",
+    "tags": [
+      "media"
+    ]
+  },
+  {
+    "id": "w1678",
+    "word": "inspire",
+    "meaning": "영감을 주다, 고무하다",
+    "pos": "verb",
+    "example": "Her speech inspired many young people to start their own businesses.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "w1679",
+    "word": "instant",
+    "meaning": "즉각적인",
+    "pos": "adjective",
+    "example": "The new system gives customers instant answers to common questions.",
+    "level": "core",
+    "tags": [
+      "tech"
+    ]
+  },
+  {
+    "id": "w1680",
+    "word": "institute",
+    "meaning": "기관, 협회",
+    "pos": "noun",
+    "example": "The research institute studies new materials for buildings.",
+    "level": "core",
+    "tags": [
+      "education"
+    ]
+  },
+  {
+    "id": "w1681",
+    "word": "intend",
+    "meaning": "~할 작정이다, 의도하다",
+    "pos": "verb",
+    "example": "We intend to finish the renovation before the busy season.",
+    "level": "core",
+    "tags": [
+      "planning"
+    ]
+  },
+  {
+    "id": "w1682",
+    "word": "interact",
+    "meaning": "상호 작용하다, 소통하다",
+    "pos": "verb",
+    "example": "Sales staff interact with dozens of customers every day.",
+    "level": "core",
+    "tags": [
+      "customer"
+    ]
+  },
+  {
+    "id": "w1683",
+    "word": "interfere",
+    "meaning": "방해하다, 간섭하다",
+    "pos": "verb",
+    "example": "Please don't let personal calls interfere with your work.",
+    "level": "core",
+    "tags": [
+      "work"
+    ]
+  },
+  {
+    "id": "w1684",
+    "word": "internal",
+    "meaning": "내부의, 사내의",
+    "pos": "adjective",
+    "example": "This document is for internal use only.",
+    "level": "core",
+    "tags": [
+      "office"
+    ]
+  },
+  {
+    "id": "w1685",
+    "word": "external",
+    "meaning": "외부의",
+    "pos": "adjective",
+    "example": "We hired an external company to check our security system.",
+    "level": "core",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "w1686",
+    "word": "involve",
+    "meaning": "수반하다, 포함하다",
+    "pos": "verb",
+    "example": "The job involves some travel to our factories in Vietnam.",
+    "level": "core",
+    "tags": [
+      "work"
+    ]
+  },
+  {
+    "id": "w1687",
+    "word": "irregular",
+    "meaning": "불규칙한",
+    "pos": "adjective",
+    "example": "Nurses often work irregular hours, including nights and weekends.",
+    "level": "core",
+    "tags": [
+      "schedule"
+    ]
+  },
+  {
+    "id": "w1688",
+    "word": "knowledgeable",
+    "meaning": "박식한, 잘 아는",
+    "pos": "adjective",
+    "example": "Our staff are knowledgeable and happy to answer your questions.",
+    "level": "core",
+    "tags": [
+      "customer"
+    ]
+  },
+  {
+    "id": "w1689",
+    "word": "lack",
+    "meaning": "부족, 결핍",
+    "pos": "noun",
+    "example": "The project was delayed because of a lack of staff.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "w1690",
+    "word": "leading",
+    "meaning": "선두의, 일류의",
+    "pos": "adjective",
+    "example": "The company is a leading maker of kitchen appliances.",
+    "level": "core",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "w1691",
+    "word": "margin",
+    "meaning": "여백",
+    "pos": "noun",
+    "example": "Please leave a wide margin on the left side of each page.",
+    "level": "core",
+    "tags": [
+      "office"
+    ]
+  },
+  {
+    "id": "w1692",
+    "word": "maximize",
+    "meaning": "최대화하다",
+    "pos": "verb",
+    "example": "We rearranged the shelves to maximize space in the stockroom.",
+    "level": "core",
+    "tags": [
+      "planning"
+    ]
+  },
+  {
+    "id": "w1693",
+    "word": "mechanical",
+    "meaning": "기계의, 기계적인",
+    "pos": "adjective",
+    "example": "The flight was delayed because of a mechanical problem.",
+    "level": "core",
+    "tags": [
+      "factory"
+    ]
+  },
+  {
+    "id": "w1694",
+    "word": "merit",
+    "meaning": "장점, 가치",
+    "pos": "noun",
+    "example": "Both proposals have merit, so the decision will not be easy.",
+    "level": "core",
+    "tags": [
+      "planning"
+    ]
+  },
+  {
+    "id": "w1695",
+    "word": "minor",
+    "meaning": "사소한, 작은",
+    "pos": "adjective",
+    "example": "There are a few minor errors in the report, but it is mostly fine.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "w1696",
+    "word": "misplace",
+    "meaning": "(어디 뒀는지) 잊어버리다",
+    "pos": "verb",
+    "example": "I seem to have misplaced my glasses somewhere in the office.",
+    "level": "core",
+    "tags": [
+      "office"
+    ]
+  },
+  {
+    "id": "w1697",
+    "word": "moderate",
+    "meaning": "적당한, 보통의",
+    "pos": "adjective",
+    "example": "The hotel is in a quiet area and has moderate room rates.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "w1698",
+    "word": "multiple",
+    "meaning": "여러, 다수의",
+    "pos": "adjective",
+    "example": "The software can be installed on multiple computers.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "w1699",
+    "word": "necessity",
+    "meaning": "필수품, 필요성",
+    "pos": "noun",
+    "example": "A good chair is a necessity for anyone who works at a desk.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "w1700",
+    "word": "noticeable",
+    "meaning": "눈에 띄는, 뚜렷한",
+    "pos": "adjective",
+    "example": "There has been a noticeable increase in online orders.",
+    "level": "core",
+    "tags": [
+      "report"
+    ]
+  },
+  {
+    "id": "w1701",
+    "word": "objection",
+    "meaning": "반대, 이의",
+    "pos": "noun",
+    "example": "If there are no objections, we will move on to the next item.",
+    "level": "core",
+    "tags": [
+      "meeting"
+    ]
+  },
+  {
+    "id": "w1702",
+    "word": "obstacle",
+    "meaning": "장애물",
+    "pos": "noun",
+    "example": "The biggest obstacle to the project is a lack of time.",
+    "level": "core",
+    "tags": [
+      "planning"
+    ]
+  },
+  {
+    "id": "w1703",
+    "word": "occupation",
+    "meaning": "직업",
+    "pos": "noun",
+    "example": "Please write your name, address, and occupation on the form.",
+    "level": "core",
+    "tags": [
+      "hr"
+    ]
+  },
+  {
+    "id": "w1704",
+    "word": "omit",
+    "meaning": "빠뜨리다, 생략하다",
+    "pos": "verb",
+    "example": "The writer accidentally omitted two names from the list.",
+    "level": "core",
+    "tags": [
+      "report"
+    ]
+  },
+  {
+    "id": "w1705",
+    "word": "ongoing",
+    "meaning": "진행 중인",
+    "pos": "adjective",
+    "example": "Talks with the supplier are ongoing, and we expect an answer soon.",
+    "level": "core",
+    "tags": [
+      "work"
+    ]
+  },
+  {
+    "id": "w1706",
+    "word": "optional",
+    "meaning": "선택적인, 선택 가능한",
+    "pos": "adjective",
+    "example": "Attendance at the evening dinner is optional.",
+    "level": "core",
+    "tags": [
+      "rules"
+    ]
+  },
+  {
+    "id": "w1707",
+    "word": "overcome",
+    "meaning": "극복하다",
+    "pos": "verb",
+    "example": "The team worked hard to overcome many problems and finish the bridge on time.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "w1708",
+    "word": "partial",
+    "meaning": "부분적인, 일부의",
+    "pos": "adjective",
+    "example": "The road will be under partial closure until Friday.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "w1709",
+    "word": "personalized",
+    "meaning": "개인 맞춤의",
+    "pos": "adjective",
+    "example": "Members receive personalized book recommendations every month.",
+    "level": "core",
+    "tags": [
+      "customer"
+    ]
+  },
+  {
+    "id": "w1710",
+    "word": "perspective",
+    "meaning": "관점, 시각",
+    "pos": "noun",
+    "example": "Talking to customers gave us a new perspective on the problem.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "w1711",
+    "word": "phase",
+    "meaning": "단계, 국면",
+    "pos": "noun",
+    "example": "The first phase of the project will be finished in June.",
+    "level": "core",
+    "tags": [
+      "planning"
+    ]
+  },
+  {
+    "id": "w1712",
+    "word": "portable",
+    "meaning": "휴대용의",
+    "pos": "adjective",
+    "example": "This portable speaker is small enough to fit in your pocket.",
+    "level": "core",
+    "tags": [
+      "product"
+    ]
+  },
+  {
+    "id": "w1713",
+    "word": "possess",
+    "meaning": "소유하다, 갖추다",
+    "pos": "verb",
+    "example": "Candidates for the sales role should possess strong communication skills.",
+    "level": "core",
+    "tags": [
+      "hr"
+    ]
+  },
+  {
+    "id": "w1714",
+    "word": "potential",
+    "meaning": "잠재적인, 가능성 있는",
+    "pos": "adjective",
+    "example": "We met several potential clients at the trade show.",
+    "level": "core",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "w1715",
+    "word": "predict",
+    "meaning": "예측하다",
+    "pos": "verb",
+    "example": "Experts predict that online shopping will keep growing.",
+    "level": "core",
+    "tags": [
+      "report"
+    ]
+  },
+  {
+    "id": "w1716",
+    "word": "accrue",
+    "meaning": "(시간이 지나며) 쌓이다",
+    "pos": "verb",
+    "example": "Vacation days accrue for every month you work at the company.",
+    "level": "advanced",
+    "tags": [
+      "hr"
+    ]
+  },
+  {
+    "id": "w1717",
+    "word": "ameliorate",
+    "meaning": "개선하다, 나아지게 하다",
+    "pos": "verb",
+    "example": "The city opened two new bus lines to ameliorate traffic problems.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "w1718",
+    "word": "bureaucracy",
+    "meaning": "관료주의, 관료제",
+    "pos": "noun",
+    "example": "Too much bureaucracy slows down even simple decisions.",
+    "level": "advanced",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "w1719",
+    "word": "burgeoning",
+    "meaning": "급성장하는",
+    "pos": "adjective",
+    "example": "The burgeoning tourism industry has created many new jobs on the island.",
+    "level": "advanced",
+    "tags": [
+      "economy"
+    ]
+  },
+  {
+    "id": "w1720",
+    "word": "cautionary",
+    "meaning": "경고의, 주의를 주는",
+    "pos": "adjective",
+    "example": "The trainer told a cautionary story about a worker who skipped safety checks.",
+    "level": "advanced",
+    "tags": [
+      "rules"
+    ]
+  },
+  {
+    "id": "w1721",
+    "word": "complacent",
+    "meaning": "현실에 안주하는",
+    "pos": "adjective",
+    "example": "After years of success, the company became complacent and lost customers.",
+    "level": "advanced",
+    "tags": [
+      "work"
+    ]
+  },
+  {
+    "id": "w1722",
+    "word": "concession",
+    "meaning": "양보, 양해",
+    "pos": "noun",
+    "example": "Both sides made concessions to reach an agreement before the deadline.",
+    "level": "advanced",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "w1723",
+    "word": "conducive",
+    "meaning": "(~에) 도움이 되는, 좋은",
+    "pos": "adjective",
+    "example": "A quiet, bright office is conducive to focused work.",
+    "level": "advanced",
+    "tags": [
+      "office"
+    ]
+  },
+  {
+    "id": "w1724",
+    "word": "confiscate",
+    "meaning": "압수하다, 몰수하다",
+    "pos": "verb",
+    "example": "Airport staff may confiscate any liquids over 100 milliliters.",
+    "level": "advanced",
+    "tags": [
+      "rules"
+    ]
+  },
+  {
+    "id": "w1725",
+    "word": "conglomerate",
+    "meaning": "대기업, 복합 기업",
+    "pos": "noun",
+    "example": "The small software firm was bought by a large conglomerate.",
+    "level": "advanced",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "w1726",
+    "word": "consortium",
+    "meaning": "컨소시엄, 협력단",
+    "pos": "noun",
+    "example": "A consortium of five companies will build the new airport.",
+    "level": "advanced",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "w1727",
+    "word": "conversely",
+    "meaning": "반대로, 거꾸로",
+    "pos": "adverb",
+    "example": "Sales rose in the north; conversely, they fell in the south.",
+    "level": "advanced",
+    "tags": [
+      "linking"
+    ]
+  },
+  {
+    "id": "w1728",
+    "word": "culminate",
+    "meaning": "(~로) 끝나다, 절정에 이르다",
+    "pos": "verb",
+    "example": "The week of events will culminate in a concert on Saturday night.",
+    "level": "advanced",
+    "tags": [
+      "event"
+    ]
+  },
+  {
+    "id": "w1729",
+    "word": "deficient",
+    "meaning": "(~이) 결핍된, 모자라는",
+    "pos": "adjective",
+    "example": "Many office workers are deficient in vitamin D because they rarely go outside.",
+    "level": "advanced",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "w1730",
+    "word": "demeanor",
+    "meaning": "태도, 몸가짐",
+    "pos": "noun",
+    "example": "The interviewer was impressed by the candidate's calm demeanor.",
+    "level": "advanced",
+    "tags": [
+      "hr"
+    ]
+  },
+  {
+    "id": "w1731",
+    "word": "deregulate",
+    "meaning": "규제를 풀다",
+    "pos": "verb",
+    "example": "The government plans to deregulate the taxi industry next year.",
+    "level": "advanced",
+    "tags": [
+      "economy"
+    ]
+  },
+  {
+    "id": "w1732",
+    "word": "discretion",
+    "meaning": "재량, 신중함",
+    "pos": "noun",
+    "example": "Managers may approve extra days off at their own discretion.",
+    "level": "advanced",
+    "tags": [
+      "rules"
+    ]
+  },
+  {
+    "id": "w1733",
+    "word": "disseminate",
+    "meaning": "(정보를) 퍼뜨리다, 보급하다",
+    "pos": "verb",
+    "example": "The health office will disseminate the safety guidelines to all schools.",
+    "level": "advanced",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "w1734",
+    "word": "emulate",
+    "meaning": "본받다, 모방하다",
+    "pos": "verb",
+    "example": "Many young companies try to emulate the success of the tech giants.",
+    "level": "advanced",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "w1735",
+    "word": "enumerate",
+    "meaning": "열거하다, 하나하나 들다",
+    "pos": "verb",
+    "example": "The letter enumerates the reasons for closing the branch.",
+    "level": "advanced",
+    "tags": [
+      "report"
+    ]
+  },
+  {
+    "id": "w1736",
+    "word": "exemplify",
+    "meaning": "좋은 예가 되다, 예시하다",
+    "pos": "verb",
+    "example": "We chose her story to exemplify our approach to customer service.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "w1737",
+    "word": "facet",
+    "meaning": "측면, 면",
+    "pos": "noun",
+    "example": "The training covers every facet of running a small restaurant.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "w1738",
+    "word": "forgo",
+    "meaning": "(누릴 것을) 안 하고 지내다",
+    "pos": "verb",
+    "example": "Several employees chose to forgo their lunch break to finish the order.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "w1739",
+    "word": "hierarchy",
+    "meaning": "계층, 위계",
+    "pos": "noun",
+    "example": "The startup has a flat hierarchy, so anyone can talk to the founder.",
+    "level": "advanced",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "w1740",
+    "word": "incumbent",
+    "meaning": "현직의, 재임 중인",
+    "pos": "adjective",
+    "example": "The incumbent mayor is running for a second term.",
+    "level": "advanced",
+    "tags": [
+      "hr"
+    ]
+  },
+  {
+    "id": "w1741",
+    "word": "jurisdiction",
+    "meaning": "관할권, 관할 구역",
+    "pos": "noun",
+    "example": "The case falls under the jurisdiction of the local court.",
+    "level": "advanced",
+    "tags": [
+      "legal"
+    ]
+  },
+  {
+    "id": "w1742",
+    "word": "leverage",
+    "meaning": "십분 활용하다",
+    "pos": "verb",
+    "example": "We can leverage our online reviews to attract new customers.",
+    "level": "advanced",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "w1743",
+    "word": "mediate",
+    "meaning": "중재하다",
+    "pos": "verb",
+    "example": "A neutral expert was hired to mediate between the two companies.",
+    "level": "advanced",
+    "tags": [
+      "legal"
+    ]
+  },
+  {
+    "id": "w1744",
+    "word": "oversight",
+    "meaning": "실수로 빠뜨림; 감독",
+    "pos": "noun",
+    "example": "Due to an oversight, your name was left off the guest list.",
+    "level": "advanced",
+    "tags": [
+      "work"
+    ]
+  },
+  {
+    "id": "w1745",
+    "word": "pivotal",
+    "meaning": "중추적인",
+    "pos": "adjective",
+    "example": "She played a pivotal role in opening our first office in Japan.",
+    "level": "advanced",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "w1746",
+    "word": "predicament",
+    "meaning": "곤경, 궁지",
+    "pos": "noun",
+    "example": "With the printer broken and the deadline near, we were in a real predicament.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "w1747",
+    "word": "preemptive",
+    "meaning": "선제적인, 미리 막는",
+    "pos": "adjective",
+    "example": "The company took preemptive steps to protect its data from hackers.",
+    "level": "advanced",
+    "tags": [
+      "planning"
+    ]
+  },
+  {
+    "id": "w1748",
+    "word": "proliferate",
+    "meaning": "급증하다, 확산되다",
+    "pos": "verb",
+    "example": "Coffee shops have proliferated in the area over the last five years.",
+    "level": "advanced",
+    "tags": [
+      "economy"
+    ]
+  },
+  {
+    "id": "w1749",
+    "word": "prospectus",
+    "meaning": "(사업·학교) 안내서, 설명서",
+    "pos": "noun",
+    "example": "The college sends a prospectus to everyone who asks about its courses.",
+    "level": "advanced",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "w1750",
+    "word": "ratify",
+    "meaning": "비준하다, 정식 승인하다",
+    "pos": "verb",
+    "example": "Union members will vote next week to ratify the new labor agreement.",
+    "level": "advanced",
+    "tags": [
+      "legal"
+    ]
+  },
+  {
+    "id": "w1751",
+    "word": "relegate",
+    "meaning": "(낮은 자리로) 밀어내다",
+    "pos": "verb",
+    "example": "The old printers were relegated to the storage room.",
+    "level": "advanced",
+    "tags": [
+      "work"
+    ]
+  },
+  {
+    "id": "w1752",
+    "word": "reprimand",
+    "meaning": "질책하다, 꾸짖다",
+    "pos": "verb",
+    "example": "The supervisor reprimanded the driver for ignoring the safety rules.",
+    "level": "advanced",
+    "tags": [
+      "hr"
+    ]
+  },
+  {
+    "id": "w1753",
+    "word": "requisite",
+    "meaning": "필수의, 요구되는",
+    "pos": "adjective",
+    "example": "Only candidates with the requisite experience will be interviewed.",
+    "level": "advanced",
+    "tags": [
+      "hr"
+    ]
+  },
+  {
+    "id": "w1754",
+    "word": "synergy",
+    "meaning": "시너지, 상승효과",
+    "pos": "noun",
+    "example": "The merger created synergy between the two design teams.",
+    "level": "advanced",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "w1755",
+    "word": "tangible",
+    "meaning": "실체가 있는, 구체적인",
+    "pos": "adjective",
+    "example": "The new training program has produced tangible results.",
+    "level": "advanced",
+    "tags": [
+      "report"
+    ]
+  },
+  {
+    "id": "w1756",
+    "word": "waive",
+    "meaning": "(규정·권리를) 적용하지 않다, 면제하다",
+    "pos": "verb",
+    "example": "The museum waives the entry requirement for children under six.",
+    "level": "advanced",
+    "tags": [
+      "rules"
+    ]
+  },
+  {
+    "id": "w1757",
+    "word": "advent",
+    "meaning": "출현, 도래",
+    "pos": "noun",
+    "example": "The advent of smartphones changed how people shop.",
+    "level": "advanced",
+    "tags": [
+      "tech"
+    ]
+  },
+  {
+    "id": "w1758",
+    "word": "aggregate",
+    "meaning": "총계의, 합계의",
+    "pos": "adjective",
+    "example": "The aggregate score is based on five separate tests.",
+    "level": "advanced",
+    "tags": [
+      "report"
+    ]
+  },
+  {
+    "id": "w1759",
+    "word": "allegation",
+    "meaning": "(입증되지 않은) 주장, 혐의",
+    "pos": "noun",
+    "example": "The company denied the allegations made in the newspaper article.",
+    "level": "advanced",
+    "tags": [
+      "legal"
+    ]
+  },
+  {
+    "id": "w1760",
+    "word": "amicable",
+    "meaning": "원만한, 우호적인",
+    "pos": "adjective",
+    "example": "The two partners reached an amicable agreement and parted as friends.",
+    "level": "advanced",
+    "tags": [
+      "legal"
+    ]
+  },
+  {
+    "id": "w1761",
+    "word": "anomaly",
+    "meaning": "이상, 예외적인 것",
+    "pos": "noun",
+    "example": "The sudden drop in visitors last week was an anomaly.",
+    "level": "advanced",
+    "tags": [
+      "report"
+    ]
+  },
+  {
+    "id": "w1762",
+    "word": "arduous",
+    "meaning": "몹시 고된",
+    "pos": "adjective",
+    "example": "Moving the whole library to the new building was an arduous task.",
+    "level": "advanced",
+    "tags": [
+      "work"
+    ]
+  },
+  {
+    "id": "w1763",
+    "word": "articulate",
+    "meaning": "(생각을) 분명히 표현하다",
+    "pos": "verb",
+    "example": "She articulated her ideas clearly during the meeting.",
+    "level": "advanced",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "w1764",
+    "word": "attrition",
+    "meaning": "(인원의) 자연 감소",
+    "pos": "noun",
+    "example": "The company will reduce staff through attrition rather than layoffs.",
+    "level": "advanced",
+    "tags": [
+      "hr"
+    ]
+  },
+  {
+    "id": "w1765",
+    "word": "authoritative",
+    "meaning": "권위 있는, 믿을 만한",
+    "pos": "adjective",
+    "example": "The guidebook is considered the most authoritative source on local history.",
+    "level": "advanced",
+    "tags": [
+      "media"
+    ]
+  },
+  {
+    "id": "w1766",
+    "word": "caveat",
+    "meaning": "단서, 주의 사항",
+    "pos": "noun",
+    "example": "The offer comes with one caveat: it is valid only on weekdays.",
+    "level": "advanced",
+    "tags": [
+      "legal"
+    ]
+  },
+  {
+    "id": "w1767",
+    "word": "cohesive",
+    "meaning": "결속력 있는",
+    "pos": "adjective",
+    "example": "The new manager turned a group of strangers into a cohesive team.",
+    "level": "advanced",
+    "tags": [
+      "hr"
+    ]
+  },
+  {
+    "id": "w1768",
+    "word": "decipher",
+    "meaning": "(알아보기 힘든 것을) 해독하다",
+    "pos": "verb",
+    "example": "I could barely decipher the doctor's handwriting on the note.",
+    "level": "advanced",
+    "tags": [
+      "office"
+    ]
+  },
+  {
+    "id": "w1769",
+    "word": "dissuade",
+    "meaning": "단념시키다, 말리다",
+    "pos": "verb",
+    "example": "Her friends tried to dissuade her from quitting her job.",
+    "level": "advanced",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "w1770",
+    "word": "gauge",
+    "meaning": "판단하다, 측정하다",
+    "pos": "verb",
+    "example": "We sent a short survey to gauge interest in a weekend class.",
+    "level": "advanced",
+    "tags": [
+      "report"
+    ]
+  },
+  {
+    "id": "w1771",
+    "word": "overhaul",
+    "meaning": "정밀 점검하다, 전면 개편하다",
+    "pos": "verb",
+    "example": "The airline plans to overhaul its booking system next year.",
+    "level": "advanced",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "w1772",
+    "word": "reiterate",
+    "meaning": "되풀이하여 말하다",
+    "pos": "verb",
+    "example": "The manager reiterated that safety comes before speed.",
+    "level": "advanced",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "w1773",
+    "word": "replicate",
+    "meaning": "복제하다, 재현하다",
+    "pos": "verb",
+    "example": "Other factories have tried to replicate our success with the new process.",
+    "level": "advanced",
+    "tags": [
+      "factory"
+    ]
+  },
+  {
+    "id": "w1774",
+    "word": "revamp",
+    "meaning": "개편하다, 쇄신하다",
+    "pos": "verb",
+    "example": "The store revamped its website to make online shopping easier.",
+    "level": "advanced",
+    "tags": [
+      "marketing"
+    ]
+  },
+  {
+    "id": "w1775",
+    "word": "subpar",
+    "meaning": "기준 이하의",
+    "pos": "adjective",
+    "example": "Customers complained about the subpar quality of the new chairs.",
+    "level": "advanced",
+    "tags": [
+      "product"
+    ]
+  },
+  {
+    "id": "w1776",
+    "word": "supplementary",
+    "meaning": "보충하는",
+    "pos": "adjective",
+    "example": "Supplementary materials for the course are available online.",
+    "level": "advanced",
+    "tags": [
+      "education"
+    ]
+  },
+  {
+    "id": "w1777",
+    "word": "tenacious",
+    "meaning": "끈질긴, 집요한",
+    "pos": "adjective",
+    "example": "Her tenacious efforts finally won the company a major client.",
+    "level": "advanced",
+    "tags": [
+      "hr"
+    ]
+  },
+  {
+    "id": "w1778",
+    "word": "unwavering",
+    "meaning": "흔들림 없는, 변함없는",
+    "pos": "adjective",
+    "example": "Thank you for your unwavering support over the years.",
+    "level": "advanced",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "w1779",
+    "word": "upheaval",
+    "meaning": "격변, 대변동",
+    "pos": "noun",
+    "example": "The merger caused a period of upheaval for many employees.",
+    "level": "advanced",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "w1780",
+    "word": "simultaneously",
+    "meaning": "동시에",
+    "pos": "adverb",
+    "example": "The new book will be released simultaneously in five countries.",
+    "level": "advanced",
+    "tags": [
+      "adverb"
+    ]
+  },
+  {
+    "id": "w1781",
+    "word": "solely",
+    "meaning": "오로지, 단독으로",
+    "pos": "adverb",
+    "example": "The decision to hire was based solely on the interview results.",
+    "level": "advanced",
+    "tags": [
+      "adverb"
+    ]
+  },
+  {
+    "id": "w1782",
+    "word": "respectively",
+    "meaning": "각각",
+    "pos": "adverb",
+    "example": "The two branches opened in 2019 and 2022, respectively.",
+    "level": "advanced",
+    "tags": [
+      "adverb"
+    ]
+  },
+  {
+    "id": "w1783",
+    "word": "scope",
+    "meaning": "범위, 영역",
+    "pos": "noun",
+    "example": "The scope of the project was expanded to include two more cities.",
+    "level": "advanced",
+    "tags": [
+      "planning"
+    ]
+  },
+  {
+    "id": "w1784",
+    "word": "segment",
+    "meaning": "(고객) 층, 부분",
+    "pos": "noun",
+    "example": "Young parents are our fastest-growing customer segment.",
+    "level": "advanced",
+    "tags": [
+      "marketing"
+    ]
+  },
+  {
+    "id": "w1785",
+    "word": "stimulate",
+    "meaning": "자극하다, 활성화하다",
+    "pos": "verb",
+    "example": "The city hopes the festival will stimulate local business.",
+    "level": "advanced",
+    "tags": [
+      "economy"
+    ]
+  },
+  {
+    "id": "w1786",
+    "word": "transmit",
+    "meaning": "전송하다, 전달하다",
+    "pos": "verb",
+    "example": "The sensors transmit data to the main office every hour.",
+    "level": "advanced",
+    "tags": [
+      "tech"
+    ]
+  },
+  {
+    "id": "w1787",
+    "word": "upscale",
+    "meaning": "고급의",
+    "pos": "adjective",
+    "example": "The new mall will include several upscale restaurants.",
+    "level": "advanced",
+    "tags": [
+      "retail"
+    ]
+  },
+  {
+    "id": "w1788",
+    "word": "infrastructure",
+    "meaning": "사회 기반 시설",
+    "pos": "noun",
+    "example": "The government will improve roads and other infrastructure in rural areas.",
+    "level": "advanced",
+    "tags": [
+      "economy"
+    ]
+  },
+  {
+    "id": "w1789",
+    "word": "interim",
+    "meaning": "과도기의, 중간의",
+    "pos": "adjective",
+    "example": "Mr. Yoon will serve as interim director until a replacement is found.",
+    "level": "advanced",
+    "tags": [
+      "hr"
+    ]
+  },
+  {
+    "id": "w1790",
+    "word": "invaluable",
+    "meaning": "매우 귀중한",
+    "pos": "adjective",
+    "example": "Your advice during my first year here was invaluable.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "w1791",
+    "word": "jointly",
+    "meaning": "공동으로",
+    "pos": "adverb",
+    "example": "The festival is jointly organized by the city and a local university.",
+    "level": "advanced",
+    "tags": [
+      "adverb"
+    ]
+  },
+  {
+    "id": "w1792",
+    "word": "markedly",
+    "meaning": "현저하게, 뚜렷하게",
+    "pos": "adverb",
+    "example": "Customer complaints have decreased markedly since the new system started.",
+    "level": "advanced",
+    "tags": [
+      "adverb"
+    ]
+  },
+  {
+    "id": "w1793",
+    "word": "municipal",
+    "meaning": "시의, 지방 자치의",
+    "pos": "adjective",
+    "example": "The municipal swimming pool is closed for repairs until July.",
+    "level": "advanced",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "w1794",
+    "word": "negligent",
+    "meaning": "태만한, 부주의한",
+    "pos": "adjective",
+    "example": "The court found that the building owner had been negligent.",
+    "level": "advanced",
+    "tags": [
+      "legal"
+    ]
+  },
+  {
+    "id": "w1795",
+    "word": "nominee",
+    "meaning": "(후보로) 지명된 사람",
+    "pos": "noun",
+    "example": "All the nominees for the award will be invited to the dinner.",
+    "level": "advanced",
+    "tags": [
+      "event"
+    ]
+  },
+  {
+    "id": "w1796",
+    "word": "obsolete",
+    "meaning": "구식의, 더 이상 쓰이지 않는",
+    "pos": "adjective",
+    "example": "Fax machines have become almost obsolete in most offices.",
+    "level": "advanced",
+    "tags": [
+      "tech"
+    ]
+  },
+  {
+    "id": "w1797",
+    "word": "offset",
+    "meaning": "상쇄하다, 벌충하다",
+    "pos": "verb",
+    "example": "Higher sales in winter helped offset the slow summer months.",
+    "level": "advanced",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "w1798",
+    "word": "ordinance",
+    "meaning": "조례",
+    "pos": "noun",
+    "example": "A new city ordinance bans loud music after ten at night.",
+    "level": "advanced",
+    "tags": [
+      "rules"
+    ]
+  },
+  {
+    "id": "w1799",
+    "word": "pharmaceutical",
+    "meaning": "제약의",
+    "pos": "adjective",
+    "example": "She works as a researcher for a pharmaceutical company.",
+    "level": "advanced",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "w1800",
+    "word": "prosper",
+    "meaning": "번영하다, 번성하다",
+    "pos": "verb",
+    "example": "The town prospered after the new railway line opened.",
+    "level": "advanced",
+    "tags": [
+      "economy"
+    ]
+  },
+  {
+    "id": "w1801",
+    "word": "protocol",
+    "meaning": "규약, 의례",
+    "pos": "noun",
+    "example": "Please follow the hospital's protocol when visiting patients.",
+    "level": "advanced",
+    "tags": [
+      "rules"
+    ]
+  },
+  {
+    "id": "w1802",
+    "word": "provision",
+    "meaning": "대비, 준비",
+    "pos": "noun",
+    "example": "The plan includes provisions for bad weather on the day of the event.",
+    "level": "advanced",
+    "tags": [
+      "planning"
+    ]
+  },
+  {
+    "id": "w1803",
+    "word": "refrain from",
+    "meaning": "삼가다, 자제하다",
+    "pos": "verb",
+    "example": "Please refrain from using your phone during the performance.",
+    "level": "advanced",
+    "tags": [
+      "rules"
+    ]
+  },
+  {
+    "id": "w1804",
+    "word": "impartial",
+    "meaning": "치우치지 않은",
+    "pos": "adjective",
+    "example": "We need an impartial judge to choose the contest winner.",
+    "level": "advanced",
+    "tags": [
+      "legal"
+    ]
+  },
+  {
+    "id": "w1805",
+    "word": "implication",
+    "meaning": "(예상되는) 결과, 함축",
+    "pos": "noun",
+    "example": "We should think carefully about the implications of moving the factory.",
+    "level": "advanced",
+    "tags": [
+      "report"
+    ]
+  },
+  {
+    "id": "w1806",
+    "word": "endeavor",
+    "meaning": "노력, 시도",
+    "pos": "noun",
+    "example": "We wish you success in all your future endeavors.",
+    "level": "advanced",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "w1807",
+    "word": "embrace",
+    "meaning": "받아들이다, 수용하다",
+    "pos": "verb",
+    "example": "Older employees quickly embraced the new software.",
+    "level": "advanced",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "w1808",
+    "word": "exhaustive",
+    "meaning": "빠짐없는, 망라적인",
+    "pos": "adjective",
+    "example": "The guide includes an exhaustive list of restaurants in the area.",
+    "level": "advanced",
+    "tags": [
+      "report"
+    ]
+  },
+  {
+    "id": "w1809",
+    "word": "drastic",
+    "meaning": "급격한, 과감한",
+    "pos": "adjective",
+    "example": "The company made drastic changes after losing its biggest client.",
+    "level": "advanced",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "w1810",
+    "word": "diagnose",
+    "meaning": "진단하다",
+    "pos": "verb",
+    "example": "The doctor diagnosed the problem quickly and gave him some medicine.",
+    "level": "advanced",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "w1811",
+    "word": "deliberate",
+    "meaning": "신중히 생각하다, 숙의하다",
+    "pos": "verb",
+    "example": "The committee deliberated for hours before choosing the winner.",
+    "level": "advanced",
+    "tags": [
+      "meeting"
+    ]
+  },
+  {
+    "id": "w1812",
+    "word": "counterpart",
+    "meaning": "(다른 쪽의) 상대, 대응하는 사람",
+    "pos": "noun",
+    "example": "Our sales director met her Japanese counterpart in Tokyo.",
+    "level": "advanced",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "w1813",
+    "word": "correspond",
+    "meaning": "일치하다, 부합하다",
+    "pos": "verb",
+    "example": "The numbers in your report do not correspond with ours.",
+    "level": "advanced",
+    "tags": [
+      "report"
+    ]
+  },
+  {
+    "id": "w1814",
+    "word": "commission",
+    "meaning": "(작품을) 의뢰하다",
+    "pos": "verb",
+    "example": "The hotel commissioned a local artist to paint a mural in the lobby.",
+    "level": "advanced",
+    "tags": [
+      "event"
+    ]
+  },
+  {
+    "id": "w1815",
+    "word": "coherent",
+    "meaning": "논리 정연한, 일관성 있는",
+    "pos": "adjective",
+    "example": "The proposal is short but clear and coherent.",
+    "level": "advanced",
+    "tags": [
+      "report"
+    ]
+  },
+  {
+    "id": "w1816",
+    "word": "candid",
+    "meaning": "솔직한",
+    "pos": "adjective",
+    "example": "Thank you for your candid feedback on the new menu.",
+    "level": "advanced",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "w1817",
+    "word": "procrastinate",
+    "meaning": "꾸물거리다, (할 일을) 질질 끌다",
+    "pos": "verb",
+    "example": "If you procrastinate, the report will never be ready by Friday.",
+    "level": "advanced",
+    "tags": [
+      "work"
+    ]
+  },
+  {
+    "id": "w1818",
+    "word": "foresee",
+    "meaning": "예견하다, 내다보다",
+    "pos": "verb",
+    "example": "We do not foresee any problems with the delivery schedule.",
+    "level": "advanced",
+    "tags": [
+      "planning"
+    ]
+  },
+  {
+    "id": "w1819",
+    "word": "acumen",
+    "meaning": "(사업) 감각, 수완",
+    "pos": "noun",
+    "example": "Her business acumen helped the small shop grow into a chain.",
+    "level": "advanced",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "w1820",
+    "word": "brevity",
+    "meaning": "간결함",
+    "pos": "noun",
+    "example": "For the sake of brevity, I will only mention the main points.",
+    "level": "advanced",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "w1821",
+    "word": "calibrate",
+    "meaning": "눈금을 맞추다, 보정하다",
+    "pos": "verb",
+    "example": "Technicians calibrate the scales every morning before work begins.",
+    "level": "advanced",
+    "tags": [
+      "factory"
+    ]
+  },
+  {
+    "id": "w1822",
+    "word": "catalyst",
+    "meaning": "촉매, 기폭제",
+    "pos": "noun",
+    "example": "The new subway line was a catalyst for growth in the area.",
+    "level": "advanced",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "w1823",
+    "word": "coalition",
+    "meaning": "연합, 연대",
+    "pos": "noun",
+    "example": "A coalition of local groups is fighting to save the old theater.",
+    "level": "advanced",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "w1824",
+    "word": "compartment",
+    "meaning": "칸, 구획",
+    "pos": "noun",
+    "example": "Please place your bags in the overhead compartment.",
+    "level": "advanced",
+    "tags": [
+      "travel"
+    ]
+  },
+  {
+    "id": "w1825",
+    "word": "copious",
+    "meaning": "풍부한, 많은",
+    "pos": "adjective",
+    "example": "The speaker took copious notes during the panel discussion.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "w1826",
+    "word": "delve into",
+    "meaning": "(~을) 파고들다, 깊이 조사하다",
+    "pos": "verb",
+    "example": "In the second chapter, the author will delve into the history of the company.",
+    "level": "advanced",
+    "tags": [
+      "report"
+    ]
+  },
+  {
+    "id": "w1827",
+    "word": "derive",
+    "meaning": "(~에서) 끌어내다, 비롯되다",
+    "pos": "verb",
+    "example": "Many of our best ideas derive from customer suggestions.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "w1828",
+    "word": "dexterity",
+    "meaning": "손재주, 솜씨",
+    "pos": "noun",
+    "example": "Repairing watches requires great patience and manual dexterity.",
+    "level": "advanced",
+    "tags": [
+      "factory"
+    ]
+  },
+  {
+    "id": "w1829",
+    "word": "disclaimer",
+    "meaning": "면책 조항",
+    "pos": "noun",
+    "example": "The website includes a disclaimer about the accuracy of its maps.",
+    "level": "advanced",
+    "tags": [
+      "legal"
+    ]
+  },
+  {
+    "id": "w1830",
+    "word": "disparity",
+    "meaning": "격차, 차이",
+    "pos": "noun",
+    "example": "There is a large disparity in internet speed between cities and villages.",
+    "level": "advanced",
+    "tags": [
+      "economy"
+    ]
+  },
+  {
+    "id": "w1831",
+    "word": "dissolve",
+    "meaning": "해산하다, 녹다",
+    "pos": "verb",
+    "example": "The two partners agreed to dissolve their business at the end of the year.",
+    "level": "advanced",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "w1832",
+    "word": "distinctive",
+    "meaning": "독특한, 특색 있는",
+    "pos": "adjective",
+    "example": "The restaurant is famous for its distinctive red and white sign.",
+    "level": "advanced",
+    "tags": [
+      "product"
+    ]
+  },
+  {
+    "id": "w1833",
+    "word": "enact",
+    "meaning": "(법을) 제정하다",
+    "pos": "verb",
+    "example": "The city enacted a law to protect old trees in public parks.",
+    "level": "advanced",
+    "tags": [
+      "legal"
+    ]
+  },
+  {
+    "id": "w1834",
+    "word": "ergonomic",
+    "meaning": "인체 공학적인",
+    "pos": "adjective",
+    "example": "All employees will receive ergonomic chairs to prevent back pain.",
+    "level": "advanced",
+    "tags": [
+      "office"
+    ]
+  },
+  {
+    "id": "w1835",
+    "word": "outset",
+    "meaning": "시작, 처음",
+    "pos": "noun",
+    "example": "It was clear from the outset that the project would take longer.",
+    "level": "advanced",
+    "tags": [
+      "planning"
+    ]
+  },
+  {
+    "id": "w1836",
+    "word": "incremental",
+    "meaning": "조금씩 늘어나는, 점증적인",
+    "pos": "adjective",
+    "example": "We made incremental changes to the design based on user feedback.",
+    "level": "advanced",
+    "tags": [
+      "planning"
+    ]
+  },
+  {
+    "id": "w1837",
+    "word": "indefinitely",
+    "meaning": "무기한으로",
+    "pos": "adverb",
+    "example": "The museum is closed indefinitely because of storm damage.",
+    "level": "advanced",
+    "tags": [
+      "adverb"
+    ]
+  },
+  {
+    "id": "w1838",
+    "word": "insightful",
+    "meaning": "통찰력 있는",
+    "pos": "adjective",
+    "example": "The speaker gave an insightful talk on the future of retail.",
+    "level": "advanced",
+    "tags": [
+      "report"
+    ]
+  },
+  {
+    "id": "w1839",
+    "word": "interchangeable",
+    "meaning": "교체 가능한, 바꿔 쓸 수 있는",
+    "pos": "adjective",
+    "example": "The parts are interchangeable, so you can use either one.",
+    "level": "advanced",
+    "tags": [
+      "product"
+    ]
+  },
+  {
+    "id": "w1840",
+    "word": "pinpoint",
+    "meaning": "정확히 짚어 내다",
+    "pos": "verb",
+    "example": "Engineers are still trying to pinpoint the cause of the power failure.",
+    "level": "advanced",
+    "tags": [
+      "tech"
+    ]
+  },
+  {
+    "id": "w1841",
+    "word": "prevalent",
+    "meaning": "널리 퍼진, 일반적인",
+    "pos": "adjective",
+    "example": "Working from home is now prevalent in the tech industry.",
+    "level": "advanced",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "w1842",
+    "word": "prolific",
+    "meaning": "다작의, 많이 만들어 내는",
+    "pos": "adjective",
+    "example": "She is a prolific writer who publishes two novels a year.",
+    "level": "advanced",
+    "tags": [
+      "media"
+    ]
+  },
+  {
+    "id": "w1843",
+    "word": "proprietor",
+    "meaning": "소유주, 경영주",
+    "pos": "noun",
+    "example": "The proprietor of the bakery greets every customer by name.",
+    "level": "advanced",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "w1844",
+    "word": "quantify",
+    "meaning": "수량화하다, 수치로 나타내다",
+    "pos": "verb",
+    "example": "It is difficult to quantify the benefits of the training program.",
+    "level": "advanced",
+    "tags": [
+      "report"
+    ]
+  },
+  {
+    "id": "w1845",
+    "word": "reassign",
+    "meaning": "다시 배치하다, 재배정하다",
+    "pos": "verb",
+    "example": "Two engineers were reassigned to the new project in Busan.",
+    "level": "advanced",
+    "tags": [
+      "hr"
+    ]
+  },
+  {
+    "id": "w1846",
+    "word": "refine",
+    "meaning": "개량하다, 세련되게 하다",
+    "pos": "verb",
+    "example": "The team spent a month refining the design of the new app.",
+    "level": "advanced",
+    "tags": [
+      "product"
+    ]
+  },
+  {
+    "id": "w1847",
+    "word": "reconvene",
+    "meaning": "다시 모이다, 재개하다",
+    "pos": "verb",
+    "example": "Let's take a short break and reconvene at two o'clock.",
+    "level": "advanced",
+    "tags": [
+      "meeting"
+    ]
+  },
+  {
+    "id": "w1848",
+    "word": "resurgence",
+    "meaning": "부활, 재유행",
+    "pos": "noun",
+    "example": "The city has seen a resurgence of interest in its old markets.",
+    "level": "advanced",
+    "tags": [
+      "economy"
+    ]
+  },
+  {
+    "id": "w1849",
+    "word": "rudimentary",
+    "meaning": "기초적인, 초보적인",
+    "pos": "adjective",
+    "example": "Applicants need only a rudimentary knowledge of Spanish.",
+    "level": "advanced",
+    "tags": [
+      "education"
+    ]
+  },
+  {
+    "id": "w1850",
+    "word": "saturate",
+    "meaning": "(시장을) 포화 상태로 만들다",
+    "pos": "verb",
+    "example": "Cheap phones have saturated the market, so prices keep falling.",
+    "level": "advanced",
+    "tags": [
+      "marketing"
+    ]
+  },
+  {
+    "id": "w1851",
+    "word": "shortfall",
+    "meaning": "부족분",
+    "pos": "noun",
+    "example": "A shortfall of nurses has forced the hospital to close one ward.",
+    "level": "advanced",
+    "tags": [
+      "report"
+    ]
+  },
+  {
+    "id": "w1852",
+    "word": "slated",
+    "meaning": "(~할) 예정인",
+    "pos": "adjective",
+    "example": "The new library is slated to open next spring.",
+    "level": "advanced",
+    "tags": [
+      "schedule"
+    ]
+  },
+  {
+    "id": "w1853",
+    "word": "spearhead",
+    "meaning": "앞장서다, 선봉에 서다",
+    "pos": "verb",
+    "example": "Ms. Lim will spearhead the company's move into the European market.",
+    "level": "advanced",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "w1854",
+    "word": "stagger",
+    "meaning": "(시간을) 엇갈리게 하다, 시차를 두다",
+    "pos": "verb",
+    "example": "We stagger lunch breaks so that the front desk is never empty.",
+    "level": "advanced",
+    "tags": [
+      "schedule"
+    ]
+  },
+  {
+    "id": "w1855",
+    "word": "statutory",
+    "meaning": "법으로 정한",
+    "pos": "adjective",
+    "example": "All workers are entitled to statutory holidays.",
+    "level": "advanced",
+    "tags": [
+      "legal"
+    ]
+  },
+  {
+    "id": "w1856",
+    "word": "surveillance",
+    "meaning": "감시",
+    "pos": "noun",
+    "example": "The parking lot is under video surveillance twenty-four hours a day.",
+    "level": "advanced",
+    "tags": [
+      "facility"
+    ]
+  },
+  {
+    "id": "w1857",
+    "word": "tabulate",
+    "meaning": "표로 만들다",
+    "pos": "verb",
+    "example": "The survey answers will be tabulated and shared next week.",
+    "level": "advanced",
+    "tags": [
+      "report"
+    ]
+  },
+  {
+    "id": "w1858",
+    "word": "turnaround",
+    "meaning": "처리 시간; 호전",
+    "pos": "noun",
+    "example": "The print shop offers a quick turnaround on business cards.",
+    "level": "advanced",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "w1859",
+    "word": "unparalleled",
+    "meaning": "비할 데 없는",
+    "pos": "adjective",
+    "example": "The resort offers unparalleled views of the mountains.",
+    "level": "advanced",
+    "tags": [
+      "customer"
+    ]
+  },
+  {
+    "id": "w1860",
+    "word": "vocational",
+    "meaning": "직업의, 직업 교육의",
+    "pos": "adjective",
+    "example": "The vocational school trains students to become electricians and chefs.",
+    "level": "advanced",
+    "tags": [
+      "education"
+    ]
+  },
+  {
+    "id": "w1861",
+    "word": "robust",
+    "meaning": "튼튼한, 탄탄한",
+    "pos": "adjective",
+    "example": "The new laptop has a robust case that protects it from drops.",
+    "level": "advanced",
+    "tags": [
+      "product"
+    ]
+  },
+  {
+    "id": "w1862",
+    "word": "scarce",
+    "meaning": "드문, 귀한",
+    "pos": "adjective",
+    "example": "Fresh fruit is scarce on the island during the winter.",
+    "level": "advanced",
+    "tags": [
+      "economy"
+    ]
+  },
+  {
+    "id": "w1863",
+    "word": "meager",
+    "meaning": "빈약한, 아주 적은",
+    "pos": "adjective",
+    "example": "Despite our efforts, the response to the survey was meager.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "w1864",
+    "word": "marginal",
+    "meaning": "미미한, 근소한",
+    "pos": "adjective",
+    "example": "The new layout led to only a marginal improvement in sales.",
+    "level": "advanced",
+    "tags": [
+      "report"
     ]
   }
 ]
