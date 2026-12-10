@@ -22420,7 +22420,7 @@
   {
     "id": "w2045",
     "word": "board meeting",
-    "meaning": "이사회 (회의)",
+    "meaning": "이사회 회의",
     "pos": "noun",
     "example": "The merger plan will be discussed at the next board meeting.",
     "level": "basic",
@@ -22591,17 +22591,6 @@
     "level": "basic",
     "tags": [
       "event"
-    ]
-  },
-  {
-    "id": "w2061",
-    "word": "tech support",
-    "meaning": "기술 지원(팀)",
-    "pos": "noun",
-    "example": "If your laptop will not start, please call tech support.",
-    "level": "basic",
-    "tags": [
-      "tech"
     ]
   },
   {
@@ -23223,7 +23212,7 @@
   {
     "id": "w2118",
     "word": "helmet",
-    "meaning": "안전모, 헬멧",
+    "meaning": "헬멧",
     "pos": "noun",
     "example": "Everyone on the factory floor must wear a helmet at all times.",
     "level": "core",
@@ -23925,28 +23914,6 @@
     ]
   },
   {
-    "id": "w2182",
-    "word": "loading area",
-    "meaning": "하역장, 짐 싣는 곳",
-    "pos": "noun",
-    "example": "Please do not park your car in the loading area.",
-    "level": "core",
-    "tags": [
-      "shipping"
-    ]
-  },
-  {
-    "id": "w2183",
-    "word": "inventory check",
-    "meaning": "재고 조사",
-    "pos": "noun",
-    "example": "The store closes early on Sunday for an inventory check.",
-    "level": "core",
-    "tags": [
-      "retail"
-    ]
-  },
-  {
     "id": "w2184",
     "word": "shipping label",
     "meaning": "배송 라벨, 운송장",
@@ -24076,17 +24043,6 @@
     "level": "core",
     "tags": [
       "hotel"
-    ]
-  },
-  {
-    "id": "w2196",
-    "word": "reception hall",
-    "meaning": "연회장",
-    "pos": "noun",
-    "example": "The reception hall can seat up to three hundred guests.",
-    "level": "core",
-    "tags": [
-      "event"
     ]
   },
   {
@@ -25344,17 +25300,6 @@
     ]
   },
   {
-    "id": "w2311",
-    "word": "crosswalk",
-    "meaning": "횡단보도",
-    "pos": "noun",
-    "example": "Please use the crosswalk at the corner when you leave the building.",
-    "level": "advanced",
-    "tags": [
-      "transport"
-    ]
-  },
-  {
     "id": "w2312",
     "word": "bulldozer",
     "meaning": "불도저",
@@ -25828,17 +25773,6 @@
     ]
   },
   {
-    "id": "w2355",
-    "word": "credential",
-    "meaning": "자격 증명, 경력",
-    "pos": "noun",
-    "example": "Please bring copies of your credentials to the interview.",
-    "level": "advanced",
-    "tags": [
-      "hr"
-    ]
-  },
-  {
     "id": "w2356",
     "word": "competence",
     "meaning": "능력, 역량",
@@ -25902,17 +25836,6 @@
     "level": "advanced",
     "tags": [
       "facility"
-    ]
-  },
-  {
-    "id": "w2362",
-    "word": "transcription",
-    "meaning": "(녹음 등을) 글로 옮김, 녹취록",
-    "pos": "noun",
-    "example": "A transcription of the interview will be sent to you by email.",
-    "level": "advanced",
-    "tags": [
-      "media"
     ]
   },
   {
@@ -26240,17 +26163,6 @@
     "meaning": "식사하는 손님; 작은 식당",
     "pos": "noun",
     "example": "Diners can enjoy live music on Friday nights.",
-    "level": "advanced",
-    "tags": [
-      "food"
-    ]
-  },
-  {
-    "id": "w2393",
-    "word": "canteen",
-    "meaning": "(회사·학교의) 구내식당",
-    "pos": "noun",
-    "example": "The staff canteen serves hot meals from noon until two.",
     "level": "advanced",
     "tags": [
       "food"
@@ -27049,28 +26961,6 @@
     ]
   },
   {
-    "id": "w2466",
-    "word": "fire extinguisher",
-    "meaning": "소화기",
-    "pos": "noun",
-    "example": "There is a fire extinguisher at the end of each hallway.",
-    "level": "advanced",
-    "tags": [
-      "facility"
-    ]
-  },
-  {
-    "id": "w2467",
-    "word": "handrail",
-    "meaning": "(계단의) 난간",
-    "pos": "noun",
-    "example": "Please hold the handrail when you walk down the stairs.",
-    "level": "advanced",
-    "tags": [
-      "facility"
-    ]
-  },
-  {
     "id": "w2468",
     "word": "skylight",
     "meaning": "천창, 채광창",
@@ -27497,6 +27387,116 @@
     "level": "advanced",
     "tags": [
       "adverb"
+    ]
+  },
+  {
+    "id": "w2507",
+    "word": "fire alarm",
+    "meaning": "화재 경보기",
+    "pos": "noun",
+    "example": "Everyone left the building quickly when the fire alarm went off.",
+    "level": "basic",
+    "tags": [
+      "facility"
+    ]
+  },
+  {
+    "id": "w2508",
+    "word": "press conference",
+    "meaning": "기자 회견",
+    "pos": "noun",
+    "example": "The mayor will hold a press conference at city hall tomorrow.",
+    "level": "core",
+    "tags": [
+      "media"
+    ]
+  },
+  {
+    "id": "w2509",
+    "word": "security badge",
+    "meaning": "보안 출입증",
+    "pos": "noun",
+    "example": "Visitors must wear a security badge at all times inside the lab.",
+    "level": "core",
+    "tags": [
+      "office"
+    ]
+  },
+  {
+    "id": "w2510",
+    "word": "power outlet",
+    "meaning": "전기 콘센트",
+    "pos": "noun",
+    "example": "There is a power outlet under each desk for your laptop.",
+    "level": "core",
+    "tags": [
+      "facility"
+    ]
+  },
+  {
+    "id": "w2511",
+    "word": "evacuation route",
+    "meaning": "대피 경로",
+    "pos": "noun",
+    "example": "A map showing the evacuation route is posted near every elevator.",
+    "level": "advanced",
+    "tags": [
+      "facility"
+    ]
+  },
+  {
+    "id": "w2512",
+    "word": "probationary period",
+    "meaning": "수습 기간",
+    "pos": "noun",
+    "example": "New hires go through a three-month probationary period before full employment.",
+    "level": "advanced",
+    "tags": [
+      "hr"
+    ]
+  },
+  {
+    "id": "w2513",
+    "word": "byline",
+    "meaning": "(기사의) 필자 이름",
+    "pos": "noun",
+    "example": "Her first article ran with her byline on the front page.",
+    "level": "advanced",
+    "tags": [
+      "media"
+    ]
+  },
+  {
+    "id": "w2514",
+    "word": "stairwell",
+    "meaning": "계단실",
+    "pos": "noun",
+    "example": "Please do not leave boxes in the stairwell during the move.",
+    "level": "advanced",
+    "tags": [
+      "facility"
+    ]
+  },
+  {
+    "id": "w2515",
+    "word": "boiler",
+    "meaning": "보일러",
+    "pos": "noun",
+    "example": "The building had no hot water because the boiler stopped working.",
+    "level": "advanced",
+    "tags": [
+      "facility"
+    ]
+  },
+  {
+    "id": "w2516",
+    "word": "snack bar",
+    "meaning": "매점, 간이식당",
+    "pos": "noun",
+    "example": "The snack bar on the third floor closes at four o'clock.",
+    "level": "advanced",
+    "tags": [
+      "food"
     ]
   }
 ]
