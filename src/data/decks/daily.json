@@ -1,0 +1,2198 @@
+[
+  {
+    "id": "d0001",
+    "word": "weekend",
+    "meaning": "주말",
+    "pos": "noun",
+    "example": "What are you doing this weekend?",
+    "exampleKo": "이번 주말에 뭐 해요?",
+    "level": "basic",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "d0002",
+    "word": "plan",
+    "meaning": "계획, 약속",
+    "pos": "noun",
+    "example": "Do you have any plans tonight?",
+    "exampleKo": "오늘 밤에 약속 있어요?",
+    "level": "basic",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "d0003",
+    "word": "neighbor",
+    "meaning": "이웃",
+    "pos": "noun",
+    "example": "Our neighbor has a cute dog.",
+    "exampleKo": "우리 이웃은 귀여운 개를 키워요.",
+    "level": "basic",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "d0004",
+    "word": "hobby",
+    "meaning": "취미",
+    "pos": "noun",
+    "example": "My hobby is baking bread.",
+    "exampleKo": "제 취미는 빵 굽기예요.",
+    "level": "basic",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "d0005",
+    "word": "chore",
+    "meaning": "집안일",
+    "pos": "noun",
+    "example": "I do the chores on Saturday morning.",
+    "exampleKo": "저는 토요일 아침에 집안일을 해요.",
+    "level": "basic",
+    "tags": [
+      "home"
+    ]
+  },
+  {
+    "id": "d0006",
+    "word": "laundry",
+    "meaning": "빨래",
+    "pos": "noun",
+    "example": "I have to do the laundry today.",
+    "exampleKo": "오늘 빨래해야 해요.",
+    "level": "basic",
+    "tags": [
+      "home"
+    ]
+  },
+  {
+    "id": "d0007",
+    "word": "dish",
+    "meaning": "그릇, 접시",
+    "pos": "noun",
+    "example": "Whose turn is it to wash the dishes?",
+    "exampleKo": "설거지 누구 차례예요?",
+    "level": "basic",
+    "tags": [
+      "home"
+    ]
+  },
+  {
+    "id": "d0008",
+    "word": "groceries",
+    "meaning": "식료품",
+    "pos": "noun",
+    "example": "I'll pick up some groceries on the way home.",
+    "exampleKo": "집에 가는 길에 장 좀 볼게요.",
+    "level": "basic",
+    "tags": [
+      "retail"
+    ]
+  },
+  {
+    "id": "d0009",
+    "word": "snack",
+    "meaning": "간식",
+    "pos": "noun",
+    "example": "Do you want a snack?",
+    "exampleKo": "간식 먹을래요?",
+    "level": "basic",
+    "tags": [
+      "food"
+    ]
+  },
+  {
+    "id": "d0010",
+    "word": "leftovers",
+    "meaning": "남은 음식",
+    "pos": "noun",
+    "example": "We had leftovers for lunch.",
+    "exampleKo": "점심으로 남은 음식을 먹었어요.",
+    "level": "basic",
+    "tags": [
+      "food"
+    ]
+  },
+  {
+    "id": "d0011",
+    "word": "mood",
+    "meaning": "기분",
+    "pos": "noun",
+    "example": "I'm not in the mood to go out.",
+    "exampleKo": "나갈 기분이 아니에요.",
+    "level": "basic",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "d0012",
+    "word": "favor",
+    "meaning": "부탁, 호의",
+    "pos": "noun",
+    "example": "Can I ask you a favor?",
+    "exampleKo": "부탁 하나 해도 돼요?",
+    "level": "basic",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "d0013",
+    "word": "mess",
+    "meaning": "엉망, 어질러진 상태",
+    "pos": "noun",
+    "example": "Sorry about the mess in my room.",
+    "exampleKo": "방이 엉망이라 미안해요.",
+    "level": "basic",
+    "tags": [
+      "home"
+    ]
+  },
+  {
+    "id": "d0014",
+    "word": "cough",
+    "meaning": "기침",
+    "pos": "noun",
+    "example": "I've had a cough all week.",
+    "exampleKo": "일주일 내내 기침을 했어요.",
+    "level": "basic",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "d0015",
+    "word": "headache",
+    "meaning": "두통",
+    "pos": "noun",
+    "example": "I have a terrible headache.",
+    "exampleKo": "머리가 너무 아파요.",
+    "level": "basic",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "d0016",
+    "word": "borrow",
+    "meaning": "빌리다",
+    "pos": "verb",
+    "example": "Can I borrow your umbrella?",
+    "exampleKo": "우산 좀 빌려도 될까요?",
+    "level": "basic",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "d0017",
+    "word": "cook",
+    "meaning": "요리하다",
+    "pos": "verb",
+    "example": "I usually cook dinner at home.",
+    "exampleKo": "저는 보통 집에서 저녁을 해 먹어요.",
+    "level": "basic",
+    "tags": [
+      "home"
+    ]
+  },
+  {
+    "id": "d0018",
+    "word": "clean",
+    "meaning": "청소하다",
+    "pos": "verb",
+    "example": "Let's clean the kitchen together.",
+    "exampleKo": "부엌 같이 청소해요.",
+    "level": "basic",
+    "tags": [
+      "home"
+    ]
+  },
+  {
+    "id": "d0019",
+    "word": "relax",
+    "meaning": "쉬다, 긴장을 풀다",
+    "pos": "verb",
+    "example": "I just want to relax this weekend.",
+    "exampleKo": "이번 주말엔 그냥 쉬고 싶어요.",
+    "level": "basic",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "d0020",
+    "word": "hang",
+    "meaning": "걸다, 매달다",
+    "pos": "verb",
+    "example": "Hang your coat by the door.",
+    "exampleKo": "코트는 문 옆에 거세요.",
+    "level": "basic",
+    "tags": [
+      "home"
+    ]
+  },
+  {
+    "id": "d0021",
+    "word": "text",
+    "meaning": "문자를 보내다",
+    "pos": "verb",
+    "example": "Text me when you get home.",
+    "exampleKo": "집에 도착하면 문자 줘요.",
+    "level": "basic",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "d0022",
+    "word": "forget",
+    "meaning": "잊다",
+    "pos": "verb",
+    "example": "Don't forget to lock the door.",
+    "exampleKo": "문 잠그는 거 잊지 마세요.",
+    "level": "basic",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "d0023",
+    "word": "remember",
+    "meaning": "기억하다",
+    "pos": "verb",
+    "example": "Do you remember her name?",
+    "exampleKo": "그녀 이름 기억해요?",
+    "level": "basic",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "d0024",
+    "word": "worry",
+    "meaning": "걱정하다",
+    "pos": "verb",
+    "example": "Don't worry, it'll be fine.",
+    "exampleKo": "걱정하지 마요, 괜찮을 거예요.",
+    "level": "basic",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "d0025",
+    "word": "guess",
+    "meaning": "추측하다, ~인 것 같다",
+    "pos": "verb",
+    "example": "I guess you're right.",
+    "exampleKo": "당신 말이 맞는 것 같아요.",
+    "level": "basic",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "d0026",
+    "word": "mean",
+    "meaning": "의미하다, ~라는 뜻이다",
+    "pos": "verb",
+    "example": "What do you mean by that?",
+    "exampleKo": "그게 무슨 뜻이에요?",
+    "level": "basic",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "d0027",
+    "word": "invite",
+    "meaning": "초대하다",
+    "pos": "verb",
+    "example": "We invited a few friends for dinner.",
+    "exampleKo": "친구 몇 명을 저녁에 초대했어요.",
+    "level": "basic",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "d0028",
+    "word": "celebrate",
+    "meaning": "축하하다, 기념하다",
+    "pos": "verb",
+    "example": "Let's celebrate your birthday this Friday.",
+    "exampleKo": "이번 금요일에 생일 축하해요.",
+    "level": "basic",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "d0029",
+    "word": "hurry",
+    "meaning": "서두르다",
+    "pos": "verb",
+    "example": "We need to hurry or we'll be late.",
+    "exampleKo": "서두르지 않으면 늦어요.",
+    "level": "basic",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "d0030",
+    "word": "tired",
+    "meaning": "피곤한",
+    "pos": "adjective",
+    "example": "I'm too tired to go out.",
+    "exampleKo": "너무 피곤해서 못 나가겠어요.",
+    "level": "basic",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "d0031",
+    "word": "bored",
+    "meaning": "지루한, 심심한",
+    "pos": "adjective",
+    "example": "I'm bored. Let's do something fun.",
+    "exampleKo": "심심해요. 재밌는 거 해요.",
+    "level": "basic",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "d0032",
+    "word": "excited",
+    "meaning": "신난, 들뜬",
+    "pos": "adjective",
+    "example": "The kids are excited about the trip.",
+    "exampleKo": "애들이 여행 때문에 들떠 있어요.",
+    "level": "basic",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "d0033",
+    "word": "nervous",
+    "meaning": "긴장한",
+    "pos": "adjective",
+    "example": "I always get nervous before a test.",
+    "exampleKo": "시험 전엔 늘 긴장돼요.",
+    "level": "basic",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "d0034",
+    "word": "upset",
+    "meaning": "속상한, 화가 난",
+    "pos": "adjective",
+    "example": "She was upset about the news.",
+    "exampleKo": "그녀는 그 소식에 속상해했어요.",
+    "level": "basic",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "d0035",
+    "word": "awesome",
+    "meaning": "끝내주는, 굉장한",
+    "pos": "adjective",
+    "example": "That concert was awesome!",
+    "exampleKo": "그 콘서트 끝내줬어요!",
+    "level": "basic",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "d0036",
+    "word": "weird",
+    "meaning": "이상한",
+    "pos": "adjective",
+    "example": "That's a weird noise.",
+    "exampleKo": "이상한 소리가 나네요.",
+    "level": "basic",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "d0037",
+    "word": "cute",
+    "meaning": "귀여운",
+    "pos": "adjective",
+    "example": "Your puppy is so cute.",
+    "exampleKo": "강아지 정말 귀여워요.",
+    "level": "basic",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "d0038",
+    "word": "messy",
+    "meaning": "지저분한",
+    "pos": "adjective",
+    "example": "My desk is always messy.",
+    "exampleKo": "제 책상은 늘 지저분해요.",
+    "level": "basic",
+    "tags": [
+      "home"
+    ]
+  },
+  {
+    "id": "d0039",
+    "word": "comfortable",
+    "meaning": "편안한",
+    "pos": "adjective",
+    "example": "This sofa is really comfortable.",
+    "exampleKo": "이 소파 정말 편해요.",
+    "level": "basic",
+    "tags": [
+      "home"
+    ]
+  },
+  {
+    "id": "d0040",
+    "word": "full",
+    "meaning": "배부른",
+    "pos": "adjective",
+    "example": "No more for me, I'm full.",
+    "exampleKo": "전 그만 먹을게요, 배불러요.",
+    "level": "basic",
+    "tags": [
+      "food"
+    ]
+  },
+  {
+    "id": "d0041",
+    "word": "sleepy",
+    "meaning": "졸린",
+    "pos": "adjective",
+    "example": "I'm getting sleepy.",
+    "exampleKo": "점점 졸려요.",
+    "level": "basic",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "d0042",
+    "word": "lucky",
+    "meaning": "운이 좋은",
+    "pos": "adjective",
+    "example": "You're lucky the store was still open.",
+    "exampleKo": "가게가 아직 열려 있었다니 운이 좋았네요.",
+    "level": "basic",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "d0043",
+    "word": "actually",
+    "meaning": "사실은",
+    "pos": "adverb",
+    "example": "Actually, I've changed my mind.",
+    "exampleKo": "사실 저 마음 바꿨어요.",
+    "level": "basic",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "d0044",
+    "word": "probably",
+    "meaning": "아마도",
+    "pos": "adverb",
+    "example": "I'll probably stay home tonight.",
+    "exampleKo": "오늘 밤엔 아마 집에 있을 거예요.",
+    "level": "basic",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "d0045",
+    "word": "maybe",
+    "meaning": "어쩌면, 아마",
+    "pos": "adverb",
+    "example": "Maybe we can meet next week.",
+    "exampleKo": "어쩌면 다음 주에 만날 수 있을 것 같아요.",
+    "level": "basic",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "d0046",
+    "word": "really",
+    "meaning": "정말, 진짜",
+    "pos": "adverb",
+    "example": "I really like your new haircut.",
+    "exampleKo": "새 머리 정말 마음에 들어요.",
+    "level": "basic",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "d0047",
+    "word": "anyway",
+    "meaning": "어쨌든",
+    "pos": "adverb",
+    "example": "Anyway, let's talk about something else.",
+    "exampleKo": "어쨌든 다른 얘기 해요.",
+    "level": "basic",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "d0048",
+    "word": "almost",
+    "meaning": "거의",
+    "pos": "adverb",
+    "example": "I'm almost there.",
+    "exampleKo": "거의 다 왔어요.",
+    "level": "basic",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "d0049",
+    "word": "usually",
+    "meaning": "보통, 대개",
+    "pos": "adverb",
+    "example": "I usually wake up at seven.",
+    "exampleKo": "저는 보통 7시에 일어나요.",
+    "level": "basic",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "d0050",
+    "word": "later",
+    "meaning": "나중에",
+    "pos": "adverb",
+    "example": "Talk to you later!",
+    "exampleKo": "나중에 얘기해요!",
+    "level": "basic",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "d0051",
+    "word": "lately",
+    "meaning": "요즘, 최근에",
+    "pos": "adverb",
+    "example": "I've been really busy lately.",
+    "exampleKo": "요즘 정말 바빴어요.",
+    "level": "basic",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "d0052",
+    "word": "like",
+    "meaning": "~처럼, ~ 같은",
+    "pos": "preposition",
+    "example": "It looks like rain.",
+    "exampleKo": "비가 올 것 같아요.",
+    "level": "basic",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "d0053",
+    "word": "without",
+    "meaning": "~ 없이",
+    "pos": "preposition",
+    "example": "I can't start my day without coffee.",
+    "exampleKo": "커피 없이는 하루를 시작할 수가 없어요.",
+    "level": "basic",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "d0054",
+    "word": "around",
+    "meaning": "~ 주위에, ~쯤",
+    "pos": "preposition",
+    "example": "Let's meet around six.",
+    "exampleKo": "6시쯤 만나요.",
+    "level": "basic",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "d0055",
+    "word": "except",
+    "meaning": "~을 제외하고",
+    "pos": "preposition",
+    "example": "I eat everything except mushrooms.",
+    "exampleKo": "버섯 빼고 다 먹어요.",
+    "level": "basic",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "d0056",
+    "word": "instead of",
+    "meaning": "~ 대신에",
+    "pos": "preposition",
+    "example": "Let's have pizza instead of pasta.",
+    "exampleKo": "파스타 말고 피자 먹어요.",
+    "level": "basic",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "d0057",
+    "word": "or",
+    "meaning": "또는, 아니면",
+    "pos": "conjunction",
+    "example": "Do you want tea or coffee?",
+    "exampleKo": "차 마실래요, 아니면 커피?",
+    "level": "basic",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "d0058",
+    "word": "and",
+    "meaning": "그리고",
+    "pos": "conjunction",
+    "example": "I'll bring snacks and drinks.",
+    "exampleKo": "간식이랑 음료 가져갈게요.",
+    "level": "basic",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "d0059",
+    "word": "as",
+    "meaning": "~하면서, ~할 때",
+    "pos": "conjunction",
+    "example": "She smiled as she opened the gift.",
+    "exampleKo": "그녀는 선물을 열면서 웃었어요.",
+    "level": "basic",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "d0060",
+    "word": "till",
+    "meaning": "~할 때까지",
+    "pos": "conjunction",
+    "example": "Let's wait till the rain stops.",
+    "exampleKo": "비 그칠 때까지 기다려요.",
+    "level": "basic",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "d0061",
+    "word": "figure out",
+    "meaning": "알아내다, 이해하다",
+    "pos": "verb",
+    "example": "I can't figure out how this remote works.",
+    "exampleKo": "이 리모컨 어떻게 쓰는지 모르겠어요.",
+    "level": "core",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "d0062",
+    "word": "pick up",
+    "meaning": "(사람을) 데리러 가다",
+    "pos": "verb",
+    "example": "Can you pick up the kids at five?",
+    "exampleKo": "5시에 애들 좀 데리러 가 줄래요?",
+    "level": "core",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "d0063",
+    "word": "look forward to",
+    "meaning": "~을 기대하다",
+    "pos": "verb",
+    "example": "I look forward to seeing you again.",
+    "exampleKo": "다시 만나길 기대하고 있어요.",
+    "level": "core",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "d0064",
+    "word": "run out of",
+    "meaning": "~이 다 떨어지다",
+    "pos": "verb",
+    "example": "We're about to run out of milk.",
+    "exampleKo": "우유가 곧 다 떨어져요.",
+    "level": "core",
+    "tags": [
+      "home"
+    ]
+  },
+  {
+    "id": "d0065",
+    "word": "show up",
+    "meaning": "나타나다, 오다",
+    "pos": "verb",
+    "example": "He didn't show up to the party.",
+    "exampleKo": "그는 파티에 안 왔어요.",
+    "level": "core",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "d0066",
+    "word": "hang out",
+    "meaning": "어울려 놀다",
+    "pos": "verb",
+    "example": "Do you want to hang out after class?",
+    "exampleKo": "수업 끝나고 같이 놀래요?",
+    "level": "core",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "d0067",
+    "word": "catch up",
+    "meaning": "밀린 이야기를 나누다",
+    "pos": "verb",
+    "example": "Let's grab coffee and catch up.",
+    "exampleKo": "커피 마시면서 밀린 얘기 해요.",
+    "level": "core",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "d0068",
+    "word": "get along",
+    "meaning": "사이좋게 지내다",
+    "pos": "verb",
+    "example": "I get along well with my roommate.",
+    "exampleKo": "룸메이트랑 사이좋게 지내요.",
+    "level": "core",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "d0069",
+    "word": "give up",
+    "meaning": "포기하다",
+    "pos": "verb",
+    "example": "Don't give up on your dream.",
+    "exampleKo": "꿈을 포기하지 마세요.",
+    "level": "core",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "d0070",
+    "word": "calm down",
+    "meaning": "진정하다",
+    "pos": "verb",
+    "example": "Take a deep breath and calm down.",
+    "exampleKo": "숨 한번 깊게 쉬고 진정해요.",
+    "level": "core",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "d0071",
+    "word": "cheer up",
+    "meaning": "기운 내다",
+    "pos": "verb",
+    "example": "Cheer up! Tomorrow will be better.",
+    "exampleKo": "기운 내요! 내일은 더 나을 거예요.",
+    "level": "core",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "d0072",
+    "word": "take care of",
+    "meaning": "돌보다, 처리하다",
+    "pos": "verb",
+    "example": "Who will take care of your cat?",
+    "exampleKo": "고양이는 누가 돌봐요?",
+    "level": "core",
+    "tags": [
+      "home"
+    ]
+  },
+  {
+    "id": "d0073",
+    "word": "throw away",
+    "meaning": "버리다",
+    "pos": "verb",
+    "example": "Don't throw away those boxes yet.",
+    "exampleKo": "그 상자들 아직 버리지 마세요.",
+    "level": "core",
+    "tags": [
+      "home"
+    ]
+  },
+  {
+    "id": "d0074",
+    "word": "turn down",
+    "meaning": "거절하다, (소리를) 줄이다",
+    "pos": "verb",
+    "example": "Could you turn down the music a little?",
+    "exampleKo": "음악 소리 좀 줄여 줄래요?",
+    "level": "core",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "d0075",
+    "word": "put off",
+    "meaning": "미루다",
+    "pos": "verb",
+    "example": "Stop trying to put off your homework.",
+    "exampleKo": "숙제 그만 미루세요.",
+    "level": "core",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "d0076",
+    "word": "come over",
+    "meaning": "(집에) 놀러 오다",
+    "pos": "verb",
+    "example": "Why don't you come over for dinner?",
+    "exampleKo": "저녁 먹으러 놀러 와요.",
+    "level": "core",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "d0077",
+    "word": "drop by",
+    "meaning": "잠깐 들르다",
+    "pos": "verb",
+    "example": "I'll drop by your place after work.",
+    "exampleKo": "퇴근하고 잠깐 들를게요.",
+    "level": "core",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "d0078",
+    "word": "sign up",
+    "meaning": "등록하다, 가입하다",
+    "pos": "verb",
+    "example": "I want to sign up for a yoga class.",
+    "exampleKo": "요가 수업에 등록하고 싶어요.",
+    "level": "core",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "d0079",
+    "word": "work out",
+    "meaning": "운동하다",
+    "pos": "verb",
+    "example": "I try to work out three times a week.",
+    "exampleKo": "일주일에 세 번 운동하려고 해요.",
+    "level": "core",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "d0080",
+    "word": "appreciate",
+    "meaning": "감사하다, 고마워하다",
+    "pos": "verb",
+    "example": "I really appreciate your help.",
+    "exampleKo": "도와줘서 정말 고마워요.",
+    "level": "core",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "d0081",
+    "word": "mention",
+    "meaning": "언급하다, 말하다",
+    "pos": "verb",
+    "example": "You didn't mention that before.",
+    "exampleKo": "전에는 그 얘기 안 했잖아요.",
+    "level": "core",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "d0082",
+    "word": "complain",
+    "meaning": "불평하다",
+    "pos": "verb",
+    "example": "He always complains about the weather.",
+    "exampleKo": "그는 늘 날씨 불평을 해요.",
+    "level": "core",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "d0083",
+    "word": "admit",
+    "meaning": "인정하다",
+    "pos": "verb",
+    "example": "I admit I was wrong.",
+    "exampleKo": "제가 틀렸다는 걸 인정해요.",
+    "level": "core",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "d0084",
+    "word": "pretend",
+    "meaning": "~인 척하다",
+    "pos": "verb",
+    "example": "Don't pretend you didn't hear me.",
+    "exampleKo": "못 들은 척하지 마요.",
+    "level": "core",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "d0085",
+    "word": "bother",
+    "meaning": "귀찮게 하다, 신경 쓰이게 하다",
+    "pos": "verb",
+    "example": "Does the noise bother you?",
+    "exampleKo": "소리가 신경 쓰여요?",
+    "level": "core",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "d0086",
+    "word": "tease",
+    "meaning": "놀리다",
+    "pos": "verb",
+    "example": "Stop teasing your little brother.",
+    "exampleKo": "남동생 그만 놀려요.",
+    "level": "core",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "d0087",
+    "word": "deserve",
+    "meaning": "~을 받을 만하다",
+    "pos": "verb",
+    "example": "You deserve a break.",
+    "exampleKo": "당신은 좀 쉴 자격이 있어요.",
+    "level": "core",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "d0088",
+    "word": "afford",
+    "meaning": "~할 여유가 있다",
+    "pos": "verb",
+    "example": "I can't afford to miss another class.",
+    "exampleKo": "수업을 또 빠질 여유는 없어요.",
+    "level": "core",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "d0089",
+    "word": "promise",
+    "meaning": "약속하다",
+    "pos": "verb",
+    "example": "I promise I'll be there on time.",
+    "exampleKo": "제시간에 갈게요, 약속해요.",
+    "level": "core",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "d0090",
+    "word": "argument",
+    "meaning": "말다툼, 논쟁",
+    "pos": "noun",
+    "example": "They had an argument about the trip.",
+    "exampleKo": "그들은 여행 문제로 말다툼을 했어요.",
+    "level": "core",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "d0091",
+    "word": "excuse",
+    "meaning": "핑계, 변명",
+    "pos": "noun",
+    "example": "That's not a good excuse.",
+    "exampleKo": "그건 좋은 핑계가 아니에요.",
+    "level": "core",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "d0092",
+    "word": "advice",
+    "meaning": "조언",
+    "pos": "noun",
+    "example": "Can you give me some advice?",
+    "exampleKo": "조언 좀 해 줄 수 있어요?",
+    "level": "core",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "d0093",
+    "word": "habit",
+    "meaning": "습관",
+    "pos": "noun",
+    "example": "Drinking water is a good habit.",
+    "exampleKo": "물을 마시는 건 좋은 습관이에요.",
+    "level": "core",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "d0094",
+    "word": "appointment",
+    "meaning": "(병원 등) 예약, 약속",
+    "pos": "noun",
+    "example": "I have a dentist appointment at two.",
+    "exampleKo": "2시에 치과 예약이 있어요.",
+    "level": "core",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "d0095",
+    "word": "stomachache",
+    "meaning": "복통",
+    "pos": "noun",
+    "example": "I have a stomachache after lunch.",
+    "exampleKo": "점심 먹고 배가 아파요.",
+    "level": "core",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "d0096",
+    "word": "rumor",
+    "meaning": "소문",
+    "pos": "noun",
+    "example": "Don't believe every rumor you hear.",
+    "exampleKo": "들리는 소문을 다 믿지는 마세요.",
+    "level": "core",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "d0097",
+    "word": "gossip",
+    "meaning": "험담, 뒷얘기",
+    "pos": "noun",
+    "example": "I'm tired of office gossip.",
+    "exampleKo": "회사 뒷얘기는 이제 지겨워요.",
+    "level": "core",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "d0098",
+    "word": "compliment",
+    "meaning": "칭찬",
+    "pos": "noun",
+    "example": "Thanks for the nice compliment.",
+    "exampleKo": "좋게 말해 줘서 고마워요.",
+    "level": "core",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "d0099",
+    "word": "surprise",
+    "meaning": "놀라운 일, 깜짝 선물",
+    "pos": "noun",
+    "example": "We have a surprise for you.",
+    "exampleKo": "당신을 위한 깜짝 선물이 있어요.",
+    "level": "core",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "d0100",
+    "word": "mistake",
+    "meaning": "실수",
+    "pos": "noun",
+    "example": "Everyone makes mistakes.",
+    "exampleKo": "누구나 실수해요.",
+    "level": "core",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "d0101",
+    "word": "patience",
+    "meaning": "인내심",
+    "pos": "noun",
+    "example": "Thank you for your patience.",
+    "exampleKo": "기다려 줘서 고마워요.",
+    "level": "core",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "d0102",
+    "word": "embarrassed",
+    "meaning": "창피한, 당황한",
+    "pos": "adjective",
+    "example": "I was so embarrassed when I fell.",
+    "exampleKo": "넘어졌을 때 너무 창피했어요.",
+    "level": "core",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "d0103",
+    "word": "annoyed",
+    "meaning": "짜증 난",
+    "pos": "adjective",
+    "example": "She looked annoyed at the delay.",
+    "exampleKo": "그녀는 늦어지는 것에 짜증 나 보였어요.",
+    "level": "core",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "d0104",
+    "word": "grateful",
+    "meaning": "고마워하는",
+    "pos": "adjective",
+    "example": "I'm grateful for your support.",
+    "exampleKo": "응원해 줘서 고마워요.",
+    "level": "core",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "d0105",
+    "word": "relieved",
+    "meaning": "안심한",
+    "pos": "adjective",
+    "example": "I was relieved to hear the news.",
+    "exampleKo": "그 소식을 듣고 안심했어요.",
+    "level": "core",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "d0106",
+    "word": "disappointed",
+    "meaning": "실망한",
+    "pos": "adjective",
+    "example": "He was disappointed with the ending.",
+    "exampleKo": "그는 결말에 실망했어요.",
+    "level": "core",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "d0107",
+    "word": "confused",
+    "meaning": "헷갈리는, 혼란스러운",
+    "pos": "adjective",
+    "example": "I'm confused. Can you say it again?",
+    "exampleKo": "헷갈려요. 다시 말해 줄래요?",
+    "level": "core",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "d0108",
+    "word": "awkward",
+    "meaning": "어색한",
+    "pos": "adjective",
+    "example": "There was an awkward silence.",
+    "exampleKo": "어색한 침묵이 흘렀어요.",
+    "level": "core",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "d0109",
+    "word": "picky",
+    "meaning": "까다로운",
+    "pos": "adjective",
+    "example": "My son is a picky eater.",
+    "exampleKo": "우리 아들은 입이 까다로워요.",
+    "level": "core",
+    "tags": [
+      "food"
+    ]
+  },
+  {
+    "id": "d0110",
+    "word": "stuffed",
+    "meaning": "배가 너무 부른",
+    "pos": "adjective",
+    "example": "I ate too much. I'm stuffed.",
+    "exampleKo": "너무 많이 먹었어요. 배 터질 것 같아요.",
+    "level": "core",
+    "tags": [
+      "food"
+    ]
+  },
+  {
+    "id": "d0111",
+    "word": "handy",
+    "meaning": "편리한, 유용한",
+    "pos": "adjective",
+    "example": "This little knife is really handy.",
+    "exampleKo": "이 작은 칼 정말 유용해요.",
+    "level": "core",
+    "tags": [
+      "home"
+    ]
+  },
+  {
+    "id": "d0112",
+    "word": "honest",
+    "meaning": "솔직한, 정직한",
+    "pos": "adjective",
+    "example": "To be honest, I didn't like the movie.",
+    "exampleKo": "솔직히 말하면 그 영화 별로였어요.",
+    "level": "core",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "d0113",
+    "word": "polite",
+    "meaning": "예의 바른",
+    "pos": "adjective",
+    "example": "The kids were very polite.",
+    "exampleKo": "아이들이 아주 예의 발랐어요.",
+    "level": "core",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "d0114",
+    "word": "silly",
+    "meaning": "어리석은, 바보 같은",
+    "pos": "adjective",
+    "example": "That was a silly mistake.",
+    "exampleKo": "바보 같은 실수였어요.",
+    "level": "core",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "d0115",
+    "word": "anymore",
+    "meaning": "더 이상",
+    "pos": "adverb",
+    "example": "I don't live there anymore.",
+    "exampleKo": "저 이제 거기 안 살아요.",
+    "level": "core",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "d0116",
+    "word": "honestly",
+    "meaning": "솔직히",
+    "pos": "adverb",
+    "example": "Honestly, I'm not sure.",
+    "exampleKo": "솔직히 잘 모르겠어요.",
+    "level": "core",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "d0117",
+    "word": "definitely",
+    "meaning": "분명히, 당연히",
+    "pos": "adverb",
+    "example": "I'll definitely come to your party.",
+    "exampleKo": "파티에 꼭 갈게요.",
+    "level": "core",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "d0118",
+    "word": "totally",
+    "meaning": "완전히",
+    "pos": "adverb",
+    "example": "I totally forgot about it.",
+    "exampleKo": "그거 완전히 잊어버렸어요.",
+    "level": "core",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "d0119",
+    "word": "hardly",
+    "meaning": "거의 ~ 않다",
+    "pos": "adverb",
+    "example": "I could hardly hear you.",
+    "exampleKo": "당신 말이 거의 안 들렸어요.",
+    "level": "core",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "d0120",
+    "word": "eventually",
+    "meaning": "결국",
+    "pos": "adverb",
+    "example": "We eventually found the place.",
+    "exampleKo": "결국 그곳을 찾았어요.",
+    "level": "core",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "d0121",
+    "word": "on purpose",
+    "meaning": "일부러",
+    "pos": "adverb",
+    "example": "I didn't do it on purpose.",
+    "exampleKo": "일부러 그런 거 아니에요.",
+    "level": "core",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "d0122",
+    "word": "by accident",
+    "meaning": "우연히, 실수로",
+    "pos": "adverb",
+    "example": "I deleted the photo by accident.",
+    "exampleKo": "실수로 사진을 지웠어요.",
+    "level": "core",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "d0123",
+    "word": "thanks to",
+    "meaning": "~ 덕분에",
+    "pos": "preposition",
+    "example": "Thanks to you, I passed the test.",
+    "exampleKo": "당신 덕분에 시험에 붙었어요.",
+    "level": "core",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "d0124",
+    "word": "despite",
+    "meaning": "~에도 불구하고",
+    "pos": "preposition",
+    "example": "We went out despite the rain.",
+    "exampleKo": "비가 오는데도 나갔어요.",
+    "level": "core",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "d0125",
+    "word": "next to",
+    "meaning": "~ 옆에",
+    "pos": "preposition",
+    "example": "Come sit next to me.",
+    "exampleKo": "와서 제 옆에 앉아요.",
+    "level": "core",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "d0126",
+    "word": "even though",
+    "meaning": "비록 ~지만",
+    "pos": "conjunction",
+    "example": "I went to work even though I was sick.",
+    "exampleKo": "아팠지만 출근했어요.",
+    "level": "core",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "d0127",
+    "word": "as if",
+    "meaning": "마치 ~인 것처럼",
+    "pos": "conjunction",
+    "example": "He talks as if he knows everything.",
+    "exampleKo": "그는 마치 다 아는 것처럼 말해요.",
+    "level": "core",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "d0128",
+    "word": "so that",
+    "meaning": "~하도록",
+    "pos": "conjunction",
+    "example": "Speak louder so that everyone can hear.",
+    "exampleKo": "모두 들을 수 있게 크게 말해요.",
+    "level": "core",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "d0129",
+    "word": "procrastinate",
+    "meaning": "(할 일을) 질질 끌다",
+    "pos": "verb",
+    "example": "I tend to procrastinate when I'm tired.",
+    "exampleKo": "저는 피곤하면 할 일을 자꾸 미루는 편이에요.",
+    "level": "advanced",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "d0130",
+    "word": "vent",
+    "meaning": "(감정을) 털어놓다, 분출하다",
+    "pos": "verb",
+    "example": "Sometimes you just need to vent to a friend.",
+    "exampleKo": "가끔은 친구한테 털어놓기만 해도 돼요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "d0131",
+    "word": "reassure",
+    "meaning": "안심시키다",
+    "pos": "verb",
+    "example": "She tried to reassure me that it was fine.",
+    "exampleKo": "그녀는 괜찮다며 나를 안심시키려 했어요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "d0132",
+    "word": "overthink",
+    "meaning": "지나치게 생각하다",
+    "pos": "verb",
+    "example": "Don't overthink it. Just ask her.",
+    "exampleKo": "너무 깊이 생각하지 마요. 그냥 물어봐요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "d0133",
+    "word": "interrupt",
+    "meaning": "(말을) 끊다, 방해하다",
+    "pos": "verb",
+    "example": "Sorry to interrupt, but your phone is ringing.",
+    "exampleKo": "말 끊어서 미안한데 전화 와요.",
+    "level": "advanced",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "d0134",
+    "word": "exaggerate",
+    "meaning": "과장하다",
+    "pos": "verb",
+    "example": "You always exaggerate your stories.",
+    "exampleKo": "넌 늘 이야기를 부풀려요.",
+    "level": "advanced",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "d0135",
+    "word": "hesitate",
+    "meaning": "망설이다",
+    "pos": "verb",
+    "example": "Don't hesitate to call me.",
+    "exampleKo": "망설이지 말고 전화해요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "d0136",
+    "word": "cherish",
+    "meaning": "소중히 여기다",
+    "pos": "verb",
+    "example": "I cherish the time we spend together.",
+    "exampleKo": "함께 보내는 시간을 소중히 여겨요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "d0137",
+    "word": "nag",
+    "meaning": "잔소리하다",
+    "pos": "verb",
+    "example": "My mom nags me about my room.",
+    "exampleKo": "엄마가 내 방 때문에 잔소리해요.",
+    "level": "advanced",
+    "tags": [
+      "home"
+    ]
+  },
+  {
+    "id": "d0138",
+    "word": "splurge",
+    "meaning": "큰맘 먹고 쓰다",
+    "pos": "verb",
+    "example": "I decided to splurge on a nice dinner.",
+    "exampleKo": "큰맘 먹고 근사한 저녁을 먹기로 했어요.",
+    "level": "advanced",
+    "tags": [
+      "retail"
+    ]
+  },
+  {
+    "id": "d0139",
+    "word": "declutter",
+    "meaning": "(물건을) 정리해 줄이다",
+    "pos": "verb",
+    "example": "I want to declutter my closet this weekend.",
+    "exampleKo": "이번 주말엔 옷장을 정리해서 비우고 싶어요.",
+    "level": "advanced",
+    "tags": [
+      "home"
+    ]
+  },
+  {
+    "id": "d0140",
+    "word": "unwind",
+    "meaning": "긴장을 풀다, 쉬다",
+    "pos": "verb",
+    "example": "A hot bath helps me unwind.",
+    "exampleKo": "따뜻한 목욕을 하면 긴장이 풀려요.",
+    "level": "advanced",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "d0141",
+    "word": "binge-watch",
+    "meaning": "몰아서 보다",
+    "pos": "verb",
+    "example": "We binge-watched the whole show in two days.",
+    "exampleKo": "이틀 만에 그 드라마를 몰아서 다 봤어요.",
+    "level": "advanced",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "d0142",
+    "word": "reconcile",
+    "meaning": "화해하다",
+    "pos": "verb",
+    "example": "The two friends finally reconciled.",
+    "exampleKo": "두 친구는 마침내 화해했어요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "d0143",
+    "word": "console",
+    "meaning": "위로하다",
+    "pos": "verb",
+    "example": "I tried to console her after the game.",
+    "exampleKo": "경기 끝나고 그녀를 위로하려 했어요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "d0144",
+    "word": "dwell on",
+    "meaning": "~을 곱씹다",
+    "pos": "verb",
+    "example": "Don't dwell on the past.",
+    "exampleKo": "지난 일을 곱씹지 마요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "d0145",
+    "word": "go through",
+    "meaning": "(어려움을) 겪다",
+    "pos": "verb",
+    "example": "Everyone has to go through hard times.",
+    "exampleKo": "누구나 힘든 시기를 겪어요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "d0146",
+    "word": "put up with",
+    "meaning": "참고 견디다",
+    "pos": "verb",
+    "example": "I can't put up with this noise any longer.",
+    "exampleKo": "이 소음은 더는 못 참겠어요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "d0147",
+    "word": "come up with",
+    "meaning": "(생각을) 떠올리다",
+    "pos": "verb",
+    "example": "Let's come up with a better plan.",
+    "exampleKo": "더 나은 계획을 생각해 봐요.",
+    "level": "advanced",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "d0148",
+    "word": "grudge",
+    "meaning": "원한, 앙금",
+    "pos": "noun",
+    "example": "He still holds a grudge against me.",
+    "exampleKo": "그는 아직 나한테 앙금이 남아 있어요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "d0149",
+    "word": "dilemma",
+    "meaning": "딜레마, 진퇴양난",
+    "pos": "noun",
+    "example": "I'm in a dilemma about which job to take.",
+    "exampleKo": "어느 일을 택할지 고민이에요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "d0150",
+    "word": "routine",
+    "meaning": "일과, 루틴",
+    "pos": "noun",
+    "example": "Running is part of my morning routine.",
+    "exampleKo": "달리기는 제 아침 루틴의 일부예요.",
+    "level": "advanced",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "d0151",
+    "word": "craving",
+    "meaning": "강한 욕구, 당김",
+    "pos": "noun",
+    "example": "I have a craving for something sweet.",
+    "exampleKo": "단 게 당겨요.",
+    "level": "advanced",
+    "tags": [
+      "food"
+    ]
+  },
+  {
+    "id": "d0152",
+    "word": "nap",
+    "meaning": "낮잠",
+    "pos": "noun",
+    "example": "I'm going to take a quick nap.",
+    "exampleKo": "잠깐 낮잠 좀 잘게요.",
+    "level": "advanced",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "d0153",
+    "word": "burnout",
+    "meaning": "번아웃, 극도의 피로",
+    "pos": "noun",
+    "example": "Long hours can lead to burnout.",
+    "exampleKo": "긴 근무는 번아웃으로 이어질 수 있어요.",
+    "level": "advanced",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "d0154",
+    "word": "hassle",
+    "meaning": "번거로운 일",
+    "pos": "noun",
+    "example": "Parking downtown is such a hassle.",
+    "exampleKo": "시내 주차는 정말 번거로워요.",
+    "level": "advanced",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "d0155",
+    "word": "sarcasm",
+    "meaning": "비꼼, 빈정거림",
+    "pos": "noun",
+    "example": "I couldn't tell if that was sarcasm.",
+    "exampleKo": "그게 비꼬는 건지 알 수가 없었어요.",
+    "level": "advanced",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "d0156",
+    "word": "etiquette",
+    "meaning": "예의범절",
+    "pos": "noun",
+    "example": "Phone etiquette matters at the dinner table.",
+    "exampleKo": "식사 자리에선 휴대폰 예절이 중요해요.",
+    "level": "advanced",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "d0157",
+    "word": "nostalgia",
+    "meaning": "향수, 그리움",
+    "pos": "noun",
+    "example": "The old song filled me with nostalgia.",
+    "exampleKo": "그 옛날 노래에 추억이 밀려왔어요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "d0158",
+    "word": "reluctant",
+    "meaning": "꺼리는, 마지못한",
+    "pos": "adjective",
+    "example": "He was reluctant to talk about it.",
+    "exampleKo": "그는 그 얘기를 꺼렸어요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "d0159",
+    "word": "considerate",
+    "meaning": "사려 깊은",
+    "pos": "adjective",
+    "example": "It was considerate of you to call.",
+    "exampleKo": "전화해 주다니 사려 깊네요.",
+    "level": "advanced",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "d0160",
+    "word": "stubborn",
+    "meaning": "고집 센",
+    "pos": "adjective",
+    "example": "My grandfather is very stubborn.",
+    "exampleKo": "우리 할아버지는 고집이 아주 세요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "d0161",
+    "word": "sensitive",
+    "meaning": "예민한, 민감한",
+    "pos": "adjective",
+    "example": "She is sensitive to cold weather.",
+    "exampleKo": "그녀는 추위에 민감해요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "d0162",
+    "word": "genuine",
+    "meaning": "진심의, 진짜의",
+    "pos": "adjective",
+    "example": "He showed genuine interest in my work.",
+    "exampleKo": "그는 내 일에 진심으로 관심을 보였어요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "d0163",
+    "word": "overwhelmed",
+    "meaning": "벅찬, 압도된",
+    "pos": "adjective",
+    "example": "I feel overwhelmed by all this work.",
+    "exampleKo": "일이 너무 많아서 감당이 안 돼요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "d0164",
+    "word": "frustrated",
+    "meaning": "답답한, 좌절한",
+    "pos": "adjective",
+    "example": "I get frustrated when my phone is slow.",
+    "exampleKo": "휴대폰이 느리면 답답해요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "d0165",
+    "word": "thrilled",
+    "meaning": "아주 신이 난",
+    "pos": "adjective",
+    "example": "We were thrilled to hear the good news.",
+    "exampleKo": "좋은 소식을 듣고 무척 신났어요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "d0166",
+    "word": "exhausted",
+    "meaning": "녹초가 된",
+    "pos": "adjective",
+    "example": "I'm exhausted after the long day.",
+    "exampleKo": "긴 하루를 보내고 녹초가 됐어요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "d0167",
+    "word": "hilarious",
+    "meaning": "아주 웃긴",
+    "pos": "adjective",
+    "example": "The movie was hilarious.",
+    "exampleKo": "그 영화 진짜 웃겼어요.",
+    "level": "advanced",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "d0168",
+    "word": "spontaneous",
+    "meaning": "즉흥적인",
+    "pos": "adjective",
+    "example": "Let's take a spontaneous trip this weekend.",
+    "exampleKo": "이번 주말에 즉흥 여행 가요.",
+    "level": "advanced",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "d0169",
+    "word": "cozy",
+    "meaning": "아늑한",
+    "pos": "adjective",
+    "example": "Our living room is small but cozy.",
+    "exampleKo": "우리 거실은 작지만 아늑해요.",
+    "level": "advanced",
+    "tags": [
+      "home"
+    ]
+  },
+  {
+    "id": "d0170",
+    "word": "blunt",
+    "meaning": "직설적인, 무뚝뚝한",
+    "pos": "adjective",
+    "example": "Sorry to be blunt, but this won't work.",
+    "exampleKo": "직설적으로 말해서 미안한데 이건 안 될 거예요.",
+    "level": "advanced",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "d0171",
+    "word": "apparently",
+    "meaning": "듣자 하니, 보아하니",
+    "pos": "adverb",
+    "example": "Apparently, the café is closing.",
+    "exampleKo": "듣자 하니 그 카페가 문을 닫는대요.",
+    "level": "advanced",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "d0172",
+    "word": "literally",
+    "meaning": "말 그대로, 진짜로",
+    "pos": "adverb",
+    "example": "I literally ran all the way here.",
+    "exampleKo": "진짜 여기까지 계속 뛰어왔어요.",
+    "level": "advanced",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "d0173",
+    "word": "basically",
+    "meaning": "기본적으로, 쉽게 말해",
+    "pos": "adverb",
+    "example": "Basically, we need more time.",
+    "exampleKo": "쉽게 말해 시간이 더 필요해요.",
+    "level": "advanced",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "d0174",
+    "word": "occasionally",
+    "meaning": "가끔, 이따금",
+    "pos": "adverb",
+    "example": "I occasionally cook for my friends.",
+    "exampleKo": "가끔 친구들한테 요리해 줘요.",
+    "level": "advanced",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "d0175",
+    "word": "deliberately",
+    "meaning": "일부러, 고의로",
+    "pos": "adverb",
+    "example": "She deliberately ignored my message.",
+    "exampleKo": "그녀는 일부러 내 메시지를 무시했어요.",
+    "level": "advanced",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "d0176",
+    "word": "reluctantly",
+    "meaning": "마지못해",
+    "pos": "adverb",
+    "example": "He reluctantly agreed to help.",
+    "exampleKo": "그는 마지못해 돕기로 했어요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "d0177",
+    "word": "for good",
+    "meaning": "영원히, 아주",
+    "pos": "adverb",
+    "example": "He moved to Canada for good.",
+    "exampleKo": "그는 캐나다로 아예 이사 갔어요.",
+    "level": "advanced",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "d0178",
+    "word": "amid",
+    "meaning": "~의 한가운데에, ~ 속에서",
+    "pos": "preposition",
+    "example": "We stayed calm amid the noise.",
+    "exampleKo": "소음 속에서도 우리는 침착했어요.",
+    "level": "advanced",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "d0179",
+    "word": "regardless of",
+    "meaning": "~와 상관없이",
+    "pos": "preposition",
+    "example": "I'll go regardless of the weather.",
+    "exampleKo": "날씨와 상관없이 갈 거예요.",
+    "level": "advanced",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "d0180",
+    "word": "apart from",
+    "meaning": "~을 제외하고, ~ 외에도",
+    "pos": "preposition",
+    "example": "Apart from the rain, it was a great day.",
+    "exampleKo": "비만 빼면 멋진 하루였어요.",
+    "level": "advanced",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "d0181",
+    "word": "in spite of",
+    "meaning": "~에도 불구하고",
+    "pos": "preposition",
+    "example": "We smiled in spite of everything.",
+    "exampleKo": "그 모든 일에도 우리는 웃었어요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "d0182",
+    "word": "now that",
+    "meaning": "이제 ~이니까",
+    "pos": "conjunction",
+    "example": "Now that you're here, let's start.",
+    "exampleKo": "이제 왔으니까 시작해요.",
+    "level": "advanced",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "d0183",
+    "word": "in case",
+    "meaning": "~할 경우에 대비해",
+    "pos": "conjunction",
+    "example": "Bring a snack in case you get hungry.",
+    "exampleKo": "배고플 수도 있으니 간식 챙겨요.",
+    "level": "advanced",
+    "tags": [
+      "daily"
+    ]
+  }
+]

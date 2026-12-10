@@ -18,7 +18,7 @@ describe('summary', () => {
     s = chargeAnswer(s, false, NOON).state;
     const sum = daySummary(s, NOON);
     expect(sum).toMatchObject({ minutes: 3, words: 3, streak: 2 });
-    expect(summaryLine(sum)).toBe('오늘 릴스 3분 = 토익 단어 3개 · 연속 2일');
+    expect(summaryLine(sum)).toBe('오늘 릴스 3분 = 영어 단어 3개 · 연속 2일');
   });
 
   it('plans 22:00 notices, today with numbers', () => {
@@ -27,7 +27,7 @@ describe('summary', () => {
     expect(plan).toHaveLength(7);
     expect(new Date(plan[0].at).getHours()).toBe(22);
     expect(plan[0].at).toBe(startOfDay(NOON) + 22 * 3600_000);
-    expect(plan[0].body).toBe('오늘 릴스 4분 = 토익 단어 4개 · 연속 1일');
+    expect(plan[0].body).toBe('오늘 릴스 4분 = 영어 단어 4개 · 연속 1일');
     expect(plan[1].body).not.toMatch(/\d+분/);
   });
 

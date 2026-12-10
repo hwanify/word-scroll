@@ -17,9 +17,9 @@ export function daySummary(state: TimeState, now: number): DaySummary {
   return { day: startOfDay(now), minutes: Math.floor(log.chargedSec / 60), words: log.correct, streak: streakDays(state, now) };
 }
 
-/** "오늘 릴스 47분 = 토익 단어 47개 · 연속 5일" */
+/** "오늘 릴스 47분 = 영어 단어 47개 · 연속 5일" */
 export function summaryLine(s: DaySummary): string {
-  return `오늘 릴스 ${s.minutes}분 = 토익 단어 ${s.words}개 · 연속 ${s.streak}일`;
+  return `오늘 릴스 ${s.minutes}분 = 영어 단어 ${s.words}개 · 연속 ${s.streak}일`;
 }
 
 export interface PlannedNotice {
@@ -31,7 +31,7 @@ export interface PlannedNotice {
 
 /**
  * Text of today's 22:00 notice:
- *  - words answered today: the summary line ("오늘 릴스 47분 = 토익 단어 47개 · 연속 5일"),
+ *  - words answered today: the summary line ("오늘 릴스 47분 = 영어 단어 47개 · 연속 5일"),
  *  - none yet but a streak running (through yesterday): a nudge before it breaks at midnight,
  *  - none and no streak: a gentle invite.
  */

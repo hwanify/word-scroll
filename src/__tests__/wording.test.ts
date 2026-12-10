@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
  * No word that suggests money may appear in screens, code or comments, and the app has no
  * ads, in-app purchases, subscriptions or donations.
  *
- * Word data (src/data/words.json, examples-ko.json) is not checked: real exam vocabulary may need such words.
+ * Word data (src/data/words.json, examples-ko.json, src/data/decks/) is not checked: real exam vocabulary may need such words.
  * This file holds the list itself, so it is skipped too.
  */
 const ROOT = join(__dirname, '..', '..');
@@ -52,7 +52,7 @@ function englishWords(text: string): string[] {
 
 const targets = [...SCAN_DIRS.flatMap((d) => files(join(ROOT, d))), ...SCAN_FILES.map((f) => join(ROOT, f))]
   .map((p) => relative(ROOT, p))
-  .filter((p) => !SKIP.has(p));
+  .filter((p) => !SKIP.has(p) && !p.startsWith('src/data/decks/'));
 
 describe('wording', () => {
   it('finds files to check', () => {

@@ -28,7 +28,7 @@ export default function SummaryCard() {
       }
       footer={<Button label="닫기" variant="dark" onPress={closeScreen} />}
     >
-      <View style={styles.card} accessible accessibilityLabel={`${d.getMonth() + 1}월 ${d.getDate()}일 오늘 릴스 ${s.minutes}분, 토익 단어 ${s.words}개, 연속 ${s.streak}일`}>
+      <View style={styles.card} accessible accessibilityLabel={`${d.getMonth() + 1}월 ${d.getDate()}일 오늘 릴스 ${s.minutes}분, 영어 단어 ${s.words}개, 연속 ${s.streak}일`}>
         <View style={styles.top}>
           <DText style={styles.date} maxFontSizeMultiplier={1.3}>
             {d.getMonth() + 1}월 {d.getDate()}일 ({WEEKDAYS[d.getDay()]})
@@ -53,7 +53,7 @@ export default function SummaryCard() {
             <View style={styles.eqLine} />
           </View>
           <DText style={styles.label} maxFontSizeMultiplier={1.3}>
-            토익 단어
+            영어 단어
           </DText>
           <DText style={styles.big} maxFontSizeMultiplier={1.2}>
             {s.words}개

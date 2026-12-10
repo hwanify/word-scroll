@@ -8,13 +8,14 @@ import type { LockBook } from '@/core/lockPlan';
 
 import { migrateSaved, STORE_VERSION } from './migrate';
 import { emptyStudy, recordAnswer, type StudyState } from '@/core/review';
-import { levelForScore, type Level } from '@/core/words';
+import type { DeckId } from '@/core/decks';
+import type { Level } from '@/core/words';
 
 /** Everything stays on this phone (AsyncStorage). Nothing is sent anywhere. */
 export interface Settings {
   onboarded: boolean;
-  /** TOEIC target score picked in onboarding. */
-  targetScore: number;
+  /** Word book being studied (토익, 수능, 여행 영어, …). */
+  deck: DeckId;
   level: Level;
   /** The "how review works" card on the review tab was closed (the ? button shows it again). */
   reviewHelpHidden: boolean;
@@ -29,7 +30,7 @@ interface Data {
 export type LockSync = LockBook;
 
 interface Actions {
-  completeOnboarding(input: { targetScore: number }): void;
+  completeOnboarding(input: { deck: DeckId; level: Level }): void;
   updateSettings(patch: Partial<Settings>): void;
   /** Save one quiz answer. Returns the seconds of time it added (0 when wrong or full). */
   answer(wordId: string, correct: boolean): number;
@@ -45,7 +46,7 @@ const defaults: Settings & Data & LockSync = {
   lockCounted: 0,
   lockUntil: -1,
   onboarded: false,
-  targetScore: 700,
+  deck: 'toeic',
   level: 'core',
   reviewHelpHidden: false,
   study: emptyStudy(),
@@ -57,7 +58,7 @@ export const useAppStore = create<AppState>()(
     (set, get) => ({
       ...defaults,
 
-      completeOnboarding: ({ targetScore }) => set({ onboarded: true, targetScore, level: levelForScore(targetScore) }),
+      completeOnboarding: ({ deck, level }) => set({ onboarded: true, deck, level }),
 
       updateSettings: (patch) => set(patch),
 
@@ -84,12 +85,12 @@ export const useAppStore = create<AppState>()(
       version: STORE_VERSION,
       migrate: (saved, version) => migrateSaved(saved, version) as unknown as AppState,
       storage: createJSONStorage(() => AsyncStorage),
-      partialize: ({ onboarded, targetScore, level, reviewHelpHidden, study, time, lockSince, lockCounted, lockUntil }) => ({
+      partialize: ({ onboarded, deck, level, reviewHelpHidden, study, time, lockSince, lockCounted, lockUntil }) => ({
         lockSince,
         lockCounted,
         lockUntil,
         onboarded,
-        targetScore,
+        deck,
         level,
         reviewHelpHidden,
         study,
