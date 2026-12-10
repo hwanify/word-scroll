@@ -7692,18 +7692,6 @@
     ]
   },
   {
-    "id": "b0669",
-    "word": "meeting room",
-    "meaning": "회의실",
-    "pos": "noun",
-    "example": "The small meeting room on the third floor is free after lunch.",
-    "exampleKo": "3층 작은 회의실은 점심 이후에 비어 있어요.",
-    "level": "basic",
-    "tags": [
-      "office"
-    ]
-  },
-  {
     "id": "b0670",
     "word": "notepad",
     "meaning": "메모장",
@@ -8078,7 +8066,7 @@
   {
     "id": "b0701",
     "word": "time slot",
-    "meaning": "(배정된) 시간대",
+    "meaning": "배정된 시간, 시간 칸",
     "pos": "noun",
     "example": "The only free time slot this week is Thursday at four.",
     "exampleKo": "이번 주에 비는 시간대는 목요일 4시뿐이에요.",
@@ -11997,6 +11985,18 @@
     "level": "advanced",
     "tags": [
       "business"
+    ]
+  },
+  {
+    "id": "b1028",
+    "word": "team lunch",
+    "meaning": "팀 점심 (모임)",
+    "pos": "noun",
+    "example": "We have a team lunch every Friday to welcome new members.",
+    "exampleKo": "우리는 새 팀원을 환영하려고 매주 금요일에 팀 점심을 먹어요.",
+    "level": "basic",
+    "tags": [
+      "event"
     ]
   }
 ]

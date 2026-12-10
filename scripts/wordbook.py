@@ -26,6 +26,13 @@ POS = {'n': 'noun', 'v': 'verb', 'a': 'adjective', 'adv': 'adverb', 'p': 'prepos
 LEVEL = {'1': 'basic', '2': 'core', '3': 'advanced'}
 POS_KO = {'noun': '명', 'verb': '동', 'adjective': '형', 'adverb': '부', 'preposition': '전', 'conjunction': '접'}
 TOO_EASY = 5.6  # Zipf at or above this: everyone knows it (and, job, today)
+# wordfreq can't rate these: phrases, hyphenated words (one-on-one reads as "one"),
+# abbreviations (ETA, FYI), and words whose spelling is mostly another word (found = find's past).
+FREQ_SKIP = {'found'}
+
+
+def freq_ok(word):
+    return ' ' not in word and '-' not in word and not word.isupper() and word.lower() not in FREQ_SKIP
 
 
 def path(deck):
@@ -158,11 +165,11 @@ def audit(only=None):
         if same:
             print(f'  같은 뜻 {len(same)}:', ', '.join(same[:15]))
         if z:
-            easy = [w['word'] for w in words if ' ' not in w['word'] and z(w['word']) >= TOO_EASY]
+            easy = [w['word'] for w in words if freq_ok(w['word']) and z(w['word']) >= TOO_EASY]
             if easy:
                 print(f'  너무 쉬움 (Zipf≥{TOO_EASY}) {len(easy)}:', ', '.join(easy))
-            hi = [f"{w['word']}({z(w['word']):.1f})" for w in words if w['level'] == 'basic' and ' ' not in w['word'] and z(w['word']) < 3.4]
-            lo = [f"{w['word']}({z(w['word']):.1f})" for w in words if w['level'] == 'advanced' and ' ' not in w['word'] and z(w['word']) > 4.6]
+            hi = [f"{w['word']}({z(w['word']):.1f})" for w in words if w['level'] == 'basic' and freq_ok(w['word']) and z(w['word']) < 3.4]
+            lo = [f"{w['word']}({z(w['word']):.1f})" for w in words if w['level'] == 'advanced' and freq_ok(w['word']) and z(w['word']) > 4.6]
             if hi:
                 print(f'  기본인데 드문 단어 {len(hi)}:', ', '.join(hi[:15]))
             if lo:
