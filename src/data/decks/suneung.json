@@ -184,8 +184,8 @@
     "word": "especially",
     "meaning": "특히",
     "pos": "adverb",
-    "example": "I love fruit, especially strawberries.",
-    "exampleKo": "저는 과일, 특히 딸기를 좋아해요.",
+    "example": "I love all kinds of fruit, especially fresh strawberries in spring.",
+    "exampleKo": "저는 모든 과일을 좋아하는데, 특히 봄에 나는 신선한 딸기를 좋아해요.",
     "level": "basic",
     "tags": [
       "general"
@@ -256,8 +256,8 @@
     "word": "generation",
     "meaning": "세대",
     "pos": "noun",
-    "example": "Each generation faces new problems.",
-    "exampleKo": "세대마다 새로운 문제에 부딪혀요.",
+    "example": "Each generation faces new problems that the last one never imagined.",
+    "exampleKo": "세대마다 이전 세대가 상상도 못 한 새로운 문제를 마주해요.",
     "level": "basic",
     "tags": [
       "society"
@@ -280,8 +280,8 @@
     "word": "improve",
     "meaning": "향상시키다, 개선하다",
     "pos": "verb",
-    "example": "Practice will improve your writing.",
-    "exampleKo": "연습하면 글쓰기 실력이 좋아질 거예요.",
+    "example": "Reading every day will improve your writing more than you expect.",
+    "exampleKo": "매일 읽으면 생각보다 글쓰기 실력이 더 늘 거예요.",
     "level": "basic",
     "tags": [
       "education"
@@ -484,8 +484,8 @@
     "word": "prefer",
     "meaning": "선호하다",
     "pos": "verb",
-    "example": "I prefer tea to coffee.",
-    "exampleKo": "저는 커피보다 차를 더 좋아해요.",
+    "example": "I prefer tea to coffee, especially late in the evening.",
+    "exampleKo": "저는 커피보다 차가 좋아요, 특히 저녁 늦게는요.",
     "level": "basic",
     "tags": [
       "general"
@@ -652,8 +652,8 @@
     "word": "society",
     "meaning": "사회",
     "pos": "noun",
-    "example": "Technology changes how society works.",
-    "exampleKo": "기술은 사회가 돌아가는 방식을 바꿔요.",
+    "example": "New technology keeps changing the way our society works.",
+    "exampleKo": "새로운 기술은 우리 사회가 돌아가는 방식을 계속 바꾸고 있어요.",
     "level": "basic",
     "tags": [
       "society"
@@ -724,8 +724,8 @@
     "word": "various",
     "meaning": "다양한",
     "pos": "adjective",
-    "example": "The club offers various activities.",
-    "exampleKo": "그 동아리는 다양한 활동을 해요.",
+    "example": "The after-school club offers various activities, from music to robotics.",
+    "exampleKo": "방과 후 동아리는 음악부터 로봇까지 다양한 활동을 제공해요.",
     "level": "basic",
     "tags": [
       "general"
@@ -820,8 +820,8 @@
     "word": "suddenly",
     "meaning": "갑자기",
     "pos": "adverb",
-    "example": "Suddenly, the lights went out.",
-    "exampleKo": "갑자기 불이 꺼졌어요.",
+    "example": "We were watching a movie when suddenly all the lights went out.",
+    "exampleKo": "영화를 보고 있는데 갑자기 불이 다 나갔어요.",
     "level": "basic",
     "tags": [
       "general"
@@ -916,8 +916,8 @@
     "word": "within",
     "meaning": "~ 이내에, ~ 안에",
     "pos": "preposition",
-    "example": "Please reply within three days.",
-    "exampleKo": "3일 이내에 답해 주세요.",
+    "example": "Please reply to this message within three days if you can come.",
+    "exampleKo": "오실 수 있으면 3일 안에 이 메시지에 답해 주세요.",
     "level": "basic",
     "tags": [
       "general"
@@ -1096,8 +1096,8 @@
     "word": "consequence",
     "meaning": "(뒤따르는) 대가, 여파",
     "pos": "noun",
-    "example": "Every choice has a consequence.",
-    "exampleKo": "모든 선택에는 그에 따르는 대가가 있어요.",
+    "example": "Every choice we make has a consequence, whether we notice it or not.",
+    "exampleKo": "우리가 내리는 모든 선택에는 알아차리든 못 하든 결과가 따라요.",
     "level": "core",
     "tags": [
       "society"
@@ -1204,8 +1204,8 @@
     "word": "emotion",
     "meaning": "감정",
     "pos": "noun",
-    "example": "Music can express strong emotions.",
-    "exampleKo": "음악은 강한 감정을 표현할 수 있어요.",
+    "example": "Music can express strong emotions that are hard to put into words.",
+    "exampleKo": "음악은 말로 표현하기 힘든 강한 감정을 표현할 수 있어요.",
     "level": "core",
     "tags": [
       "psychology"
@@ -1228,8 +1228,8 @@
     "word": "enormous",
     "meaning": "거대한, 막대한",
     "pos": "adjective",
-    "example": "Blue whales are enormous animals.",
-    "exampleKo": "대왕고래는 엄청나게 큰 동물이에요.",
+    "example": "Blue whales are enormous animals that can grow over thirty meters long.",
+    "exampleKo": "대왕고래는 몸길이가 30미터 넘게 자랄 수 있는 거대한 동물이에요.",
     "level": "core",
     "tags": [
       "nature"
@@ -1432,8 +1432,8 @@
     "word": "motivate",
     "meaning": "동기를 부여하다",
     "pos": "verb",
-    "example": "Good teachers motivate their students.",
-    "exampleKo": "좋은 선생님은 학생들에게 동기를 부여해요.",
+    "example": "Good teachers know how to motivate students who feel like giving up.",
+    "exampleKo": "좋은 선생님은 포기하고 싶어 하는 학생에게 동기를 줄 줄 알아요.",
     "level": "core",
     "tags": [
       "psychology"
@@ -1456,8 +1456,8 @@
     "word": "obvious",
     "meaning": "분명한, 명백한",
     "pos": "adjective",
-    "example": "The answer seems obvious now.",
-    "exampleKo": "이제 와서 보니 답이 분명해 보여요.",
+    "example": "Once you see the picture, the answer to the riddle seems obvious.",
+    "exampleKo": "그림을 보고 나면 수수께끼의 답이 뻔해 보여요.",
     "level": "core",
     "tags": [
       "general"
@@ -1516,8 +1516,8 @@
     "word": "potential",
     "meaning": "잠재력",
     "pos": "noun",
-    "example": "Every child has great potential.",
-    "exampleKo": "모든 아이에게는 큰 잠재력이 있어요.",
+    "example": "Every child has great potential if they are given the right support.",
+    "exampleKo": "모든 아이는 알맞은 도움을 받으면 큰 잠재력을 발휘할 수 있어요.",
     "level": "core",
     "tags": [
       "education"
@@ -1684,8 +1684,8 @@
     "word": "temporary",
     "meaning": "일시적인",
     "pos": "adjective",
-    "example": "The pain is only temporary.",
-    "exampleKo": "그 통증은 일시적일 뿐이에요.",
+    "example": "The doctor said the pain in my knee is only temporary.",
+    "exampleKo": "의사 선생님이 무릎 통증은 일시적인 거라고 했어요.",
     "level": "core",
     "tags": [
       "general"
@@ -1840,8 +1840,8 @@
     "word": "gradually",
     "meaning": "서서히, 점차",
     "pos": "adverb",
-    "example": "The weather gradually got warmer.",
-    "exampleKo": "날씨가 점점 따뜻해졌어요.",
+    "example": "After a cold March, the weather gradually got warmer in April.",
+    "exampleKo": "추운 3월이 지나고 4월에는 날씨가 서서히 따뜻해졌어요.",
     "level": "core",
     "tags": [
       "general"
@@ -1852,8 +1852,8 @@
     "word": "relatively",
     "meaning": "비교적",
     "pos": "adverb",
-    "example": "The test was relatively easy.",
-    "exampleKo": "시험은 비교적 쉬웠어요.",
+    "example": "The math test was relatively easy compared to last year's.",
+    "exampleKo": "수학 시험은 작년에 비하면 비교적 쉬웠어요.",
     "level": "core",
     "tags": [
       "general"
@@ -1924,8 +1924,8 @@
     "word": "toward",
     "meaning": "~을 향해, ~에 대해",
     "pos": "preposition",
-    "example": "Their attitude toward work changed.",
-    "exampleKo": "일을 대하는 그들의 태도가 바뀌었어요.",
+    "example": "Their attitude toward homework changed after the new teacher arrived.",
+    "exampleKo": "새 선생님이 오신 뒤 숙제에 대한 그들의 태도가 바뀌었어요.",
     "level": "core",
     "tags": [
       "general"
@@ -1936,8 +1936,8 @@
     "word": "throughout",
     "meaning": "~ 내내, ~ 전체에",
     "pos": "preposition",
-    "example": "It rained throughout the night.",
-    "exampleKo": "밤새 비가 내렸어요.",
+    "example": "It rained heavily throughout the night, so the river rose quickly.",
+    "exampleKo": "밤새 비가 많이 와서 강물이 빠르게 불었어요.",
     "level": "core",
     "tags": [
       "general"
@@ -2080,8 +2080,8 @@
     "word": "disrupt",
     "meaning": "방해하다, 지장을 주다",
     "pos": "verb",
-    "example": "The strike disrupted train service.",
-    "exampleKo": "파업으로 열차 운행에 차질이 생겼어요.",
+    "example": "The subway strike disrupted travel for thousands of students.",
+    "exampleKo": "지하철 파업으로 수천 명의 학생이 통학에 지장을 받았어요.",
     "level": "advanced",
     "tags": [
       "society"
@@ -2128,8 +2128,8 @@
     "word": "empirical",
     "meaning": "경험적인, 실증적인",
     "pos": "adjective",
-    "example": "The theory lacks empirical support.",
-    "exampleKo": "그 이론은 실증적인 근거가 부족해요.",
+    "example": "The theory sounds interesting, but it lacks empirical support.",
+    "exampleKo": "그 이론은 흥미롭게 들리지만 실증적인 근거가 부족해요.",
     "level": "advanced",
     "tags": [
       "science"
@@ -2140,8 +2140,8 @@
     "word": "endure",
     "meaning": "견디다, 참다",
     "pos": "verb",
-    "example": "The explorers endured extreme cold.",
-    "exampleKo": "탐험가들은 극심한 추위를 견뎠어요.",
+    "example": "The explorers had to endure extreme cold for many weeks.",
+    "exampleKo": "탐험가들은 몇 주 동안 혹독한 추위를 견뎌야 했어요.",
     "level": "advanced",
     "tags": [
       "psychology"
@@ -2164,8 +2164,8 @@
     "word": "exploit",
     "meaning": "이용하다, 착취하다",
     "pos": "verb",
-    "example": "Some companies exploit cheap labor.",
-    "exampleKo": "어떤 회사들은 값싼 노동력을 착취해요.",
+    "example": "Some companies exploit workers by making them work long hours.",
+    "exampleKo": "어떤 회사들은 노동자에게 장시간 일을 시켜 착취해요.",
     "level": "advanced",
     "tags": [
       "economy"
@@ -2176,8 +2176,8 @@
     "word": "facilitate",
     "meaning": "촉진하다, 쉽게 하다",
     "pos": "verb",
-    "example": "Clear rules facilitate group work.",
-    "exampleKo": "분명한 규칙은 모둠 활동을 수월하게 해 줘요.",
+    "example": "Clear rules facilitate group work and reduce arguments.",
+    "exampleKo": "분명한 규칙은 조별 활동을 수월하게 하고 다툼을 줄여요.",
     "level": "advanced",
     "tags": [
       "education"
@@ -2188,8 +2188,8 @@
     "word": "fragile",
     "meaning": "깨지기 쉬운, 연약한",
     "pos": "adjective",
-    "example": "Coral reefs are fragile ecosystems.",
-    "exampleKo": "산호초는 연약한 생태계예요.",
+    "example": "Coral reefs are fragile ecosystems that are easily damaged by heat.",
+    "exampleKo": "산호초는 열에 쉽게 손상되는 연약한 생태계예요.",
     "level": "advanced",
     "tags": [
       "environment"
@@ -2200,8 +2200,8 @@
     "word": "hypothesis",
     "meaning": "가설",
     "pos": "noun",
-    "example": "The experiment tested his hypothesis.",
-    "exampleKo": "그 실험으로 그의 가설을 검증했어요.",
+    "example": "The scientist designed a simple experiment to test her hypothesis.",
+    "exampleKo": "그 과학자는 자신의 가설을 검증하려고 간단한 실험을 설계했어요.",
     "level": "advanced",
     "tags": [
       "science"
@@ -2224,8 +2224,8 @@
     "word": "inherent",
     "meaning": "타고난, 고유의",
     "pos": "adjective",
-    "example": "Every plan has inherent risks.",
-    "exampleKo": "모든 계획에는 본래 위험이 따라요.",
+    "example": "Every new plan carries some inherent risks that we cannot avoid.",
+    "exampleKo": "모든 새 계획에는 피할 수 없는 고유한 위험이 있어요.",
     "level": "advanced",
     "tags": [
       "philosophy"
@@ -2572,8 +2572,8 @@
     "word": "inhibit",
     "meaning": "억제하다",
     "pos": "verb",
-    "example": "Cold weather inhibits plant growth.",
-    "exampleKo": "추운 날씨는 식물의 성장을 억제해요.",
+    "example": "Cold weather can inhibit plant growth in early spring.",
+    "exampleKo": "이른 봄의 추운 날씨는 식물 성장을 억제할 수 있어요.",
     "level": "advanced",
     "tags": [
       "science"
@@ -14044,8 +14044,8 @@
     "word": "plunge",
     "meaning": "급락하다, 뛰어들다",
     "pos": "verb",
-    "example": "Temperatures plunged below zero overnight.",
-    "exampleKo": "밤사이 기온이 영하로 뚝 떨어졌어요.",
+    "example": "Temperatures plunged below zero overnight, and the roads froze.",
+    "exampleKo": "밤사이 기온이 영하로 뚝 떨어져서 길이 얼었어요.",
     "level": "core",
     "tags": [
       "general"
@@ -21580,8 +21580,8 @@
     "word": "endurance",
     "meaning": "지구력, 인내",
     "pos": "noun",
-    "example": "Long-distance runners need great endurance.",
-    "exampleKo": "장거리 달리기 선수에게는 엄청난 지구력이 필요해요.",
+    "example": "Long-distance runners need great endurance as well as speed.",
+    "exampleKo": "장거리 달리기 선수에게는 속도뿐 아니라 뛰어난 지구력이 필요해요.",
     "level": "core",
     "tags": [
       "health"
@@ -23956,8 +23956,8 @@
     "word": "impeccable",
     "meaning": "흠잡을 데 없는",
     "pos": "adjective",
-    "example": "Her English pronunciation is impeccable.",
-    "exampleKo": "그녀의 영어 발음은 흠잡을 데가 없어요.",
+    "example": "Her English pronunciation is impeccable after years of living abroad.",
+    "exampleKo": "해외에서 몇 년을 살아서 그녀의 영어 발음은 흠잡을 데가 없어요.",
     "level": "advanced",
     "tags": [
       "general"
@@ -26164,8 +26164,8 @@
     "word": "limitation",
     "meaning": "한계, 제한",
     "pos": "noun",
-    "example": "Every study has its limitations.",
-    "exampleKo": "모든 연구에는 한계가 있어요.",
+    "example": "Every study has its limitations, so we should read the results carefully.",
+    "exampleKo": "모든 연구에는 한계가 있으니 결과를 신중하게 읽어야 해요.",
     "level": "core",
     "tags": [
       "general"
@@ -26344,8 +26344,8 @@
     "word": "metabolism",
     "meaning": "신진대사",
     "pos": "noun",
-    "example": "Exercise speeds up your metabolism.",
-    "exampleKo": "운동은 신진대사를 빠르게 해요.",
+    "example": "Regular exercise speeds up your metabolism and helps you sleep better.",
+    "exampleKo": "규칙적인 운동은 신진대사를 빠르게 하고 잠도 잘 오게 해요.",
     "level": "core",
     "tags": [
       "health"
@@ -26932,8 +26932,8 @@
     "word": "precision",
     "meaning": "정밀성, 정확성",
     "pos": "noun",
-    "example": "Surgeons work with great precision.",
-    "exampleKo": "외과 의사는 아주 정밀하게 일해요.",
+    "example": "Surgeons must work with great precision during long operations.",
+    "exampleKo": "외과 의사는 긴 수술 동안 아주 정밀하게 일해야 해요.",
     "level": "core",
     "tags": [
       "science"
@@ -30196,8 +30196,8 @@
     "word": "prevention",
     "meaning": "예방",
     "pos": "noun",
-    "example": "Prevention is better than cure.",
-    "exampleKo": "예방이 치료보다 나아요.",
+    "example": "When it comes to health, prevention is always better than cure.",
+    "exampleKo": "건강에 관해서는 예방이 치료보다 언제나 나아요.",
     "level": "core",
     "tags": [
       "health"
@@ -31120,8 +31120,8 @@
     "word": "shortcoming",
     "meaning": "단점, 결점",
     "pos": "noun",
-    "example": "Every plan has its shortcomings.",
-    "exampleKo": "모든 계획에는 단점이 있어요.",
+    "example": "Every plan has its shortcomings, but this one has the fewest.",
+    "exampleKo": "모든 계획에는 단점이 있지만 이 계획이 가장 적어요.",
     "level": "core",
     "tags": [
       "psychology"
@@ -31528,8 +31528,8 @@
     "word": "surpass",
     "meaning": "능가하다, 뛰어넘다",
     "pos": "verb",
-    "example": "Her score surpassed everyone's expectations.",
-    "exampleKo": "그녀의 점수는 모두의 예상을 뛰어넘었어요.",
+    "example": "Her final score surpassed everyone's expectations, including her own.",
+    "exampleKo": "그녀의 최종 점수는 자기 자신을 포함해 모두의 기대를 뛰어넘었어요.",
     "level": "core",
     "tags": [
       "general"
@@ -32920,8 +32920,8 @@
     "word": "languish",
     "meaning": "시들다, 쇠약해지다",
     "pos": "verb",
-    "example": "Plants languish without enough sunlight.",
-    "exampleKo": "식물은 햇빛이 부족하면 시들해져요.",
+    "example": "Without enough sunlight, the plants in the basement began to languish.",
+    "exampleKo": "햇빛이 부족하자 지하실의 식물들이 시들기 시작했어요.",
     "level": "advanced",
     "tags": [
       "feeling"
@@ -34168,8 +34168,8 @@
     "word": "introspection",
     "meaning": "자기 성찰, 내성",
     "pos": "noun",
-    "example": "Keeping a diary encourages introspection.",
-    "exampleKo": "일기를 쓰면 자기 성찰을 하게 돼요.",
+    "example": "Keeping a diary every night encourages introspection and calm.",
+    "exampleKo": "매일 밤 일기를 쓰면 자기 성찰을 하게 되고 마음이 차분해져요.",
     "level": "advanced",
     "tags": [
       "psychology"
