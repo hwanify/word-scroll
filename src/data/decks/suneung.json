@@ -2618,10 +2618,10 @@
   {
     "id": "s0221",
     "word": "predominantly",
-    "meaning": "주로, 대부분",
+    "meaning": "대개, 압도적으로",
     "pos": "adverb",
-    "example": "The town is predominantly young families.",
-    "exampleKo": "그 마을은 주로 젊은 가족들로 이루어져 있어요.",
+    "example": "The people in this town are predominantly young families with children.",
+    "exampleKo": "이 마을 사람들은 대개 아이가 있는 젊은 가족이에요.",
     "level": "advanced",
     "tags": [
       "society"
