@@ -77998,5 +77998,2405 @@
     "tags": [
       "health"
     ]
+  },
+  {
+    "id": "s6505",
+    "word": "depend on",
+    "meaning": "~에 좌우되다, ~에 의존하다",
+    "pos": "verb",
+    "example": "Whether the plants survive will depend on how much rain falls.",
+    "exampleKo": "식물이 살아남을지는 비가 얼마나 오느냐에 달려 있어요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6506",
+    "word": "rely on",
+    "meaning": "~을 믿고 기대다",
+    "pos": "verb",
+    "example": "Many students rely on their phones to check the time.",
+    "exampleKo": "많은 학생이 시간을 확인할 때 휴대폰에 기대요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6507",
+    "word": "consist of",
+    "meaning": "~으로 이루어져 있다",
+    "pos": "verb",
+    "example": "Water molecules consist of two hydrogen atoms and one oxygen atom.",
+    "exampleKo": "물 분자는 수소 원자 두 개와 산소 원자 하나로 이루어져 있어요.",
+    "level": "basic",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s6508",
+    "word": "deal with",
+    "meaning": "(문제를) 붙잡고 해결하다",
+    "pos": "verb",
+    "example": "Teachers must deal with many different problems every single day.",
+    "exampleKo": "교사는 매일 여러 가지 문제를 다뤄야 해요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6509",
+    "word": "cope with",
+    "meaning": "(어려움에) 맞서 견디다",
+    "pos": "verb",
+    "example": "Talking to friends helps teenagers cope with stress before exams.",
+    "exampleKo": "친구와 이야기하면 십 대가 시험 전 스트레스를 이겨 내는 데 도움이 돼요.",
+    "level": "basic",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s6510",
+    "word": "look up to",
+    "meaning": "~을 존경하다, 우러러보다",
+    "pos": "verb",
+    "example": "Younger children often look up to their older brothers and sisters.",
+    "exampleKo": "어린아이들은 흔히 형이나 언니를 우러러봐요.",
+    "level": "basic",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s6511",
+    "word": "look down on",
+    "meaning": "~을 깔보다, 업신여기다",
+    "pos": "verb",
+    "example": "It is wrong to look down on people because of their jobs.",
+    "exampleKo": "직업 때문에 사람을 깔보는 건 잘못이에요.",
+    "level": "basic",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s6512",
+    "word": "put up with",
+    "meaning": "~을 참고 견디다",
+    "pos": "verb",
+    "example": "Our neighbors had to put up with the noise for months.",
+    "exampleKo": "이웃들은 몇 달 동안 그 소음을 참고 견뎌야 했어요.",
+    "level": "basic",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "s6513",
+    "word": "make up for",
+    "meaning": "~을 만회하다, 벌충하다",
+    "pos": "verb",
+    "example": "He studied all weekend to make up for the lost time.",
+    "exampleKo": "그는 잃어버린 시간을 만회하려고 주말 내내 공부했어요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6514",
+    "word": "take after",
+    "meaning": "(부모·가족을) 빼닮다",
+    "pos": "verb",
+    "example": "Many children take after their parents in both looks and habits.",
+    "exampleKo": "많은 아이가 외모와 습관 모두 부모를 닮아요.",
+    "level": "basic",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "s6515",
+    "word": "turn into",
+    "meaning": "~으로 변하다",
+    "pos": "verb",
+    "example": "Heat can turn into a serious danger for older people in summer.",
+    "exampleKo": "여름철 더위는 노인에게 심각한 위험으로 변할 수 있어요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6516",
+    "word": "run into",
+    "meaning": "(우연히) 딱 마주치게 되다",
+    "pos": "verb",
+    "example": "You may run into problems if you start the project too late.",
+    "exampleKo": "프로젝트를 너무 늦게 시작하면 문제에 부딪힐 수 있어요.",
+    "level": "basic",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "s6517",
+    "word": "come across",
+    "meaning": "우연히 발견하다",
+    "pos": "verb",
+    "example": "While cleaning, I happened to come across my old diary.",
+    "exampleKo": "청소하다가 우연히 옛날 일기장을 발견했어요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6518",
+    "word": "get rid of",
+    "meaning": "~을 없애 버리다",
+    "pos": "verb",
+    "example": "It is hard to get rid of bad habits once they form.",
+    "exampleKo": "나쁜 습관은 한번 생기면 없애기 어려워요.",
+    "level": "basic",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "s6519",
+    "word": "look after",
+    "meaning": "~을 돌보다",
+    "pos": "verb",
+    "example": "Older students sometimes look after the younger ones at lunch.",
+    "exampleKo": "점심시간에 상급생이 가끔 하급생을 돌봐요.",
+    "level": "basic",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "s6520",
+    "word": "hold back",
+    "meaning": "(감정을) 꾹 참다, 머뭇거리다",
+    "pos": "verb",
+    "example": "She tried to hold back her tears during the farewell speech.",
+    "exampleKo": "그녀는 작별 연설 중에 눈물을 참으려고 애썼어요.",
+    "level": "basic",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s6521",
+    "word": "pass away",
+    "meaning": "돌아가시다",
+    "pos": "verb",
+    "example": "When my grandfather began to pass away, the whole family gathered.",
+    "exampleKo": "할아버지가 돌아가시려 할 때 온 가족이 모였어요.",
+    "level": "basic",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "s6522",
+    "word": "end up",
+    "meaning": "결국 ~하게 되다",
+    "pos": "verb",
+    "example": "If you skip breakfast, you may end up eating too much later.",
+    "exampleKo": "아침을 거르면 나중에 결국 과식하게 될 수 있어요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6523",
+    "word": "stand out",
+    "meaning": "눈에 띄다, 두드러지다",
+    "pos": "verb",
+    "example": "Bright colors help important signs stand out from the background.",
+    "exampleKo": "밝은 색은 중요한 표지판이 배경에서 눈에 띄게 해 줘요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6524",
+    "word": "count on",
+    "meaning": "~을 믿고 의지하다",
+    "pos": "verb",
+    "example": "You can always count on her to finish her work on time.",
+    "exampleKo": "그녀가 제때 일을 끝낼 거라고 언제나 믿어도 돼요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6525",
+    "word": "focus on",
+    "meaning": "~에 초점을 맞추다",
+    "pos": "verb",
+    "example": "Try to focus on one subject at a time while studying.",
+    "exampleKo": "공부할 때는 한 번에 한 과목에 집중해 보세요.",
+    "level": "basic",
+    "tags": [
+      "education"
+    ]
+  },
+  {
+    "id": "s6526",
+    "word": "be familiar with",
+    "meaning": "~을 잘 알다, ~에 익숙하다",
+    "pos": "verb",
+    "example": "Before the trip, you should be familiar with the local rules.",
+    "exampleKo": "여행 전에 그 지역 규칙을 잘 알아 두어야 해요.",
+    "level": "basic",
+    "tags": [
+      "education"
+    ]
+  },
+  {
+    "id": "s6527",
+    "word": "in other words",
+    "meaning": "다시 말해서",
+    "pos": "adverb",
+    "example": "The bird cannot fly; in other words, it lives only on land.",
+    "exampleKo": "그 새는 날지 못해요. 다시 말해 땅에서만 살아요.",
+    "level": "basic",
+    "tags": [
+      "language"
+    ]
+  },
+  {
+    "id": "s6528",
+    "word": "for instance",
+    "meaning": "예를 들어",
+    "pos": "adverb",
+    "example": "Some animals, for instance bats, hunt mainly at night.",
+    "exampleKo": "어떤 동물들, 예를 들어 박쥐는 주로 밤에 사냥해요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6529",
+    "word": "on average",
+    "meaning": "평균적으로",
+    "pos": "adverb",
+    "example": "On average, adults need about eight hours of sleep each night.",
+    "exampleKo": "평균적으로 어른은 매일 밤 약 여덟 시간의 잠이 필요해요.",
+    "level": "basic",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s6530",
+    "word": "on purpose",
+    "meaning": "일부러 작정하고",
+    "pos": "adverb",
+    "example": "He did not break the window on purpose; it was an accident.",
+    "exampleKo": "그가 일부러 창문을 깬 게 아니라 사고였어요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6531",
+    "word": "by accident",
+    "meaning": "뜻하지 않게, 우연한 계기로",
+    "pos": "adverb",
+    "example": "Many great discoveries in science were made by accident.",
+    "exampleKo": "과학의 많은 위대한 발견은 우연히 이루어졌어요.",
+    "level": "basic",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s6532",
+    "word": "little by little",
+    "meaning": "조금씩, 하나하나",
+    "pos": "adverb",
+    "example": "Little by little, the small village grew into a busy town.",
+    "exampleKo": "그 작은 마을은 조금씩 붐비는 도시로 자랐어요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6533",
+    "word": "sooner or later",
+    "meaning": "조만간, 언젠가는",
+    "pos": "adverb",
+    "example": "Sooner or later, everyone has to face their own fears.",
+    "exampleKo": "조만간 모든 사람은 자기 두려움과 마주해야 해요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6534",
+    "word": "apart from",
+    "meaning": "~을 제외하고, ~ 말고도",
+    "pos": "preposition",
+    "example": "Apart from a few mistakes, her essay was almost perfect.",
+    "exampleKo": "몇 가지 실수를 빼면 그녀의 에세이는 거의 완벽했어요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6535",
+    "word": "account for",
+    "meaning": "(몇 퍼센트를) 점하다, (이유를) 설명해 주다",
+    "pos": "verb",
+    "example": "Oceans account for about seventy percent of the Earth's surface.",
+    "exampleKo": "바다는 지구 표면의 약 70퍼센트를 차지해요.",
+    "level": "core",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s6536",
+    "word": "result in",
+    "meaning": "(결과로) ~을 낳다, ~으로 끝나다",
+    "pos": "verb",
+    "example": "Poor sleep can result in weak memory and slow reactions.",
+    "exampleKo": "잠을 잘 못 자면 기억력이 약해지고 반응이 느려질 수 있어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6537",
+    "word": "result from",
+    "meaning": "~에서 비롯되다",
+    "pos": "verb",
+    "example": "Many accidents result from simple mistakes made by tired drivers.",
+    "exampleKo": "많은 사고는 지친 운전자의 단순한 실수에서 비롯돼요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6538",
+    "word": "take into account",
+    "meaning": "~을 고려하다, 감안하다",
+    "pos": "verb",
+    "example": "Good planners take into account both the weather and the distance.",
+    "exampleKo": "계획을 잘 세우는 사람은 날씨와 거리를 모두 감안해요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6539",
+    "word": "be likely to",
+    "meaning": "~할 가능성이 높다",
+    "pos": "verb",
+    "example": "Without enough rain, this year's crops would be likely to fail.",
+    "exampleKo": "비가 충분히 오지 않으면 올해 농사는 망칠 가능성이 높아요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6540",
+    "word": "contribute to",
+    "meaning": "~에 기여하다, ~의 한 원인이 되다",
+    "pos": "verb",
+    "example": "Cars and factories contribute to air pollution in big cities.",
+    "exampleKo": "자동차와 공장은 대도시 대기 오염의 한 원인이 돼요.",
+    "level": "core",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s6541",
+    "word": "lead to",
+    "meaning": "~으로 이어지다",
+    "pos": "verb",
+    "example": "Small changes in daily habits can lead to big results.",
+    "exampleKo": "일상 습관의 작은 변화가 큰 결과로 이어질 수 있어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6542",
+    "word": "make sense of",
+    "meaning": "~을 이해하다, ~의 의미를 파악하다",
+    "pos": "verb",
+    "example": "Babies slowly learn to make sense of the sounds around them.",
+    "exampleKo": "아기는 주변 소리의 의미를 천천히 파악하게 돼요.",
+    "level": "core",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s6543",
+    "word": "make use of",
+    "meaning": "~을 활용하다",
+    "pos": "verb",
+    "example": "Smart farmers make use of every drop of rain they collect.",
+    "exampleKo": "현명한 농부는 모은 빗물을 한 방울도 빠짐없이 활용해요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6544",
+    "word": "take advantage of",
+    "meaning": "~을 이용하다, 기회로 삼다",
+    "pos": "verb",
+    "example": "Students should take advantage of the library during the vacation.",
+    "exampleKo": "학생들은 방학 동안 도서관을 잘 이용해야 해요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6545",
+    "word": "bring about",
+    "meaning": "(변화를) 가져오다, 불러오다",
+    "pos": "verb",
+    "example": "New technology can bring about huge changes in how we work.",
+    "exampleKo": "새 기술은 우리가 일하는 방식에 큰 변화를 가져올 수 있어요.",
+    "level": "core",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s6546",
+    "word": "call for",
+    "meaning": "~을 요구하다, 필요하게 만들다",
+    "pos": "verb",
+    "example": "The situation will call for quick action from the government.",
+    "exampleKo": "이 상황은 정부의 빠른 조치를 필요로 할 거예요.",
+    "level": "core",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s6547",
+    "word": "rule out",
+    "meaning": "(가능성을) 아예 지워 버리다",
+    "pos": "verb",
+    "example": "Scientists cannot rule out the chance of life on that planet.",
+    "exampleKo": "과학자들은 그 행성에 생명이 있을 가능성을 배제할 수 없어요.",
+    "level": "core",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s6548",
+    "word": "turn down",
+    "meaning": "(제안·부탁을) 받아들이지 않다",
+    "pos": "verb",
+    "example": "She decided to turn down the offer and stay at her school.",
+    "exampleKo": "그녀는 그 제안을 거절하고 학교에 남기로 했어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6549",
+    "word": "give in",
+    "meaning": "결국 받아들이다, (유혹에) 넘어가다",
+    "pos": "verb",
+    "example": "It is easy to give in to the desire to check your phone.",
+    "exampleKo": "휴대폰을 확인하고 싶은 욕구에 지기 쉬워요.",
+    "level": "core",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s6550",
+    "word": "give way to",
+    "meaning": "~에 자리를 내주다, ~으로 바뀌다",
+    "pos": "verb",
+    "example": "In spring, the cold winds slowly give way to warm breezes.",
+    "exampleKo": "봄이 되면 찬 바람이 서서히 따뜻한 산들바람으로 바뀌어요.",
+    "level": "core",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "id": "s6551",
+    "word": "break out",
+    "meaning": "(전쟁·화재가) 갑자기 일어나다",
+    "pos": "verb",
+    "example": "A war could break out if the two countries keep fighting.",
+    "exampleKo": "두 나라가 계속 다투면 전쟁이 일어날 수 있어요.",
+    "level": "core",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "id": "s6552",
+    "word": "break through",
+    "meaning": "(장벽을) 뚫다, 돌파하다",
+    "pos": "verb",
+    "example": "Tiny plants can break through cracks in hard concrete.",
+    "exampleKo": "작은 식물이 단단한 콘크리트 틈을 뚫고 나올 수 있어요.",
+    "level": "core",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s6553",
+    "word": "come about",
+    "meaning": "(어떤 일이) 벌어지게 되다",
+    "pos": "verb",
+    "example": "Historians study how great changes in society come about.",
+    "exampleKo": "역사학자들은 사회의 큰 변화가 어떻게 일어나는지 연구해요.",
+    "level": "core",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "id": "s6554",
+    "word": "go through",
+    "meaning": "(어려움을) 겪어 내다",
+    "pos": "verb",
+    "example": "Most teenagers go through a period of doubt about themselves.",
+    "exampleKo": "대부분의 십 대는 자신에 대해 의심하는 시기를 겪어요.",
+    "level": "core",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s6555",
+    "word": "fall apart",
+    "meaning": "무너져 내리다, 엉망이 되다",
+    "pos": "verb",
+    "example": "Without trust, even a strong team can fall apart quickly.",
+    "exampleKo": "신뢰가 없으면 강한 팀도 금방 무너질 수 있어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6556",
+    "word": "fall behind",
+    "meaning": "뒤처지다",
+    "pos": "verb",
+    "example": "Students who miss many classes may fall behind their classmates.",
+    "exampleKo": "수업을 많이 빠진 학생은 반 친구들보다 뒤처질 수 있어요.",
+    "level": "core",
+    "tags": [
+      "education"
+    ]
+  },
+  {
+    "id": "s6557",
+    "word": "wind up",
+    "meaning": "결국 ~에 이르다",
+    "pos": "verb",
+    "example": "People who never plan may wind up in difficult situations.",
+    "exampleKo": "계획을 세우지 않는 사람은 결국 곤란한 상황에 처할 수 있어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6558",
+    "word": "stand for",
+    "meaning": "(약자가) ~을 나타내다, (가치를) 내세우다",
+    "pos": "verb",
+    "example": "The letters DNA stand for a long scientific name.",
+    "exampleKo": "DNA라는 글자는 긴 과학 이름을 나타내요.",
+    "level": "core",
+    "tags": [
+      "language"
+    ]
+  },
+  {
+    "id": "s6559",
+    "word": "stand by",
+    "meaning": "(곁을) 지켜 주다",
+    "pos": "verb",
+    "example": "True friends stand by you even when things go wrong.",
+    "exampleKo": "진정한 친구는 일이 잘못될 때도 곁을 지켜 줘요.",
+    "level": "core",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s6560",
+    "word": "dwell on",
+    "meaning": "(지난 일을) 계속 곱씹다",
+    "pos": "verb",
+    "example": "Try not to dwell on mistakes you cannot change.",
+    "exampleKo": "바꿀 수 없는 실수를 곱씹지 않도록 해 보세요.",
+    "level": "core",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s6561",
+    "word": "reflect on",
+    "meaning": "~을 되돌아보다, 곰곰이 따져 보다",
+    "pos": "verb",
+    "example": "Writing a diary helps you reflect on your day.",
+    "exampleKo": "일기를 쓰면 하루를 되돌아보는 데 도움이 돼요.",
+    "level": "core",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s6562",
+    "word": "comment on",
+    "meaning": "~에 대해 논평하다, 의견을 말하다",
+    "pos": "verb",
+    "example": "The judges will comment on each student's speech afterward.",
+    "exampleKo": "심사위원들이 끝나고 각 학생의 연설에 대해 의견을 말해 줄 거예요.",
+    "level": "core",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "s6563",
+    "word": "insist on",
+    "meaning": "~을 고집하다, 강력히 요구하다",
+    "pos": "verb",
+    "example": "My grandmother will insist on cooking for everyone at the holiday.",
+    "exampleKo": "할머니는 명절에 모두를 위해 요리하겠다고 고집하실 거예요.",
+    "level": "core",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "s6564",
+    "word": "concentrate on",
+    "meaning": "~에 정신을 모으다",
+    "pos": "verb",
+    "example": "It is hard to concentrate on homework with the television on.",
+    "exampleKo": "텔레비전을 켜 두면 숙제에 전념하기 어려워요.",
+    "level": "core",
+    "tags": [
+      "education"
+    ]
+  },
+  {
+    "id": "s6565",
+    "word": "be aware of",
+    "meaning": "~을 알고 있다, 의식하다",
+    "pos": "verb",
+    "example": "Drivers must be aware of children playing near schools.",
+    "exampleKo": "운전자는 학교 근처에서 노는 아이들을 늘 의식해야 해요.",
+    "level": "core",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s6566",
+    "word": "be capable of",
+    "meaning": "~할 능력이 있다",
+    "pos": "verb",
+    "example": "Some birds seem to be capable of flying for days without rest.",
+    "exampleKo": "어떤 새는 며칠 동안 쉬지 않고 날 능력이 있는 것 같아요.",
+    "level": "core",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s6567",
+    "word": "be responsible for",
+    "meaning": "~을 책임지다, ~을 일으킨 원인이다",
+    "pos": "verb",
+    "example": "Scientists believe tiny bacteria can be responsible for many common diseases.",
+    "exampleKo": "과학자들은 작은 세균이 많은 흔한 질병을 일으킬 수 있다고 봐요.",
+    "level": "core",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s6568",
+    "word": "be subject to",
+    "meaning": "~의 대상이다, ~을 받기 쉽다",
+    "pos": "verb",
+    "example": "All visitors will be subject to a security check at the gate.",
+    "exampleKo": "모든 방문객은 입구에서 보안 검사를 받게 돼요.",
+    "level": "core",
+    "tags": [
+      "rules"
+    ]
+  },
+  {
+    "id": "s6569",
+    "word": "be exposed to",
+    "meaning": "~에 노출되다",
+    "pos": "verb",
+    "example": "Workers who may be exposed to loud noise should wear ear protection.",
+    "exampleKo": "큰 소음에 노출될 수 있는 노동자는 귀마개를 써야 해요.",
+    "level": "core",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "s6570",
+    "word": "be willing to",
+    "meaning": "기꺼이 ~하다",
+    "pos": "verb",
+    "example": "Most people will be willing to help if you ask politely.",
+    "exampleKo": "정중히 부탁하면 대부분의 사람이 기꺼이 도와줄 거예요.",
+    "level": "core",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s6571",
+    "word": "be eager to",
+    "meaning": "몹시 ~하고 싶어 하다",
+    "pos": "verb",
+    "example": "New students always seem to be eager to join the science club.",
+    "exampleKo": "신입생들은 늘 과학 동아리에 몹시 들어가고 싶어 하는 것 같아요.",
+    "level": "core",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s6572",
+    "word": "be engaged in",
+    "meaning": "~에 종사하다, 몰두하다",
+    "pos": "verb",
+    "example": "Many villagers used to be engaged in fishing and farming.",
+    "exampleKo": "많은 마을 사람이 예전엔 어업과 농업에 종사했어요.",
+    "level": "core",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s6573",
+    "word": "be involved in",
+    "meaning": "~에 관여하다, 끼어 있다",
+    "pos": "verb",
+    "example": "Parents should be involved in their children's education.",
+    "exampleKo": "부모는 자녀 교육에 참여해야 해요.",
+    "level": "core",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s6574",
+    "word": "be concerned with",
+    "meaning": "~에 관심을 두다, ~을 다루다",
+    "pos": "verb",
+    "example": "A good scientist should be concerned with facts, not opinions.",
+    "exampleKo": "좋은 과학자는 의견이 아니라 사실에 관심을 두어야 해요.",
+    "level": "core",
+    "tags": [
+      "philosophy"
+    ]
+  },
+  {
+    "id": "s6575",
+    "word": "be associated with",
+    "meaning": "~와 관련이 있다",
+    "pos": "verb",
+    "example": "A lack of exercise can be associated with many health problems.",
+    "exampleKo": "운동 부족은 많은 건강 문제와 관련이 있을 수 있어요.",
+    "level": "core",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s6576",
+    "word": "be dependent on",
+    "meaning": "~에 의존하는",
+    "pos": "verb",
+    "example": "The small island will be dependent on ships for food and fuel.",
+    "exampleKo": "그 작은 섬은 식량과 연료를 배에 의존하게 될 거예요.",
+    "level": "core",
+    "tags": [
+      "economy"
+    ]
+  },
+  {
+    "id": "s6577",
+    "word": "be independent of",
+    "meaning": "~에서 독립적인",
+    "pos": "verb",
+    "example": "In a fair country, courts must be independent of the government.",
+    "exampleKo": "공정한 나라에서는 법원이 정부에서 독립적이어야 해요.",
+    "level": "core",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s6578",
+    "word": "be based on",
+    "meaning": "~에 바탕을 두다",
+    "pos": "verb",
+    "example": "A good decision should be based on facts, not rumors.",
+    "exampleKo": "좋은 결정은 소문이 아니라 사실에 바탕을 두어야 해요.",
+    "level": "core",
+    "tags": [
+      "art"
+    ]
+  },
+  {
+    "id": "s6579",
+    "word": "be related to",
+    "meaning": "~와 관계가 있다",
+    "pos": "verb",
+    "example": "Your mood can be related to how much sunlight you get.",
+    "exampleKo": "기분은 햇빛을 얼마나 받느냐와 관계가 있을 수 있어요.",
+    "level": "core",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s6580",
+    "word": "be relevant to",
+    "meaning": "~와 관련 있다, 의미가 있다",
+    "pos": "verb",
+    "example": "Lessons should be relevant to the real lives of students.",
+    "exampleKo": "수업은 학생들의 실제 삶과 관련 있어야 해요.",
+    "level": "core",
+    "tags": [
+      "education"
+    ]
+  },
+  {
+    "id": "s6581",
+    "word": "be essential to",
+    "meaning": "~에 꼭 필요하다",
+    "pos": "verb",
+    "example": "Clean water and enough sleep will always be essential to good health.",
+    "exampleKo": "깨끗한 물과 충분한 잠은 언제나 건강에 꼭 필요해요.",
+    "level": "core",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s6582",
+    "word": "be vulnerable to",
+    "meaning": "~에 취약하다",
+    "pos": "verb",
+    "example": "Small islands will be vulnerable to rising sea levels this century.",
+    "exampleKo": "작은 섬들은 이번 세기에 해수면 상승에 취약할 거예요.",
+    "level": "core",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s6583",
+    "word": "in contrast",
+    "meaning": "대조적으로, 반면에",
+    "pos": "adverb",
+    "example": "Cats sleep most of the day; in contrast, dogs need more activity.",
+    "exampleKo": "고양이는 하루 대부분을 자는 데 반해 개는 더 많은 활동이 필요해요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6584",
+    "word": "in addition",
+    "meaning": "덧붙여, 그 밖에",
+    "pos": "adverb",
+    "example": "In addition, the new library has a quiet room for studying.",
+    "exampleKo": "게다가 새 도서관에는 공부할 수 있는 조용한 방이 있어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6585",
+    "word": "in spite of",
+    "meaning": "~인데도, ~을 무릅쓰고",
+    "pos": "preposition",
+    "example": "In spite of the heavy rain, the festival went on as planned.",
+    "exampleKo": "폭우에도 불구하고 축제는 계획대로 진행됐어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6586",
+    "word": "rather than",
+    "meaning": "~보다는, ~하는 대신",
+    "pos": "preposition",
+    "example": "Try walking rather than taking the bus for short trips.",
+    "exampleKo": "가까운 거리는 버스를 타기보다 걸어 보세요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6587",
+    "word": "as opposed to",
+    "meaning": "~와는 대조적으로",
+    "pos": "preposition",
+    "example": "We need real action, as opposed to more empty promises.",
+    "exampleKo": "또 공허한 약속이 아니라 실제 행동이 필요해요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6588",
+    "word": "with respect to",
+    "meaning": "~의 측면에서, ~에 대해서는",
+    "pos": "preposition",
+    "example": "With respect to safety, the new bridge is much better.",
+    "exampleKo": "안전에 관해서는 새 다리가 훨씬 나아요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6589",
+    "word": "on the contrary",
+    "meaning": "오히려, 그와 반대로",
+    "pos": "adverb",
+    "example": "The test was not easy; on the contrary, it was very hard.",
+    "exampleKo": "시험은 쉽지 않았어요. 오히려 아주 어려웠어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6590",
+    "word": "on the other hand",
+    "meaning": "다른 한편으로는",
+    "pos": "adverb",
+    "example": "City life is exciting; on the other hand, it can be lonely.",
+    "exampleKo": "도시 생활은 신나지만 다른 한편으로는 외로울 수 있어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6591",
+    "word": "as a result",
+    "meaning": "그 결과로",
+    "pos": "adverb",
+    "example": "The river flooded, and as a result, many roads were closed.",
+    "exampleKo": "강이 범람했고 그 결과 많은 도로가 막혔어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6592",
+    "word": "by contrast",
+    "meaning": "그에 비해, 비교해 보면",
+    "pos": "adverb",
+    "example": "Deserts get little rain; by contrast, rainforests are wet all year.",
+    "exampleKo": "사막은 비가 거의 오지 않는 데 비해 열대 우림은 일 년 내내 습해요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6593",
+    "word": "to some extent",
+    "meaning": "어느 정도는",
+    "pos": "adverb",
+    "example": "To some extent, our habits are shaped by our families.",
+    "exampleKo": "어느 정도는 우리 습관이 가족에 의해 만들어져요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6594",
+    "word": "at first glance",
+    "meaning": "언뜻 보기에는",
+    "pos": "adverb",
+    "example": "At first glance, the two paintings look exactly the same.",
+    "exampleKo": "언뜻 보기에는 두 그림이 똑같아 보여요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6595",
+    "word": "not to mention",
+    "meaning": "~은 말할 것도 없고",
+    "pos": "preposition",
+    "example": "The trip was tiring, not to mention very long.",
+    "exampleKo": "그 여행은 아주 긴 건 말할 것도 없고 피곤하기도 했어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6596",
+    "word": "more or less",
+    "meaning": "얼추, 대충",
+    "pos": "adverb",
+    "example": "The two plans are more or less the same in size.",
+    "exampleKo": "두 계획은 규모가 거의 같아요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6597",
+    "word": "in turn",
+    "meaning": "차례로, 그 결과 다시",
+    "pos": "adverb",
+    "example": "Plants feed insects, which in turn feed birds.",
+    "exampleKo": "식물은 곤충을 먹여 살리고, 곤충은 다시 새를 먹여 살려요.",
+    "level": "core",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s6598",
+    "word": "in need of",
+    "meaning": "~이 필요한",
+    "pos": "preposition",
+    "example": "Many old buildings in the city are in need of repair.",
+    "exampleKo": "도시의 많은 오래된 건물이 수리가 필요해요.",
+    "level": "core",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s6599",
+    "word": "in harmony with",
+    "meaning": "~와 조화를 이루어",
+    "pos": "preposition",
+    "example": "The village people lived in harmony with nature for centuries.",
+    "exampleKo": "그 마을 사람들은 수백 년 동안 자연과 조화를 이루며 살았어요.",
+    "level": "core",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s6600",
+    "word": "in search of",
+    "meaning": "~을 찾아서",
+    "pos": "preposition",
+    "example": "Early humans moved across continents in search of food.",
+    "exampleKo": "초기 인류는 먹을 것을 찾아 대륙을 가로질러 이동했어요.",
+    "level": "core",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "id": "s6601",
+    "word": "at risk",
+    "meaning": "위험에 처한",
+    "pos": "adjective",
+    "example": "Children who skip meals are at risk of poor growth.",
+    "exampleKo": "끼니를 거르는 아이는 성장이 더딜 위험이 있어요.",
+    "level": "core",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "s6602",
+    "word": "for the sake of",
+    "meaning": "~을 위해서",
+    "pos": "preposition",
+    "example": "Please lower your voice for the sake of the sleeping baby.",
+    "exampleKo": "자는 아기를 위해 목소리를 낮춰 주세요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6603",
+    "word": "let alone",
+    "meaning": "~은 고사하고",
+    "pos": "conjunction",
+    "example": "I can barely walk after the race, let alone run again.",
+    "exampleKo": "경주 후에 다시 달리기는커녕 겨우 걸을 수 있어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6604",
+    "word": "as far as",
+    "meaning": "~하는 범위 안에서는",
+    "pos": "conjunction",
+    "example": "As far as I know, the museum is closed on Mondays.",
+    "exampleKo": "제가 아는 한 그 박물관은 월요일에 문을 닫아요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6605",
+    "word": "take for granted",
+    "meaning": "당연시하다, 고마운 줄 모르다",
+    "pos": "verb",
+    "example": "We often take for granted the clean air we breathe every day.",
+    "exampleKo": "우리는 매일 숨 쉬는 깨끗한 공기를 당연하게 여기곤 해요.",
+    "level": "core",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s6606",
+    "word": "keep pace with",
+    "meaning": "~에 뒤지지 않고 따라가다",
+    "pos": "verb",
+    "example": "Schools struggle to keep pace with fast changes in technology.",
+    "exampleKo": "학교는 빠른 기술 변화를 따라가느라 애를 먹어요.",
+    "level": "core",
+    "tags": [
+      "tech"
+    ]
+  },
+  {
+    "id": "s6607",
+    "word": "bear in mind",
+    "meaning": "명심하다, 염두에 두다",
+    "pos": "verb",
+    "example": "Bear in mind that the museum closes early on Sundays.",
+    "exampleKo": "일요일엔 박물관이 일찍 문을 닫는다는 걸 염두에 두세요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6608",
+    "word": "play a role in",
+    "meaning": "~에서 역할을 하다",
+    "pos": "verb",
+    "example": "Sleep may play a role in how well we remember new words.",
+    "exampleKo": "잠은 새 단어를 얼마나 잘 기억하는지에 한몫할 수 있어요.",
+    "level": "core",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s6609",
+    "word": "fall short of",
+    "meaning": "(기대·목표에) 못 미치다",
+    "pos": "verb",
+    "example": "The results may fall short of what the scientists hoped for.",
+    "exampleKo": "결과가 과학자들이 바라던 것에 못 미칠 수도 있어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6610",
+    "word": "in the first place",
+    "meaning": "애초에",
+    "pos": "adverb",
+    "example": "Why did you agree to the plan in the first place?",
+    "exampleKo": "애초에 왜 그 계획에 동의했어요?",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6611",
+    "word": "for the most part",
+    "meaning": "대부분은, 대체로 보아",
+    "pos": "adverb",
+    "example": "For the most part, the students enjoyed the long field trip.",
+    "exampleKo": "대체로 학생들은 긴 현장 학습을 즐겼어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6612",
+    "word": "on the whole",
+    "meaning": "전반적으로",
+    "pos": "adverb",
+    "example": "On the whole, the new rules have made the school safer.",
+    "exampleKo": "전반적으로 새 규칙이 학교를 더 안전하게 만들었어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6613",
+    "word": "in practice",
+    "meaning": "실제로는",
+    "pos": "adverb",
+    "example": "The law sounds fair, but in practice it helps only the rich.",
+    "exampleKo": "그 법은 공정해 보이지만 실제로는 부자만 도와요.",
+    "level": "core",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s6614",
+    "word": "in theory",
+    "meaning": "이론상으로는",
+    "pos": "adverb",
+    "example": "In theory, the machine could run for years without stopping.",
+    "exampleKo": "이론상으로는 그 기계가 몇 년 동안 멈추지 않고 돌 수 있어요.",
+    "level": "core",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s6615",
+    "word": "in principle",
+    "meaning": "원칙적으로는",
+    "pos": "adverb",
+    "example": "In principle, everyone agrees that lying is wrong.",
+    "exampleKo": "원칙적으로는 모두가 거짓말이 나쁘다는 데 동의해요.",
+    "level": "core",
+    "tags": [
+      "philosophy"
+    ]
+  },
+  {
+    "id": "s6616",
+    "word": "in short",
+    "meaning": "요컨대",
+    "pos": "adverb",
+    "example": "In short, the experiment failed because the sample was too small.",
+    "exampleKo": "요컨대 표본이 너무 작아서 실험이 실패했어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6617",
+    "word": "above all",
+    "meaning": "그 무엇보다, 무엇보다 먼저",
+    "pos": "adverb",
+    "example": "Above all, a good leader must listen to other people.",
+    "exampleKo": "무엇보다도 좋은 지도자는 다른 사람의 말을 들어야 해요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6618",
+    "word": "at best",
+    "meaning": "잘해야, 기껏해야",
+    "pos": "adverb",
+    "example": "The old bridge will last ten more years at best.",
+    "exampleKo": "그 오래된 다리는 잘해야 10년 더 버틸 거예요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6619",
+    "word": "at worst",
+    "meaning": "최악의 경우에는",
+    "pos": "adverb",
+    "example": "At worst, the storm could close the airport for two days.",
+    "exampleKo": "최악의 경우 폭풍 때문에 공항이 이틀 동안 문을 닫을 수 있어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6620",
+    "word": "by far",
+    "meaning": "단연, 훨씬",
+    "pos": "adverb",
+    "example": "This is by far the hottest summer we have ever had.",
+    "exampleKo": "이번이 단연 우리가 겪은 가장 더운 여름이에요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6621",
+    "word": "even so",
+    "meaning": "그렇다 하더라도",
+    "pos": "adverb",
+    "example": "The test was hard; even so, most students passed it.",
+    "exampleKo": "시험은 어려웠어요. 그렇다 하더라도 대부분의 학생이 통과했어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6622",
+    "word": "at stake",
+    "meaning": "(성패가) 걸려 있는",
+    "pos": "adjective",
+    "example": "With so many lives at stake, the doctors worked all night.",
+    "exampleKo": "많은 생명이 걸려 있어서 의사들은 밤새 일했어요.",
+    "level": "core",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s6623",
+    "word": "in relation to",
+    "meaning": "~와 관련하여, ~에 비해",
+    "pos": "preposition",
+    "example": "The study measured brain size in relation to body size.",
+    "exampleKo": "그 연구는 몸 크기에 비해 뇌 크기를 측정했어요.",
+    "level": "core",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s6624",
+    "word": "once and for all",
+    "meaning": "이번에 확실히, 영영",
+    "pos": "adverb",
+    "example": "The new medicine might end the disease once and for all.",
+    "exampleKo": "새 약이 그 질병을 완전히 끝낼 수도 있어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6625",
+    "word": "so to speak",
+    "meaning": "말하자면",
+    "pos": "adverb",
+    "example": "The library is the heart of the school, so to speak.",
+    "exampleKo": "말하자면 도서관은 학교의 심장이에요.",
+    "level": "core",
+    "tags": [
+      "language"
+    ]
+  },
+  {
+    "id": "s6626",
+    "word": "by no means",
+    "meaning": "결코 ~이 아닌",
+    "pos": "adverb",
+    "example": "The problem is by no means easy to solve.",
+    "exampleKo": "그 문제는 결코 풀기 쉽지 않아요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6627",
+    "word": "in vain",
+    "meaning": "헛되이, 보람 없이",
+    "pos": "adverb",
+    "example": "They searched for the lost ring in vain all afternoon.",
+    "exampleKo": "그들은 오후 내내 잃어버린 반지를 찾았지만 허사였어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6628",
+    "word": "nothing but",
+    "meaning": "오직, ~일 뿐",
+    "pos": "adverb",
+    "example": "The old village has nothing but a few empty houses now.",
+    "exampleKo": "그 오래된 마을엔 이제 빈집 몇 채뿐이에요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6629",
+    "word": "anything but",
+    "meaning": "~와는 거리가 먼",
+    "pos": "adverb",
+    "example": "The long walk home in the rain was anything but fun.",
+    "exampleKo": "빗속에서 집까지 오래 걸은 건 재미와는 거리가 멀었어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6630",
+    "word": "no more than",
+    "meaning": "고작, ~에 지나지 않는",
+    "pos": "adverb",
+    "example": "The tiny frog is no more than two centimeters long.",
+    "exampleKo": "그 작은 개구리는 길이가 겨우 2센티미터예요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6631",
+    "word": "to a large extent",
+    "meaning": "상당 부분, 꽤 많이",
+    "pos": "adverb",
+    "example": "Our health depends to a large extent on what we eat.",
+    "exampleKo": "우리 건강은 무엇을 먹느냐에 상당 부분 달려 있어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6632",
+    "word": "in the long run",
+    "meaning": "길게 보면, 장기적으로",
+    "pos": "adverb",
+    "example": "Saving energy now will help the planet in the long run.",
+    "exampleKo": "지금 에너지를 아끼면 길게 보아 지구에 도움이 돼요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6633",
+    "word": "needless to say",
+    "meaning": "말할 필요도 없이",
+    "pos": "adverb",
+    "example": "Needless to say, the students were excited about the trip.",
+    "exampleKo": "말할 필요도 없이 학생들은 여행에 들떠 있었어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6634",
+    "word": "as such",
+    "meaning": "그러한 자격으로, 그래서",
+    "pos": "adverb",
+    "example": "She is the team leader, and as such she makes the final decision.",
+    "exampleKo": "그녀는 팀장이고, 그래서 최종 결정을 내려요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6635",
+    "word": "give rise to",
+    "meaning": "~을 생겨나게 하다",
+    "pos": "verb",
+    "example": "Warm ocean water can give rise to powerful storms.",
+    "exampleKo": "따뜻한 바닷물은 강력한 폭풍을 낳을 수 있어요.",
+    "level": "advanced",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s6636",
+    "word": "stem from",
+    "meaning": "~에서 싹트다, 움터 나오다",
+    "pos": "verb",
+    "example": "Many fears stem from bad experiences in early childhood.",
+    "exampleKo": "많은 두려움은 어린 시절의 나쁜 경험에서 생겨나요.",
+    "level": "advanced",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s6637",
+    "word": "be attributed to",
+    "meaning": "~의 탓으로 여겨지다, ~의 것으로 여겨지다",
+    "pos": "verb",
+    "example": "The famous poem may be attributed to an unknown monk.",
+    "exampleKo": "그 유명한 시는 이름 모를 승려가 쓴 것으로 여겨질 수 있어요.",
+    "level": "advanced",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "id": "s6638",
+    "word": "derive from",
+    "meaning": "~에서 나오다, 파생되다",
+    "pos": "verb",
+    "example": "Many English words derive from Latin and Greek.",
+    "exampleKo": "많은 영어 단어가 라틴어와 그리스어에서 나왔어요.",
+    "level": "advanced",
+    "tags": [
+      "language"
+    ]
+  },
+  {
+    "id": "s6639",
+    "word": "at the expense of",
+    "meaning": "~을 희생하여",
+    "pos": "preposition",
+    "example": "Cities should not grow at the expense of green spaces.",
+    "exampleKo": "도시가 녹지를 희생해 가며 커져서는 안 돼요.",
+    "level": "advanced",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s6640",
+    "word": "on the verge of",
+    "meaning": "막 ~하려는 참에, ~의 직전에",
+    "pos": "preposition",
+    "example": "Some frogs are on the verge of dying out completely.",
+    "exampleKo": "일부 개구리는 완전히 사라지기 직전이에요.",
+    "level": "advanced",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s6641",
+    "word": "be prone to",
+    "meaning": "~하기 쉽다, ~의 경향이 있다",
+    "pos": "verb",
+    "example": "People who sleep too little tend to be prone to illness.",
+    "exampleKo": "잠을 너무 적게 자는 사람은 병에 걸리기 쉬운 편이에요.",
+    "level": "advanced",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "s6642",
+    "word": "be inclined to",
+    "meaning": "~할 마음이 들다, ~하는 편이다",
+    "pos": "verb",
+    "example": "Tired people tend to be inclined to make careless choices.",
+    "exampleKo": "지친 사람은 경솔한 선택을 하는 경향이 있어요.",
+    "level": "advanced",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s6643",
+    "word": "be reluctant to",
+    "meaning": "~하기를 꺼리다",
+    "pos": "verb",
+    "example": "Shy students may be reluctant to speak in front of the class.",
+    "exampleKo": "수줍은 학생은 반 앞에서 말하기를 꺼릴 수 있어요.",
+    "level": "advanced",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s6644",
+    "word": "be entitled to",
+    "meaning": "~할 자격이 있다",
+    "pos": "verb",
+    "example": "Every child should be entitled to a safe and good education.",
+    "exampleKo": "모든 아이는 안전하고 좋은 교육을 받을 자격이 있어야 해요.",
+    "level": "advanced",
+    "tags": [
+      "rules"
+    ]
+  },
+  {
+    "id": "s6645",
+    "word": "be obliged to",
+    "meaning": "~할 의무가 있다",
+    "pos": "verb",
+    "example": "Drivers will be obliged to stop when a school bus stops.",
+    "exampleKo": "스쿨버스가 서면 운전자는 멈출 의무가 있어요.",
+    "level": "advanced",
+    "tags": [
+      "rules"
+    ]
+  },
+  {
+    "id": "s6646",
+    "word": "be accustomed to",
+    "meaning": "~에 길들다, 익숙해져 있다",
+    "pos": "verb",
+    "example": "It took weeks to be accustomed to the cold weather there.",
+    "exampleKo": "그곳의 추운 날씨에 익숙해지는 데 몇 주가 걸렸어요.",
+    "level": "advanced",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "s6647",
+    "word": "be immune to",
+    "meaning": "~에 면역이 있다, 영향을 받지 않다",
+    "pos": "verb",
+    "example": "Nobody can be immune to stress during exam season.",
+    "exampleKo": "시험 기간에 스트레스를 안 받을 수 있는 사람은 없어요.",
+    "level": "advanced",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "s6648",
+    "word": "be conducive to",
+    "meaning": "~에 도움이 되다, ~하기 좋다",
+    "pos": "verb",
+    "example": "A quiet room can be conducive to deep thinking.",
+    "exampleKo": "조용한 방은 깊이 생각하기에 좋을 수 있어요.",
+    "level": "advanced",
+    "tags": [
+      "education"
+    ]
+  },
+  {
+    "id": "s6649",
+    "word": "be indicative of",
+    "meaning": "~을 보여 주다, ~의 징후이다",
+    "pos": "verb",
+    "example": "A high fever can be indicative of a serious infection.",
+    "exampleKo": "고열은 심각한 감염의 징후일 수 있어요.",
+    "level": "advanced",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s6650",
+    "word": "be contingent on",
+    "meaning": "~을 조건으로 하다",
+    "pos": "verb",
+    "example": "Our trip will be contingent on the weather next week.",
+    "exampleKo": "우리 여행은 다음 주 날씨에 따라 정해질 거예요.",
+    "level": "advanced",
+    "tags": [
+      "rules"
+    ]
+  },
+  {
+    "id": "s6651",
+    "word": "be tantamount to",
+    "meaning": "~와 마찬가지이다",
+    "pos": "verb",
+    "example": "Staying silent can be tantamount to agreeing with the bully.",
+    "exampleKo": "침묵하는 건 괴롭히는 사람에게 동의하는 것과 마찬가지일 수 있어요.",
+    "level": "advanced",
+    "tags": [
+      "philosophy"
+    ]
+  },
+  {
+    "id": "s6652",
+    "word": "be in line with",
+    "meaning": "~에 부합하다",
+    "pos": "verb",
+    "example": "The results seem to be in line with earlier studies.",
+    "exampleKo": "결과가 이전 연구들과 일치하는 것 같아요.",
+    "level": "advanced",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s6653",
+    "word": "in the wake of",
+    "meaning": "~의 여파로, ~에 뒤이어",
+    "pos": "preposition",
+    "example": "In the wake of the war, many families moved to the cities.",
+    "exampleKo": "전쟁의 여파로 많은 가족이 도시로 옮겨 갔어요.",
+    "level": "advanced",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "id": "s6654",
+    "word": "in the absence of",
+    "meaning": "~이 없을 때, ~이 없어서",
+    "pos": "preposition",
+    "example": "In the absence of light, most plants slowly die.",
+    "exampleKo": "빛이 없으면 대부분의 식물은 서서히 죽어요.",
+    "level": "advanced",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s6655",
+    "word": "on the grounds that",
+    "meaning": "~라는 이유로",
+    "pos": "conjunction",
+    "example": "The plan was rejected on the grounds that it was too risky.",
+    "exampleKo": "그 계획은 너무 위험하다는 이유로 거절됐어요.",
+    "level": "advanced",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s6656",
+    "word": "with the exception of",
+    "meaning": "~을 제외하고는",
+    "pos": "preposition",
+    "example": "With the exception of one boy, everyone finished the race.",
+    "exampleKo": "한 소년을 빼고 모두가 경주를 끝냈어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6657",
+    "word": "by virtue of",
+    "meaning": "~의 힘으로, ~에 의하여",
+    "pos": "preposition",
+    "example": "By virtue of her hard work, she received the top prize.",
+    "exampleKo": "열심히 노력한 힘으로 그녀는 최고상을 받았어요.",
+    "level": "advanced",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s6658",
+    "word": "at the mercy of",
+    "meaning": "~에 휘둘리는, ~의 처분대로",
+    "pos": "preposition",
+    "example": "Small boats are at the mercy of the wind and waves.",
+    "exampleKo": "작은 배는 바람과 파도에 휘둘려요.",
+    "level": "advanced",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s6659",
+    "word": "on the basis of",
+    "meaning": "~을 근거로",
+    "pos": "preposition",
+    "example": "Students are chosen on the basis of their essays, not their grades.",
+    "exampleKo": "학생들은 성적이 아니라 에세이를 근거로 뽑혀요.",
+    "level": "advanced",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s6660",
+    "word": "in pursuit of",
+    "meaning": "~을 추구하여, ~을 좇아",
+    "pos": "preposition",
+    "example": "Many explorers sailed into danger in pursuit of new lands.",
+    "exampleKo": "많은 탐험가가 새 땅을 좇아 위험 속으로 항해했어요.",
+    "level": "advanced",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "id": "s6661",
+    "word": "in the course of",
+    "meaning": "~하는 동안에, ~의 과정에서",
+    "pos": "preposition",
+    "example": "In the course of the study, the team found a new species.",
+    "exampleKo": "연구를 하는 동안 그 팀은 새로운 종을 발견했어요.",
+    "level": "advanced",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "id": "s6662",
+    "word": "in the presence of",
+    "meaning": "~이 있는 곳에서, ~ 앞에서",
+    "pos": "preposition",
+    "example": "Iron rusts quickly in the presence of water and air.",
+    "exampleKo": "철은 물과 공기가 있으면 빨리 녹슬어요.",
+    "level": "advanced",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s6663",
+    "word": "shed light on",
+    "meaning": "~을 밝혀 주다, 조명하다",
+    "pos": "verb",
+    "example": "The old letters shed light on how people lived back then.",
+    "exampleKo": "그 옛 편지들은 당시 사람들이 어떻게 살았는지 밝혀 줘요.",
+    "level": "advanced",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s6664",
+    "word": "pave the way for",
+    "meaning": "~의 길을 열다",
+    "pos": "verb",
+    "example": "Early pilots helped pave the way for modern air travel.",
+    "exampleKo": "초기 조종사들은 오늘날 항공 여행의 길을 여는 데 이바지했어요.",
+    "level": "advanced",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "id": "s6665",
+    "word": "come to terms with",
+    "meaning": "(힘든 일을) 마음으로 받아들이다",
+    "pos": "verb",
+    "example": "It took him years to come to terms with his loss.",
+    "exampleKo": "그가 상실을 받아들이기까지 몇 년이 걸렸어요.",
+    "level": "advanced",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s6666",
+    "word": "lay the groundwork for",
+    "meaning": "~의 기초를 닦다",
+    "pos": "verb",
+    "example": "Today's research may lay the groundwork for future cures.",
+    "exampleKo": "오늘의 연구가 미래 치료법의 기초를 닦을 수 있어요.",
+    "level": "advanced",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s6667",
+    "word": "hinge on",
+    "meaning": "~에 전적으로 달려 있다",
+    "pos": "verb",
+    "example": "The success of the plan will hinge on public support.",
+    "exampleKo": "그 계획의 성공은 대중의 지지에 달려 있을 거예요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6668",
+    "word": "boil down to",
+    "meaning": "결국 ~으로 요약되다",
+    "pos": "verb",
+    "example": "Most arguments boil down to a simple lack of trust.",
+    "exampleKo": "대부분의 말다툼은 결국 단순한 신뢰 부족으로 요약돼요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6669",
+    "word": "in keeping with",
+    "meaning": "~와 어울리게, ~에 맞게",
+    "pos": "preposition",
+    "example": "In keeping with tradition, the family ate rice cakes on New Year's Day.",
+    "exampleKo": "전통에 맞게 그 가족은 설날에 떡을 먹었어요.",
+    "level": "advanced",
+    "tags": [
+      "culture"
+    ]
+  },
+  {
+    "id": "s6670",
+    "word": "in proportion to",
+    "meaning": "~에 비례하여",
+    "pos": "preposition",
+    "example": "Plants grow in proportion to the light they receive.",
+    "exampleKo": "식물은 받는 빛에 비례해 자라요.",
+    "level": "advanced",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s6671",
+    "word": "in retrospect",
+    "meaning": "돌이켜 보면",
+    "pos": "adverb",
+    "example": "In retrospect, the decision to close the factory was a mistake.",
+    "exampleKo": "돌이켜 보면 공장을 닫기로 한 결정은 실수였어요.",
+    "level": "advanced",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "id": "s6672",
+    "word": "in essence",
+    "meaning": "본질은, 요점은",
+    "pos": "adverb",
+    "example": "In essence, the two ideas say exactly the same thing.",
+    "exampleKo": "본질적으로 두 생각은 똑같은 것을 말해요.",
+    "level": "advanced",
+    "tags": [
+      "philosophy"
+    ]
+  },
+  {
+    "id": "s6673",
+    "word": "in effect",
+    "meaning": "결과적으로는, 실질적으로는",
+    "pos": "adverb",
+    "example": "The new rule, in effect, bans phones from classrooms.",
+    "exampleKo": "새 규칙은 사실상 교실에서 휴대폰을 금지해요.",
+    "level": "advanced",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s6674",
+    "word": "in the face of",
+    "meaning": "~에 직면하여, ~에도 굴하지 않고",
+    "pos": "preposition",
+    "example": "She stayed calm in the face of great danger.",
+    "exampleKo": "그녀는 큰 위험에도 침착함을 잃지 않았어요.",
+    "level": "advanced",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s6675",
+    "word": "at odds with",
+    "meaning": "~와 상충하는, 맞지 않는",
+    "pos": "adjective",
+    "example": "His actions are at odds with what he says in public.",
+    "exampleKo": "그의 행동은 공개적으로 하는 말과 맞지 않아요.",
+    "level": "advanced",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s6676",
+    "word": "owing to",
+    "meaning": "~으로 인해",
+    "pos": "preposition",
+    "example": "Owing to the heavy snow, the school was closed for two days.",
+    "exampleKo": "폭설 때문에 학교가 이틀 동안 문을 닫았어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6677",
+    "word": "if anything",
+    "meaning": "어느 쪽이냐 하면 오히려",
+    "pos": "adverb",
+    "example": "The medicine did not help; if anything, he felt worse.",
+    "exampleKo": "약은 도움이 안 됐어요. 오히려 그는 더 안 좋아졌어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6678",
+    "word": "thus far",
+    "meaning": "지금까지는",
+    "pos": "adverb",
+    "example": "Thus far, no one has found a cure for the common cold.",
+    "exampleKo": "지금까지는 아무도 감기 치료법을 찾지 못했어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6679",
+    "word": "be susceptible to",
+    "meaning": "~에 걸리기 쉽다, 영향받기 쉽다",
+    "pos": "verb",
+    "example": "Young children can be susceptible to colds in winter.",
+    "exampleKo": "어린아이는 겨울에 감기에 걸리기 쉬울 수 있어요.",
+    "level": "advanced",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "s6680",
+    "word": "be compatible with",
+    "meaning": "~와 호환되다, 양립하다",
+    "pos": "verb",
+    "example": "This charger may not be compatible with older phones.",
+    "exampleKo": "이 충전기는 오래된 휴대폰과 호환되지 않을 수 있어요.",
+    "level": "advanced",
+    "tags": [
+      "tech"
+    ]
+  },
+  {
+    "id": "s6681",
+    "word": "be consistent with",
+    "meaning": "~와 모순되지 않다, 들어맞다",
+    "pos": "verb",
+    "example": "The new data seem to be consistent with the theory.",
+    "exampleKo": "새 자료가 그 이론과 모순되지 않는 것 같아요.",
+    "level": "advanced",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s6682",
+    "word": "be confined to",
+    "meaning": "~에 갇히다, ~에 한정되다",
+    "pos": "verb",
+    "example": "After the accident, he had to be confined to bed for weeks.",
+    "exampleKo": "사고 후 그는 몇 주 동안 침대에만 누워 있어야 했어요.",
+    "level": "advanced",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "s6683",
+    "word": "be preoccupied with",
+    "meaning": "~에 정신이 팔리다",
+    "pos": "verb",
+    "example": "Teenagers can be preoccupied with how others see them.",
+    "exampleKo": "십 대는 남들이 자신을 어떻게 보는지에 정신이 팔릴 수 있어요.",
+    "level": "advanced",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s6684",
+    "word": "be oblivious to",
+    "meaning": "~을 전혀 의식하지 못하다",
+    "pos": "verb",
+    "example": "Lost in his book, he seemed to be oblivious to the noise.",
+    "exampleKo": "책에 빠져서 그는 소음을 전혀 의식하지 못하는 것 같았어요.",
+    "level": "advanced",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s6685",
+    "word": "be indifferent to",
+    "meaning": "~에 무관심하다",
+    "pos": "verb",
+    "example": "We cannot be indifferent to the suffering of others.",
+    "exampleKo": "우리는 다른 사람의 고통에 무관심할 수 없어요.",
+    "level": "advanced",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s6686",
+    "word": "be fraught with",
+    "meaning": "(위험·문제로) 가득하다",
+    "pos": "verb",
+    "example": "The journey across the desert would be fraught with danger.",
+    "exampleKo": "사막을 건너는 여정은 위험으로 가득할 거예요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6687",
+    "word": "be rooted in",
+    "meaning": "~에 뿌리를 두다",
+    "pos": "verb",
+    "example": "Many holidays turn out to be rooted in farming traditions.",
+    "exampleKo": "많은 명절이 알고 보면 농사 전통에 뿌리를 두고 있어요.",
+    "level": "advanced",
+    "tags": [
+      "culture"
+    ]
+  },
+  {
+    "id": "s6688",
+    "word": "take issue with",
+    "meaning": "~에 이의를 제기하다",
+    "pos": "verb",
+    "example": "Some scientists take issue with the way the study was done.",
+    "exampleKo": "일부 과학자는 그 연구 방식에 이의를 제기해요.",
+    "level": "advanced",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "s6689",
+    "word": "take precedence over",
+    "meaning": "~보다 우선하다",
+    "pos": "verb",
+    "example": "Safety must take precedence over speed in any factory.",
+    "exampleKo": "어떤 공장에서든 안전이 속도보다 우선해야 해요.",
+    "level": "advanced",
+    "tags": [
+      "rules"
+    ]
+  },
+  {
+    "id": "s6690",
+    "word": "bear the brunt of",
+    "meaning": "~의 직격탄을 맞다",
+    "pos": "verb",
+    "example": "Poor countries often bear the brunt of climate change.",
+    "exampleKo": "가난한 나라가 흔히 기후 변화의 직격탄을 맞아요.",
+    "level": "advanced",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s6691",
+    "word": "run counter to",
+    "meaning": "~에 반하다, 어긋나다",
+    "pos": "verb",
+    "example": "The results run counter to what most experts expected.",
+    "exampleKo": "그 결과는 대부분의 전문가가 예상한 것과 어긋나요.",
+    "level": "advanced",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s6692",
+    "word": "stand to reason",
+    "meaning": "이치에 맞다, 당연하다",
+    "pos": "verb",
+    "example": "It would stand to reason that tired students learn less.",
+    "exampleKo": "지친 학생이 덜 배운다는 건 이치에 맞아요.",
+    "level": "advanced",
+    "tags": [
+      "philosophy"
+    ]
+  },
+  {
+    "id": "s6693",
+    "word": "come into play",
+    "meaning": "작용하기 시작하다",
+    "pos": "verb",
+    "example": "Many factors come into play when people choose a school.",
+    "exampleKo": "사람들이 학교를 고를 땐 많은 요인이 작용해요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6694",
+    "word": "call into question",
+    "meaning": "~에 의문을 제기하다",
+    "pos": "verb",
+    "example": "The new findings call into question an old belief about sleep.",
+    "exampleKo": "새 발견은 잠에 관한 오랜 믿음에 의문을 제기해요.",
+    "level": "advanced",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s6695",
+    "word": "bring to light",
+    "meaning": "~을 세상에 드러내다",
+    "pos": "verb",
+    "example": "The diary helped bring to light a forgotten part of history.",
+    "exampleKo": "그 일기는 잊혔던 역사의 한 부분을 드러내는 데 도움이 됐어요.",
+    "level": "advanced",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "id": "s6696",
+    "word": "put into practice",
+    "meaning": "실행에 옮기다",
+    "pos": "verb",
+    "example": "It is time to put into practice what we learned in class.",
+    "exampleKo": "수업에서 배운 걸 실행에 옮길 때예요.",
+    "level": "advanced",
+    "tags": [
+      "education"
+    ]
+  },
+  {
+    "id": "s6697",
+    "word": "set the stage for",
+    "meaning": "~의 발판을 마련하다",
+    "pos": "verb",
+    "example": "The printing press helped set the stage for the spread of new ideas.",
+    "exampleKo": "인쇄기는 새로운 생각이 퍼지는 발판을 마련했어요.",
+    "level": "advanced",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "id": "s6698",
+    "word": "make way for",
+    "meaning": "~에게 길을 내주다, 자리를 비켜 주다",
+    "pos": "verb",
+    "example": "The old houses were torn down to make way for a park.",
+    "exampleKo": "공원을 만들려고 낡은 집들이 헐렸어요.",
+    "level": "advanced",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s6699",
+    "word": "at the heart of",
+    "meaning": "~의 핵심에",
+    "pos": "preposition",
+    "example": "Trust lies at the heart of every good friendship.",
+    "exampleKo": "신뢰는 모든 좋은 우정의 핵심에 있어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6700",
+    "word": "on the brink of",
+    "meaning": "~의 벼랑 끝에",
+    "pos": "preposition",
+    "example": "The polar bear is on the brink of losing its home.",
+    "exampleKo": "북극곰은 서식지를 잃기 직전이에요.",
+    "level": "advanced",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s6701",
+    "word": "in the interest of",
+    "meaning": "~을 위하여",
+    "pos": "preposition",
+    "example": "In the interest of safety, the beach will be closed today.",
+    "exampleKo": "안전을 위해 오늘 해변은 폐쇄돼요.",
+    "level": "advanced",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s6702",
+    "word": "for fear of",
+    "meaning": "~할까 봐 두려워서",
+    "pos": "preposition",
+    "example": "He did not ask questions for fear of looking stupid.",
+    "exampleKo": "그는 바보처럼 보일까 봐 질문하지 않았어요.",
+    "level": "advanced",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s6703",
+    "word": "at the outset",
+    "meaning": "맨 처음 시작할 때",
+    "pos": "adverb",
+    "example": "At the outset, nobody believed the plan would work.",
+    "exampleKo": "처음엔 아무도 그 계획이 통할 거라고 믿지 않았어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s6704",
+    "word": "in the aftermath of",
+    "meaning": "~의 여파 속에서",
+    "pos": "preposition",
+    "example": "In the aftermath of the earthquake, volunteers rebuilt many homes.",
+    "exampleKo": "지진의 여파 속에서 자원봉사자들이 많은 집을 다시 지었어요.",
+    "level": "advanced",
+    "tags": [
+      "history"
+    ]
   }
 ]
