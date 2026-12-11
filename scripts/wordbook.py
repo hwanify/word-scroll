@@ -82,6 +82,17 @@ def zipf():
         return None
 
 
+def plain_ko(text):
+    # A sentence that ends in the plain "~다." style (했다·한다·이다), not "~요" or "~ㅂ시다".
+    # Daily conversation may use 반말 between friends, so only the other decks are checked.
+    body = text.strip().rstrip('.!?"\'')
+    if not body.endswith('다') or body.endswith('니다'):
+        return False
+    if body.endswith('시다') and len(body) > 2 and (ord(body[-3]) - 0xAC00) % 28 == 17:
+        return False  # ~ㅂ시다 (합시다·봅시다) is polite
+    return True
+
+
 def add(deck, draft):
     words = load(deck)
     prefix = DECKS[deck]
@@ -109,6 +120,8 @@ def add(deck, draft):
             errors.append(f'{n}: 예문에 "{word}"가 없어요: {example}')
         if not re.search('[가-힣]', meaning) or not re.search('[가-힣]', example_ko):
             errors.append(f'{n}: 뜻이나 예문 해석이 비었어요')
+        if deck != 'daily' and plain_ko(example_ko):
+            errors.append(f'{n}: 예문 해석은 존댓말(~요)로 써요: {example_ko}')
         have.add(word.lower())
         new.append({'word': word, 'meaning': meaning, 'pos': POS.get(pos, pos), 'example': example,
                     'exampleKo': example_ko, 'level': LEVEL.get(lv, lv), 'tags': [tag or 'general']})
@@ -154,9 +167,13 @@ def audit(only=None):
         if deck != 'toeic':
             ov = [w['word'] for w in words if w['word'].lower() in toeic]
             print(f'  토익과 겹침 {len(ov)} ({100 * len(ov) // max(len(words), 1)}%)')
-        short = [w['word'] for w in words if len(w['example'].split()) < 5]
-        if short:
-            print(f'  예문이 짧음 (<5단어) {len(short)}:', ', '.join(short[:20]))
+        odd = [w['word'] for w in words if not 8 <= len(w['example'].split()) <= 14]
+        if odd:
+            print(f'  예문 길이가 8~14단어 밖 {len(odd)}:', ', '.join(odd[:20]))
+        if deck != 'daily':
+            plain = [w['word'] for w in words if plain_ko(w.get('exampleKo', ''))]
+            if plain:
+                print(f'  해석이 존댓말이 아님 (~다.) {len(plain)}:', ', '.join(plain[:20]))
         by = defaultdict(list)
         for w in words:
             for s in senses(w['meaning']):

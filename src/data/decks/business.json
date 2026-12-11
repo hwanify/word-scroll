@@ -4444,8 +4444,8 @@
     "word": "niche",
     "meaning": "틈새시장",
     "pos": "noun",
-    "example": "The shop found a niche selling tools for left-handed people.",
-    "exampleKo": "그 가게는 왼손잡이용 도구라는 틈새시장을 찾았어요.",
+    "example": "The shop found a niche making tools for left-handed people.",
+    "exampleKo": "그 가게는 왼손잡이용 도구를 만드는 틈새시장을 찾았어요.",
     "level": "core",
     "tags": [
       "marketing"
@@ -6796,8 +6796,8 @@
     "word": "due diligence",
     "meaning": "실사, 사전 조사",
     "pos": "noun",
-    "example": "We did our due diligence before buying the company.",
-    "exampleKo": "그 회사를 인수하기 전에 실사를 했어요.",
+    "example": "We did our due diligence before we merged with the startup.",
+    "exampleKo": "그 스타트업과 합병하기 전에 실사를 했어요.",
     "level": "advanced",
     "tags": [
       "legal"
@@ -10600,8 +10600,8 @@
     "word": "SaaS",
     "meaning": "서비스형 소프트웨어(SaaS)",
     "pos": "noun",
-    "example": "Many startups sell SaaS products that customers use through a browser.",
-    "exampleKo": "많은 스타트업이 고객이 브라우저로 쓰는 서비스형 소프트웨어를 팔아요.",
+    "example": "Many startups offer SaaS products that customers use through a browser.",
+    "exampleKo": "많은 스타트업이 고객이 브라우저로 쓰는 서비스형 소프트웨어를 제공해요.",
     "level": "advanced",
     "tags": [
       "tech"
@@ -30005,7 +30005,7 @@
     "meaning": "모바일 앱",
     "pos": "noun",
     "example": "Our drivers check new delivery requests through the mobile app every morning.",
-    "exampleKo": "우리 기사들은 매일 아침 모바일 앱으로 새 배송 요청을 확인한다.",
+    "exampleKo": "우리 기사들은 매일 아침 모바일 앱으로 새 배송 요청을 확인해요.",
     "level": "basic",
     "tags": [
       "tech"
@@ -30017,7 +30017,7 @@
     "meaning": "웹 앱(브라우저에서 쓰는 프로그램)",
     "pos": "noun",
     "example": "You can open the web app in any browser without installing anything.",
-    "exampleKo": "웹 앱은 아무것도 설치하지 않고 어떤 브라우저에서든 열 수 있다.",
+    "exampleKo": "웹 앱은 아무것도 설치하지 않고 어떤 브라우저에서든 열 수 있어요.",
     "level": "basic",
     "tags": [
       "tech"
@@ -30053,7 +30053,7 @@
     "meaning": "알림 이메일, 독촉 메일",
     "pos": "noun",
     "example": "The system sends a reminder email two days before each deadline.",
-    "exampleKo": "시스템이 마감 이틀 전에 알림 이메일을 보낸다.",
+    "exampleKo": "시스템이 마감 이틀 전에 알림 이메일을 보내요.",
     "level": "basic",
     "tags": [
       "email"
@@ -30065,7 +30065,7 @@
     "meaning": "빡빡한 일정",
     "pos": "noun",
     "example": "With such a tight schedule, we should keep today's meeting under thirty minutes.",
-    "exampleKo": "일정이 이렇게 빡빡하니 오늘 회의는 30분 안에 끝내야 한다.",
+    "exampleKo": "일정이 이렇게 빡빡하니 오늘 회의는 30분 안에 끝내야 해요.",
     "level": "basic",
     "tags": [
       "schedule"
@@ -30077,7 +30077,7 @@
     "meaning": "사업 계획서",
     "pos": "noun",
     "example": "She spent the whole weekend polishing the business plan for her bakery.",
-    "exampleKo": "그녀는 빵집 사업 계획서를 다듬느라 주말을 통째로 보냈다.",
+    "exampleKo": "그녀는 빵집 사업 계획서를 다듬느라 주말을 통째로 보냈어요.",
     "level": "basic",
     "tags": [
       "business"
@@ -30089,7 +30089,7 @@
     "meaning": "집중실, 조용한 방",
     "pos": "noun",
     "example": "I booked the quiet room to finish the report without interruptions.",
-    "exampleKo": "방해 없이 보고서를 끝내려고 집중실을 예약했다.",
+    "exampleKo": "방해 없이 보고서를 끝내려고 집중실을 예약했어요.",
     "level": "basic",
     "tags": [
       "office"
@@ -30101,7 +30101,7 @@
     "meaning": "복사실",
     "pos": "noun",
     "example": "Extra paper for the printers is kept on the shelf in the copy room.",
-    "exampleKo": "프린터용 여분 종이는 복사실 선반에 있다.",
+    "exampleKo": "프린터용 여분 종이는 복사실 선반에 있어요.",
     "level": "basic",
     "tags": [
       "office"
@@ -30113,7 +30113,7 @@
     "meaning": "보안 데스크, 경비실",
     "pos": "noun",
     "example": "Visitors must sign in at the security desk before taking the elevator.",
-    "exampleKo": "방문객은 엘리베이터를 타기 전에 보안 데스크에서 출입 기록을 남겨야 한다.",
+    "exampleKo": "방문객은 엘리베이터를 타기 전에 보안 데스크에서 출입 기록을 남겨야 해요.",
     "level": "basic",
     "tags": [
       "office"
@@ -30125,7 +30125,7 @@
     "meaning": "펀치(종이에 구멍 뚫는 도구)",
     "pos": "noun",
     "example": "Use the hole punch before you put the handouts into the binder.",
-    "exampleKo": "유인물을 바인더에 넣기 전에 펀치로 구멍을 뚫어라.",
+    "exampleKo": "유인물을 바인더에 넣기 전에 펀치로 구멍을 뚫으세요.",
     "level": "basic",
     "tags": [
       "office"
@@ -30137,7 +30137,7 @@
     "meaning": "화이트보드 마커",
     "pos": "noun",
     "example": "The whiteboard marker ran dry halfway through my explanation of the plan.",
-    "exampleKo": "계획을 설명하던 중간에 화이트보드 마커가 말라 버렸다.",
+    "exampleKo": "계획을 설명하던 중간에 화이트보드 마커가 말라 버렸어요.",
     "level": "basic",
     "tags": [
       "office"
@@ -30149,7 +30149,7 @@
     "meaning": "노트북 거치대",
     "pos": "noun",
     "example": "A laptop stand raises the screen and helps you avoid neck pain.",
-    "exampleKo": "노트북 거치대는 화면을 높여 목 통증을 막아 준다.",
+    "exampleKo": "노트북 거치대는 화면을 높여 목 통증을 막아 줘요.",
     "level": "basic",
     "tags": [
       "office"
@@ -30161,7 +30161,7 @@
     "meaning": "블로그 글",
     "pos": "noun",
     "example": "Our latest blog post explains how the new feature saves time for teams.",
-    "exampleKo": "최근 블로그 글은 새 기능이 팀의 시간을 어떻게 아껴 주는지 설명한다.",
+    "exampleKo": "최근 블로그 글은 새 기능이 팀의 시간을 어떻게 아껴 주는지 설명해요.",
     "level": "basic",
     "tags": [
       "marketing"
@@ -30173,7 +30173,7 @@
     "meaning": "출시 행사",
     "pos": "noun",
     "example": "Hundreds of guests attended the launch event for the new smartphone.",
-    "exampleKo": "수백 명의 손님이 새 스마트폰 출시 행사에 참석했다.",
+    "exampleKo": "수백 명의 손님이 새 스마트폰 출시 행사에 참석했어요.",
     "level": "basic",
     "tags": [
       "event"
@@ -30185,7 +30185,7 @@
     "meaning": "부서장",
     "pos": "noun",
     "example": "Each department head will share their team's goals at the meeting.",
-    "exampleKo": "각 부서장이 회의에서 팀 목표를 공유할 것이다.",
+    "exampleKo": "각 부서장이 회의에서 팀 목표를 공유할 거예요.",
     "level": "basic",
     "tags": [
       "work"
@@ -30197,7 +30197,7 @@
     "meaning": "인사 담당 관리자",
     "pos": "noun",
     "example": "The HR manager answered our questions about the new vacation rules.",
-    "exampleKo": "인사 담당 관리자가 새 휴가 규정에 대한 우리 질문에 답해 주었다.",
+    "exampleKo": "인사 담당 관리자가 새 휴가 규정에 대한 우리 질문에 답해 주었어요.",
     "level": "basic",
     "tags": [
       "hr"
@@ -30209,7 +30209,7 @@
     "meaning": "사직서",
     "pos": "noun",
     "example": "He handed his resignation letter to his manager on Friday afternoon.",
-    "exampleKo": "그는 금요일 오후 매니저에게 사직서를 건넸다.",
+    "exampleKo": "그는 금요일 오후 매니저에게 사직서를 건넸어요.",
     "level": "basic",
     "tags": [
       "hr"
@@ -30221,7 +30221,7 @@
     "meaning": "송별 점심",
     "pos": "noun",
     "example": "We are holding a farewell lunch for Mina, who retires next week.",
-    "exampleKo": "다음 주 은퇴하는 미나를 위해 송별 점심을 연다.",
+    "exampleKo": "다음 주 은퇴하는 미나를 위해 송별 점심을 열어요.",
     "level": "basic",
     "tags": [
       "hr"
@@ -30233,7 +30233,7 @@
     "meaning": "보류하다, (전화를) 대기시키다",
     "pos": "verb",
     "example": "The hiring plan was put on hold after the news about the merger.",
-    "exampleKo": "합병 소식이 나온 뒤 채용 계획은 보류되었다.",
+    "exampleKo": "합병 소식이 나온 뒤 채용 계획은 보류되었어요.",
     "level": "basic",
     "tags": [
       "work"
@@ -30245,7 +30245,7 @@
     "meaning": "소프트웨어 엔지니어",
     "pos": "noun",
     "example": "She worked as a software engineer before moving into product management.",
-    "exampleKo": "그녀는 제품 관리로 옮기기 전에 소프트웨어 엔지니어로 일했다.",
+    "exampleKo": "그녀는 제품 관리로 옮기기 전에 소프트웨어 엔지니어로 일했어요.",
     "level": "basic",
     "tags": [
       "tech"
@@ -30257,7 +30257,7 @@
     "meaning": "시차, 시간대 차이",
     "pos": "noun",
     "example": "Because of the time zone difference, our calls with Seoul happen at night.",
-    "exampleKo": "시차 때문에 서울과의 통화는 밤에 이루어진다.",
+    "exampleKo": "시차 때문에 서울과의 통화는 밤에 이루어져요.",
     "level": "basic",
     "tags": [
       "communication"
@@ -30269,7 +30269,7 @@
     "meaning": "수유실",
     "pos": "noun",
     "example": "The new building has a nursing room on every other floor.",
-    "exampleKo": "새 건물에는 한 층 건너 하나씩 수유실이 있다.",
+    "exampleKo": "새 건물에는 한 층 건너 하나씩 수유실이 있어요.",
     "level": "basic",
     "tags": [
       "office"
@@ -30281,7 +30281,7 @@
     "meaning": "옥외 광고판",
     "pos": "noun",
     "example": "Our company logo appeared on a huge billboard near the highway.",
-    "exampleKo": "우리 회사 로고가 고속도로 근처 거대한 옥외 광고판에 실렸다.",
+    "exampleKo": "우리 회사 로고가 고속도로 근처 거대한 옥외 광고판에 실렸어요.",
     "level": "basic",
     "tags": [
       "marketing"
@@ -30293,7 +30293,7 @@
     "meaning": "팀 채팅방",
     "pos": "noun",
     "example": "I posted the updated file link in the team chat this morning.",
-    "exampleKo": "오늘 아침 팀 채팅방에 수정된 파일 링크를 올렸다.",
+    "exampleKo": "오늘 아침 팀 채팅방에 수정된 파일 링크를 올렸어요.",
     "level": "basic",
     "tags": [
       "communication"
@@ -30305,7 +30305,7 @@
     "meaning": "주차권, 주차 출입증",
     "pos": "noun",
     "example": "New employees can pick up a parking pass from the front desk.",
-    "exampleKo": "신입 직원은 안내 데스크에서 주차 출입증을 받을 수 있다.",
+    "exampleKo": "신입 직원은 안내 데스크에서 주차 출입증을 받을 수 있어요.",
     "level": "basic",
     "tags": [
       "office"
@@ -30317,7 +30317,7 @@
     "meaning": "환영회",
     "pos": "noun",
     "example": "The team threw a small welcome party for the three new interns.",
-    "exampleKo": "팀은 신입 인턴 세 명을 위해 작은 환영회를 열었다.",
+    "exampleKo": "팀은 신입 인턴 세 명을 위해 작은 환영회를 열었어요.",
     "level": "basic",
     "tags": [
       "hr"
@@ -30341,7 +30341,7 @@
     "meaning": "계정 설정",
     "pos": "noun",
     "example": "You can change your display name and photo in your account settings.",
-    "exampleKo": "계정 설정에서 표시 이름과 사진을 바꿀 수 있다.",
+    "exampleKo": "계정 설정에서 표시 이름과 사진을 바꿀 수 있어요.",
     "level": "basic",
     "tags": [
       "tech"
@@ -30353,7 +30353,7 @@
     "meaning": "(기다리던 답을) 듣게 되다",
     "pos": "verb",
     "example": "We should hear back from the client by Thursday at the latest.",
-    "exampleKo": "늦어도 목요일까지는 고객에게서 답을 받을 것이다.",
+    "exampleKo": "늦어도 목요일까지는 고객에게서 답을 받을 거예요.",
     "level": "basic",
     "tags": [
       "communication"
@@ -30365,7 +30365,7 @@
     "meaning": "직원 휴게실",
     "pos": "noun",
     "example": "There is fresh coffee in the staff room if anyone needs a break.",
-    "exampleKo": "쉬고 싶은 사람은 직원 휴게실에 갓 내린 커피가 있다.",
+    "exampleKo": "쉬고 싶은 사람은 직원 휴게실에 갓 내린 커피가 있어요.",
     "level": "basic",
     "tags": [
       "office"
@@ -30389,7 +30389,7 @@
     "meaning": "소방 훈련",
     "pos": "noun",
     "example": "Everyone had to leave the building during this morning's fire drill.",
-    "exampleKo": "오늘 아침 소방 훈련 때 모두가 건물 밖으로 나가야 했다.",
+    "exampleKo": "오늘 아침 소방 훈련 때 모두가 건물 밖으로 나가야 했어요.",
     "level": "basic",
     "tags": [
       "office"
@@ -30401,7 +30401,7 @@
     "meaning": "구급상자",
     "pos": "noun",
     "example": "The first aid kit is in the cabinet next to the kitchen sink.",
-    "exampleKo": "구급상자는 탕비실 싱크대 옆 수납장에 있다.",
+    "exampleKo": "구급상자는 탕비실 싱크대 옆 수납장에 있어요.",
     "level": "basic",
     "tags": [
       "office"
@@ -30413,7 +30413,7 @@
     "meaning": "자전거 거치대",
     "pos": "noun",
     "example": "More people cycle to work since we installed a bike rack outside.",
-    "exampleKo": "밖에 자전거 거치대를 설치한 뒤로 자전거로 출근하는 사람이 늘었다.",
+    "exampleKo": "밖에 자전거 거치대를 설치한 뒤로 자전거로 출근하는 사람이 늘었어요.",
     "level": "basic",
     "tags": [
       "office"
@@ -30425,7 +30425,7 @@
     "meaning": "좌석 배치도",
     "pos": "noun",
     "example": "The seating plan puts the speakers at the front table near the stage.",
-    "exampleKo": "좌석 배치도에 따르면 발표자는 무대 근처 앞 테이블에 앉는다.",
+    "exampleKo": "좌석 배치도에 따르면 발표자는 무대 근처 앞 테이블에 앉아요.",
     "level": "basic",
     "tags": [
       "event"
@@ -30437,7 +30437,7 @@
     "meaning": "회사 단체 여행",
     "pos": "noun",
     "example": "This year's company trip will be a two-day stay by the sea.",
-    "exampleKo": "올해 회사 단체 여행은 바닷가에서 1박 2일로 진행된다.",
+    "exampleKo": "올해 회사 단체 여행은 바닷가에서 1박 2일로 진행돼요.",
     "level": "basic",
     "tags": [
       "hr"
@@ -30449,7 +30449,7 @@
     "meaning": "송년회",
     "pos": "noun",
     "example": "The year-end party ended with a short speech from the director.",
-    "exampleKo": "송년회는 이사의 짧은 연설로 마무리되었다.",
+    "exampleKo": "송년회는 이사의 짧은 연설로 마무리되었어요.",
     "level": "basic",
     "tags": [
       "hr"
@@ -30461,7 +30461,7 @@
     "meaning": "시상식",
     "pos": "noun",
     "example": "Our design team was invited to an award ceremony in Busan.",
-    "exampleKo": "우리 디자인팀이 부산의 한 시상식에 초대받았다.",
+    "exampleKo": "우리 디자인팀이 부산의 한 시상식에 초대받았어요.",
     "level": "basic",
     "tags": [
       "event"
@@ -30473,7 +30473,7 @@
     "meaning": "송별 카드",
     "pos": "noun",
     "example": "Everyone signed a farewell card for the manager who was leaving.",
-    "exampleKo": "모두가 떠나는 매니저를 위해 송별 카드에 서명했다.",
+    "exampleKo": "모두가 떠나는 매니저를 위해 송별 카드에 서명했어요.",
     "level": "basic",
     "tags": [
       "hr"
@@ -30497,7 +30497,7 @@
     "meaning": "청소 직원",
     "pos": "noun",
     "example": "The cleaning staff come in every evening after six o'clock.",
-    "exampleKo": "청소 직원은 매일 저녁 6시 이후에 온다.",
+    "exampleKo": "청소 직원은 매일 저녁 6시 이후에 와요.",
     "level": "basic",
     "tags": [
       "office"
@@ -30509,7 +30509,7 @@
     "meaning": "경비원",
     "pos": "noun",
     "example": "The security guard asked to see my ID before letting me in.",
-    "exampleKo": "경비원은 나를 들여보내기 전에 신분증을 보여 달라고 했다.",
+    "exampleKo": "경비원은 나를 들여보내기 전에 신분증을 보여 달라고 했어요.",
     "level": "basic",
     "tags": [
       "office"
@@ -30521,7 +30521,7 @@
     "meaning": "배송 기사",
     "pos": "noun",
     "example": "The delivery driver left the boxes at the back entrance by mistake.",
-    "exampleKo": "배송 기사가 실수로 상자를 뒷문에 두고 갔다.",
+    "exampleKo": "배송 기사가 실수로 상자를 뒷문에 두고 갔어요.",
     "level": "basic",
     "tags": [
       "shipping"
@@ -30533,7 +30533,7 @@
     "meaning": "창고 작업자",
     "pos": "noun",
     "example": "Each warehouse worker wears a safety vest while moving heavy boxes.",
-    "exampleKo": "창고 작업자는 무거운 상자를 옮길 때 안전 조끼를 입는다.",
+    "exampleKo": "창고 작업자는 무거운 상자를 옮길 때 안전 조끼를 입어요.",
     "level": "basic",
     "tags": [
       "shipping"
@@ -30545,7 +30545,7 @@
     "meaning": "공장 근로자",
     "pos": "noun",
     "example": "The factory worker showed us how the machine cuts the metal.",
-    "exampleKo": "공장 근로자가 기계가 금속을 자르는 방법을 보여 주었다.",
+    "exampleKo": "공장 근로자가 기계가 금속을 자르는 방법을 보여 주었어요.",
     "level": "basic",
     "tags": [
       "factory"
@@ -30557,7 +30557,7 @@
     "meaning": "회사원, 사무직 근로자",
     "pos": "noun",
     "example": "Like many office workers, I stare at a screen most of the day.",
-    "exampleKo": "많은 사무직 근로자처럼 나도 하루 대부분 화면을 들여다본다.",
+    "exampleKo": "많은 사무직 근로자처럼 나도 하루 대부분 화면을 들여다봐요.",
     "level": "basic",
     "tags": [
       "work"
@@ -30581,7 +30581,7 @@
     "meaning": "사업 파트너, 동업자",
     "pos": "noun",
     "example": "She started the company with a business partner she met in college.",
-    "exampleKo": "그녀는 대학 때 만난 동업자와 회사를 시작했다.",
+    "exampleKo": "그녀는 대학 때 만난 동업자와 회사를 시작했어요.",
     "level": "basic",
     "tags": [
       "business"
@@ -30605,7 +30605,7 @@
     "meaning": "(프린터) 토너",
     "pos": "noun",
     "example": "The printer is showing a warning because the toner is almost empty.",
-    "exampleKo": "토너가 거의 떨어져서 프린터에 경고가 뜨고 있다.",
+    "exampleKo": "토너가 거의 떨어져서 프린터에 경고가 뜨고 있어요.",
     "level": "core",
     "tags": [
       "office"
@@ -30617,7 +30617,7 @@
     "meaning": "연단",
     "pos": "noun",
     "example": "The speaker stepped up to the podium and thanked everyone for coming.",
-    "exampleKo": "연사는 연단에 올라 와 주신 모든 분께 감사를 전했다.",
+    "exampleKo": "연사는 연단에 올라 와 주신 모든 분께 감사를 전했어요.",
     "level": "basic",
     "tags": [
       "event"
@@ -30629,7 +30629,7 @@
     "meaning": "공유기, 라우터",
     "pos": "noun",
     "example": "Restarting the router usually fixes the slow internet in our office.",
-    "exampleKo": "공유기를 재시작하면 보통 사무실 인터넷이 느린 문제가 해결된다.",
+    "exampleKo": "공유기를 재시작하면 보통 사무실 인터넷이 느린 문제가 해결돼요.",
     "level": "basic",
     "tags": [
       "tech"
@@ -30641,7 +30641,7 @@
     "meaning": "바인더(링으로 철하는 파일)",
     "pos": "noun",
     "example": "All the safety rules are kept in the red binder on my desk.",
-    "exampleKo": "모든 안전 규정은 내 책상 위 빨간 바인더에 들어 있다.",
+    "exampleKo": "모든 안전 규정은 내 책상 위 빨간 바인더에 들어 있어요.",
     "level": "core",
     "tags": [
       "office"
@@ -30653,7 +30653,7 @@
     "meaning": "클립보드(종이 끼우는 판)",
     "pos": "noun",
     "example": "The inspector walked around the floor with a clipboard and a pen.",
-    "exampleKo": "점검자는 클립보드와 펜을 들고 작업장을 돌아다녔다.",
+    "exampleKo": "점검자는 클립보드와 펜을 들고 작업장을 돌아다녔어요.",
     "level": "core",
     "tags": [
       "office"
@@ -30665,7 +30665,7 @@
     "meaning": "이사회 회의",
     "pos": "noun",
     "example": "The final plan will be presented at next month's board meeting.",
-    "exampleKo": "최종 계획은 다음 달 이사회 회의에서 발표될 것이다.",
+    "exampleKo": "최종 계획은 다음 달 이사회 회의에서 발표될 거예요.",
     "level": "basic",
     "tags": [
       "meeting"
@@ -30677,7 +30677,7 @@
     "meaning": "세미나",
     "pos": "noun",
     "example": "I learned a lot about data security at yesterday's seminar.",
-    "exampleKo": "어제 세미나에서 데이터 보안에 대해 많이 배웠다.",
+    "exampleKo": "어제 세미나에서 데이터 보안에 대해 많이 배웠어요.",
     "level": "basic",
     "tags": [
       "work"
@@ -30689,7 +30689,7 @@
     "meaning": "비밀번호",
     "pos": "noun",
     "example": "Your password must be changed every three months for security reasons.",
-    "exampleKo": "보안상 비밀번호는 석 달마다 바꿔야 한다.",
+    "exampleKo": "보안상 비밀번호는 석 달마다 바꿔야 해요.",
     "level": "basic",
     "tags": [
       "tech"
@@ -30749,7 +30749,7 @@
     "meaning": "보관실",
     "pos": "noun",
     "example": "Old files from before 2020 are boxed up in the storage room.",
-    "exampleKo": "2020년 이전의 오래된 서류는 보관실에 상자째 들어 있다.",
+    "exampleKo": "2020년 이전의 오래된 서류는 보관실에 상자째 들어 있어요.",
     "level": "basic",
     "tags": [
       "office"
@@ -30761,7 +30761,7 @@
     "meaning": "비품 보관함",
     "pos": "noun",
     "example": "You can find extra pens and notebooks in the supply closet.",
-    "exampleKo": "여분의 펜과 공책은 비품 보관함에 있다.",
+    "exampleKo": "여분의 펜과 공책은 비품 보관함에 있어요.",
     "level": "basic",
     "tags": [
       "office"
@@ -30773,7 +30773,7 @@
     "meaning": "안전모",
     "pos": "noun",
     "example": "Visitors to the construction site must wear a hard hat at all times.",
-    "exampleKo": "공사 현장 방문객은 항상 안전모를 써야 한다.",
+    "exampleKo": "공사 현장 방문객은 항상 안전모를 써야 해요.",
     "level": "basic",
     "tags": [
       "factory"
@@ -30785,7 +30785,7 @@
     "meaning": "영업시간",
     "pos": "noun",
     "example": "Our phone lines are open during business hours from Monday to Friday.",
-    "exampleKo": "전화 상담은 월요일부터 금요일까지 영업시간에 운영된다.",
+    "exampleKo": "전화 상담은 월요일부터 금요일까지 영업시간에 운영돼요.",
     "level": "basic",
     "tags": [
       "customer"
@@ -30809,7 +30809,7 @@
     "meaning": "교육 시간, 연수 시간",
     "pos": "noun",
     "example": "The new safety training session starts at nine in Room B.",
-    "exampleKo": "새 안전 교육은 9시에 B실에서 시작한다.",
+    "exampleKo": "새 안전 교육은 9시에 B실에서 시작해요.",
     "level": "basic",
     "tags": [
       "hr"
@@ -30821,7 +30821,7 @@
     "meaning": "밀린 일을 해치우다",
     "pos": "verb",
     "example": "I stayed late to catch up on emails after the long trip.",
-    "exampleKo": "긴 출장 뒤 밀린 이메일을 처리하려고 늦게까지 남았다.",
+    "exampleKo": "긴 출장 뒤 밀린 이메일을 처리하려고 늦게까지 남았어요.",
     "level": "basic",
     "tags": [
       "work"
@@ -30833,7 +30833,7 @@
     "meaning": "새 분야로 진출하다",
     "pos": "verb",
     "example": "The bakery plans to branch out into coffee and sandwiches next year.",
-    "exampleKo": "그 빵집은 내년에 커피와 샌드위치로 사업을 넓힐 계획이다.",
+    "exampleKo": "그 빵집은 내년에 커피와 샌드위치로 사업을 넓힐 계획이에요.",
     "level": "basic",
     "tags": [
       "business"
@@ -30857,7 +30857,7 @@
     "meaning": "발표하다",
     "pos": "verb",
     "example": "I have to give a presentation on our marketing plan tomorrow morning.",
-    "exampleKo": "내일 아침에 우리 마케팅 계획에 대해 발표해야 한다.",
+    "exampleKo": "내일 아침에 우리 마케팅 계획에 대해 발표해야 해요.",
     "level": "basic",
     "tags": [
       "meeting"
@@ -30869,7 +30869,7 @@
     "meaning": "(프린터) 종이 걸림",
     "pos": "noun",
     "example": "There is a paper jam again, so the printer will not work.",
-    "exampleKo": "또 종이가 걸려서 프린터가 작동하지 않는다.",
+    "exampleKo": "또 종이가 걸려서 프린터가 작동하지 않아요.",
     "level": "basic",
     "tags": [
       "office"
@@ -30881,7 +30881,7 @@
     "meaning": "헤드셋",
     "pos": "noun",
     "example": "Wearing a headset makes it easier to hear clients during calls.",
-    "exampleKo": "헤드셋을 쓰면 통화 중 고객 말을 더 잘 들을 수 있다.",
+    "exampleKo": "헤드셋을 쓰면 통화 중 고객 말을 더 잘 들을 수 있어요.",
     "level": "basic",
     "tags": [
       "tech"
@@ -30893,7 +30893,7 @@
     "meaning": "우편물실",
     "pos": "noun",
     "example": "Packages for our team are delivered to the mailroom on the ground floor.",
-    "exampleKo": "우리 팀 앞으로 온 소포는 1층 우편물실로 배달된다.",
+    "exampleKo": "우리 팀 앞으로 온 소포는 1층 우편물실로 배달돼요.",
     "level": "core",
     "tags": [
       "office"
@@ -30941,7 +30941,7 @@
     "meaning": "잉크 카트리지",
     "pos": "noun",
     "example": "The color printer needs a new ink cartridge before we print the brochure.",
-    "exampleKo": "안내 책자를 인쇄하기 전에 컬러 프린터에 새 잉크 카트리지가 필요하다.",
+    "exampleKo": "안내 책자를 인쇄하기 전에 컬러 프린터에 새 잉크 카트리지가 필요해요.",
     "level": "basic",
     "tags": [
       "office"
@@ -30953,7 +30953,7 @@
     "meaning": "명패",
     "pos": "noun",
     "example": "A name plate with her title now sits on the new director's desk.",
-    "exampleKo": "새 이사의 책상 위에 직함이 적힌 명패가 놓여 있다.",
+    "exampleKo": "새 이사의 책상 위에 직함이 적힌 명패가 놓여 있어요.",
     "level": "basic",
     "tags": [
       "office"
@@ -30965,7 +30965,7 @@
     "meaning": "출입문 비밀번호",
     "pos": "noun",
     "example": "The door code for the back entrance changes on the first of every month.",
-    "exampleKo": "뒷문 출입문 비밀번호는 매달 1일에 바뀐다.",
+    "exampleKo": "뒷문 출입문 비밀번호는 매달 1일에 바뀌어요.",
     "level": "basic",
     "tags": [
       "office"
@@ -30977,7 +30977,7 @@
     "meaning": "방문객 명부",
     "pos": "noun",
     "example": "All guests must write their name and arrival time in the visitor log.",
-    "exampleKo": "모든 손님은 방문객 명부에 이름과 도착 시간을 적어야 한다.",
+    "exampleKo": "모든 손님은 방문객 명부에 이름과 도착 시간을 적어야 해요.",
     "level": "basic",
     "tags": [
       "office"
@@ -31001,7 +31001,7 @@
     "meaning": "작업복, 근무복",
     "pos": "noun",
     "example": "Kitchen staff must change into their work uniform before each shift.",
-    "exampleKo": "주방 직원은 근무 전마다 근무복으로 갈아입어야 한다.",
+    "exampleKo": "주방 직원은 근무 전마다 근무복으로 갈아입어야 해요.",
     "level": "basic",
     "tags": [
       "work"
@@ -31013,7 +31013,7 @@
     "meaning": "안전화",
     "pos": "noun",
     "example": "Safety shoes protect your feet if something heavy falls on them.",
-    "exampleKo": "안전화는 무거운 물건이 떨어질 때 발을 보호해 준다.",
+    "exampleKo": "안전화는 무거운 물건이 떨어질 때 발을 보호해 줘요.",
     "level": "basic",
     "tags": [
       "factory"
@@ -31037,7 +31037,7 @@
     "meaning": "방진 마스크",
     "pos": "noun",
     "example": "Workers wear a dust mask when they sand the wooden panels.",
-    "exampleKo": "작업자들은 나무판을 사포질할 때 방진 마스크를 쓴다.",
+    "exampleKo": "작업자들은 나무판을 사포질할 때 방진 마스크를 써요.",
     "level": "basic",
     "tags": [
       "factory"
@@ -31061,7 +31061,7 @@
     "meaning": "골판지 상자",
     "pos": "noun",
     "example": "Each order is packed in a cardboard box with paper padding.",
-    "exampleKo": "주문품은 하나씩 종이 완충재와 함께 골판지 상자에 포장된다.",
+    "exampleKo": "주문품은 하나씩 종이 완충재와 함께 골판지 상자에 포장돼요.",
     "level": "basic",
     "tags": [
       "shipping"
@@ -31073,7 +31073,7 @@
     "meaning": "포장용 테이프",
     "pos": "noun",
     "example": "We ran out of packing tape halfway through sealing the boxes.",
-    "exampleKo": "상자를 봉하다가 중간에 포장용 테이프가 떨어졌다.",
+    "exampleKo": "상자를 봉하다가 중간에 포장용 테이프가 떨어졌어요.",
     "level": "basic",
     "tags": [
       "shipping"
@@ -31109,7 +31109,7 @@
     "meaning": "제품 코드",
     "pos": "noun",
     "example": "Each item has a product code printed on the side of the box.",
-    "exampleKo": "모든 품목은 상자 옆면에 제품 코드가 인쇄되어 있다.",
+    "exampleKo": "모든 품목은 상자 옆면에 제품 코드가 인쇄되어 있어요.",
     "level": "basic",
     "tags": [
       "product"
@@ -31121,7 +31121,7 @@
     "meaning": "사무용 의자",
     "pos": "noun",
     "example": "A good office chair can make long workdays much more comfortable.",
-    "exampleKo": "좋은 사무용 의자는 긴 근무일을 훨씬 편하게 만들어 준다.",
+    "exampleKo": "좋은 사무용 의자는 긴 근무일을 훨씬 편하게 만들어 줘요.",
     "level": "basic",
     "tags": [
       "office"
@@ -31133,7 +31133,7 @@
     "meaning": "서류 정리 체계",
     "pos": "noun",
     "example": "Our old filing system made it hard to find any contract quickly.",
-    "exampleKo": "예전 서류 정리 체계로는 계약서를 빨리 찾기가 어려웠다.",
+    "exampleKo": "예전 서류 정리 체계로는 계약서를 빨리 찾기가 어려웠어요.",
     "level": "basic",
     "tags": [
       "office"
@@ -31157,7 +31157,7 @@
     "meaning": "공유 폴더",
     "pos": "noun",
     "example": "I saved the final slides in the shared folder for the whole team.",
-    "exampleKo": "최종 슬라이드를 팀 전체가 볼 수 있게 공유 폴더에 저장했다.",
+    "exampleKo": "최종 슬라이드를 팀 전체가 볼 수 있게 공유 폴더에 저장했어요.",
     "level": "basic",
     "tags": [
       "tech"
@@ -31169,7 +31169,7 @@
     "meaning": "영상 메시지",
     "pos": "noun",
     "example": "The CEO sent a short video message to thank staff for their hard work.",
-    "exampleKo": "대표가 직원들의 노고에 감사하는 짧은 영상 메시지를 보냈다.",
+    "exampleKo": "대표가 직원들의 노고에 감사하는 짧은 영상 메시지를 보냈어요.",
     "level": "basic",
     "tags": [
       "communication"
@@ -31181,7 +31181,7 @@
     "meaning": "전원 케이블",
     "pos": "noun",
     "example": "The projector will not turn on because the power cable is loose.",
-    "exampleKo": "전원 케이블이 헐거워서 프로젝터가 켜지지 않는다.",
+    "exampleKo": "전원 케이블이 헐거워서 프로젝터가 켜지지 않아요.",
     "level": "basic",
     "tags": [
       "tech"
@@ -31193,7 +31193,7 @@
     "meaning": "앱 업데이트",
     "pos": "noun",
     "example": "The latest app update fixed the bug that kept logging users out.",
-    "exampleKo": "최신 앱 업데이트로 사용자가 계속 로그아웃되던 버그가 고쳐졌다.",
+    "exampleKo": "최신 앱 업데이트로 사용자가 계속 로그아웃되던 버그가 고쳐졌어요.",
     "level": "basic",
     "tags": [
       "tech"
@@ -31205,7 +31205,7 @@
     "meaning": "시스템 업데이트",
     "pos": "noun",
     "example": "Computers will restart tonight at midnight for a system update.",
-    "exampleKo": "시스템 업데이트를 위해 오늘 자정에 컴퓨터가 재시작된다.",
+    "exampleKo": "시스템 업데이트를 위해 오늘 자정에 컴퓨터가 재시작돼요.",
     "level": "basic",
     "tags": [
       "tech"
@@ -31229,7 +31229,7 @@
     "meaning": "로딩 화면",
     "pos": "noun",
     "example": "The app gets stuck on the loading screen when the network is slow.",
-    "exampleKo": "네트워크가 느리면 앱이 로딩 화면에서 멈춘다.",
+    "exampleKo": "네트워크가 느리면 앱이 로딩 화면에서 멈춰요.",
     "level": "basic",
     "tags": [
       "tech"
@@ -31241,7 +31241,7 @@
     "meaning": "로그인 화면",
     "pos": "noun",
     "example": "Users kept getting lost because the login page was hard to find.",
-    "exampleKo": "로그인 화면을 찾기 어려워서 사용자들이 계속 헤맸다.",
+    "exampleKo": "로그인 화면을 찾기 어려워서 사용자들이 계속 헤맸어요.",
     "level": "basic",
     "tags": [
       "tech"
@@ -31253,7 +31253,7 @@
     "meaning": "검색 결과",
     "pos": "noun",
     "example": "We want our shop to appear on the first page of search results.",
-    "exampleKo": "우리 가게가 검색 결과 첫 페이지에 나오기를 원한다.",
+    "exampleKo": "우리 가게가 검색 결과 첫 페이지에 나오기를 원해요.",
     "level": "basic",
     "tags": [
       "marketing"
@@ -31277,7 +31277,7 @@
     "meaning": "안전 조끼",
     "pos": "noun",
     "example": "Anyone walking through the loading area must wear a bright safety vest.",
-    "exampleKo": "하역 구역을 지나는 사람은 누구나 밝은 안전 조끼를 입어야 한다.",
+    "exampleKo": "하역 구역을 지나는 사람은 누구나 밝은 안전 조끼를 입어야 해요.",
     "level": "basic",
     "tags": [
       "factory"
@@ -31289,7 +31289,7 @@
     "meaning": "하역장",
     "pos": "noun",
     "example": "The truck backed up to the loading dock to drop off the new desks.",
-    "exampleKo": "트럭이 새 책상을 내려놓으려고 하역장으로 후진해 들어왔다.",
+    "exampleKo": "트럭이 새 책상을 내려놓으려고 하역장으로 후진해 들어왔어요.",
     "level": "core",
     "tags": [
       "shipping"
@@ -31301,7 +31301,7 @@
     "meaning": "손님용 와이파이",
     "pos": "noun",
     "example": "The password for the guest wifi is written on the meeting room door.",
-    "exampleKo": "손님용 와이파이 비밀번호는 회의실 문에 적혀 있다.",
+    "exampleKo": "손님용 와이파이 비밀번호는 회의실 문에 적혀 있어요.",
     "level": "basic",
     "tags": [
       "office"
@@ -31313,7 +31313,7 @@
     "meaning": "업무 자리, 작업대",
     "pos": "noun",
     "example": "Each workstation has two monitors and an adjustable desk.",
-    "exampleKo": "각 업무 자리에는 모니터 두 대와 높이 조절 책상이 있다.",
+    "exampleKo": "각 업무 자리에는 모니터 두 대와 높이 조절 책상이 있어요.",
     "level": "core",
     "tags": [
       "office"
@@ -31325,7 +31325,7 @@
     "meaning": "칸막이 없는 사무실",
     "pos": "noun",
     "example": "Some people find it hard to focus in an open-plan office.",
-    "exampleKo": "칸막이 없는 사무실에서는 집중하기 어려워하는 사람도 있다.",
+    "exampleKo": "칸막이 없는 사무실에서는 집중하기 어려워하는 사람도 있어요.",
     "level": "core",
     "tags": [
       "office"
@@ -31349,7 +31349,7 @@
     "meaning": "후선 업무 부서, 지원 부서",
     "pos": "noun",
     "example": "The back office handles contracts so frontline staff can focus on clients.",
-    "exampleKo": "지원 부서가 계약 업무를 맡아서 현장 직원은 고객에 집중할 수 있다.",
+    "exampleKo": "지원 부서가 계약 업무를 맡아서 현장 직원은 고객에 집중할 수 있어요.",
     "level": "core",
     "tags": [
       "business"
@@ -31361,7 +31361,7 @@
     "meaning": "(일정표의) 시간 블록",
     "pos": "noun",
     "example": "I set aside a time block every morning for deep work without meetings.",
-    "exampleKo": "매일 아침 회의 없이 몰입할 시간 블록을 따로 잡아 둔다.",
+    "exampleKo": "매일 아침 회의 없이 몰입할 시간 블록을 따로 잡아 둬요.",
     "level": "core",
     "tags": [
       "schedule"
@@ -31385,7 +31385,7 @@
     "meaning": "스테이징 환경(출시 전 시험 서버)",
     "pos": "noun",
     "example": "We test every update in the staging environment before users see it.",
-    "exampleKo": "모든 업데이트는 사용자에게 보이기 전에 스테이징 환경에서 시험한다.",
+    "exampleKo": "모든 업데이트는 사용자에게 보이기 전에 스테이징 환경에서 시험해요.",
     "level": "advanced",
     "tags": [
       "tech"
@@ -31409,7 +31409,7 @@
     "meaning": "페이지 로딩 속도",
     "pos": "noun",
     "example": "Improving page speed helped more visitors stay on our website.",
-    "exampleKo": "페이지 로딩 속도를 높이자 더 많은 방문자가 웹사이트에 머물렀다.",
+    "exampleKo": "페이지 로딩 속도를 높이자 더 많은 방문자가 웹사이트에 머물렀어요.",
     "level": "core",
     "tags": [
       "tech"
@@ -31421,7 +31421,7 @@
     "meaning": "사용자 권한",
     "pos": "noun",
     "example": "Only administrators can change user permissions in the shared drive.",
-    "exampleKo": "공유 드라이브의 사용자 권한은 관리자만 바꿀 수 있다.",
+    "exampleKo": "공유 드라이브의 사용자 권한은 관리자만 바꿀 수 있어요.",
     "level": "core",
     "tags": [
       "tech"
@@ -31433,7 +31433,7 @@
     "meaning": "매크로(반복 작업 자동 명령)",
     "pos": "noun",
     "example": "I wrote a macro that formats the weekly report in seconds.",
-    "exampleKo": "주간 보고서를 몇 초 만에 정리해 주는 매크로를 만들었다.",
+    "exampleKo": "주간 보고서를 몇 초 만에 정리해 주는 매크로를 만들었어요.",
     "level": "advanced",
     "tags": [
       "tech"
@@ -31445,7 +31445,7 @@
     "meaning": "사용성 테스트",
     "pos": "noun",
     "example": "The usability test showed that people could not find the search button.",
-    "exampleKo": "사용성 테스트에서 사람들이 검색 버튼을 찾지 못한다는 게 드러났다.",
+    "exampleKo": "사용성 테스트에서 사람들이 검색 버튼을 찾지 못한다는 게 드러났어요.",
     "level": "core",
     "tags": [
       "tech"
@@ -31457,7 +31457,7 @@
     "meaning": "제품 로드맵(개발 계획표)",
     "pos": "noun",
     "example": "The product roadmap lists every feature we plan to release this year.",
-    "exampleKo": "제품 로드맵에는 올해 출시할 모든 기능이 나와 있다.",
+    "exampleKo": "제품 로드맵에는 올해 출시할 모든 기능이 나와 있어요.",
     "level": "core",
     "tags": [
       "planning"
@@ -31469,7 +31469,7 @@
     "meaning": "스크럼 마스터(애자일 팀 진행 담당)",
     "pos": "noun",
     "example": "Our scrum master keeps the daily meetings short and focused.",
-    "exampleKo": "우리 스크럼 마스터는 매일 회의를 짧고 집중력 있게 이끈다.",
+    "exampleKo": "우리 스크럼 마스터는 매일 회의를 짧고 집중력 있게 이끌어요.",
     "level": "advanced",
     "tags": [
       "tech"
@@ -31481,7 +31481,7 @@
     "meaning": "기술 책임자, 개발 리더",
     "pos": "noun",
     "example": "The tech lead reviews every major change before it goes live.",
-    "exampleKo": "기술 책임자가 모든 주요 변경 사항을 반영 전에 검토한다.",
+    "exampleKo": "기술 책임자가 모든 주요 변경 사항을 반영 전에 검토해요.",
     "level": "core",
     "tags": [
       "tech"
@@ -31493,7 +31493,7 @@
     "meaning": "품질 검사 담당자(QA 테스터)",
     "pos": "noun",
     "example": "A QA tester found three bugs in the sign-up page this morning.",
-    "exampleKo": "QA 테스터가 오늘 아침 가입 페이지에서 버그 세 개를 찾았다.",
+    "exampleKo": "QA 테스터가 오늘 아침 가입 페이지에서 버그 세 개를 찾았어요.",
     "level": "core",
     "tags": [
       "tech"
@@ -31505,7 +31505,7 @@
     "meaning": "사이버 공격",
     "pos": "noun",
     "example": "The company shut down its servers after a cyberattack on Sunday night.",
-    "exampleKo": "일요일 밤 사이버 공격 이후 회사는 서버를 내렸다.",
+    "exampleKo": "일요일 밤 사이버 공격 이후 회사는 서버를 내렸어요.",
     "level": "core",
     "tags": [
       "tech"
@@ -31517,7 +31517,7 @@
     "meaning": "랜섬웨어(파일을 잠가 인질로 삼는 악성 프로그램)",
     "pos": "noun",
     "example": "Ransomware locked every file on the server until IT restored the backup.",
-    "exampleKo": "IT 팀이 백업을 복구할 때까지 랜섬웨어가 서버의 모든 파일을 잠가 버렸다.",
+    "exampleKo": "IT 팀이 백업을 복구할 때까지 랜섬웨어가 서버의 모든 파일을 잠가 버렸어요.",
     "level": "advanced",
     "tags": [
       "tech"
@@ -31529,7 +31529,7 @@
     "meaning": "원격 접속",
     "pos": "noun",
     "example": "IT gave me remote access so I can reach my work computer from home.",
-    "exampleKo": "IT 팀이 원격 접속 권한을 줘서 집에서도 회사 컴퓨터에 접속할 수 있다.",
+    "exampleKo": "IT 팀이 원격 접속 권한을 줘서 집에서도 회사 컴퓨터에 접속할 수 있어요.",
     "level": "core",
     "tags": [
       "tech"
@@ -31553,7 +31553,7 @@
     "meaning": "마크업(문서 구조 표시 코드); 수정 표시",
     "pos": "noun",
     "example": "The editor returned the draft full of markup and notes in red.",
-    "exampleKo": "편집자는 빨간 수정 표시와 메모로 가득한 원고를 돌려주었다.",
+    "exampleKo": "편집자는 빨간 수정 표시와 메모로 가득한 원고를 돌려주었어요.",
     "level": "advanced",
     "tags": [
       "tech"
@@ -31565,7 +31565,7 @@
     "meaning": "채용 대행사",
     "pos": "noun",
     "example": "We used a recruiting agency to find engineers who speak Japanese.",
-    "exampleKo": "일본어를 하는 엔지니어를 찾으려고 채용 대행사를 이용했다.",
+    "exampleKo": "일본어를 하는 엔지니어를 찾으려고 채용 대행사를 이용했어요.",
     "level": "core",
     "tags": [
       "hr"
@@ -31577,7 +31577,7 @@
     "meaning": "직장 내 괴롭힘",
     "pos": "noun",
     "example": "All managers must complete a course on preventing workplace harassment.",
-    "exampleKo": "모든 관리자는 직장 내 괴롭힘 예방 과정을 이수해야 한다.",
+    "exampleKo": "모든 관리자는 직장 내 괴롭힘 예방 과정을 이수해야 해요.",
     "level": "core",
     "tags": [
       "hr"
@@ -31589,7 +31589,7 @@
     "meaning": "직원 표창, 직원 인정 제도",
     "pos": "noun",
     "example": "Our employee recognition program celebrates one helpful colleague each month.",
-    "exampleKo": "우리 직원 표창 제도는 매달 남을 잘 돕는 동료 한 명을 축하한다.",
+    "exampleKo": "우리 직원 표창 제도는 매달 남을 잘 돕는 동료 한 명을 축하해요.",
     "level": "core",
     "tags": [
       "hr"
@@ -31601,7 +31601,7 @@
     "meaning": "리더십 스타일",
     "pos": "noun",
     "example": "Her calm leadership style made the team feel safe sharing problems.",
-    "exampleKo": "그녀의 차분한 리더십 스타일 덕분에 팀은 문제를 편하게 털어놓았다.",
+    "exampleKo": "그녀의 차분한 리더십 스타일 덕분에 팀은 문제를 편하게 털어놓았어요.",
     "level": "core",
     "tags": [
       "hr"
@@ -31613,7 +31613,7 @@
     "meaning": "마감 압박",
     "pos": "noun",
     "example": "Under deadline pressure, the team skipped testing and missed a serious bug.",
-    "exampleKo": "마감 압박 속에서 팀은 테스트를 건너뛰었고 심각한 버그를 놓쳤다.",
+    "exampleKo": "마감 압박 속에서 팀은 테스트를 건너뛰었고 심각한 버그를 놓쳤어요.",
     "level": "core",
     "tags": [
       "work"
@@ -31625,7 +31625,7 @@
     "meaning": "고객 페르소나(가상의 대표 고객상)",
     "pos": "noun",
     "example": "Our main customer persona is a busy parent who shops on a phone.",
-    "exampleKo": "우리의 주요 고객 페르소나는 휴대폰으로 장을 보는 바쁜 부모다.",
+    "exampleKo": "우리의 주요 고객 페르소나는 휴대폰으로 장을 보는 바쁜 부모예요.",
     "level": "advanced",
     "tags": [
       "marketing"
@@ -31637,7 +31637,7 @@
     "meaning": "바이럴 캠페인(입소문 확산 홍보)",
     "pos": "noun",
     "example": "The viral campaign reached millions of people in just three days.",
-    "exampleKo": "그 바이럴 캠페인은 단 사흘 만에 수백만 명에게 닿았다.",
+    "exampleKo": "그 바이럴 캠페인은 단 사흘 만에 수백만 명에게 닿았어요.",
     "level": "core",
     "tags": [
       "marketing"
@@ -31649,7 +31649,7 @@
     "meaning": "소셜 미디어 담당자",
     "pos": "noun",
     "example": "Our social media manager replies to comments within an hour.",
-    "exampleKo": "우리 소셜 미디어 담당자는 한 시간 안에 댓글에 답한다.",
+    "exampleKo": "우리 소셜 미디어 담당자는 한 시간 안에 댓글에 답해요.",
     "level": "core",
     "tags": [
       "marketing"
@@ -31661,7 +31661,7 @@
     "meaning": "인플루언서 마케팅",
     "pos": "noun",
     "example": "Influencer marketing works well for products that look good on camera.",
-    "exampleKo": "인플루언서 마케팅은 카메라에 잘 받는 제품에 효과적이다.",
+    "exampleKo": "인플루언서 마케팅은 카메라에 잘 받는 제품에 효과적이에요.",
     "level": "advanced",
     "tags": [
       "marketing"
@@ -31673,7 +31673,7 @@
     "meaning": "미디어 키트(언론용 회사 소개 자료)",
     "pos": "noun",
     "example": "Journalists can download our media kit with logos and company facts.",
-    "exampleKo": "기자들은 로고와 회사 정보가 담긴 미디어 키트를 내려받을 수 있다.",
+    "exampleKo": "기자들은 로고와 회사 정보가 담긴 미디어 키트를 내려받을 수 있어요.",
     "level": "advanced",
     "tags": [
       "marketing"
@@ -31685,7 +31685,7 @@
     "meaning": "고객 유지",
     "pos": "noun",
     "example": "Faster support replies had a big effect on customer retention.",
-    "exampleKo": "더 빠른 지원 답변이 고객 유지에 큰 효과를 냈다.",
+    "exampleKo": "더 빠른 지원 답변이 고객 유지에 큰 효과를 냈어요.",
     "level": "core",
     "tags": [
       "customer"
@@ -31697,7 +31697,7 @@
     "meaning": "가입 안내 이메일",
     "pos": "noun",
     "example": "The first onboarding email shows new users how to set up their profile.",
-    "exampleKo": "첫 가입 안내 이메일은 새 사용자에게 프로필 설정 방법을 알려 준다.",
+    "exampleKo": "첫 가입 안내 이메일은 새 사용자에게 프로필 설정 방법을 알려 줘요.",
     "level": "core",
     "tags": [
       "email"
@@ -31709,7 +31709,7 @@
     "meaning": "클릭률",
     "pos": "noun",
     "example": "Shorter subject lines raised the click-through rate of our newsletter.",
-    "exampleKo": "제목을 짧게 하자 뉴스레터 클릭률이 올랐다.",
+    "exampleKo": "제목을 짧게 하자 뉴스레터 클릭률이 올랐어요.",
     "level": "advanced",
     "tags": [
       "marketing"
@@ -31721,7 +31721,7 @@
     "meaning": "노출 수(게시물이 화면에 보인 횟수)",
     "pos": "noun",
     "example": "The post got many impressions but very few people clicked the link.",
-    "exampleKo": "게시물 노출 수는 많았지만 링크를 누른 사람은 아주 적었다.",
+    "exampleKo": "게시물 노출 수는 많았지만 링크를 누른 사람은 아주 적었어요.",
     "level": "advanced",
     "tags": [
       "marketing"
@@ -31733,7 +31733,7 @@
     "meaning": "팔로워 수",
     "pos": "noun",
     "example": "Our follower count doubled after the behind-the-scenes video went viral.",
-    "exampleKo": "비하인드 영상이 퍼진 뒤 팔로워 수가 두 배로 늘었다.",
+    "exampleKo": "비하인드 영상이 퍼진 뒤 팔로워 수가 두 배로 늘었어요.",
     "level": "core",
     "tags": [
       "marketing"
@@ -31745,7 +31745,7 @@
     "meaning": "시각 정체성(로고·색 등 브랜드의 시각 요소)",
     "pos": "noun",
     "example": "The new colors and logo gave the brand a fresh visual identity.",
-    "exampleKo": "새 색상과 로고가 브랜드에 산뜻한 시각 정체성을 주었다.",
+    "exampleKo": "새 색상과 로고가 브랜드에 산뜻한 시각 정체성을 주었어요.",
     "level": "advanced",
     "tags": [
       "marketing"
@@ -31757,7 +31757,7 @@
     "meaning": "카피라이팅(광고 문구 작성)",
     "pos": "noun",
     "example": "Good copywriting makes people want to read the next sentence.",
-    "exampleKo": "좋은 카피라이팅은 사람들이 다음 문장을 읽고 싶게 만든다.",
+    "exampleKo": "좋은 카피라이팅은 사람들이 다음 문장을 읽고 싶게 만들어요.",
     "level": "advanced",
     "tags": [
       "marketing"
@@ -31769,7 +31769,7 @@
     "meaning": "월간 점검 회의",
     "pos": "noun",
     "example": "At the monthly review, each team shares what went well and what did not.",
-    "exampleKo": "월간 점검 회의에서 각 팀은 잘된 점과 아쉬운 점을 공유한다.",
+    "exampleKo": "월간 점검 회의에서 각 팀은 잘된 점과 아쉬운 점을 공유해요.",
     "level": "core",
     "tags": [
       "report"
@@ -31793,7 +31793,7 @@
     "meaning": "시범 운영, 예비 시험",
     "pos": "noun",
     "example": "We ran a pilot test in two stores before launching nationwide.",
-    "exampleKo": "전국 출시 전에 두 매장에서 시범 운영을 했다.",
+    "exampleKo": "전국 출시 전에 두 매장에서 시범 운영을 했어요.",
     "level": "core",
     "tags": [
       "planning"
@@ -31817,7 +31817,7 @@
     "meaning": "최고 운영 책임자",
     "pos": "noun",
     "example": "The COO is responsible for daily operations across all our factories.",
-    "exampleKo": "최고 운영 책임자는 모든 공장의 일상 운영을 책임진다.",
+    "exampleKo": "최고 운영 책임자는 모든 공장의 일상 운영을 책임져요.",
     "level": "core",
     "tags": [
       "business"
@@ -31829,7 +31829,7 @@
     "meaning": "심층적인, 깊이 있는",
     "pos": "adjective",
     "example": "The team wrote an in-depth report on why users leave the app.",
-    "exampleKo": "팀은 사용자가 앱을 떠나는 이유에 대한 심층 보고서를 썼다.",
+    "exampleKo": "팀은 사용자가 앱을 떠나는 이유에 대한 심층 보고서를 썼어요.",
     "level": "core",
     "tags": [
       "report"
@@ -31841,7 +31841,7 @@
     "meaning": "겹치는, 중복되는",
     "pos": "adjective",
     "example": "Two teams were doing overlapping work without knowing it.",
-    "exampleKo": "두 팀이 모르는 채 중복되는 일을 하고 있었다.",
+    "exampleKo": "두 팀이 모르는 채 중복되는 일을 하고 있었어요.",
     "level": "core",
     "tags": [
       "work"
@@ -31853,7 +31853,7 @@
     "meaning": "분기 말",
     "pos": "noun",
     "example": "Everyone gets busy at quarter-end when the reports are due.",
-    "exampleKo": "보고서 마감인 분기 말이면 모두가 바빠진다.",
+    "exampleKo": "보고서 마감인 분기 말이면 모두가 바빠져요.",
     "level": "advanced",
     "tags": [
       "report"
@@ -31865,7 +31865,7 @@
     "meaning": "중기의",
     "pos": "adjective",
     "example": "Our mid-term goal is to open offices in three Asian cities.",
-    "exampleKo": "우리의 중기 목표는 아시아 세 도시에 사무소를 여는 것이다.",
+    "exampleKo": "우리의 중기 목표는 아시아 세 도시에 사무소를 여는 거예요.",
     "level": "advanced",
     "tags": [
       "planning"
@@ -31877,7 +31877,7 @@
     "meaning": "재고 수준",
     "pos": "noun",
     "example": "The system warns us when the stock level of any item gets low.",
-    "exampleKo": "시스템은 어떤 품목이든 재고 수준이 낮아지면 경고해 준다.",
+    "exampleKo": "시스템은 어떤 품목이든 재고 수준이 낮아지면 경고해 줘요.",
     "level": "core",
     "tags": [
       "shipping"
@@ -31889,7 +31889,7 @@
     "meaning": "다시 주문하다, 재주문하다",
     "pos": "verb",
     "example": "We need to reorder printer paper before we run out next week.",
-    "exampleKo": "다음 주에 떨어지기 전에 프린터 용지를 재주문해야 한다.",
+    "exampleKo": "다음 주에 떨어지기 전에 프린터 용지를 재주문해야 해요.",
     "level": "core",
     "tags": [
       "shipping"
@@ -31901,7 +31901,7 @@
     "meaning": "라스트마일 배송(고객 문앞까지의 마지막 배송 구간)",
     "pos": "noun",
     "example": "Last-mile delivery is often the slowest part of getting an order home.",
-    "exampleKo": "라스트마일 배송은 주문품이 집에 오기까지 가장 느린 구간인 경우가 많다.",
+    "exampleKo": "라스트마일 배송은 주문품이 집에 오기까지 가장 느린 구간인 경우가 많아요.",
     "level": "advanced",
     "tags": [
       "shipping"
@@ -31925,7 +31925,7 @@
     "meaning": "공장장",
     "pos": "noun",
     "example": "The plant manager walked us through the new production line.",
-    "exampleKo": "공장장이 새 생산 라인을 안내해 주었다.",
+    "exampleKo": "공장장이 새 생산 라인을 안내해 주었어요.",
     "level": "core",
     "tags": [
       "factory"
@@ -31937,7 +31937,7 @@
     "meaning": "보호 장비",
     "pos": "noun",
     "example": "Workers must wear protective equipment when handling chemicals.",
-    "exampleKo": "작업자는 화학 물질을 다룰 때 보호 장비를 착용해야 한다.",
+    "exampleKo": "작업자는 화학 물질을 다룰 때 보호 장비를 착용해야 해요.",
     "level": "core",
     "tags": [
       "factory"
@@ -31949,7 +31949,7 @@
     "meaning": "작업장 안전",
     "pos": "noun",
     "example": "Workplace safety training is required for everyone who enters the warehouse.",
-    "exampleKo": "창고에 들어가는 모든 사람은 작업장 안전 교육을 받아야 한다.",
+    "exampleKo": "창고에 들어가는 모든 사람은 작업장 안전 교육을 받아야 해요.",
     "level": "core",
     "tags": [
       "factory"
@@ -31961,7 +31961,7 @@
     "meaning": "대량 생산",
     "pos": "noun",
     "example": "The new model will go into mass production early next year.",
-    "exampleKo": "새 모델은 내년 초에 대량 생산에 들어간다.",
+    "exampleKo": "새 모델은 내년 초에 대량 생산에 들어가요.",
     "level": "core",
     "tags": [
       "factory"
@@ -31973,7 +31973,7 @@
     "meaning": "데이터 시각화",
     "pos": "noun",
     "example": "Good data visualization makes complex numbers easy to understand at a glance.",
-    "exampleKo": "좋은 데이터 시각화는 복잡한 숫자를 한눈에 이해하게 해 준다.",
+    "exampleKo": "좋은 데이터 시각화는 복잡한 숫자를 한눈에 이해하게 해 줘요.",
     "level": "advanced",
     "tags": [
       "report"
@@ -31985,7 +31985,7 @@
     "meaning": "데이터 정제(오류·중복 정리)",
     "pos": "noun",
     "example": "Data cleaning took longer than the analysis because of so many duplicates.",
-    "exampleKo": "중복이 너무 많아서 데이터 정제가 분석보다 오래 걸렸다.",
+    "exampleKo": "중복이 너무 많아서 데이터 정제가 분석보다 오래 걸렸어요.",
     "level": "advanced",
     "tags": [
       "tech"
@@ -31997,7 +31997,7 @@
     "meaning": "전월 대비의",
     "pos": "adjective",
     "example": "Visits showed steady month-over-month growth for the whole year.",
-    "exampleKo": "방문 수는 한 해 내내 전월 대비 꾸준히 늘었다.",
+    "exampleKo": "방문 수는 한 해 내내 전월 대비 꾸준히 늘었어요.",
     "level": "advanced",
     "tags": [
       "report"
@@ -32009,7 +32009,7 @@
     "meaning": "핵심 결과",
     "pos": "noun",
     "example": "The key finding is that most users quit during the sign-up process.",
-    "exampleKo": "핵심 결과는 대부분의 사용자가 가입 과정에서 이탈한다는 것이다.",
+    "exampleKo": "핵심 결과는 대부분의 사용자가 가입 과정에서 이탈한다는 거예요.",
     "level": "core",
     "tags": [
       "report"
@@ -32021,7 +32021,7 @@
     "meaning": "위험 관리",
     "pos": "noun",
     "example": "Good risk management means planning for problems before they happen.",
-    "exampleKo": "좋은 위험 관리는 문제가 생기기 전에 대비하는 것이다.",
+    "exampleKo": "좋은 위험 관리는 문제가 생기기 전에 대비하는 거예요.",
     "level": "core",
     "tags": [
       "planning"
@@ -32033,7 +32033,7 @@
     "meaning": "의사 결정",
     "pos": "noun",
     "example": "Too many layers of approval slowed down decision-making at the company.",
-    "exampleKo": "승인 단계가 너무 많아 회사의 의사 결정이 느려졌다.",
+    "exampleKo": "승인 단계가 너무 많아 회사의 의사 결정이 느려졌어요.",
     "level": "core",
     "tags": [
       "business"
@@ -32045,7 +32045,7 @@
     "meaning": "문제 해결",
     "pos": "noun",
     "example": "The job needs strong problem-solving and calm communication under stress.",
-    "exampleKo": "이 일에는 뛰어난 문제 해결 능력과 압박 속 침착한 소통이 필요하다.",
+    "exampleKo": "이 일에는 뛰어난 문제 해결 능력과 압박 속 침착한 소통이 필요해요.",
     "level": "core",
     "tags": [
       "work"
@@ -32057,7 +32057,7 @@
     "meaning": "애정을 쏟는 개인 프로젝트",
     "pos": "noun",
     "example": "His passion project, a small reading app, later became the company's main product.",
-    "exampleKo": "그가 애정을 쏟던 개인 프로젝트인 작은 독서 앱이 나중에 회사의 주력 제품이 되었다.",
+    "exampleKo": "그가 애정을 쏟던 개인 프로젝트인 작은 독서 앱이 나중에 회사의 주력 제품이 되었어요.",
     "level": "core",
     "tags": [
       "work"
@@ -32069,7 +32069,7 @@
     "meaning": "긱 경제(단기 계약직 중심 경제)",
     "pos": "noun",
     "example": "Many young people now work in the gig economy as delivery riders.",
-    "exampleKo": "요즘 많은 젊은이가 배달 기사로 긱 경제에서 일한다.",
+    "exampleKo": "요즘 많은 젊은이가 배달 기사로 긱 경제에서 일해요.",
     "level": "advanced",
     "tags": [
       "work"
@@ -32081,7 +32081,7 @@
     "meaning": "계약직 일",
     "pos": "noun",
     "example": "After leaving the firm, she did contract work for several startups.",
-    "exampleKo": "회사를 나온 뒤 그녀는 여러 스타트업에서 계약직 일을 했다.",
+    "exampleKo": "회사를 나온 뒤 그녀는 여러 스타트업에서 계약직 일을 했어요.",
     "level": "core",
     "tags": [
       "work"
@@ -32093,7 +32093,7 @@
     "meaning": "현장 실습",
     "pos": "noun",
     "example": "Students complete a six-month work placement in their final year.",
-    "exampleKo": "학생들은 마지막 학년에 6개월 현장 실습을 마친다.",
+    "exampleKo": "학생들은 마지막 학년에 6개월 현장 실습을 마쳐요.",
     "level": "core",
     "tags": [
       "hr"
@@ -32105,7 +32105,7 @@
     "meaning": "기본 사항, 실무 세부",
     "pos": "noun",
     "example": "The workshop covers the nuts and bolts of running a small team.",
-    "exampleKo": "워크숍은 작은 팀을 운영하는 실무 기본 사항을 다룬다.",
+    "exampleKo": "워크숍은 작은 팀을 운영하는 실무 기본 사항을 다뤄요.",
     "level": "advanced",
     "tags": [
       "work"
@@ -32117,7 +32117,7 @@
     "meaning": "(일의) 여러 변수, 신경 쓸 요소",
     "pos": "noun",
     "example": "This launch has a lot of moving parts, so we need a clear plan.",
-    "exampleKo": "이번 출시는 신경 쓸 요소가 많아서 명확한 계획이 필요하다.",
+    "exampleKo": "이번 출시는 신경 쓸 요소가 많아서 명확한 계획이 필요해요.",
     "level": "advanced",
     "tags": [
       "planning"
@@ -32129,7 +32129,7 @@
     "meaning": "개인 정보 보호, 데이터 보호",
     "pos": "noun",
     "example": "Data protection laws limit how long we can keep customer records.",
-    "exampleKo": "데이터 보호법은 고객 기록을 보관할 수 있는 기간을 제한한다.",
+    "exampleKo": "데이터 보호법은 고객 기록을 보관할 수 있는 기간을 제한해요.",
     "level": "core",
     "tags": [
       "legal"
@@ -32141,7 +32141,7 @@
     "meaning": "윤리 강령",
     "pos": "noun",
     "example": "Every employee signs the code of ethics on their first day.",
-    "exampleKo": "모든 직원은 첫날 윤리 강령에 서명한다.",
+    "exampleKo": "모든 직원은 첫날 윤리 강령에 서명해요.",
     "level": "core",
     "tags": [
       "rules"
@@ -32153,7 +32153,7 @@
     "meaning": "법적 조치",
     "pos": "noun",
     "example": "The company threatened legal action if the fake products were not removed.",
-    "exampleKo": "회사는 가짜 제품이 삭제되지 않으면 법적 조치를 하겠다고 경고했다.",
+    "exampleKo": "회사는 가짜 제품이 삭제되지 않으면 법적 조치를 하겠다고 경고했어요.",
     "level": "core",
     "tags": [
       "legal"
@@ -32165,7 +32165,7 @@
     "meaning": "사용권 계약",
     "pos": "noun",
     "example": "Users must accept the license agreement before installing the software.",
-    "exampleKo": "사용자는 소프트웨어를 설치하기 전에 사용권 계약에 동의해야 한다.",
+    "exampleKo": "사용자는 소프트웨어를 설치하기 전에 사용권 계약에 동의해야 해요.",
     "level": "core",
     "tags": [
       "contract"
@@ -32177,7 +32177,7 @@
     "meaning": "요청 접수 시스템(티켓 관리 시스템)",
     "pos": "noun",
     "example": "Every request to IT goes through the ticketing system so nothing gets lost.",
-    "exampleKo": "IT에 보내는 모든 요청은 요청 접수 시스템을 거쳐서 누락되지 않는다.",
+    "exampleKo": "IT에 보내는 모든 요청은 요청 접수 시스템을 거쳐서 누락되지 않아요.",
     "level": "advanced",
     "tags": [
       "tech"
@@ -32201,7 +32201,7 @@
     "meaning": "인재 확보, 채용 업무",
     "pos": "noun",
     "example": "Our talent acquisition team visits university job fairs every spring.",
-    "exampleKo": "우리 인재 확보 팀은 매년 봄 대학 취업 박람회를 찾는다.",
+    "exampleKo": "우리 인재 확보 팀은 매년 봄 대학 취업 박람회를 찾아요.",
     "level": "advanced",
     "tags": [
       "hr"
@@ -32213,7 +32213,7 @@
     "meaning": "직원 설문 조사",
     "pos": "noun",
     "example": "The annual employee survey showed that many people want more flexible hours.",
-    "exampleKo": "연례 직원 설문 조사에서 많은 사람이 더 유연한 근무 시간을 원한다는 것이 드러났다.",
+    "exampleKo": "연례 직원 설문 조사에서 많은 사람이 더 유연한 근무 시간을 원한다는 것이 드러났어요.",
     "level": "core",
     "tags": [
       "hr"
@@ -32225,7 +32225,7 @@
     "meaning": "시장 부문, 세분 시장",
     "pos": "noun",
     "example": "Young families are the fastest-growing market segment for our cars.",
-    "exampleKo": "젊은 가족은 우리 자동차의 가장 빠르게 성장하는 세분 시장이다.",
+    "exampleKo": "젊은 가족은 우리 자동차의 가장 빠르게 성장하는 세분 시장이에요.",
     "level": "advanced",
     "tags": [
       "marketing"
@@ -32237,7 +32237,7 @@
     "meaning": "티저(관심을 끄는 예고물)",
     "pos": "noun",
     "example": "We posted a short teaser a week before revealing the full product.",
-    "exampleKo": "제품 전체를 공개하기 일주일 전에 짧은 티저를 올렸다.",
+    "exampleKo": "제품 전체를 공개하기 일주일 전에 짧은 티저를 올렸어요.",
     "level": "core",
     "tags": [
       "marketing"
@@ -32249,7 +32249,7 @@
     "meaning": "주문 처리(포장부터 발송까지)",
     "pos": "noun",
     "example": "Order fulfillment slowed down when half the warehouse staff got sick.",
-    "exampleKo": "창고 직원 절반이 아프자 주문 처리가 느려졌다.",
+    "exampleKo": "창고 직원 절반이 아프자 주문 처리가 느려졌어요.",
     "level": "advanced",
     "tags": [
       "shipping"
@@ -32273,7 +32273,7 @@
     "meaning": "사업 모델, 수익 구조",
     "pos": "noun",
     "example": "Their business model depends on users inviting friends to join.",
-    "exampleKo": "그들의 사업 모델은 사용자가 친구를 초대해 가입시키는 데 달려 있다.",
+    "exampleKo": "그들의 사업 모델은 사용자가 친구를 초대해 가입시키는 데 달려 있어요.",
     "level": "core",
     "tags": [
       "business"
@@ -32285,7 +32285,7 @@
     "meaning": "업계 선두 주자",
     "pos": "noun",
     "example": "The firm became an industry leader in electric bikes within five years.",
-    "exampleKo": "그 회사는 5년 만에 전기 자전거 업계의 선두 주자가 되었다.",
+    "exampleKo": "그 회사는 5년 만에 전기 자전거 업계의 선두 주자가 되었어요.",
     "level": "core",
     "tags": [
       "business"
@@ -32297,7 +32297,7 @@
     "meaning": "기업 문화",
     "pos": "noun",
     "example": "A strong corporate culture helps people work well even without supervision.",
-    "exampleKo": "강한 기업 문화는 감독이 없어도 사람들이 일을 잘하게 돕는다.",
+    "exampleKo": "강한 기업 문화는 감독이 없어도 사람들이 일을 잘하게 도와요.",
     "level": "core",
     "tags": [
       "business"
@@ -32309,7 +32309,7 @@
     "meaning": "기업의 사회적 책임",
     "pos": "noun",
     "example": "As part of corporate social responsibility, staff volunteer at local schools.",
-    "exampleKo": "기업의 사회적 책임 활동의 일환으로 직원들이 지역 학교에서 봉사한다.",
+    "exampleKo": "기업의 사회적 책임 활동의 일환으로 직원들이 지역 학교에서 봉사해요.",
     "level": "advanced",
     "tags": [
       "business"
@@ -32321,7 +32321,7 @@
     "meaning": "고위 경영진",
     "pos": "noun",
     "example": "The proposal needs approval from upper management before we can start.",
-    "exampleKo": "시작하려면 그 제안은 고위 경영진의 승인이 필요하다.",
+    "exampleKo": "시작하려면 그 제안은 고위 경영진의 승인이 필요해요.",
     "level": "core",
     "tags": [
       "business"
@@ -32357,7 +32357,7 @@
     "meaning": "요약되다, 결국 ~로 귀결되다",
     "pos": "verb",
     "example": "Most of the complaints boil down to slow replies from support.",
-    "exampleKo": "불만의 대부분은 결국 지원팀의 느린 답변으로 귀결된다.",
+    "exampleKo": "불만의 대부분은 결국 지원팀의 느린 답변으로 귀결돼요.",
     "level": "advanced",
     "tags": [
       "communication"
@@ -32369,7 +32369,7 @@
     "meaning": "일을 잘 파악하고 처리하는",
     "pos": "adjective",
     "example": "Even with three projects, she always seems on top of things.",
-    "exampleKo": "프로젝트가 세 개나 있어도 그녀는 늘 일을 잘 챙기는 것 같다.",
+    "exampleKo": "프로젝트가 세 개나 있어도 그녀는 늘 일을 잘 챙기는 것 같아요.",
     "level": "core",
     "tags": [
       "work"
@@ -32381,7 +32381,7 @@
     "meaning": "여러 부서가 함께하는 팀",
     "pos": "noun",
     "example": "A cross-functional team of designers and engineers built the app in months.",
-    "exampleKo": "디자이너와 엔지니어가 함께한 다부서 팀이 몇 달 만에 앱을 만들었다.",
+    "exampleKo": "디자이너와 엔지니어가 함께한 다부서 팀이 몇 달 만에 앱을 만들었어요.",
     "level": "advanced",
     "tags": [
       "work"
@@ -32393,7 +32393,7 @@
     "meaning": "특별 대책반, 태스크포스",
     "pos": "noun",
     "example": "The company set up a task force to fix the delivery delays.",
-    "exampleKo": "회사는 배송 지연을 해결하려고 특별 대책반을 꾸렸다.",
+    "exampleKo": "회사는 배송 지연을 해결하려고 특별 대책반을 꾸렸어요.",
     "level": "core",
     "tags": [
       "work"
@@ -32405,7 +32405,7 @@
     "meaning": "실무 협의체, 작업반",
     "pos": "noun",
     "example": "A working group will draft the new rules for remote work.",
-    "exampleKo": "실무 협의체가 원격 근무 새 규정의 초안을 만들 것이다.",
+    "exampleKo": "실무 협의체가 원격 근무 새 규정의 초안을 만들 거예요.",
     "level": "advanced",
     "tags": [
       "work"
@@ -32417,7 +32417,7 @@
     "meaning": "중점 분야",
     "pos": "noun",
     "example": "Customer support is our main focus area for the next quarter.",
-    "exampleKo": "고객 지원이 다음 분기의 주요 중점 분야다.",
+    "exampleKo": "고객 지원이 다음 분기의 주요 중점 분야예요.",
     "level": "core",
     "tags": [
       "planning"
@@ -32429,7 +32429,7 @@
     "meaning": "프로젝트 범위",
     "pos": "noun",
     "example": "Adding new features now would expand the project scope too much.",
-    "exampleKo": "지금 새 기능을 넣으면 프로젝트 범위가 너무 커진다.",
+    "exampleKo": "지금 새 기능을 넣으면 프로젝트 범위가 너무 커져요.",
     "level": "core",
     "tags": [
       "planning"
@@ -32441,7 +32441,7 @@
     "meaning": "인력 배치, 직원 충원",
     "pos": "noun",
     "example": "Holiday staffing is tricky because so many people take time off.",
-    "exampleKo": "휴가를 내는 사람이 많아서 연휴 인력 배치가 까다롭다.",
+    "exampleKo": "휴가를 내는 사람이 많아서 연휴 인력 배치가 까다로워요.",
     "level": "core",
     "tags": [
       "hr"
@@ -32453,7 +32453,7 @@
     "meaning": "교대 인수인계",
     "pos": "noun",
     "example": "During shift handover, the night team explains any problems to the day team.",
-    "exampleKo": "교대 인수인계 때 야간조는 주간조에게 문제를 설명한다.",
+    "exampleKo": "교대 인수인계 때 야간조는 주간조에게 문제를 설명해요.",
     "level": "advanced",
     "tags": [
       "factory"
@@ -32477,7 +32477,7 @@
     "meaning": "소형 회의 부스",
     "pos": "noun",
     "example": "Two of us squeezed into a meeting pod for a quick private chat.",
-    "exampleKo": "우리 둘은 짧게 따로 이야기하려고 소형 회의 부스에 비집고 들어갔다.",
+    "exampleKo": "우리 둘은 짧게 따로 이야기하려고 소형 회의 부스에 비집고 들어갔어요.",
     "level": "core",
     "tags": [
       "office"
@@ -32489,7 +32489,7 @@
     "meaning": "데이터 엔지니어",
     "pos": "noun",
     "example": "The data engineer built a pipeline that updates our dashboard every hour.",
-    "exampleKo": "데이터 엔지니어가 대시보드를 매시간 갱신하는 처리 흐름을 만들었다.",
+    "exampleKo": "데이터 엔지니어가 대시보드를 매시간 갱신하는 처리 흐름을 만들었어요.",
     "level": "core",
     "tags": [
       "tech"
@@ -32501,7 +32501,7 @@
     "meaning": "제품 디자이너",
     "pos": "noun",
     "example": "Our product designer sketched three versions of the new home screen.",
-    "exampleKo": "우리 제품 디자이너가 새 홈 화면을 세 가지 버전으로 스케치했다.",
+    "exampleKo": "우리 제품 디자이너가 새 홈 화면을 세 가지 버전으로 스케치했어요.",
     "level": "core",
     "tags": [
       "tech"
@@ -32513,7 +32513,7 @@
     "meaning": "폭포수 모델(단계별 순차 개발 방식)",
     "pos": "noun",
     "example": "In the waterfall model, testing only begins after all coding is finished.",
-    "exampleKo": "폭포수 모델에서는 코딩이 모두 끝난 뒤에야 테스트가 시작된다.",
+    "exampleKo": "폭포수 모델에서는 코딩이 모두 끝난 뒤에야 테스트가 시작돼요.",
     "level": "advanced",
     "tags": [
       "tech"
@@ -32525,7 +32525,7 @@
     "meaning": "스프린트 리뷰(짧은 개발 주기 결과 발표)",
     "pos": "noun",
     "example": "At the sprint review, the team showed the new search feature to managers.",
-    "exampleKo": "스프린트 리뷰에서 팀은 새 검색 기능을 관리자들에게 보여 주었다.",
+    "exampleKo": "스프린트 리뷰에서 팀은 새 검색 기능을 관리자들에게 보여 주었어요.",
     "level": "advanced",
     "tags": [
       "tech"
@@ -32537,7 +32537,7 @@
     "meaning": "패치 노트(업데이트 변경 내역)",
     "pos": "noun",
     "example": "The patch notes list every bug that was fixed in this version.",
-    "exampleKo": "패치 노트에는 이번 버전에서 고친 모든 버그가 적혀 있다.",
+    "exampleKo": "패치 노트에는 이번 버전에서 고친 모든 버그가 적혀 있어요.",
     "level": "core",
     "tags": [
       "tech"
@@ -32549,7 +32549,7 @@
     "meaning": "알파 버전(초기 내부 시험판)",
     "pos": "noun",
     "example": "Only employees can try the alpha version until the major bugs are fixed.",
-    "exampleKo": "큰 버그가 고쳐질 때까지 알파 버전은 직원만 써 볼 수 있다.",
+    "exampleKo": "큰 버그가 고쳐질 때까지 알파 버전은 직원만 써 볼 수 있어요.",
     "level": "advanced",
     "tags": [
       "tech"
@@ -32561,7 +32561,7 @@
     "meaning": "브라우저 확장 프로그램",
     "pos": "noun",
     "example": "This browser extension blocks distracting websites during work hours.",
-    "exampleKo": "이 브라우저 확장 프로그램은 근무 시간에 방해되는 웹사이트를 차단한다.",
+    "exampleKo": "이 브라우저 확장 프로그램은 근무 시간에 방해되는 웹사이트를 차단해요.",
     "level": "core",
     "tags": [
       "tech"
@@ -32573,7 +32573,7 @@
     "meaning": "가상 비서",
     "pos": "noun",
     "example": "The virtual assistant books meeting rooms when you ask it by voice.",
-    "exampleKo": "가상 비서에게 음성으로 부탁하면 회의실을 예약해 준다.",
+    "exampleKo": "가상 비서에게 음성으로 부탁하면 회의실을 예약해 줘요.",
     "level": "core",
     "tags": [
       "tech"
@@ -32585,7 +32585,7 @@
     "meaning": "자동화 도구",
     "pos": "noun",
     "example": "An automation tool now sends the weekly report without anyone touching it.",
-    "exampleKo": "이제 자동화 도구가 아무도 손대지 않아도 주간 보고서를 보낸다.",
+    "exampleKo": "이제 자동화 도구가 아무도 손대지 않아도 주간 보고서를 보내요.",
     "level": "core",
     "tags": [
       "tech"
@@ -32597,7 +32597,7 @@
     "meaning": "법무 총괄 책임자",
     "pos": "noun",
     "example": "The general counsel reviewed the merger documents before the signing.",
-    "exampleKo": "법무 총괄 책임자가 서명 전에 합병 서류를 검토했다.",
+    "exampleKo": "법무 총괄 책임자가 서명 전에 합병 서류를 검토했어요.",
     "level": "advanced",
     "tags": [
       "legal"
@@ -32609,7 +32609,7 @@
     "meaning": "공식 인증, 인가",
     "pos": "noun",
     "example": "The lab received accreditation after a year of strict inspections.",
-    "exampleKo": "그 연구소는 1년간의 엄격한 점검 끝에 공식 인증을 받았다.",
+    "exampleKo": "그 연구소는 1년간의 엄격한 점검 끝에 공식 인증을 받았어요.",
     "level": "advanced",
     "tags": [
       "rules"
@@ -32621,7 +32621,7 @@
     "meaning": "면허 보유자, 사용권자",
     "pos": "noun",
     "example": "Only the license holder may share the software with other offices.",
-    "exampleKo": "사용권자만 그 소프트웨어를 다른 사무소와 공유할 수 있다.",
+    "exampleKo": "사용권자만 그 소프트웨어를 다른 사무소와 공유할 수 있어요.",
     "level": "advanced",
     "tags": [
       "legal"
@@ -32633,7 +32633,7 @@
     "meaning": "(신원·자격) 철저한 검증",
     "pos": "noun",
     "example": "All suppliers go through careful vetting before we sign any deal.",
-    "exampleKo": "모든 공급업체는 계약 전에 꼼꼼한 검증을 거친다.",
+    "exampleKo": "모든 공급업체는 계약 전에 꼼꼼한 검증을 거쳐요.",
     "level": "advanced",
     "tags": [
       "hr"
@@ -32645,7 +32645,7 @@
     "meaning": "선별 과정, 심사 절차",
     "pos": "noun",
     "example": "The screening process includes a short test and a phone interview.",
-    "exampleKo": "선별 과정에는 짧은 시험과 전화 면접이 포함된다.",
+    "exampleKo": "선별 과정에는 짧은 시험과 전화 면접이 포함돼요.",
     "level": "core",
     "tags": [
       "hr"
@@ -32657,7 +32657,7 @@
     "meaning": "약물 검사",
     "pos": "noun",
     "example": "Truck drivers must pass a drug test before they are hired.",
-    "exampleKo": "트럭 운전사는 채용되기 전에 약물 검사를 통과해야 한다.",
+    "exampleKo": "트럭 운전사는 채용되기 전에 약물 검사를 통과해야 해요.",
     "level": "core",
     "tags": [
       "hr"
@@ -32669,7 +32669,7 @@
     "meaning": "개인 데이터",
     "pos": "noun",
     "example": "The app never shares your personal data with other companies.",
-    "exampleKo": "이 앱은 당신의 개인 데이터를 다른 회사와 절대 공유하지 않는다.",
+    "exampleKo": "이 앱은 당신의 개인 데이터를 다른 회사와 절대 공유하지 않아요.",
     "level": "core",
     "tags": [
       "legal"
@@ -32681,7 +32681,7 @@
     "meaning": "동의서",
     "pos": "noun",
     "example": "Participants must sign a consent form before the interview is recorded.",
-    "exampleKo": "참여자는 인터뷰가 녹음되기 전에 동의서에 서명해야 한다.",
+    "exampleKo": "참여자는 인터뷰가 녹음되기 전에 동의서에 서명해야 해요.",
     "level": "core",
     "tags": [
       "legal"
@@ -32693,7 +32693,7 @@
     "meaning": "개인 정보 처리 안내문",
     "pos": "noun",
     "example": "The privacy notice explains what we collect and how long we keep it.",
-    "exampleKo": "개인 정보 처리 안내문은 무엇을 수집하고 얼마나 보관하는지 설명한다.",
+    "exampleKo": "개인 정보 처리 안내문은 무엇을 수집하고 얼마나 보관하는지 설명해요.",
     "level": "advanced",
     "tags": [
       "legal"
@@ -32705,7 +32705,7 @@
     "meaning": "쿠키 정책(웹사이트 이용 기록 저장 방침)",
     "pos": "noun",
     "example": "A banner about our cookie policy appears when you first visit the site.",
-    "exampleKo": "사이트에 처음 들어오면 쿠키 정책 안내 배너가 뜬다.",
+    "exampleKo": "사이트에 처음 들어오면 쿠키 정책 안내 배너가 떠요.",
     "level": "advanced",
     "tags": [
       "legal"
@@ -32717,7 +32717,7 @@
     "meaning": "목격자 진술서",
     "pos": "noun",
     "example": "The lawyer asked each employee who saw the accident for a witness statement.",
-    "exampleKo": "변호사는 사고를 본 직원 각자에게 목격자 진술서를 요청했다.",
+    "exampleKo": "변호사는 사고를 본 직원 각자에게 목격자 진술서를 요청했어요.",
     "level": "advanced",
     "tags": [
       "legal"
@@ -32729,7 +32729,7 @@
     "meaning": "경업 금지 조항",
     "pos": "noun",
     "example": "A non-compete clause stops her from joining a rival for two years.",
-    "exampleKo": "경업 금지 조항 때문에 그녀는 2년간 경쟁사에 들어갈 수 없다.",
+    "exampleKo": "경업 금지 조항 때문에 그녀는 2년간 경쟁사에 들어갈 수 없어요.",
     "level": "advanced",
     "tags": [
       "contract"
@@ -32741,7 +32741,7 @@
     "meaning": "출입 카드",
     "pos": "noun",
     "example": "I left my access card at home and waited at the front gate.",
-    "exampleKo": "출입 카드를 집에 두고 와서 정문에서 기다렸다.",
+    "exampleKo": "출입 카드를 집에 두고 와서 정문에서 기다렸어요.",
     "level": "basic",
     "tags": [
       "office"
@@ -32753,7 +32753,7 @@
     "meaning": "행정의, 사무의",
     "pos": "adjective",
     "example": "Hiring an assistant freed the doctors from most administrative tasks.",
-    "exampleKo": "보조 직원을 뽑자 의사들이 사무 업무 대부분에서 벗어났다.",
+    "exampleKo": "보조 직원을 뽑자 의사들이 사무 업무 대부분에서 벗어났어요.",
     "level": "core",
     "tags": [
       "work"
@@ -32765,7 +32765,7 @@
     "meaning": "자문의, 조언하는",
     "pos": "adjective",
     "example": "She joined the startup in an advisory role after leaving her old company.",
-    "exampleKo": "그녀는 이전 회사를 떠난 뒤 자문 역할로 그 스타트업에 합류했다.",
+    "exampleKo": "그녀는 이전 회사를 떠난 뒤 자문 역할로 그 스타트업에 합류했어요.",
     "level": "advanced",
     "tags": [
       "business"
@@ -32777,7 +32777,7 @@
     "meaning": "임명하다, 지명하다",
     "pos": "verb",
     "example": "The board will appoint a new director before the end of the month.",
-    "exampleKo": "이사회는 이달 말 전에 새 이사를 임명할 것이다.",
+    "exampleKo": "이사회는 이달 말 전에 새 이사를 임명할 거예요.",
     "level": "core",
     "tags": [
       "hr"
@@ -32789,7 +32789,7 @@
     "meaning": "배정된 업무",
     "pos": "noun",
     "example": "My first assignment was to clean up the customer contact list.",
-    "exampleKo": "내 첫 임무는 고객 연락처 목록을 정리하는 것이었다.",
+    "exampleKo": "내 첫 임무는 고객 연락처 목록을 정리하는 것이었어요.",
     "level": "core",
     "tags": [
       "work"
@@ -32801,7 +32801,7 @@
     "meaning": "참석자",
     "pos": "noun",
     "example": "Each attendee will receive a name tag and a printed schedule at the door.",
-    "exampleKo": "참석자는 모두 입구에서 이름표와 인쇄된 일정표를 받는다.",
+    "exampleKo": "참석자는 모두 입구에서 이름표와 인쇄된 일정표를 받아요.",
     "level": "core",
     "tags": [
       "event"
@@ -32825,7 +32825,7 @@
     "meaning": "출장 중이다",
     "pos": "verb",
     "example": "The director will be away on business until the end of the week.",
-    "exampleKo": "이사는 이번 주 말까지 출장 중일 것이다.",
+    "exampleKo": "이사는 이번 주 말까지 출장 중일 거예요.",
     "level": "core",
     "tags": [
       "work"
@@ -32837,7 +32837,7 @@
     "meaning": "~에 근거지를 두다",
     "pos": "verb",
     "example": "Our new design team will be based in Busan, near the port.",
-    "exampleKo": "새 디자인팀은 항구 근처 부산에 자리 잡을 것이다.",
+    "exampleKo": "새 디자인팀은 항구 근처 부산에 자리 잡을 거예요.",
     "level": "core",
     "tags": [
       "business"
@@ -32849,7 +32849,7 @@
     "meaning": "~로 승진하다",
     "pos": "verb",
     "example": "She hopes to be promoted to team lead by next spring.",
-    "exampleKo": "그녀는 내년 봄까지 팀장으로 승진하기를 바란다.",
+    "exampleKo": "그녀는 내년 봄까지 팀장으로 승진하기를 바라요.",
     "level": "core",
     "tags": [
       "hr"
@@ -32861,7 +32861,7 @@
     "meaning": "~로 전근 가다, 발령 나다",
     "pos": "verb",
     "example": "She asked to be transferred to the Tokyo office to be near family.",
-    "exampleKo": "그녀는 가족 가까이 있으려고 도쿄 사무소로 발령 나기를 요청했다.",
+    "exampleKo": "그녀는 가족 가까이 있으려고 도쿄 사무소로 발령 나기를 요청했어요.",
     "level": "core",
     "tags": [
       "hr"
@@ -32873,7 +32873,7 @@
     "meaning": "(안내·홍보) 책자",
     "pos": "noun",
     "example": "The brochure includes photos of every room in the new conference center.",
-    "exampleKo": "안내 책자에는 새 컨퍼런스 센터의 모든 방 사진이 들어 있다.",
+    "exampleKo": "안내 책자에는 새 컨퍼런스 센터의 모든 방 사진이 들어 있어요.",
     "level": "core",
     "tags": [
       "marketing"
@@ -32885,7 +32885,7 @@
     "meaning": "(사진) 설명 문구, 자막",
     "pos": "noun",
     "example": "Every photo in the report needs a short caption explaining what it shows.",
-    "exampleKo": "보고서의 모든 사진에는 무엇을 보여 주는지 설명하는 짧은 문구가 필요하다.",
+    "exampleKo": "보고서의 모든 사진에는 무엇을 보여 주는지 설명하는 짧은 문구가 필요해요.",
     "level": "core",
     "tags": [
       "media"
@@ -32897,7 +32897,7 @@
     "meaning": "회의를 주재하다",
     "pos": "verb",
     "example": "The vice president will chair a meeting with all team leads tomorrow.",
-    "exampleKo": "부사장이 내일 모든 팀장과의 회의를 주재할 것이다.",
+    "exampleKo": "부사장이 내일 모든 팀장과의 회의를 주재할 거예요.",
     "level": "core",
     "tags": [
       "meeting"
@@ -32921,7 +32921,7 @@
     "meaning": "협업, 공동 작업",
     "pos": "noun",
     "example": "The new app is the result of a collaboration between two companies.",
-    "exampleKo": "새 앱은 두 회사의 협업으로 나온 결과물이다.",
+    "exampleKo": "새 앱은 두 회사의 협업으로 나온 결과물이에요.",
     "level": "core",
     "tags": [
       "work"
@@ -32933,7 +32933,7 @@
     "meaning": "위원회",
     "pos": "noun",
     "example": "A small committee is planning this year's company anniversary event.",
-    "exampleKo": "작은 위원회가 올해 회사 창립 기념행사를 준비하고 있다.",
+    "exampleKo": "작은 위원회가 올해 회사 창립 기념행사를 준비하고 있어요.",
     "level": "core",
     "tags": [
       "business"
@@ -32945,7 +32945,7 @@
     "meaning": "완료, 완성",
     "pos": "noun",
     "example": "Completion of the new warehouse is expected by early autumn.",
-    "exampleKo": "새 창고의 완공은 초가을로 예상된다.",
+    "exampleKo": "새 창고의 완공은 초가을로 예상돼요.",
     "level": "core",
     "tags": [
       "work"
@@ -32969,7 +32969,7 @@
     "meaning": "컨설팅 회사, 자문 업체",
     "pos": "noun",
     "example": "He left his corporate job to start his own small consultancy.",
-    "exampleKo": "그는 회사를 그만두고 작은 컨설팅 회사를 직접 차렸다.",
+    "exampleKo": "그는 회사를 그만두고 작은 컨설팅 회사를 직접 차렸어요.",
     "level": "advanced",
     "tags": [
       "business"
@@ -32993,7 +32993,7 @@
     "meaning": "진행 담당자, 조정 담당",
     "pos": "noun",
     "example": "The event coordinator made sure every speaker arrived on time.",
-    "exampleKo": "행사 진행 담당자가 모든 연사가 제시간에 도착하도록 챙겼다.",
+    "exampleKo": "행사 진행 담당자가 모든 연사가 제시간에 도착하도록 챙겼어요.",
     "level": "core",
     "tags": [
       "work"
@@ -33017,7 +33017,7 @@
     "meaning": "세관 신고서",
     "pos": "noun",
     "example": "Every package going overseas needs a customs form listing its contents.",
-    "exampleKo": "해외로 가는 모든 소포에는 내용물을 적은 세관 신고서가 필요하다.",
+    "exampleKo": "해외로 가는 모든 소포에는 내용물을 적은 세관 신고서가 필요해요.",
     "level": "core",
     "tags": [
       "shipping"
@@ -33029,7 +33029,7 @@
     "meaning": "결함이 있는, 불량인",
     "pos": "adjective",
     "example": "We replaced the defective chargers for every customer who asked.",
-    "exampleKo": "요청한 모든 고객에게 결함이 있는 충전기를 교체해 주었다.",
+    "exampleKo": "요청한 모든 고객에게 결함이 있는 충전기를 교체해 주었어요.",
     "level": "core",
     "tags": [
       "product"
@@ -33041,7 +33041,7 @@
     "meaning": "믿을 수 있는, 신뢰할 만한",
     "pos": "adjective",
     "example": "We need a dependable person to open the shop early every day.",
-    "exampleKo": "매일 일찍 가게 문을 열 믿을 만한 사람이 필요하다.",
+    "exampleKo": "매일 일찍 가게 문을 열 믿을 만한 사람이 필요해요.",
     "level": "core",
     "tags": [
       "hr"
@@ -33053,7 +33053,7 @@
     "meaning": "해고, 면직",
     "pos": "noun",
     "example": "His dismissal came after repeated warnings about missing work.",
-    "exampleKo": "그의 해고는 결근에 대한 거듭된 경고 끝에 이루어졌다.",
+    "exampleKo": "그의 해고는 결근에 대한 거듭된 경고 끝에 이루어졌어요.",
     "level": "advanced",
     "tags": [
       "hr"
@@ -33065,7 +33065,7 @@
     "meaning": "(회사의) 사업부, 부문",
     "pos": "noun",
     "example": "She runs the company's European division from the Berlin office.",
-    "exampleKo": "그녀는 베를린 사무소에서 회사의 유럽 사업부를 이끈다.",
+    "exampleKo": "그녀는 베를린 사무소에서 회사의 유럽 사업부를 이끌어요.",
     "level": "core",
     "tags": [
       "business"
@@ -33077,7 +33077,7 @@
     "meaning": "(인원·규모를) 감축하다",
     "pos": "verb",
     "example": "The factory had to downsize after losing its biggest client.",
-    "exampleKo": "공장은 가장 큰 고객을 잃은 뒤 규모를 줄여야 했다.",
+    "exampleKo": "공장은 가장 큰 고객을 잃은 뒤 규모를 줄여야 했어요.",
     "level": "core",
     "tags": [
       "hr"
@@ -33101,7 +33101,7 @@
     "meaning": "근로 계약서",
     "pos": "noun",
     "example": "Your employment contract lists your hours, duties, and vacation days.",
-    "exampleKo": "근로 계약서에는 근무 시간, 업무, 휴가 일수가 적혀 있다.",
+    "exampleKo": "근로 계약서에는 근무 시간, 업무, 휴가 일수가 적혀 있어요.",
     "level": "core",
     "tags": [
       "contract"
@@ -33125,7 +33125,7 @@
     "meaning": "신입 직책, 초급 일자리",
     "pos": "noun",
     "example": "The company offers several entry-level positions for recent graduates.",
-    "exampleKo": "회사는 갓 졸업한 사람을 위한 신입 직책 몇 개를 열어 두었다.",
+    "exampleKo": "회사는 갓 졸업한 사람을 위한 신입 직책 몇 개를 열어 두었어요.",
     "level": "core",
     "tags": [
       "hr"
@@ -33137,7 +33137,7 @@
     "meaning": "(박람회) 출품 업체, 전시자",
     "pos": "noun",
     "example": "Each exhibitor must set up their booth before the doors open.",
-    "exampleKo": "출품 업체는 모두 개장 전에 부스를 설치해야 한다.",
+    "exampleKo": "출품 업체는 모두 개장 전에 부스를 설치해야 해요.",
     "level": "core",
     "tags": [
       "event"
@@ -33149,7 +33149,7 @@
     "meaning": "확장, 확대",
     "pos": "noun",
     "example": "The expansion into Japan doubled the number of our users.",
-    "exampleKo": "일본 진출로 사용자 수가 두 배가 되었다.",
+    "exampleKo": "일본 진출로 사용자 수가 두 배가 되었어요.",
     "level": "core",
     "tags": [
       "business"
@@ -33161,7 +33161,7 @@
     "meaning": "결함 있는, 고장 난",
     "pos": "adjective",
     "example": "A faulty wire caused the machine to stop in the middle of the night.",
-    "exampleKo": "결함 있는 전선 때문에 기계가 한밤중에 멈췄다.",
+    "exampleKo": "결함 있는 전선 때문에 기계가 한밤중에 멈췄어요.",
     "level": "core",
     "tags": [
       "product"
@@ -33173,7 +33173,7 @@
     "meaning": "전단지",
     "pos": "noun",
     "example": "Volunteers handed out flyers about the job fair near the subway station.",
-    "exampleKo": "자원봉사자들이 지하철역 근처에서 채용 박람회 전단지를 나눠 주었다.",
+    "exampleKo": "자원봉사자들이 지하철역 근처에서 채용 박람회 전단지를 나눠 주었어요.",
     "level": "core",
     "tags": [
       "marketing"
@@ -33197,7 +33197,7 @@
     "meaning": "정규직 자리",
     "pos": "noun",
     "example": "After her internship, she was offered a full-time position on the team.",
-    "exampleKo": "인턴십 뒤 그녀는 그 팀의 정규직 자리를 제안받았다.",
+    "exampleKo": "인턴십 뒤 그녀는 그 팀의 정규직 자리를 제안받았어요.",
     "level": "core",
     "tags": [
       "hr"
@@ -33209,7 +33209,7 @@
     "meaning": "기능성, (제품의) 기능",
     "pos": "noun",
     "example": "The new version adds more functionality without making the app slower.",
-    "exampleKo": "새 버전은 앱을 느리게 하지 않으면서 기능을 더 추가했다.",
+    "exampleKo": "새 버전은 앱을 느리게 하지 않으면서 기능을 더 추가했어요.",
     "level": "advanced",
     "tags": [
       "tech"
@@ -33221,7 +33221,7 @@
     "meaning": "총괄 관리자, 지배인",
     "pos": "noun",
     "example": "The general manager of the hotel greeted the guests personally.",
-    "exampleKo": "호텔 총지배인이 손님들을 직접 맞이했다.",
+    "exampleKo": "호텔 총지배인이 손님들을 직접 맞이했어요.",
     "level": "core",
     "tags": [
       "business"
@@ -33233,7 +33233,7 @@
     "meaning": "휴직하다, 휴가를 떠나다",
     "pos": "verb",
     "example": "Two engineers will go on leave next month, so we need extra help.",
-    "exampleKo": "다음 달 엔지니어 두 명이 휴직해서 추가 인력이 필요하다.",
+    "exampleKo": "다음 달 엔지니어 두 명이 휴직해서 추가 인력이 필요해요.",
     "level": "core",
     "tags": [
       "hr"
@@ -33245,7 +33245,7 @@
     "meaning": "개업식, 개장 행사",
     "pos": "noun",
     "example": "Hundreds of people lined up for the grand opening of the new store.",
-    "exampleKo": "새 매장 개장 행사에 수백 명이 줄을 섰다.",
+    "exampleKo": "새 매장 개장 행사에 수백 명이 줄을 섰어요.",
     "level": "core",
     "tags": [
       "event"
@@ -33257,7 +33257,7 @@
     "meaning": "문의에 응대하다",
     "pos": "verb",
     "example": "Two staff members handle inquiries from customers in other countries.",
-    "exampleKo": "직원 두 명이 다른 나라 고객의 문의에 응대한다.",
+    "exampleKo": "직원 두 명이 다른 나라 고객의 문의에 응대해요.",
     "level": "core",
     "tags": [
       "customer"
@@ -33269,7 +33269,7 @@
     "meaning": "팀을 이끌다",
     "pos": "verb",
     "example": "She was chosen to head a team of twelve designers in Seoul.",
-    "exampleKo": "그녀는 서울에서 디자이너 열두 명으로 된 팀을 이끌도록 선발되었다.",
+    "exampleKo": "그녀는 서울에서 디자이너 열두 명으로 된 팀을 이끌도록 선발되었어요.",
     "level": "core",
     "tags": [
       "work"
@@ -33281,7 +33281,7 @@
     "meaning": "채용 위원회",
     "pos": "noun",
     "example": "The hiring committee will make its final choice after the second interview.",
-    "exampleKo": "채용 위원회는 2차 면접 뒤 최종 결정을 내린다.",
+    "exampleKo": "채용 위원회는 2차 면접 뒤 최종 결정을 내려요.",
     "level": "core",
     "tags": [
       "hr"
@@ -33293,7 +33293,7 @@
     "meaning": "회의를 열다",
     "pos": "verb",
     "example": "We will hold a meeting with the suppliers to talk about delays.",
-    "exampleKo": "지연 문제를 논의하려고 공급업체와 회의를 열 것이다.",
+    "exampleKo": "지연 문제를 논의하려고 공급업체와 회의를 열 거예요.",
     "level": "basic",
     "tags": [
       "meeting"
@@ -33317,7 +33317,7 @@
     "meaning": "시행, 실행",
     "pos": "noun",
     "example": "The implementation of the new system will take about six weeks.",
-    "exampleKo": "새 시스템 시행에는 약 6주가 걸릴 것이다.",
+    "exampleKo": "새 시스템 시행에는 약 6주가 걸릴 거예요.",
     "level": "core",
     "tags": [
       "planning"
@@ -33341,7 +33341,7 @@
     "meaning": "비효율적인",
     "pos": "adjective",
     "example": "Printing every email is inefficient and wastes a lot of paper.",
-    "exampleKo": "모든 이메일을 인쇄하는 것은 비효율적이고 종이를 많이 낭비한다.",
+    "exampleKo": "모든 이메일을 인쇄하는 것은 비효율적이고 종이를 많이 낭비해요.",
     "level": "core",
     "tags": [
       "work"
@@ -33353,7 +33353,7 @@
     "meaning": "경험이 부족한, 미숙한",
     "pos": "adjective",
     "example": "Inexperienced staff are paired with mentors during their first month.",
-    "exampleKo": "경험이 부족한 직원은 첫 달 동안 멘토와 짝을 이룬다.",
+    "exampleKo": "경험이 부족한 직원은 첫 달 동안 멘토와 짝을 이뤄요.",
     "level": "core",
     "tags": [
       "hr"
@@ -33365,7 +33365,7 @@
     "meaning": "점검 보고서",
     "pos": "noun",
     "example": "The inspection report found two fire exits blocked by boxes.",
-    "exampleKo": "점검 보고서에서 상자로 막힌 비상구 두 곳이 발견되었다.",
+    "exampleKo": "점검 보고서에서 상자로 막힌 비상구 두 곳이 발견되었어요.",
     "level": "core",
     "tags": [
       "factory"
@@ -33377,7 +33377,7 @@
     "meaning": "검사관, 점검원",
     "pos": "noun",
     "example": "A safety inspector will visit the factory on Wednesday morning.",
-    "exampleKo": "안전 검사관이 수요일 아침 공장을 방문한다.",
+    "exampleKo": "안전 검사관이 수요일 아침 공장을 방문해요.",
     "level": "core",
     "tags": [
       "factory"
@@ -33389,7 +33389,7 @@
     "meaning": "소프트웨어를 설치하다",
     "pos": "verb",
     "example": "You need permission from IT to install software on company laptops.",
-    "exampleKo": "회사 노트북에 소프트웨어를 설치하려면 IT 팀의 허가가 필요하다.",
+    "exampleKo": "회사 노트북에 소프트웨어를 설치하려면 IT 팀의 허가가 필요해요.",
     "level": "core",
     "tags": [
       "tech"
@@ -33401,7 +33401,7 @@
     "meaning": "면접관단",
     "pos": "noun",
     "example": "The interview panel asked me to describe a project that failed.",
-    "exampleKo": "면접관단은 실패한 프로젝트에 대해 설명해 보라고 했다.",
+    "exampleKo": "면접관단은 실패한 프로젝트에 대해 설명해 보라고 했어요.",
     "level": "core",
     "tags": [
       "hr"
@@ -33413,7 +33413,7 @@
     "meaning": "입사 지원자, 채용 후보자",
     "pos": "noun",
     "example": "Each job candidate gives a short presentation during the final round.",
-    "exampleKo": "입사 후보자는 모두 최종 단계에서 짧은 발표를 한다.",
+    "exampleKo": "입사 후보자는 모두 최종 단계에서 짧은 발표를 해요.",
     "level": "core",
     "tags": [
       "hr"
@@ -33425,7 +33425,7 @@
     "meaning": "채용 공고 자리, 빈 일자리",
     "pos": "noun",
     "example": "There is a job opening in our marketing team for a video editor.",
-    "exampleKo": "우리 마케팅팀에 영상 편집자 자리가 비어 있다.",
+    "exampleKo": "우리 마케팅팀에 영상 편집자 자리가 비어 있어요.",
     "level": "core",
     "tags": [
       "hr"
@@ -33437,7 +33437,7 @@
     "meaning": "(변화·진행을) 계속 파악하다",
     "pos": "verb",
     "example": "We use a shared sheet to keep track of every open request.",
-    "exampleKo": "모든 미처리 요청을 계속 파악하려고 공유 시트를 쓴다.",
+    "exampleKo": "모든 미처리 요청을 계속 파악하려고 공유 시트를 써요.",
     "level": "core",
     "tags": [
       "work"
@@ -33449,7 +33449,7 @@
     "meaning": "기조연설자",
     "pos": "noun",
     "example": "The keynote speaker talked about how AI will change office work.",
-    "exampleKo": "기조연설자는 AI가 사무 업무를 어떻게 바꿀지 이야기했다.",
+    "exampleKo": "기조연설자는 AI가 사무 업무를 어떻게 바꿀지 이야기했어요.",
     "level": "core",
     "tags": [
       "event"
@@ -33461,7 +33461,7 @@
     "meaning": "워크숍을 진행하다",
     "pos": "verb",
     "example": "Our UX designer will lead a workshop on writing clear button labels.",
-    "exampleKo": "우리 UX 디자이너가 명확한 버튼 문구 작성 워크숍을 진행한다.",
+    "exampleKo": "우리 UX 디자이너가 명확한 버튼 문구 작성 워크숍을 진행해요.",
     "level": "core",
     "tags": [
       "work"
@@ -33473,7 +33473,7 @@
     "meaning": "(한 장짜리) 안내지",
     "pos": "noun",
     "example": "A leaflet with safety tips is placed on every desk.",
-    "exampleKo": "안전 수칙이 담긴 안내지가 모든 책상에 놓여 있다.",
+    "exampleKo": "안전 수칙이 담긴 안내지가 모든 책상에 놓여 있어요.",
     "level": "core",
     "tags": [
       "marketing"
@@ -33497,7 +33497,7 @@
     "meaning": "단골 고객 우대 제도",
     "pos": "noun",
     "example": "Members of our loyalty program get early access to new products.",
-    "exampleKo": "단골 우대 제도 회원은 신제품을 먼저 써 볼 수 있다.",
+    "exampleKo": "단골 우대 제도 회원은 신제품을 먼저 써 볼 수 있어요.",
     "level": "core",
     "tags": [
       "customer"
@@ -33509,7 +33509,7 @@
     "meaning": "산모의 출산 휴가",
     "pos": "noun",
     "example": "She will return from maternity leave at the start of next quarter.",
-    "exampleKo": "그녀는 다음 분기 초에 출산 휴가에서 복귀한다.",
+    "exampleKo": "그녀는 다음 분기 초에 출산 휴가에서 복귀해요.",
     "level": "core",
     "tags": [
       "hr"
@@ -33521,7 +33521,7 @@
     "meaning": "마감을 지키다",
     "pos": "verb",
     "example": "The whole team worked late to meet a deadline set by the client.",
-    "exampleKo": "팀 전체가 고객이 정한 마감을 지키려고 늦게까지 일했다.",
+    "exampleKo": "팀 전체가 고객이 정한 마감을 지키려고 늦게까지 일했어요.",
     "level": "basic",
     "tags": [
       "schedule"
@@ -33533,7 +33533,7 @@
     "meaning": "마감을 놓치다",
     "pos": "verb",
     "example": "If we miss a deadline again, the client may look for another agency.",
-    "exampleKo": "또 마감을 놓치면 고객은 다른 대행사를 찾을지도 모른다.",
+    "exampleKo": "또 마감을 놓치면 고객은 다른 대행사를 찾을지도 몰라요.",
     "level": "basic",
     "tags": [
       "schedule"
@@ -33569,7 +33569,7 @@
     "meaning": "현장에서, 사내에서",
     "pos": "adverb",
     "example": "A nurse is on site every weekday to help injured workers.",
-    "exampleKo": "평일마다 다친 작업자를 돕는 간호사가 현장에 상주한다.",
+    "exampleKo": "평일마다 다친 작업자를 돕는 간호사가 현장에 상주해요.",
     "level": "core",
     "tags": [
       "work"
@@ -33581,7 +33581,7 @@
     "meaning": "개막식, 개회식",
     "pos": "noun",
     "example": "The mayor cut the ribbon at the opening ceremony of the new factory.",
-    "exampleKo": "시장이 새 공장 개막식에서 테이프를 끊었다.",
+    "exampleKo": "시장이 새 공장 개막식에서 테이프를 끊었어요.",
     "level": "core",
     "tags": [
       "event"
@@ -33593,7 +33593,7 @@
     "meaning": "운영상의, 가동 가능한",
     "pos": "adjective",
     "example": "The new warehouse will be fully operational by the end of March.",
-    "exampleKo": "새 창고는 3월 말까지 완전히 가동될 것이다.",
+    "exampleKo": "새 창고는 3월 말까지 완전히 가동될 거예요.",
     "level": "core",
     "tags": [
       "business"
@@ -33605,7 +33605,7 @@
     "meaning": "조직의, 조직 운영상의",
     "pos": "adjective",
     "example": "Organizational changes left some teams unsure who their manager was.",
-    "exampleKo": "조직 변화로 일부 팀은 자기 관리자가 누구인지 헷갈렸다.",
+    "exampleKo": "조직 변화로 일부 팀은 자기 관리자가 누구인지 헷갈렸어요.",
     "level": "advanced",
     "tags": [
       "business"
@@ -33629,7 +33629,7 @@
     "meaning": "포장 명세서",
     "pos": "noun",
     "example": "The packing slip inside the box lists every item in the order.",
-    "exampleKo": "상자 안의 포장 명세서에 주문 품목이 모두 적혀 있다.",
+    "exampleKo": "상자 안의 포장 명세서에 주문 품목이 모두 적혀 있어요.",
     "level": "core",
     "tags": [
       "shipping"
@@ -33641,7 +33641,7 @@
     "meaning": "토론 참가자, 패널 위원",
     "pos": "noun",
     "example": "Each panelist will speak for five minutes before taking questions.",
-    "exampleKo": "토론 참가자는 질문을 받기 전에 각자 5분씩 이야기한다.",
+    "exampleKo": "토론 참가자는 질문을 받기 전에 각자 5분씩 이야기해요.",
     "level": "core",
     "tags": [
       "event"
@@ -33653,7 +33653,7 @@
     "meaning": "소포",
     "pos": "noun",
     "example": "A parcel from our Japanese supplier arrived this morning.",
-    "exampleKo": "일본 공급업체에서 보낸 소포가 오늘 아침 도착했다.",
+    "exampleKo": "일본 공급업체에서 보낸 소포가 오늘 아침 도착했어요.",
     "level": "core",
     "tags": [
       "shipping"
@@ -33665,7 +33665,7 @@
     "meaning": "시간제 일자리",
     "pos": "noun",
     "example": "He took a part-time position at a café while finishing his degree.",
-    "exampleKo": "그는 학위를 마치는 동안 카페의 시간제 일자리를 얻었다.",
+    "exampleKo": "그는 학위를 마치는 동안 카페의 시간제 일자리를 얻었어요.",
     "level": "core",
     "tags": [
       "hr"
@@ -33689,7 +33689,7 @@
     "meaning": "요청을 처리하다",
     "pos": "verb",
     "example": "It usually takes two days to process a request for a new laptop.",
-    "exampleKo": "새 노트북 요청을 처리하는 데 보통 이틀이 걸린다.",
+    "exampleKo": "새 노트북 요청을 처리하는 데 보통 이틀이 걸려요.",
     "level": "core",
     "tags": [
       "customer"
@@ -33701,7 +33701,7 @@
     "meaning": "제품 출시",
     "pos": "noun",
     "example": "The product launch was delayed because of a problem with the battery.",
-    "exampleKo": "배터리 문제로 제품 출시가 연기되었다.",
+    "exampleKo": "배터리 문제로 제품 출시가 연기되었어요.",
     "level": "core",
     "tags": [
       "marketing"
@@ -33713,7 +33713,7 @@
     "meaning": "홍보 행사",
     "pos": "noun",
     "example": "The brand held a promotional event at the mall to show its new shoes.",
-    "exampleKo": "그 브랜드는 새 신발을 선보이려고 쇼핑몰에서 홍보 행사를 열었다.",
+    "exampleKo": "그 브랜드는 새 신발을 선보이려고 쇼핑몰에서 홍보 행사를 열었어요.",
     "level": "core",
     "tags": [
       "marketing"
@@ -33725,7 +33725,7 @@
     "meaning": "기자 회견",
     "pos": "noun",
     "example": "The CEO announced the merger at a press conference on Monday.",
-    "exampleKo": "대표는 월요일 기자 회견에서 합병을 발표했다.",
+    "exampleKo": "대표는 월요일 기자 회견에서 합병을 발표했어요.",
     "level": "core",
     "tags": [
       "media"
@@ -33737,7 +33737,7 @@
     "meaning": "분기 보고서",
     "pos": "noun",
     "example": "The quarterly report shows strong growth in our online orders.",
-    "exampleKo": "분기 보고서는 온라인 주문이 크게 늘었음을 보여 준다.",
+    "exampleKo": "분기 보고서는 온라인 주문이 크게 늘었음을 보여 줘요.",
     "level": "core",
     "tags": [
       "report"
@@ -33761,7 +33761,7 @@
     "meaning": "합의에 이르다",
     "pos": "verb",
     "example": "After three long meetings, the two companies hope to reach an agreement soon.",
-    "exampleKo": "긴 회의를 세 번 한 끝에 두 회사는 곧 합의에 이르기를 바란다.",
+    "exampleKo": "긴 회의를 세 번 한 끝에 두 회사는 곧 합의에 이르기를 바라요.",
     "level": "core",
     "tags": [
       "contract"
@@ -33785,7 +33785,7 @@
     "meaning": "모집하다, 채용하다",
     "pos": "verb",
     "example": "We plan to recruit ten engineers for the new office in Daejeon.",
-    "exampleKo": "대전 신규 사무소에 엔지니어 열 명을 채용할 계획이다.",
+    "exampleKo": "대전 신규 사무소에 엔지니어 열 명을 채용할 계획이에요.",
     "level": "core",
     "tags": [
       "hr"
@@ -33797,7 +33797,7 @@
     "meaning": "지역 사무소",
     "pos": "noun",
     "example": "Our regional office in Busan handles all orders from the south.",
-    "exampleKo": "부산 지역 사무소가 남부 지역 주문을 모두 처리한다.",
+    "exampleKo": "부산 지역 사무소가 남부 지역 주문을 모두 처리해요.",
     "level": "core",
     "tags": [
       "business"
@@ -33821,7 +33821,7 @@
     "meaning": "규제 기관, 감독 기관",
     "pos": "noun",
     "example": "The regulator ordered the company to stop using the misleading slogan.",
-    "exampleKo": "규제 기관은 그 회사에 오해를 부르는 문구 사용을 중단하라고 명령했다.",
+    "exampleKo": "규제 기관은 그 회사에 오해를 부르는 문구 사용을 중단하라고 명령했어요.",
     "level": "advanced",
     "tags": [
       "legal"
@@ -33857,7 +33857,7 @@
     "meaning": "구조 조정하다",
     "pos": "verb",
     "example": "The company plans to restructure its marketing and support teams next year.",
-    "exampleKo": "회사는 내년에 마케팅팀과 지원팀을 개편할 계획이다.",
+    "exampleKo": "회사는 내년에 마케팅팀과 지원팀을 개편할 계획이에요.",
     "level": "core",
     "tags": [
       "business"
@@ -33869,7 +33869,7 @@
     "meaning": "회의를 진행하다",
     "pos": "verb",
     "example": "She knows how to run a meeting that ends on time.",
-    "exampleKo": "그녀는 제시간에 끝나는 회의를 진행할 줄 안다.",
+    "exampleKo": "그녀는 제시간에 끝나는 회의를 진행할 줄 알아요.",
     "level": "core",
     "tags": [
       "meeting"
@@ -33881,7 +33881,7 @@
     "meaning": "(예정보다) 늦어지다",
     "pos": "verb",
     "example": "Meetings often run behind when there is no clear agenda.",
-    "exampleKo": "명확한 안건이 없으면 회의가 자주 늦어진다.",
+    "exampleKo": "명확한 안건이 없으면 회의가 자주 늦어져요.",
     "level": "core",
     "tags": [
       "schedule"
@@ -33893,7 +33893,7 @@
     "meaning": "안전 장구",
     "pos": "noun",
     "example": "Workers must put on their safety gear before entering the plant.",
-    "exampleKo": "작업자는 공장에 들어가기 전에 안전 장구를 착용해야 한다.",
+    "exampleKo": "작업자는 공장에 들어가기 전에 안전 장구를 착용해야 해요.",
     "level": "core",
     "tags": [
       "factory"
@@ -33917,7 +33917,7 @@
     "meaning": "만족도 조사",
     "pos": "noun",
     "example": "Every guest receives a satisfaction survey by email after checking out.",
-    "exampleKo": "모든 투숙객은 체크아웃 뒤 이메일로 만족도 조사를 받는다.",
+    "exampleKo": "모든 투숙객은 체크아웃 뒤 이메일로 만족도 조사를 받아요.",
     "level": "core",
     "tags": [
       "customer"
@@ -33929,7 +33929,7 @@
     "meaning": "문서를 스캔하다",
     "pos": "verb",
     "example": "You can scan a document with your phone and upload it right away.",
-    "exampleKo": "휴대폰으로 문서를 스캔해서 바로 올릴 수 있다.",
+    "exampleKo": "휴대폰으로 문서를 스캔해서 바로 올릴 수 있어요.",
     "level": "basic",
     "tags": [
       "office"
@@ -33941,7 +33941,7 @@
     "meaning": "정기 점검",
     "pos": "noun",
     "example": "The website will be down for scheduled maintenance from two to four.",
-    "exampleKo": "웹사이트는 2시부터 4시까지 정기 점검으로 이용할 수 없다.",
+    "exampleKo": "웹사이트는 2시부터 4시까지 정기 점검으로 이용할 수 없어요.",
     "level": "core",
     "tags": [
       "tech"
@@ -33965,7 +33965,7 @@
     "meaning": "승인을 구하다",
     "pos": "verb",
     "example": "You must seek approval from your manager before working from home.",
-    "exampleKo": "재택근무를 하기 전에 관리자의 승인을 받아야 한다.",
+    "exampleKo": "재택근무를 하기 전에 관리자의 승인을 받아야 해요.",
     "level": "core",
     "tags": [
       "work"
@@ -33977,7 +33977,7 @@
     "meaning": "선발 과정",
     "pos": "noun",
     "example": "The selection process has three rounds, including a group interview.",
-    "exampleKo": "선발 과정은 그룹 면접을 포함해 세 단계로 이루어진다.",
+    "exampleKo": "선발 과정은 그룹 면접을 포함해 세 단계로 이루어져요.",
     "level": "core",
     "tags": [
       "hr"
@@ -33989,7 +33989,7 @@
     "meaning": "서버실",
     "pos": "noun",
     "example": "Only IT staff have the key to the server room.",
-    "exampleKo": "서버실 열쇠는 IT 직원만 가지고 있다.",
+    "exampleKo": "서버실 열쇠는 IT 직원만 가지고 있어요.",
     "level": "basic",
     "tags": [
       "tech"
@@ -34013,7 +34013,7 @@
     "meaning": "주문품을 발송하다",
     "pos": "verb",
     "example": "We usually ship an order within one business day.",
-    "exampleKo": "주문품은 보통 영업일 기준 하루 안에 발송된다.",
+    "exampleKo": "주문품은 보통 영업일 기준 하루 안에 발송돼요.",
     "level": "core",
     "tags": [
       "shipping"
@@ -34037,7 +34037,7 @@
     "meaning": "일손이 부족한",
     "pos": "adjective",
     "example": "We are short-staffed this week because three people have the flu.",
-    "exampleKo": "세 명이 독감에 걸려서 이번 주는 일손이 부족하다.",
+    "exampleKo": "세 명이 독감에 걸려서 이번 주는 일손이 부족해요.",
     "level": "core",
     "tags": [
       "hr"
@@ -34049,7 +34049,7 @@
     "meaning": "선보이다, 돋보이게 소개하다",
     "pos": "verb",
     "example": "The fair is a great chance to showcase our latest designs.",
-    "exampleKo": "박람회는 우리 최신 디자인을 선보일 좋은 기회다.",
+    "exampleKo": "박람회는 우리 최신 디자인을 선보일 좋은 기회예요.",
     "level": "core",
     "tags": [
       "marketing"
@@ -34061,7 +34061,7 @@
     "meaning": "계약을 체결하다",
     "pos": "verb",
     "example": "The two firms will sign a contract next week to work together.",
-    "exampleKo": "두 회사는 다음 주에 함께 일하기로 계약을 체결한다.",
+    "exampleKo": "두 회사는 다음 주에 함께 일하기로 계약을 체결해요.",
     "level": "basic",
     "tags": [
       "contract"
@@ -34085,7 +34085,7 @@
     "meaning": "직원 라운지",
     "pos": "noun",
     "example": "The staff lounge has a sofa, a microwave, and a coffee machine.",
-    "exampleKo": "직원 라운지에는 소파와 전자레인지, 커피 머신이 있다.",
+    "exampleKo": "직원 라운지에는 소파와 전자레인지, 커피 머신이 있어요.",
     "level": "basic",
     "tags": [
       "office"
@@ -34097,7 +34097,7 @@
     "meaning": "(직책에서) 사임하다",
     "pos": "verb",
     "example": "The founder will step down as CEO but stay on the board.",
-    "exampleKo": "창업자는 대표직에서 물러나지만 이사회에는 남는다.",
+    "exampleKo": "창업자는 대표직에서 물러나지만 이사회에는 남아요.",
     "level": "core",
     "tags": [
       "hr"
@@ -34109,7 +34109,7 @@
     "meaning": "보관 시설, 창고 시설",
     "pos": "noun",
     "example": "Extra stock is kept at a storage facility outside the city.",
-    "exampleKo": "여분의 재고는 도시 외곽의 보관 시설에 둔다.",
+    "exampleKo": "여분의 재고는 도시 외곽의 보관 시설에 둬요.",
     "level": "core",
     "tags": [
       "shipping"
@@ -34121,7 +34121,7 @@
     "meaning": "제안서를 제출하다",
     "pos": "verb",
     "example": "Teams have two weeks to submit a proposal for the new project.",
-    "exampleKo": "팀들은 새 프로젝트 제안서를 2주 안에 제출해야 한다.",
+    "exampleKo": "팀들은 새 프로젝트 제안서를 2주 안에 제출해야 해요.",
     "level": "core",
     "tags": [
       "planning"
@@ -34133,7 +34133,7 @@
     "meaning": "건의함",
     "pos": "noun",
     "example": "Someone left a note in the suggestion box asking for more plants.",
-    "exampleKo": "누군가 건의함에 식물을 더 놓아 달라는 쪽지를 넣었다.",
+    "exampleKo": "누군가 건의함에 식물을 더 놓아 달라는 쪽지를 넣었어요.",
     "level": "basic",
     "tags": [
       "office"
@@ -34145,7 +34145,7 @@
     "meaning": "시스템 업그레이드",
     "pos": "noun",
     "example": "After the system upgrade, the reports load twice as fast.",
-    "exampleKo": "시스템 업그레이드 후 보고서가 두 배 빨리 열린다.",
+    "exampleKo": "시스템 업그레이드 후 보고서가 두 배 빨리 열려요.",
     "level": "core",
     "tags": [
       "tech"
@@ -34157,7 +34157,7 @@
     "meaning": "휴가를 내다, 쉬다",
     "pos": "verb",
     "example": "You should take time off after such a stressful project.",
-    "exampleKo": "그렇게 스트레스가 많은 프로젝트 뒤에는 휴가를 내는 게 좋다.",
+    "exampleKo": "그렇게 스트레스가 많은 프로젝트 뒤에는 휴가를 내는 게 좋아요.",
     "level": "basic",
     "tags": [
       "hr"
@@ -34169,7 +34169,7 @@
     "meaning": "팀워크 다지기 활동",
     "pos": "noun",
     "example": "Our team-building activity this year is a cooking class together.",
-    "exampleKo": "올해 우리 팀워크 다지기 활동은 함께하는 요리 수업이다.",
+    "exampleKo": "올해 우리 팀워크 다지기 활동은 함께하는 요리 수업이에요.",
     "level": "core",
     "tags": [
       "hr"
@@ -34193,7 +34193,7 @@
     "meaning": "정비 기사, 기술직 직원",
     "pos": "noun",
     "example": "A technician came to repair the air conditioner in the server room.",
-    "exampleKo": "정비 기사가 서버실 에어컨을 고치러 왔다.",
+    "exampleKo": "정비 기사가 서버실 에어컨을 고치러 왔어요.",
     "level": "core",
     "tags": [
       "factory"
@@ -34205,7 +34205,7 @@
     "meaning": "임시직 자리",
     "pos": "noun",
     "example": "This is a temporary position that lasts until the end of summer.",
-    "exampleKo": "이 자리는 여름 끝까지만 하는 임시직이다.",
+    "exampleKo": "이 자리는 여름 끝까지만 하는 임시직이에요.",
     "level": "core",
     "tags": [
       "hr"
@@ -34241,7 +34241,7 @@
     "meaning": "교육 매뉴얼",
     "pos": "noun",
     "example": "The training manual explains each step of opening the store.",
-    "exampleKo": "교육 매뉴얼은 매장을 여는 각 단계를 설명한다.",
+    "exampleKo": "교육 매뉴얼은 매장을 여는 각 단계를 설명해요.",
     "level": "core",
     "tags": [
       "hr"
@@ -34253,7 +34253,7 @@
     "meaning": "시범 사용 기간",
     "pos": "noun",
     "example": "We will use the new software for a three-month trial period.",
-    "exampleKo": "새 소프트웨어를 석 달 동안 시범적으로 쓸 것이다.",
+    "exampleKo": "새 소프트웨어를 석 달 동안 시범적으로 쓸 거예요.",
     "level": "core",
     "tags": [
       "work"
@@ -34265,7 +34265,7 @@
     "meaning": "참가자 수, 참석률",
     "pos": "noun",
     "example": "Turnout at the morning workshop was lower than we expected.",
-    "exampleKo": "오전 워크숍 참석률은 예상보다 낮았다.",
+    "exampleKo": "오전 워크숍 참석률은 예상보다 낮았어요.",
     "level": "core",
     "tags": [
       "event"
@@ -34277,7 +34277,7 @@
     "meaning": "인원이 모자라는",
     "pos": "adjective",
     "example": "The help desk is understaffed, so replies may take a little longer.",
-    "exampleKo": "헬프 데스크 인원이 모자라서 답변이 조금 늦을 수 있다.",
+    "exampleKo": "헬프 데스크 인원이 모자라서 답변이 조금 늦을 수 있어요.",
     "level": "core",
     "tags": [
       "hr"
@@ -34289,7 +34289,7 @@
     "meaning": "베일을 벗기다, 첫선을 보이다",
     "pos": "verb",
     "example": "The company will unveil its new electric truck at the show.",
-    "exampleKo": "회사는 박람회에서 새 전기 트럭을 처음 공개할 것이다.",
+    "exampleKo": "회사는 박람회에서 새 전기 트럭을 처음 공개할 거예요.",
     "level": "core",
     "tags": [
       "marketing"
@@ -34301,7 +34301,7 @@
     "meaning": "(행사) 장소",
     "pos": "noun",
     "example": "We need a bigger venue because over three hundred people signed up.",
-    "exampleKo": "300명 넘게 신청해서 더 큰 행사 장소가 필요하다.",
+    "exampleKo": "300명 넘게 신청해서 더 큰 행사 장소가 필요해요.",
     "level": "core",
     "tags": [
       "event"
@@ -34325,7 +34325,7 @@
     "meaning": "창고 공간",
     "pos": "noun",
     "example": "We added extra warehouse space for the busy holiday season.",
-    "exampleKo": "바쁜 연휴철을 대비해 창고 공간을 더 늘렸다.",
+    "exampleKo": "바쁜 연휴철을 대비해 창고 공간을 더 늘렸어요.",
     "level": "core",
     "tags": [
       "shipping"
@@ -34337,7 +34337,7 @@
     "meaning": "품질 보증서, 보증 기간",
     "pos": "noun",
     "example": "The laptop comes with a two-year warranty covering parts and repairs.",
-    "exampleKo": "그 노트북에는 부품과 수리를 보장하는 2년 품질 보증이 딸려 있다.",
+    "exampleKo": "그 노트북에는 부품과 수리를 보장하는 2년 품질 보증이 딸려 있어요.",
     "level": "core",
     "tags": [
       "product"
@@ -34349,7 +34349,7 @@
     "meaning": "환영 연회",
     "pos": "noun",
     "example": "A welcome reception for conference guests starts at seven in the hall.",
-    "exampleKo": "컨퍼런스 손님을 위한 환영 연회가 7시에 홀에서 시작된다.",
+    "exampleKo": "컨퍼런스 손님을 위한 환영 연회가 7시에 홀에서 시작돼요.",
     "level": "core",
     "tags": [
       "event"
@@ -34361,7 +34361,7 @@
     "meaning": "참석자가 많은",
     "pos": "adjective",
     "example": "The talk on remote work was well-attended despite the rain.",
-    "exampleKo": "원격 근무에 관한 강연은 비가 왔는데도 참석자가 많았다.",
+    "exampleKo": "원격 근무에 관한 강연은 비가 왔는데도 참석자가 많았어요.",
     "level": "core",
     "tags": [
       "event"
@@ -34373,7 +34373,7 @@
     "meaning": "취업 허가(증)",
     "pos": "noun",
     "example": "Foreign staff need a valid work permit before they can start.",
-    "exampleKo": "외국인 직원은 일을 시작하기 전에 유효한 취업 허가증이 있어야 한다.",
+    "exampleKo": "외국인 직원은 일을 시작하기 전에 유효한 취업 허가증이 있어야 해요.",
     "level": "core",
     "tags": [
       "hr"
@@ -34385,7 +34385,7 @@
     "meaning": "원격으로 일하다",
     "pos": "verb",
     "example": "Most of our designers work remotely and visit the office once a week.",
-    "exampleKo": "우리 디자이너 대부분은 원격으로 일하고 일주일에 한 번 사무실에 온다.",
+    "exampleKo": "우리 디자이너 대부분은 원격으로 일하고 일주일에 한 번 사무실에 와요.",
     "level": "core",
     "tags": [
       "work"
@@ -34397,7 +34397,7 @@
     "meaning": "연말의",
     "pos": "adjective",
     "example": "The year-end review covers every project the team finished.",
-    "exampleKo": "연말 평가에서는 팀이 마친 모든 프로젝트를 다룬다.",
+    "exampleKo": "연말 평가에서는 팀이 마친 모든 프로젝트를 다뤄요.",
     "level": "core",
     "tags": [
       "report"
@@ -34409,7 +34409,7 @@
     "meaning": "내부 고발",
     "pos": "noun",
     "example": "The new law protects employees from punishment for whistleblowing.",
-    "exampleKo": "새 법은 내부 고발을 이유로 직원이 처벌받지 않도록 보호한다.",
+    "exampleKo": "새 법은 내부 고발을 이유로 직원이 처벌받지 않도록 보호해요.",
     "level": "advanced",
     "tags": [
       "legal"
@@ -34421,7 +34421,7 @@
     "meaning": "후계자 육성 계획",
     "pos": "noun",
     "example": "Good succession planning means the company is ready when a leader leaves.",
-    "exampleKo": "좋은 후계자 육성 계획이 있으면 리더가 떠나도 회사가 준비되어 있다.",
+    "exampleKo": "좋은 후계자 육성 계획이 있으면 리더가 떠나도 회사가 준비되어 있어요.",
     "level": "advanced",
     "tags": [
       "hr"
@@ -34433,7 +34433,7 @@
     "meaning": "부서 이기주의",
     "pos": "noun",
     "example": "A silo mentality stopped teams from sharing useful customer data.",
-    "exampleKo": "부서 이기주의 때문에 팀들이 유용한 고객 데이터를 공유하지 않았다.",
+    "exampleKo": "부서 이기주의 때문에 팀들이 유용한 고객 데이터를 공유하지 않았어요.",
     "level": "advanced",
     "tags": [
       "work"
@@ -34445,7 +34445,7 @@
     "meaning": "권력 관계, 힘의 역학",
     "pos": "noun",
     "example": "The power dynamics in the room changed when the founder walked in.",
-    "exampleKo": "창업자가 들어오자 회의실의 힘의 역학이 바뀌었다.",
+    "exampleKo": "창업자가 들어오자 회의실의 힘의 역학이 바뀌었어요.",
     "level": "advanced",
     "tags": [
       "work"
@@ -34457,7 +34457,7 @@
     "meaning": "고유한 강점(다른 제품과 차별되는 핵심 장점)",
     "pos": "noun",
     "example": "Our unique selling proposition is a battery that lasts a full week.",
-    "exampleKo": "우리 제품의 고유한 강점은 일주일 내내 가는 배터리다.",
+    "exampleKo": "우리 제품의 고유한 강점은 일주일 내내 가는 배터리예요.",
     "level": "advanced",
     "tags": [
       "marketing"
@@ -34469,7 +34469,7 @@
     "meaning": "선하 증권(화물 인수 증서)",
     "pos": "noun",
     "example": "The captain signed the bill of lading once the containers were loaded.",
-    "exampleKo": "컨테이너 선적이 끝나자 선장이 선하 증권에 서명했다.",
+    "exampleKo": "컨테이너 선적이 끝나자 선장이 선하 증권에 서명했어요.",
     "level": "advanced",
     "tags": [
       "shipping"
@@ -34481,7 +34481,7 @@
     "meaning": "통관",
     "pos": "noun",
     "example": "The machines are waiting at the port for customs clearance.",
-    "exampleKo": "기계들이 항구에서 통관을 기다리고 있다.",
+    "exampleKo": "기계들이 항구에서 통관을 기다리고 있어요.",
     "level": "advanced",
     "tags": [
       "shipping"
@@ -34493,7 +34493,7 @@
     "meaning": "(갈등을) 진정시키다, 누그러뜨리다",
     "pos": "verb",
     "example": "Support staff learn how to de-escalate calls with angry customers.",
-    "exampleKo": "지원 직원은 화난 고객과의 통화를 진정시키는 법을 배운다.",
+    "exampleKo": "지원 직원은 화난 고객과의 통화를 진정시키는 법을 배워요.",
     "level": "advanced",
     "tags": [
       "customer"
@@ -34505,7 +34505,7 @@
     "meaning": "재협상하다",
     "pos": "verb",
     "example": "We want to renegotiate the delivery schedule in the current contract.",
-    "exampleKo": "현재 계약의 납품 일정을 재협상하고 싶다.",
+    "exampleKo": "현재 계약의 납품 일정을 재협상하고 싶어요.",
     "level": "advanced",
     "tags": [
       "contract"
@@ -34517,7 +34517,7 @@
     "meaning": "하청을 주다",
     "pos": "verb",
     "example": "The builder plans to subcontract the electrical work to a local firm.",
-    "exampleKo": "그 건설사는 전기 공사를 지역 업체에 하청 줄 계획이다.",
+    "exampleKo": "그 건설사는 전기 공사를 지역 업체에 하청 줄 계획이에요.",
     "level": "advanced",
     "tags": [
       "business"
@@ -34529,7 +34529,7 @@
     "meaning": "강등시키다",
     "pos": "verb",
     "example": "He was afraid the new boss would demote him after the failed project.",
-    "exampleKo": "그는 프로젝트가 실패한 뒤 새 상사가 자신을 강등시킬까 봐 두려웠다.",
+    "exampleKo": "그는 프로젝트가 실패한 뒤 새 상사가 자신을 강등시킬까 봐 두려웠어요.",
     "level": "advanced",
     "tags": [
       "hr"
@@ -34541,7 +34541,7 @@
     "meaning": "전략을 짜다",
     "pos": "verb",
     "example": "The leaders met for two days to strategize about entering new markets.",
-    "exampleKo": "리더들은 새 시장 진출 전략을 짜려고 이틀간 모였다.",
+    "exampleKo": "리더들은 새 시장 진출 전략을 짜려고 이틀간 모였어요.",
     "level": "advanced",
     "tags": [
       "planning"
@@ -34565,7 +34565,7 @@
     "meaning": "간소화된",
     "pos": "adjective",
     "example": "The streamlined sign-up process takes less than a minute now.",
-    "exampleKo": "간소화된 가입 절차는 이제 1분도 안 걸린다.",
+    "exampleKo": "간소화된 가입 절차는 이제 1분도 안 걸려요.",
     "level": "advanced",
     "tags": [
       "work"
@@ -34577,7 +34577,7 @@
     "meaning": "이해관계자 관리",
     "pos": "noun",
     "example": "Stakeholder management takes up half of a project manager's time.",
-    "exampleKo": "이해관계자 관리가 프로젝트 관리자 시간의 절반을 차지한다.",
+    "exampleKo": "이해관계자 관리가 프로젝트 관리자 시간의 절반을 차지해요.",
     "level": "advanced",
     "tags": [
       "planning"
@@ -34613,7 +34613,7 @@
     "meaning": "1차 후보 명단",
     "pos": "noun",
     "example": "Twenty applicants made the longlist, but only five will be interviewed.",
-    "exampleKo": "1차 후보 명단에 지원자 20명이 올랐지만 면접은 5명만 본다.",
+    "exampleKo": "1차 후보 명단에 지원자 20명이 올랐지만 면접은 5명만 봐요.",
     "level": "advanced",
     "tags": [
       "hr"
@@ -34625,7 +34625,7 @@
     "meaning": "재교육(새 직무를 위한 기술 교육)",
     "pos": "noun",
     "example": "The reskilling program teaches factory staff to work with robots.",
-    "exampleKo": "재교육 프로그램은 공장 직원이 로봇과 함께 일하는 법을 가르친다.",
+    "exampleKo": "재교육 프로그램은 공장 직원이 로봇과 함께 일하는 법을 가르쳐요.",
     "level": "advanced",
     "tags": [
       "hr"
@@ -34637,7 +34637,7 @@
     "meaning": "역량 강화 교육(기존 직무 기술 향상)",
     "pos": "noun",
     "example": "Regular upskilling keeps our engineers up to date with new tools.",
-    "exampleKo": "정기적인 역량 강화 교육으로 엔지니어들이 새 도구에 뒤처지지 않는다.",
+    "exampleKo": "정기적인 역량 강화 교육으로 엔지니어들이 새 도구에 뒤처지지 않아요.",
     "level": "advanced",
     "tags": [
       "hr"
@@ -34649,7 +34649,7 @@
     "meaning": "재택 원격 근무하다",
     "pos": "verb",
     "example": "Staff may telecommute two days a week if their manager agrees.",
-    "exampleKo": "관리자가 동의하면 직원은 일주일에 이틀 재택 원격 근무를 할 수 있다.",
+    "exampleKo": "관리자가 동의하면 직원은 일주일에 이틀 재택 원격 근무를 할 수 있어요.",
     "level": "advanced",
     "tags": [
       "work"
@@ -34661,7 +34661,7 @@
     "meaning": "신입 졸업생 육성 과정",
     "pos": "noun",
     "example": "She joined an airline's graduate scheme right after university.",
-    "exampleKo": "그녀는 대학 졸업 직후 한 항공사의 신입 졸업생 육성 과정에 들어갔다.",
+    "exampleKo": "그녀는 대학 졸업 직후 한 항공사의 신입 졸업생 육성 과정에 들어갔어요.",
     "level": "advanced",
     "tags": [
       "hr"
@@ -34673,7 +34673,7 @@
     "meaning": "인력 부족",
     "pos": "noun",
     "example": "A staffing shortage forced the clinic to close early on weekends.",
-    "exampleKo": "인력 부족으로 그 의원은 주말에 일찍 문을 닫아야 했다.",
+    "exampleKo": "인력 부족으로 그 의원은 주말에 일찍 문을 닫아야 했어요.",
     "level": "advanced",
     "tags": [
       "hr"
@@ -34685,7 +34685,7 @@
     "meaning": "(회의·보고의) 주기, 리듬",
     "pos": "noun",
     "example": "We changed the cadence of status meetings from weekly to every two weeks.",
-    "exampleKo": "현황 회의 주기를 매주에서 격주로 바꿨다.",
+    "exampleKo": "현황 회의 주기를 매주에서 격주로 바꿨어요.",
     "level": "advanced",
     "tags": [
       "meeting"
@@ -34697,7 +34697,7 @@
     "meaning": "우선순위를 낮추다",
     "pos": "verb",
     "example": "We had to deprioritize the dark mode feature to fix urgent bugs.",
-    "exampleKo": "급한 버그를 고치려고 다크 모드 기능의 우선순위를 낮춰야 했다.",
+    "exampleKo": "급한 버그를 고치려고 다크 모드 기능의 우선순위를 낮춰야 했어요.",
     "level": "advanced",
     "tags": [
       "planning"
@@ -34709,7 +34709,7 @@
     "meaning": "백지상태에서 새로 시작하는",
     "pos": "adjective",
     "example": "It was a greenfield project, so we chose every tool from scratch.",
-    "exampleKo": "백지상태에서 시작하는 프로젝트라 모든 도구를 처음부터 골랐다.",
+    "exampleKo": "백지상태에서 시작하는 프로젝트라 모든 도구를 처음부터 골랐어요.",
     "level": "advanced",
     "tags": [
       "planning"
@@ -34721,7 +34721,7 @@
     "meaning": "핵심 지표(회사 전체가 따르는 단 하나의 목표 수치)",
     "pos": "noun",
     "example": "Our north star metric is the number of lessons finished each week.",
-    "exampleKo": "우리 회사의 핵심 지표는 매주 완료된 수업 수다.",
+    "exampleKo": "우리 회사의 핵심 지표는 매주 완료된 수업 수예요.",
     "level": "advanced",
     "tags": [
       "planning"
@@ -34733,7 +34733,7 @@
     "meaning": "고객 해지율",
     "pos": "noun",
     "example": "The churn rate dropped after we improved the first week of onboarding.",
-    "exampleKo": "가입 첫 주 안내를 개선한 뒤 이탈률이 떨어졌다.",
+    "exampleKo": "가입 첫 주 안내를 개선한 뒤 이탈률이 떨어졌어요.",
     "level": "advanced",
     "tags": [
       "customer"
@@ -34745,7 +34745,7 @@
     "meaning": "잠재 고객 발굴",
     "pos": "noun",
     "example": "Webinars are our best tool for lead generation in the education market.",
-    "exampleKo": "웨비나는 교육 시장에서 잠재 고객을 발굴하는 가장 좋은 도구다.",
+    "exampleKo": "웨비나는 교육 시장에서 잠재 고객을 발굴하는 가장 좋은 도구예요.",
     "level": "advanced",
     "tags": [
       "marketing"
@@ -34757,7 +34757,7 @@
     "meaning": "출시 소요 기간",
     "pos": "noun",
     "example": "Smaller teams helped us cut our time-to-market from a year to six months.",
-    "exampleKo": "팀을 작게 꾸리자 출시 소요 기간이 1년에서 6개월로 줄었다.",
+    "exampleKo": "팀을 작게 꾸리자 출시 소요 기간이 1년에서 6개월로 줄었어요.",
     "level": "advanced",
     "tags": [
       "product"
@@ -34769,7 +34769,7 @@
     "meaning": "과점(소수 기업이 시장을 지배하는 상태)",
     "pos": "noun",
     "example": "Three airlines form an oligopoly on most domestic routes.",
-    "exampleKo": "항공사 세 곳이 대부분의 국내 노선에서 과점을 형성하고 있다.",
+    "exampleKo": "항공사 세 곳이 대부분의 국내 노선에서 과점을 형성하고 있어요.",
     "level": "advanced",
     "tags": [
       "business"
@@ -34781,7 +34781,7 @@
     "meaning": "중재 조항",
     "pos": "noun",
     "example": "Under the arbitration clause, disputes go to a mediator instead of a court.",
-    "exampleKo": "중재 조항에 따라 분쟁은 법원 대신 중재인에게 간다.",
+    "exampleKo": "중재 조항에 따라 분쟁은 법원 대신 중재인에게 가요.",
     "level": "advanced",
     "tags": [
       "contract"
@@ -34793,7 +34793,7 @@
     "meaning": "상표권 침해",
     "pos": "noun",
     "example": "The company sued a rival for trademark infringement over a similar logo.",
-    "exampleKo": "그 회사는 비슷한 로고를 문제 삼아 경쟁사를 상표권 침해로 고소했다.",
+    "exampleKo": "그 회사는 비슷한 로고를 문제 삼아 경쟁사를 상표권 침해로 고소했어요.",
     "level": "advanced",
     "tags": [
       "legal"
@@ -34805,7 +34805,7 @@
     "meaning": "특허 출원 중인",
     "pos": "adjective",
     "example": "The design is patent pending, so we cannot share many details yet.",
-    "exampleKo": "그 디자인은 특허 출원 중이라 아직 자세한 내용을 공유할 수 없다.",
+    "exampleKo": "그 디자인은 특허 출원 중이라 아직 자세한 내용을 공유할 수 없어요.",
     "level": "advanced",
     "tags": [
       "legal"
@@ -34817,7 +34817,7 @@
     "meaning": "화이트 라벨의(다른 회사 상표를 붙이는)",
     "pos": "adjective",
     "example": "We make white-label phone cases that other brands put their own names on.",
-    "exampleKo": "우리는 다른 브랜드가 자기 이름을 붙이는 화이트 라벨 휴대폰 케이스를 만든다.",
+    "exampleKo": "우리는 다른 브랜드가 자기 이름을 붙이는 화이트 라벨 휴대폰 케이스를 만들어요.",
     "level": "advanced",
     "tags": [
       "product"
@@ -34829,7 +34829,7 @@
     "meaning": "생산 시설 국내 회귀(리쇼어링)",
     "pos": "noun",
     "example": "Rising shipping delays have pushed many firms to consider reshoring.",
-    "exampleKo": "배송 지연이 늘자 많은 기업이 생산 시설의 국내 회귀를 고려하게 되었다.",
+    "exampleKo": "배송 지연이 늘자 많은 기업이 생산 시설의 국내 회귀를 고려하게 되었어요.",
     "level": "advanced",
     "tags": [
       "factory"
@@ -34841,7 +34841,7 @@
     "meaning": "공급망 차질",
     "pos": "noun",
     "example": "A supply chain disruption left stores without the new phones for weeks.",
-    "exampleKo": "공급망 차질로 매장에 몇 주 동안 새 휴대폰이 없었다.",
+    "exampleKo": "공급망 차질로 매장에 몇 주 동안 새 휴대폰이 없었어요.",
     "level": "advanced",
     "tags": [
       "shipping"
@@ -34853,7 +34853,7 @@
     "meaning": "카이젠(작은 개선을 꾸준히 쌓는 방식)",
     "pos": "noun",
     "example": "Following kaizen, workers suggest one small improvement every week.",
-    "exampleKo": "카이젠 방식에 따라 작업자들은 매주 작은 개선안을 하나씩 낸다.",
+    "exampleKo": "카이젠 방식에 따라 작업자들은 매주 작은 개선안을 하나씩 내요.",
     "level": "advanced",
     "tags": [
       "factory"
@@ -34865,7 +34865,7 @@
     "meaning": "불량 폐기율",
     "pos": "noun",
     "example": "The new machine cut our scrap rate in half within a month.",
-    "exampleKo": "새 기계로 한 달 만에 불량 폐기율이 절반으로 줄었다.",
+    "exampleKo": "새 기계로 한 달 만에 불량 폐기율이 절반으로 줄었어요.",
     "level": "advanced",
     "tags": [
       "factory"
@@ -34877,7 +34877,7 @@
     "meaning": "예방 정비",
     "pos": "noun",
     "example": "Regular preventive maintenance keeps the machines from breaking down suddenly.",
-    "exampleKo": "정기적인 예방 정비가 기계가 갑자기 고장 나지 않게 해 준다.",
+    "exampleKo": "정기적인 예방 정비가 기계가 갑자기 고장 나지 않게 해 줘요.",
     "level": "advanced",
     "tags": [
       "factory"
@@ -34889,7 +34889,7 @@
     "meaning": "시정 조치",
     "pos": "noun",
     "example": "The audit team asked for corrective action within thirty days.",
-    "exampleKo": "감사팀은 30일 안에 시정 조치를 하라고 요구했다.",
+    "exampleKo": "감사팀은 30일 안에 시정 조치를 하라고 요구했어요.",
     "level": "advanced",
     "tags": [
       "factory"
@@ -34901,7 +34901,7 @@
     "meaning": "부적합(기준에 맞지 않는 상태)",
     "pos": "noun",
     "example": "Any nonconformity found during inspection must be recorded and fixed.",
-    "exampleKo": "점검 중 발견된 부적합 사항은 모두 기록하고 고쳐야 한다.",
+    "exampleKo": "점검 중 발견된 부적합 사항은 모두 기록하고 고쳐야 해요.",
     "level": "advanced",
     "tags": [
       "factory"
@@ -34913,7 +34913,7 @@
     "meaning": "추적 가능성, 이력 추적",
     "pos": "noun",
     "example": "Barcodes give us full traceability from the farm to the store shelf.",
-    "exampleKo": "바코드 덕분에 농장부터 매장 진열대까지 이력을 완전히 추적할 수 있다.",
+    "exampleKo": "바코드 덕분에 농장부터 매장 진열대까지 이력을 완전히 추적할 수 있어요.",
     "level": "advanced",
     "tags": [
       "factory"
@@ -34925,7 +34925,7 @@
     "meaning": "규정 준수 감사",
     "pos": "noun",
     "example": "The compliance audit checks whether we follow every safety law.",
-    "exampleKo": "규정 준수 감사는 우리가 모든 안전 법규를 지키는지 확인한다.",
+    "exampleKo": "규정 준수 감사는 우리가 모든 안전 법규를 지키는지 확인해요.",
     "level": "advanced",
     "tags": [
       "rules"
@@ -34937,7 +34937,7 @@
     "meaning": "매트릭스 조직(두 명의 상사에게 보고하는 구조)",
     "pos": "noun",
     "example": "In a matrix organization, you may report to two different managers.",
-    "exampleKo": "매트릭스 조직에서는 서로 다른 두 관리자에게 보고할 수도 있다.",
+    "exampleKo": "매트릭스 조직에서는 서로 다른 두 관리자에게 보고할 수도 있어요.",
     "level": "advanced",
     "tags": [
       "business"
@@ -34949,7 +34949,7 @@
     "meaning": "중간 관리자",
     "pos": "noun",
     "example": "As a middle manager, she explains top-level plans to her team.",
-    "exampleKo": "중간 관리자로서 그녀는 위에서 내려온 계획을 팀에 설명한다.",
+    "exampleKo": "중간 관리자로서 그녀는 위에서 내려온 계획을 팀에 설명해요.",
     "level": "advanced",
     "tags": [
       "business"
@@ -34961,7 +34961,7 @@
     "meaning": "(투표에서) 기권하다",
     "pos": "verb",
     "example": "Two board members chose to abstain from the vote on the merger.",
-    "exampleKo": "이사 두 명이 합병 표결에서 기권하기로 했다.",
+    "exampleKo": "이사 두 명이 합병 표결에서 기권하기로 했어요.",
     "level": "advanced",
     "tags": [
       "meeting"
@@ -34973,7 +34973,7 @@
     "meaning": "의제 설정",
     "pos": "noun",
     "example": "The CEO controls agenda-setting for every leadership meeting.",
-    "exampleKo": "대표가 모든 경영진 회의의 의제 설정을 맡는다.",
+    "exampleKo": "대표가 모든 경영진 회의의 의제 설정을 맡아요.",
     "level": "advanced",
     "tags": [
       "meeting"
@@ -34985,7 +34985,7 @@
     "meaning": "이해관계자 지도",
     "pos": "noun",
     "example": "We drew a stakeholder map to see who could block the project.",
-    "exampleKo": "누가 프로젝트를 막을 수 있는지 보려고 이해관계자 지도를 그렸다.",
+    "exampleKo": "누가 프로젝트를 막을 수 있는지 보려고 이해관계자 지도를 그렸어요.",
     "level": "advanced",
     "tags": [
       "planning"
@@ -34997,7 +34997,7 @@
     "meaning": "부하 분산",
     "pos": "noun",
     "example": "Load balancing spreads user traffic across several servers.",
-    "exampleKo": "부하 분산은 사용자 트래픽을 여러 서버로 나눠 보낸다.",
+    "exampleKo": "부하 분산은 사용자 트래픽을 여러 서버로 나눠 보내요.",
     "level": "advanced",
     "tags": [
       "tech"
@@ -35009,7 +35009,7 @@
     "meaning": "서비스 장애",
     "pos": "noun",
     "example": "A service outage kept users from logging in for two hours.",
-    "exampleKo": "서비스 장애로 사용자들이 두 시간 동안 로그인하지 못했다.",
+    "exampleKo": "서비스 장애로 사용자들이 두 시간 동안 로그인하지 못했어요.",
     "level": "advanced",
     "tags": [
       "tech"
@@ -35021,7 +35021,7 @@
     "meaning": "문제 상향 보고 경로",
     "pos": "noun",
     "example": "Our escalation path tells staff whom to call when a problem gets serious.",
-    "exampleKo": "문제 상향 보고 경로는 문제가 심각해질 때 누구에게 연락할지 알려 준다.",
+    "exampleKo": "문제 상향 보고 경로는 문제가 심각해질 때 누구에게 연락할지 알려 줘요.",
     "level": "advanced",
     "tags": [
       "customer"
@@ -35033,7 +35033,7 @@
     "meaning": "결정 권한",
     "pos": "noun",
     "example": "Clear decision rights stop teams from waiting days for answers.",
-    "exampleKo": "결정 권한이 분명하면 팀이 며칠씩 답을 기다리지 않는다.",
+    "exampleKo": "결정 권한이 분명하면 팀이 며칠씩 답을 기다리지 않아요.",
     "level": "advanced",
     "tags": [
       "business"
@@ -35057,7 +35057,7 @@
     "meaning": "앞서 언급한",
     "pos": "adjective",
     "example": "The aforementioned changes will take effect on the first of March.",
-    "exampleKo": "앞서 언급한 변경 사항은 3월 1일부터 시행된다.",
+    "exampleKo": "앞서 언급한 변경 사항은 3월 1일부터 시행돼요.",
     "level": "advanced",
     "tags": [
       "contract"
@@ -35069,7 +35069,7 @@
     "meaning": "~ 대신에",
     "pos": "preposition",
     "example": "Staff may take an extra day off in lieu of the holiday they worked.",
-    "exampleKo": "직원은 근무한 공휴일 대신 하루를 더 쉴 수 있다.",
+    "exampleKo": "직원은 근무한 공휴일 대신 하루를 더 쉴 수 있어요.",
     "level": "advanced",
     "tags": [
       "contract"
@@ -35093,7 +35093,7 @@
     "meaning": "민첩성, 기민함",
     "pos": "noun",
     "example": "Small startups often beat big firms through speed and agility.",
-    "exampleKo": "작은 스타트업은 속도와 민첩성으로 큰 회사를 이기곤 한다.",
+    "exampleKo": "작은 스타트업은 속도와 민첩성으로 큰 회사를 이기곤 해요.",
     "level": "advanced",
     "tags": [
       "business"
@@ -35105,7 +35105,7 @@
     "meaning": "배분, 할당",
     "pos": "noun",
     "example": "The allocation of desks caused arguments between the two teams.",
-    "exampleKo": "책상 배분 문제로 두 팀 사이에 언쟁이 생겼다.",
+    "exampleKo": "책상 배분 문제로 두 팀 사이에 언쟁이 생겼어요.",
     "level": "advanced",
     "tags": [
       "planning"
@@ -35117,7 +35117,7 @@
     "meaning": "꼼꼼함, 세부에 대한 주의력",
     "pos": "noun",
     "example": "Editors need great attention to detail to catch every small mistake.",
-    "exampleKo": "편집자는 작은 실수까지 잡아내려면 뛰어난 꼼꼼함이 필요하다.",
+    "exampleKo": "편집자는 작은 실수까지 잡아내려면 뛰어난 꼼꼼함이 필요해요.",
     "level": "advanced",
     "tags": [
       "hr"
@@ -35129,7 +35129,7 @@
     "meaning": "복장, 차림새",
     "pos": "noun",
     "example": "Business attire is required for the meeting with the investors.",
-    "exampleKo": "투자자와의 회의에는 비즈니스 정장 차림이 필요하다.",
+    "exampleKo": "투자자와의 회의에는 비즈니스 정장 차림이 필요해요.",
     "level": "advanced",
     "tags": [
       "work"
@@ -35141,7 +35141,7 @@
     "meaning": "양자 간의, 쌍방의",
     "pos": "adjective",
     "example": "The two countries signed a bilateral agreement on shipping routes.",
-    "exampleKo": "두 나라는 해운 항로에 관한 양자 협정에 서명했다.",
+    "exampleKo": "두 나라는 해운 항로에 관한 양자 협정에 서명했어요.",
     "level": "advanced",
     "tags": [
       "business"
@@ -35153,7 +35153,7 @@
     "meaning": "구속력 있는",
     "pos": "adjective",
     "example": "Once both sides sign, the agreement becomes legally binding.",
-    "exampleKo": "양측이 서명하면 그 합의는 법적 구속력을 갖는다.",
+    "exampleKo": "양측이 서명하면 그 합의는 법적 구속력을 가져요.",
     "level": "advanced",
     "tags": [
       "contract"
@@ -35165,7 +35165,7 @@
     "meaning": "(장치·프로그램을) 설정하다",
     "pos": "verb",
     "example": "IT will configure your laptop before your first day.",
-    "exampleKo": "첫 출근 전에 IT 팀이 노트북을 설정해 줄 것이다.",
+    "exampleKo": "첫 출근 전에 IT 팀이 노트북을 설정해 줄 거예요.",
     "level": "advanced",
     "tags": [
       "tech"
@@ -35177,7 +35177,7 @@
     "meaning": "(회의를) 소집하다",
     "pos": "verb",
     "example": "The chair will convene an emergency meeting this afternoon.",
-    "exampleKo": "의장이 오늘 오후 긴급회의를 소집할 것이다.",
+    "exampleKo": "의장이 오늘 오후 긴급회의를 소집할 거예요.",
     "level": "advanced",
     "tags": [
       "meeting"
@@ -35201,7 +35201,7 @@
     "meaning": "맞춤 제작하다, 사용자 지정하다",
     "pos": "verb",
     "example": "Users can customize the dashboard to show only the data they need.",
-    "exampleKo": "사용자는 필요한 데이터만 보이도록 대시보드를 맞춤 설정할 수 있다.",
+    "exampleKo": "사용자는 필요한 데이터만 보이도록 대시보드를 맞춤 설정할 수 있어요.",
     "level": "advanced",
     "tags": [
       "product"
@@ -35213,7 +35213,7 @@
     "meaning": "대표단",
     "pos": "noun",
     "example": "A delegation from Vietnam visited our factory last week.",
-    "exampleKo": "지난주 베트남 대표단이 우리 공장을 방문했다.",
+    "exampleKo": "지난주 베트남 대표단이 우리 공장을 방문했어요.",
     "level": "advanced",
     "tags": [
       "business"
@@ -35225,7 +35225,7 @@
     "meaning": "(수치·내용의) 어긋남",
     "pos": "noun",
     "example": "We found a discrepancy between the two versions of the report.",
-    "exampleKo": "보고서 두 버전 사이에서 어긋나는 부분을 발견했다.",
+    "exampleKo": "보고서 두 버전 사이에서 어긋나는 부분을 발견했어요.",
     "level": "advanced",
     "tags": [
       "report"
@@ -35237,7 +35237,7 @@
     "meaning": "유통망",
     "pos": "noun",
     "example": "Their huge distribution network reaches almost every town in the country.",
-    "exampleKo": "그들의 거대한 유통망은 전국 거의 모든 마을에 닿는다.",
+    "exampleKo": "그들의 거대한 유통망은 전국 거의 모든 마을에 닿아요.",
     "level": "advanced",
     "tags": [
       "shipping"
@@ -35249,7 +35249,7 @@
     "meaning": "인체 공학적인",
     "pos": "adjective",
     "example": "The new ergonomic keyboards have helped reduce wrist pain.",
-    "exampleKo": "새 인체 공학 키보드가 손목 통증을 줄이는 데 도움이 되었다.",
+    "exampleKo": "새 인체 공학 키보드가 손목 통증을 줄이는 데 도움이 되었어요.",
     "level": "advanced",
     "tags": [
       "office"
@@ -35261,7 +35261,7 @@
     "meaning": "위계적인, 계층적인",
     "pos": "adjective",
     "example": "Decisions are slow in such a hierarchical company.",
-    "exampleKo": "그렇게 위계적인 회사에서는 결정이 느리다.",
+    "exampleKo": "그렇게 위계적인 회사에서는 결정이 느려요.",
     "level": "advanced",
     "tags": [
       "business"
@@ -35273,7 +35273,7 @@
     "meaning": "지주 회사",
     "pos": "noun",
     "example": "The holding company owns three airlines and a hotel chain.",
-    "exampleKo": "그 지주 회사는 항공사 세 곳과 호텔 체인을 소유하고 있다.",
+    "exampleKo": "그 지주 회사는 항공사 세 곳과 호텔 체인을 소유하고 있어요.",
     "level": "advanced",
     "tags": [
       "business"
@@ -35285,7 +35285,7 @@
     "meaning": "즉석의, 예정에 없던",
     "pos": "adjective",
     "example": "The boss called an impromptu meeting to discuss the news.",
-    "exampleKo": "상사는 그 소식을 논의하려고 즉석 회의를 소집했다.",
+    "exampleKo": "상사는 그 소식을 논의하려고 즉석 회의를 소집했어요.",
     "level": "advanced",
     "tags": [
       "meeting"
@@ -35297,7 +35297,7 @@
     "meaning": "관리직",
     "pos": "noun",
     "example": "After ten years as a designer, she moved into a managerial position.",
-    "exampleKo": "디자이너로 10년을 일한 뒤 그녀는 관리직으로 옮겼다.",
+    "exampleKo": "디자이너로 10년을 일한 뒤 그녀는 관리직으로 옮겼어요.",
     "level": "advanced",
     "tags": [
       "hr"
@@ -35309,7 +35309,7 @@
     "meaning": "중재인",
     "pos": "noun",
     "example": "A neutral mediator helped the two companies settle the dispute.",
-    "exampleKo": "중립적인 중재인이 두 회사가 분쟁을 해결하도록 도왔다.",
+    "exampleKo": "중립적인 중재인이 두 회사가 분쟁을 해결하도록 도왔어요.",
     "level": "advanced",
     "tags": [
       "legal"
@@ -35321,7 +35321,7 @@
     "meaning": "다국적의",
     "pos": "adjective",
     "example": "She works for a multinational company with offices in twenty countries.",
-    "exampleKo": "그녀는 20개국에 사무소를 둔 다국적 기업에서 일한다.",
+    "exampleKo": "그녀는 20개국에 사무소를 둔 다국적 기업에서 일해요.",
     "level": "advanced",
     "tags": [
       "business"
@@ -35333,7 +35333,7 @@
     "meaning": "협상가, 협상 담당자",
     "pos": "noun",
     "example": "A skilled negotiator listens more than they speak.",
-    "exampleKo": "노련한 협상가는 말하기보다 더 많이 듣는다.",
+    "exampleKo": "노련한 협상가는 말하기보다 더 많이 들어요.",
     "level": "advanced",
     "tags": [
       "contract"
@@ -35345,7 +35345,7 @@
     "meaning": "전임자",
     "pos": "noun",
     "example": "My predecessor left detailed notes about every client.",
-    "exampleKo": "내 전임자는 모든 고객에 대한 자세한 메모를 남겼다.",
+    "exampleKo": "내 전임자는 모든 고객에 대한 자세한 메모를 남겼어요.",
     "level": "advanced",
     "tags": [
       "hr"
@@ -35357,7 +35357,7 @@
     "meaning": "(회의를) 주재하다, 사회를 보다",
     "pos": "verb",
     "example": "The chairwoman will preside at the annual general meeting.",
-    "exampleKo": "여성 의장이 연례 총회를 주재할 것이다.",
+    "exampleKo": "여성 의장이 연례 총회를 주재할 거예요.",
     "level": "advanced",
     "tags": [
       "meeting"
@@ -35369,7 +35369,7 @@
     "meaning": "수습 중인, 시험 기간의",
     "pos": "adjective",
     "example": "New hires are on probationary contracts for the first three months.",
-    "exampleKo": "신입은 처음 석 달 동안 수습 계약을 맺는다.",
+    "exampleKo": "신입은 처음 석 달 동안 수습 계약을 맺어요.",
     "level": "advanced",
     "tags": [
       "hr"
@@ -35381,7 +35381,7 @@
     "meaning": "숙달, 능숙함",
     "pos": "noun",
     "example": "The job requires proficiency in both English and Korean.",
-    "exampleKo": "이 일에는 영어와 한국어 둘 다 능숙해야 한다.",
+    "exampleKo": "이 일에는 영어와 한국어 둘 다 능숙해야 해요.",
     "level": "advanced",
     "tags": [
       "hr"
@@ -35393,7 +35393,7 @@
     "meaning": "검증된 실적",
     "pos": "noun",
     "example": "We want a leader with a proven track record of growing teams.",
-    "exampleKo": "우리는 팀을 키운 검증된 실적이 있는 리더를 원한다.",
+    "exampleKo": "우리는 팀을 키운 검증된 실적이 있는 리더를 원해요.",
     "level": "advanced",
     "tags": [
       "hr"
@@ -35405,7 +35405,7 @@
     "meaning": "시간 엄수",
     "pos": "noun",
     "example": "Punctuality matters a lot, especially when clients are waiting for you.",
-    "exampleKo": "특히 고객이 기다리고 있을 때는 시간 엄수가 아주 중요하다.",
+    "exampleKo": "특히 고객이 기다리고 있을 때는 시간 엄수가 아주 중요해요.",
     "level": "advanced",
     "tags": [
       "work"
@@ -35417,7 +35417,7 @@
     "meaning": "친밀한 관계, 신뢰감",
     "pos": "noun",
     "example": "Building rapport with clients takes time and honest communication.",
-    "exampleKo": "고객과 신뢰 관계를 쌓는 데는 시간과 솔직한 소통이 필요하다.",
+    "exampleKo": "고객과 신뢰 관계를 쌓는 데는 시간과 솔직한 소통이 필요해요.",
     "level": "advanced",
     "tags": [
       "communication"
@@ -35429,7 +35429,7 @@
     "meaning": "(큰 프로젝트 안의) 업무 갈래",
     "pos": "noun",
     "example": "The project has four workstreams, each with its own lead.",
-    "exampleKo": "그 프로젝트에는 각자 책임자가 있는 네 개의 업무 갈래가 있다.",
+    "exampleKo": "그 프로젝트에는 각자 책임자가 있는 네 개의 업무 갈래가 있어요.",
     "level": "advanced",
     "tags": [
       "planning"
@@ -35441,7 +35441,7 @@
     "meaning": "비밀 개발팀(본사와 떨어져 자유롭게 실험하는 소규모 팀)",
     "pos": "noun",
     "example": "A small skunkworks team built the first prototype in an old garage.",
-    "exampleKo": "작은 비밀 개발팀이 낡은 차고에서 첫 시제품을 만들었다.",
+    "exampleKo": "작은 비밀 개발팀이 낡은 차고에서 첫 시제품을 만들었어요.",
     "level": "advanced",
     "tags": [
       "tech"
@@ -35465,7 +35465,7 @@
     "meaning": "안전장치, 허용 범위(벗어나지 않게 정한 기준)",
     "pos": "noun",
     "example": "The team can experiment freely within a few clear guardrails.",
-    "exampleKo": "팀은 몇 가지 분명한 허용 범위 안에서 자유롭게 실험할 수 있다.",
+    "exampleKo": "팀은 몇 가지 분명한 허용 범위 안에서 자유롭게 실험할 수 있어요.",
     "level": "advanced",
     "tags": [
       "rules"
@@ -35477,7 +35477,7 @@
     "meaning": "(진행 중에) 방향을 바로잡다",
     "pos": "verb",
     "example": "Weekly check-ins help us course-correct before small problems grow.",
-    "exampleKo": "매주 점검 덕분에 작은 문제가 커지기 전에 방향을 바로잡을 수 있다.",
+    "exampleKo": "매주 점검 덕분에 작은 문제가 커지기 전에 방향을 바로잡을 수 있어요.",
     "level": "advanced",
     "tags": [
       "planning"
@@ -35489,7 +35489,7 @@
     "meaning": "예상치 못한 반발",
     "pos": "noun",
     "example": "The new policy caused serious blowback from long-time customers.",
-    "exampleKo": "새 정책은 오랜 고객들의 심각한 반발을 불렀다.",
+    "exampleKo": "새 정책은 오랜 고객들의 심각한 반발을 불렀어요.",
     "level": "advanced",
     "tags": [
       "communication"
@@ -35501,7 +35501,7 @@
     "meaning": "(사건의) 여파, 후폭풍",
     "pos": "noun",
     "example": "The company is still dealing with the fallout from the data leak.",
-    "exampleKo": "회사는 아직도 정보 유출 사건의 후폭풍을 수습하고 있다.",
+    "exampleKo": "회사는 아직도 정보 유출 사건의 후폭풍을 수습하고 있어요.",
     "level": "advanced",
     "tags": [
       "business"
@@ -35513,7 +35513,7 @@
     "meaning": "연쇄 효과, 파급 효과",
     "pos": "noun",
     "example": "The port strike had a knock-on effect on factories across the region.",
-    "exampleKo": "항만 파업은 지역 전체 공장에 연쇄 효과를 미쳤다.",
+    "exampleKo": "항만 파업은 지역 전체 공장에 연쇄 효과를 미쳤어요.",
     "level": "advanced",
     "tags": [
       "business"
@@ -35525,7 +35525,7 @@
     "meaning": "절호의 기회, 기회의 창",
     "pos": "noun",
     "example": "We have a short window of opportunity before rivals copy the idea.",
-    "exampleKo": "경쟁사가 아이디어를 베끼기 전까지 기회의 창은 짧다.",
+    "exampleKo": "경쟁사가 아이디어를 베끼기 전까지 기회의 창은 짧아요.",
     "level": "advanced",
     "tags": [
       "planning"
@@ -35537,7 +35537,7 @@
     "meaning": "핵심 사업",
     "pos": "noun",
     "example": "The firm closed its hotel unit to focus on its core business.",
-    "exampleKo": "그 회사는 핵심 사업에 집중하려고 호텔 부문을 닫았다.",
+    "exampleKo": "그 회사는 핵심 사업에 집중하려고 호텔 부문을 닫았어요.",
     "level": "advanced",
     "tags": [
       "business"
@@ -35549,7 +35549,7 @@
     "meaning": "비핵심의, 본업이 아닌",
     "pos": "adjective",
     "example": "Non-core tasks like cleaning and catering are handled by outside firms.",
-    "exampleKo": "청소나 케이터링 같은 비핵심 업무는 외부 업체가 맡는다.",
+    "exampleKo": "청소나 케이터링 같은 비핵심 업무는 외부 업체가 맡아요.",
     "level": "advanced",
     "tags": [
       "business"
@@ -35561,7 +35561,7 @@
     "meaning": "(규정의) 예외 조항",
     "pos": "noun",
     "example": "The rule has a carve-out for staff who work night shifts.",
-    "exampleKo": "그 규정에는 야간 근무자를 위한 예외 조항이 있다.",
+    "exampleKo": "그 규정에는 야간 근무자를 위한 예외 조항이 있어요.",
     "level": "advanced",
     "tags": [
       "contract"
@@ -35573,7 +35573,7 @@
     "meaning": "자매 회사, 계열사",
     "pos": "noun",
     "example": "Our sister company in Japan makes the screens we use.",
-    "exampleKo": "일본의 자매 회사가 우리가 쓰는 화면을 만든다.",
+    "exampleKo": "일본의 자매 회사가 우리가 쓰는 화면을 만들어요.",
     "level": "advanced",
     "tags": [
       "business"
@@ -35585,7 +35585,7 @@
     "meaning": "상향 피드백(부하가 상사에게 주는 평가)",
     "pos": "noun",
     "example": "Managers receive upward feedback from their teams twice a year.",
-    "exampleKo": "관리자는 1년에 두 번 팀원들로부터 상향 피드백을 받는다.",
+    "exampleKo": "관리자는 1년에 두 번 팀원들로부터 상향 피드백을 받아요.",
     "level": "advanced",
     "tags": [
       "hr"
@@ -35597,7 +35597,7 @@
     "meaning": "인재 유지 계획",
     "pos": "noun",
     "example": "The retention plan offers more training and clearer career paths.",
-    "exampleKo": "인재 유지 계획은 더 많은 교육과 더 명확한 경력 경로를 제시한다.",
+    "exampleKo": "인재 유지 계획은 더 많은 교육과 더 명확한 경력 경로를 제시해요.",
     "level": "advanced",
     "tags": [
       "hr"
@@ -35609,7 +35609,7 @@
     "meaning": "후보 인력의 층(대체 가능한 인재의 두께)",
     "pos": "noun",
     "example": "We lack bench strength, so losing one engineer would hurt badly.",
-    "exampleKo": "후보 인력층이 얇아서 엔지니어 한 명만 잃어도 타격이 크다.",
+    "exampleKo": "후보 인력층이 얇아서 엔지니어 한 명만 잃어도 타격이 커요.",
     "level": "advanced",
     "tags": [
       "hr"
@@ -35621,7 +35621,7 @@
     "meaning": "이직이 잦은 사람",
     "pos": "noun",
     "example": "Some recruiters worry about hiring a job hopper with five jobs in five years.",
-    "exampleKo": "일부 채용 담당자는 5년간 다섯 번 이직한 사람을 뽑기를 걱정한다.",
+    "exampleKo": "일부 채용 담당자는 5년간 다섯 번 이직한 사람을 뽑기를 걱정해요.",
     "level": "advanced",
     "tags": [
       "hr"
@@ -35633,7 +35633,7 @@
     "meaning": "재배치하다, 다시 맡기다",
     "pos": "verb",
     "example": "The manager will reassign your tasks while you are on leave.",
-    "exampleKo": "휴가 중에는 관리자가 당신의 업무를 다른 사람에게 다시 맡길 것이다.",
+    "exampleKo": "휴가 중에는 관리자가 당신의 업무를 다른 사람에게 다시 맡길 거예요.",
     "level": "advanced",
     "tags": [
       "hr"
@@ -35657,7 +35657,7 @@
     "meaning": "복직시키다, 복원하다",
     "pos": "verb",
     "example": "The court ordered the company to reinstate the fired worker.",
-    "exampleKo": "법원은 회사에 해고된 직원을 복직시키라고 명령했다.",
+    "exampleKo": "법원은 회사에 해고된 직원을 복직시키라고 명령했어요.",
     "level": "advanced",
     "tags": [
       "hr"
@@ -35669,7 +35669,7 @@
     "meaning": "(공식적으로) 질책하다, 견책하다",
     "pos": "verb",
     "example": "The supervisor had to reprimand him for ignoring safety rules.",
-    "exampleKo": "감독자는 안전 규정을 무시한 그를 질책해야 했다.",
+    "exampleKo": "감독자는 안전 규정을 무시한 그를 질책해야 했어요.",
     "level": "advanced",
     "tags": [
       "hr"
@@ -35681,7 +35681,7 @@
     "meaning": "면밀한 조사, 감시",
     "pos": "noun",
     "example": "The deal will face close scrutiny from government regulators.",
-    "exampleKo": "그 거래는 정부 규제 기관의 면밀한 조사를 받게 될 것이다.",
+    "exampleKo": "그 거래는 정부 규제 기관의 면밀한 조사를 받게 될 거예요.",
     "level": "advanced",
     "tags": [
       "business"
@@ -35693,7 +35693,7 @@
     "meaning": "노련한, 경험 많은",
     "pos": "adjective",
     "example": "We need a seasoned engineer to lead the new mobile team.",
-    "exampleKo": "새 모바일 팀을 이끌 노련한 엔지니어가 필요하다.",
+    "exampleKo": "새 모바일 팀을 이끌 노련한 엔지니어가 필요해요.",
     "level": "advanced",
     "tags": [
       "hr"
@@ -35705,7 +35705,7 @@
     "meaning": "(건물의) 안내 표지판",
     "pos": "noun",
     "example": "Clear signage helps visitors find the meeting rooms on their own.",
-    "exampleKo": "분명한 안내 표지판 덕분에 방문객이 혼자서도 회의실을 찾는다.",
+    "exampleKo": "분명한 안내 표지판 덕분에 방문객이 혼자서도 회의실을 찾아요.",
     "level": "advanced",
     "tags": [
       "office"
@@ -35717,7 +35717,7 @@
     "meaning": "엄격한, 까다로운",
     "pos": "adjective",
     "example": "The lab follows stringent rules about who can enter.",
-    "exampleKo": "그 연구소는 출입자에 관한 엄격한 규칙을 따른다.",
+    "exampleKo": "그 연구소는 출입자에 관한 엄격한 규칙을 따라요.",
     "level": "advanced",
     "tags": [
       "rules"
@@ -35729,7 +35729,7 @@
     "meaning": "부하 직원",
     "pos": "noun",
     "example": "A good manager praises subordinates in public for their hard work.",
-    "exampleKo": "좋은 관리자는 부하 직원의 노고를 공개적으로 칭찬한다.",
+    "exampleKo": "좋은 관리자는 부하 직원의 노고를 공개적으로 칭찬해요.",
     "level": "advanced",
     "tags": [
       "hr"
@@ -35741,7 +35741,7 @@
     "meaning": "수준 이하의",
     "pos": "adjective",
     "example": "Customers complained about subpar service during the holiday rush.",
-    "exampleKo": "고객들은 연휴 대목 동안 수준 이하의 서비스에 불만을 표했다.",
+    "exampleKo": "고객들은 연휴 대목 동안 수준 이하의 서비스에 불만을 표했어요.",
     "level": "advanced",
     "tags": [
       "product"
@@ -35753,7 +35753,7 @@
     "meaning": "후임자, 후계자",
     "pos": "noun",
     "example": "The retiring director will train her successor for two months.",
-    "exampleKo": "은퇴하는 이사는 두 달 동안 후임자를 교육할 것이다.",
+    "exampleKo": "은퇴하는 이사는 두 달 동안 후임자를 교육할 거예요.",
     "level": "advanced",
     "tags": [
       "hr"
@@ -35765,7 +35765,7 @@
     "meaning": "(계약을) 종료하다, 해지하다",
     "pos": "verb",
     "example": "Either party may terminate the agreement with sixty days' notice.",
-    "exampleKo": "어느 쪽이든 60일 전에 통보하면 계약을 해지할 수 있다.",
+    "exampleKo": "어느 쪽이든 60일 전에 통보하면 계약을 해지할 수 있어요.",
     "level": "advanced",
     "tags": [
       "contract"
@@ -35777,7 +35777,7 @@
     "meaning": "(녹음을) 글로 옮기다",
     "pos": "verb",
     "example": "An app can transcribe the whole meeting while we talk.",
-    "exampleKo": "앱이 우리가 이야기하는 동안 회의 전체를 글로 옮길 수 있다.",
+    "exampleKo": "앱이 우리가 이야기하는 동안 회의 전체를 글로 옮길 수 있어요.",
     "level": "advanced",
     "tags": [
       "meeting"
@@ -35789,7 +35789,7 @@
     "meaning": "만장일치의",
     "pos": "adjective",
     "example": "The board's decision to hire her was unanimous.",
-    "exampleKo": "그녀를 채용하기로 한 이사회 결정은 만장일치였다.",
+    "exampleKo": "그녀를 채용하기로 한 이사회 결정은 만장일치였어요.",
     "level": "advanced",
     "tags": [
       "meeting"
@@ -35801,7 +35801,7 @@
     "meaning": "긴급함, 다급함",
     "pos": "noun",
     "example": "The CEO's message gave the whole team a sense of urgency.",
-    "exampleKo": "대표의 메시지는 팀 전체에 긴박감을 주었다.",
+    "exampleKo": "대표의 메시지는 팀 전체에 긴박감을 주었어요.",
     "level": "advanced",
     "tags": [
       "work"
@@ -35813,7 +35813,7 @@
     "meaning": "하청 업체",
     "pos": "noun",
     "example": "A subcontractor installed all the windows in the new building.",
-    "exampleKo": "하청 업체가 새 건물의 모든 창문을 설치했다.",
+    "exampleKo": "하청 업체가 새 건물의 모든 창문을 설치했어요.",
     "level": "advanced",
     "tags": [
       "business"
@@ -35825,7 +35825,7 @@
     "meaning": "원고(소송을 낸 쪽)",
     "pos": "noun",
     "example": "The plaintiff claims the app copied her original design.",
-    "exampleKo": "원고는 그 앱이 자신의 원래 디자인을 베꼈다고 주장한다.",
+    "exampleKo": "원고는 그 앱이 자신의 원래 디자인을 베꼈다고 주장해요.",
     "level": "advanced",
     "tags": [
       "legal"
@@ -35837,7 +35837,7 @@
     "meaning": "변호사, 법률 대리인",
     "pos": "noun",
     "example": "Our attorney will review the agreement before anyone signs it.",
-    "exampleKo": "누가 서명하기 전에 우리 변호사가 계약서를 검토할 것이다.",
+    "exampleKo": "누가 서명하기 전에 우리 변호사가 계약서를 검토할 거예요.",
     "level": "core",
     "tags": [
       "legal"
@@ -35849,7 +35849,7 @@
     "meaning": "계열 회사, 제휴사",
     "pos": "noun",
     "example": "Each affiliate keeps its own name but shares the same factories.",
-    "exampleKo": "각 계열 회사는 자기 이름을 유지하지만 같은 공장을 함께 쓴다.",
+    "exampleKo": "각 계열 회사는 자기 이름을 유지하지만 같은 공장을 함께 써요.",
     "level": "advanced",
     "tags": [
       "business"
@@ -35861,7 +35861,7 @@
     "meaning": "모회사",
     "pos": "noun",
     "example": "The parent company decided to close two of its smaller brands.",
-    "exampleKo": "모회사는 작은 브랜드 두 개를 정리하기로 결정했다.",
+    "exampleKo": "모회사는 작은 브랜드 두 개를 정리하기로 결정했어요.",
     "level": "core",
     "tags": [
       "business"
@@ -35885,7 +35885,7 @@
     "meaning": "근태 기록",
     "pos": "noun",
     "example": "Her perfect attendance record was mentioned at the year-end party.",
-    "exampleKo": "그녀의 완벽한 근태 기록이 송년회에서 언급되었다.",
+    "exampleKo": "그녀의 완벽한 근태 기록이 송년회에서 언급되었어요.",
     "level": "core",
     "tags": [
       "hr"
@@ -35897,7 +35897,7 @@
     "meaning": "자동화하다",
     "pos": "verb",
     "example": "We want to automate the boring parts of making weekly reports.",
-    "exampleKo": "주간 보고서 작성의 지루한 부분을 자동화하고 싶다.",
+    "exampleKo": "주간 보고서 작성의 지루한 부분을 자동화하고 싶어요.",
     "level": "core",
     "tags": [
       "tech"
@@ -35909,7 +35909,7 @@
     "meaning": "청사진, 설계도",
     "pos": "noun",
     "example": "The plan serves as a blueprint for opening stores in other cities.",
-    "exampleKo": "그 계획은 다른 도시에 매장을 여는 청사진 역할을 한다.",
+    "exampleKo": "그 계획은 다른 도시에 매장을 여는 청사진 역할을 해요.",
     "level": "core",
     "tags": [
       "planning"
@@ -35921,7 +35921,7 @@
     "meaning": "지게차",
     "pos": "noun",
     "example": "Only trained staff may drive the forklift in the warehouse.",
-    "exampleKo": "창고에서 지게차는 교육받은 직원만 운전할 수 있다.",
+    "exampleKo": "창고에서 지게차는 교육받은 직원만 운전할 수 있어요.",
     "level": "core",
     "tags": [
       "shipping"
@@ -35933,7 +35933,7 @@
     "meaning": "팰릿(화물 운반대)",
     "pos": "noun",
     "example": "Each pallet holds forty boxes wrapped in plastic film.",
-    "exampleKo": "팰릿 하나에 비닐로 감싼 상자 40개가 실린다.",
+    "exampleKo": "팰릿 하나에 비닐로 감싼 상자 40개가 실려요.",
     "level": "core",
     "tags": [
       "shipping"
@@ -35945,7 +35945,7 @@
     "meaning": "포장, 포장재",
     "pos": "noun",
     "example": "Our new packaging uses less plastic and opens without scissors.",
-    "exampleKo": "새 포장재는 플라스틱을 덜 쓰고 가위 없이 열린다.",
+    "exampleKo": "새 포장재는 플라스틱을 덜 쓰고 가위 없이 열려요.",
     "level": "core",
     "tags": [
       "product"
@@ -35957,7 +35957,7 @@
     "meaning": "안전 점검",
     "pos": "noun",
     "example": "The machines were stopped for a safety inspection on Monday morning.",
-    "exampleKo": "월요일 아침 안전 점검을 위해 기계가 멈췄다.",
+    "exampleKo": "월요일 아침 안전 점검을 위해 기계가 멈췄어요.",
     "level": "core",
     "tags": [
       "factory"
@@ -35969,7 +35969,7 @@
     "meaning": "소식지, 뉴스레터",
     "pos": "noun",
     "example": "Our monthly newsletter shares product tips and team stories.",
-    "exampleKo": "월간 소식지는 제품 사용 팁과 팀 이야기를 전한다.",
+    "exampleKo": "월간 소식지는 제품 사용 팁과 팀 이야기를 전해요.",
     "level": "core",
     "tags": [
       "marketing"
@@ -35981,7 +35981,7 @@
     "meaning": "포커스 그룹(소비자 의견 조사 집단)",
     "pos": "noun",
     "example": "The focus group said the new logo looked too serious.",
-    "exampleKo": "포커스 그룹은 새 로고가 너무 딱딱해 보인다고 했다.",
+    "exampleKo": "포커스 그룹은 새 로고가 너무 딱딱해 보인다고 했어요.",
     "level": "core",
     "tags": [
       "marketing"
