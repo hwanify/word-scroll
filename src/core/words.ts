@@ -56,7 +56,8 @@ export const TAG_LABEL: Record<string, string> = {
   report: '보고', contract: '계약',
   science: '과학', society: '사회', psychology: '심리', nature: '자연', culture: '문화', economy: '경제',
   education: '교육', history: '역사', language: '언어', art: '예술', philosophy: '생각', airport: '공항',
-  sightseeing: '관광', direction: '길 찾기', home: '집', feeling: '감정',
+  sightseeing: '관광', direction: '길 찾기', home: '집', feeling: '감정', politics: '정치', sports: '스포츠',
+  family: '가족',
 };
 const HIDDEN_TAGS = new Set(['general', 'adverb', 'adjective', 'linking']);
 
