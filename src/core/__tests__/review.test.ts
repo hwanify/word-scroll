@@ -81,8 +81,9 @@ describe('picking a session', () => {
   });
 
   it('moves to the nearest level when the chosen one runs out', () => {
-    let s = emptyStudy();
-    for (const w of WORDS.filter((x) => x.level === 'basic')) s = recordAnswer(s, w.id, true, NOW);
+    // Same as answering every basic word right once (a recordAnswer loop copies the state per answer and times out in CI).
+    const basic = WORDS.filter((x) => x.level === 'basic');
+    const s = { ...emptyStudy(), learned: Object.fromEntries(basic.map((w) => [w.id, NOW])) };
     const picks = pickSession(s, WORDS, 'basic', 5, NOW, seeded(3));
     for (const p of picks) expect(WORDS.find((w) => w.id === p.wordId)!.level).toBe('core');
   });
