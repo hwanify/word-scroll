@@ -4106,7 +4106,7 @@
   {
     "id": "t0349",
     "word": "port",
-    "meaning": "항구",
+    "meaning": "항구, 항구 도시",
     "pos": "noun",
     "example": "The cruise ship will stay in port for two days.",
     "exampleKo": "유람선은 이틀 동안 항구에 머물 거예요.",
@@ -4550,7 +4550,7 @@
   {
     "id": "t0386",
     "word": "tranquil",
-    "meaning": "고요한, 평온한",
+    "meaning": "고요한, 평화로운",
     "pos": "adjective",
     "example": "The garden is a tranquil place to rest.",
     "exampleKo": "그 정원은 쉬기 좋은 고요한 곳이에요.",
@@ -4658,7 +4658,7 @@
   {
     "id": "t0395",
     "word": "vista",
-    "meaning": "경치, 전망",
+    "meaning": "(멀리 펼쳐진) 경치, 풍경",
     "pos": "noun",
     "example": "The road opens onto a wide vista of green hills.",
     "exampleKo": "길을 따라가면 푸른 언덕의 넓은 경치가 펼쳐져요.",
@@ -6110,7 +6110,7 @@
   {
     "id": "t0517",
     "word": "metro",
-    "meaning": "지하철",
+    "meaning": "지하철 (주로 유럽·아시아 도시)",
     "pos": "noun",
     "example": "The metro is the fastest way to get around the city center.",
     "exampleKo": "도심을 돌아다니는 가장 빠른 방법은 지하철이에요.",
@@ -8066,7 +8066,7 @@
   {
     "id": "t0682",
     "word": "plaza",
-    "meaning": "광장",
+    "meaning": "(도시의) 광장, 쇼핑 플라자",
     "pos": "noun",
     "example": "We met our friends by the fountain in the central plaza.",
     "exampleKo": "중앙 광장 분수대 옆에서 친구들을 만났어요.",
@@ -8654,7 +8654,7 @@
   {
     "id": "t0735",
     "word": "entrée",
-    "meaning": "주요리, 메인 요리",
+    "meaning": "(미국) 메인 요리, (영국) 앞 요리",
     "pos": "noun",
     "example": "For my entrée, I'll have the grilled salmon with rice.",
     "exampleKo": "메인 요리로는 밥을 곁들인 연어구이로 할게요.",
@@ -8870,7 +8870,7 @@
   {
     "id": "t0753",
     "word": "sightseer",
-    "meaning": "관광객",
+    "meaning": "관광하는 사람, 구경꾼",
     "pos": "noun",
     "example": "Early in the morning, the palace has very few sightseers.",
     "exampleKo": "이른 아침에는 궁궐에 관광객이 아주 적어요.",
@@ -9506,7 +9506,7 @@
   {
     "id": "t0807",
     "word": "cabin crew",
-    "meaning": "객실 승무원",
+    "meaning": "객실 승무원 (전체)",
     "pos": "noun",
     "example": "The cabin crew will come around with drinks after takeoff.",
     "exampleKo": "이륙 후에 객실 승무원이 음료를 들고 돌 거예요.",
@@ -9686,7 +9686,7 @@
   {
     "id": "t0822",
     "word": "tasty",
-    "meaning": "맛있는",
+    "meaning": "맛있는, 맛이 좋은",
     "pos": "adjective",
     "example": "The street food near the station was simple but very tasty.",
     "exampleKo": "역 근처 길거리 음식은 소박했지만 아주 맛있었어요.",
@@ -10862,7 +10862,7 @@
   {
     "id": "t0923",
     "word": "boarding gate",
-    "meaning": "탑승구",
+    "meaning": "탑승구 (공항)",
     "pos": "noun",
     "example": "The boarding gate closes twenty minutes before departure.",
     "exampleKo": "탑승구는 출발 20분 전에 닫혀요.",
@@ -11846,7 +11846,7 @@
   {
     "id": "t1007",
     "word": "motorhome",
-    "meaning": "캠핑카",
+    "meaning": "캠핑카, 모터홈",
     "pos": "noun",
     "example": "They traveled across the country in a rented motorhome.",
     "exampleKo": "그들은 빌린 캠핑카로 전국을 여행했어요.",
@@ -12098,7 +12098,7 @@
   {
     "id": "t1028",
     "word": "make a reservation",
-    "meaning": "예약하다",
+    "meaning": "예약을 하다",
     "pos": "verb",
     "example": "You should make a reservation because the restaurant fills up fast.",
     "exampleKo": "그 식당은 금방 자리가 차니까 예약하는 게 좋아요.",
@@ -15158,7 +15158,7 @@
   {
     "id": "t1284",
     "word": "dock",
-    "meaning": "부두, 선착장",
+    "meaning": "(배를 대는) 선착장, 부두",
     "pos": "noun",
     "example": "The ferry leaves from the north dock every half hour.",
     "exampleKo": "여객선은 30분마다 북쪽 선착장에서 출발해요.",
@@ -15218,7 +15218,7 @@
   {
     "id": "t1289",
     "word": "bonfire",
-    "meaning": "모닥불",
+    "meaning": "(야외의 큰) 모닥불, 화톳불",
     "pos": "noun",
     "example": "Everyone gathered around the bonfire to sing on the last night.",
     "exampleKo": "마지막 밤에 모두가 모닥불 주위에 모여 노래했어요.",
@@ -16022,7 +16022,7 @@
   {
     "id": "t1357",
     "word": "ravine",
-    "meaning": "협곡, 골짜기",
+    "meaning": "좁고 깊은 골짜기",
     "pos": "noun",
     "example": "A rope bridge crosses the deep ravine near the waterfall.",
     "exampleKo": "폭포 근처의 깊은 협곡을 밧줄 다리가 가로질러요.",

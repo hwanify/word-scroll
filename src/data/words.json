@@ -134,7 +134,7 @@
   {
     "id": "w0013",
     "word": "mandatory",
-    "meaning": "의무적인",
+    "meaning": "의무적인, 필수의",
     "pos": "adjective",
     "example": "Wearing a badge is mandatory in the research lab.",
     "level": "core",
@@ -1696,7 +1696,7 @@
   {
     "id": "w0155",
     "word": "reject",
-    "meaning": "거절하다, 거부하다",
+    "meaning": "(제안·요청을) 거절하다, 받아들이지 않다",
     "pos": "verb",
     "example": "The client rejected the first design, so we are starting over.",
     "level": "core",
@@ -6437,7 +6437,7 @@
   {
     "id": "w0588",
     "word": "vacant",
-    "meaning": "비어 있는",
+    "meaning": "(자리·땅이) 비어 있는, 공석인",
     "pos": "adjective",
     "example": "The vacant lot next to the school will become a small park.",
     "level": "core",
@@ -7735,7 +7735,7 @@
   {
     "id": "w0706",
     "word": "explicit",
-    "meaning": "명백한, 분명한",
+    "meaning": "명시적인, 분명한",
     "pos": "adjective",
     "example": "The instructions were explicit about the deadline and the file format.",
     "level": "advanced",
@@ -10507,7 +10507,7 @@
   {
     "id": "w0958",
     "word": "stringent",
-    "meaning": "엄격한",
+    "meaning": "(규정·기준이) 엄중한",
     "pos": "adjective",
     "example": "The lab follows stringent safety rules, so everyone wears goggles.",
     "level": "advanced",
@@ -10947,7 +10947,7 @@
   {
     "id": "w0998",
     "word": "pursuant to",
-    "meaning": "~에 따라",
+    "meaning": "(계약·법에) 의거하여",
     "pos": "preposition",
     "example": "Pursuant to the contract, payment is due in 30 days.",
     "level": "advanced",
@@ -12784,7 +12784,7 @@
   {
     "id": "w1166",
     "word": "empty",
-    "meaning": "비어 있는",
+    "meaning": "텅 빈",
     "pos": "adjective",
     "example": "The parking lot is almost empty on Sundays.",
     "level": "basic",
@@ -13026,7 +13026,7 @@
   {
     "id": "w1188",
     "word": "staircase",
-    "meaning": "계단",
+    "meaning": "(건물 안의) 계단",
     "pos": "noun",
     "example": "A long staircase leads up to the museum.",
     "level": "basic",
@@ -13620,7 +13620,7 @@
   {
     "id": "w1243",
     "word": "enroll",
-    "meaning": "등록하다",
+    "meaning": "(강좌·학교에) 등록하다, 수강 신청하다",
     "pos": "verb",
     "example": "You can enroll in the evening course online until next Monday.",
     "level": "core",
@@ -13719,7 +13719,7 @@
   {
     "id": "w1252",
     "word": "flaw",
-    "meaning": "결함",
+    "meaning": "흠, 결점",
     "pos": "noun",
     "example": "A small flaw was found in the design.",
     "level": "core",
@@ -13906,7 +13906,7 @@
   {
     "id": "w1269",
     "word": "succinct",
-    "meaning": "간결한",
+    "meaning": "간단명료한",
     "pos": "adjective",
     "example": "Her report was clear and succinct, so the board read it quickly.",
     "level": "advanced",
@@ -13961,7 +13961,7 @@
   {
     "id": "w1274",
     "word": "underscore",
-    "meaning": "강조하다",
+    "meaning": "(중요성을) 부각하다, 강조하다",
     "pos": "verb",
     "example": "The results underscore the need for more training.",
     "level": "advanced",
@@ -14093,7 +14093,7 @@
   {
     "id": "w1286",
     "word": "compulsory",
-    "meaning": "의무적인",
+    "meaning": "(규정상) 꼭 해야 하는, 강제적인",
     "pos": "adjective",
     "example": "Safety training is compulsory for all new staff.",
     "level": "advanced",
@@ -14687,7 +14687,7 @@
   {
     "id": "w1340",
     "word": "enrollment",
-    "meaning": "등록",
+    "meaning": "(강좌) 등록, 수강 신청",
     "pos": "noun",
     "example": "Enrollment for the spring courses opens on Monday.",
     "level": "core",
@@ -14709,7 +14709,7 @@
   {
     "id": "w1342",
     "word": "faulty",
-    "meaning": "결함이 있는",
+    "meaning": "고장 난, 제대로 작동하지 않는",
     "pos": "adjective",
     "example": "We will replace any faulty parts for free.",
     "level": "core",
@@ -15633,7 +15633,7 @@
   {
     "id": "w1426",
     "word": "credible",
-    "meaning": "믿을 수 있는",
+    "meaning": "신뢰할 만한, 그럴듯한",
     "pos": "adjective",
     "example": "We need credible data before we make a decision.",
     "level": "advanced",
@@ -15963,7 +15963,7 @@
   {
     "id": "w1456",
     "word": "obligatory",
-    "meaning": "의무적인",
+    "meaning": "(규칙상) 의무로 정해진",
     "pos": "adjective",
     "example": "Attendance at the safety briefing is obligatory for all new workers.",
     "level": "advanced",
@@ -16293,7 +16293,7 @@
   {
     "id": "w1486",
     "word": "unequivocal",
-    "meaning": "명백한, 분명한",
+    "meaning": "모호함이 전혀 없는, 확고한",
     "pos": "adjective",
     "example": "When we asked about the delay, the director gave an unequivocal answer.",
     "level": "advanced",
@@ -16392,7 +16392,7 @@
   {
     "id": "w1495",
     "word": "hamper",
-    "meaning": "방해하다",
+    "meaning": "(진행을) 지연시키다, 어렵게 하다",
     "pos": "verb",
     "example": "Heavy rain hampered the construction work for most of the week.",
     "level": "advanced",
@@ -16480,7 +16480,7 @@
   {
     "id": "w1503",
     "word": "notwithstanding",
-    "meaning": "~에도 불구하고",
+    "meaning": "~에도 불구하고 (격식)",
     "pos": "preposition",
     "example": "Notwithstanding the delays, the project finished on time.",
     "level": "advanced",
@@ -21672,7 +21672,7 @@
   {
     "id": "w1982",
     "word": "with regard to",
-    "meaning": "~에 관하여",
+    "meaning": "~와 관련하여 (격식)",
     "pos": "preposition",
     "example": "With regard to your request, we will reply by Friday.",
     "level": "advanced",
@@ -21683,7 +21683,7 @@
   {
     "id": "w1983",
     "word": "on account of",
-    "meaning": "~ 때문에",
+    "meaning": "~라는 이유로, ~ 때문에",
     "pos": "preposition",
     "example": "The outdoor event was canceled on account of the heavy rain.",
     "level": "advanced",
@@ -21694,7 +21694,7 @@
   {
     "id": "w1984",
     "word": "in lieu of",
-    "meaning": "~ 대신에",
+    "meaning": "~ 대신으로 (격식)",
     "pos": "preposition",
     "example": "Employees may take a day off in lieu of overtime hours.",
     "level": "advanced",
@@ -21881,7 +21881,7 @@
   {
     "id": "w2001",
     "word": "blackout",
-    "meaning": "정전",
+    "meaning": "(대규모) 정전",
     "pos": "noun",
     "example": "A blackout hit the whole district during the storm last night.",
     "level": "advanced",
@@ -22222,7 +22222,7 @@
   {
     "id": "w2032",
     "word": "up to date",
-    "meaning": "최신의",
+    "meaning": "최신 상태의",
     "pos": "adjective",
     "example": "Please keep your contact information up to date in the system.",
     "level": "basic",
@@ -22882,7 +22882,7 @@
   {
     "id": "w2093",
     "word": "reporter",
-    "meaning": "기자",
+    "meaning": "(취재) 기자, 리포터",
     "pos": "noun",
     "example": "A reporter from the local paper interviewed our CEO.",
     "level": "basic",
@@ -23047,7 +23047,7 @@
   {
     "id": "w2108",
     "word": "corridor",
-    "meaning": "복도",
+    "meaning": "(건물·기차의) 복도, 통로",
     "pos": "noun",
     "example": "The meeting rooms are at the end of the east corridor.",
     "level": "core",
@@ -25841,7 +25841,7 @@
   {
     "id": "w2370",
     "word": "arbitrate",
-    "meaning": "중재하다",
+    "meaning": "(분쟁을) 중재 판정하다",
     "pos": "verb",
     "example": "An outside expert was hired to arbitrate the contract dispute.",
     "level": "advanced",
@@ -26237,7 +26237,7 @@
   {
     "id": "w2408",
     "word": "disinfect",
-    "meaning": "소독하다",
+    "meaning": "살균하다, 소독하다",
     "pos": "verb",
     "example": "Staff disinfect the gym equipment several times a day.",
     "level": "advanced",
@@ -26996,7 +26996,7 @@
   {
     "id": "w2479",
     "word": "firsthand",
-    "meaning": "직접, 몸소",
+    "meaning": "직접 (경험으로)",
     "pos": "adverb",
     "example": "Interns learn firsthand how the factory runs each day.",
     "level": "advanced",
@@ -27040,7 +27040,7 @@
   {
     "id": "w2483",
     "word": "noteworthy",
-    "meaning": "주목할 만한",
+    "meaning": "주목할 가치가 있는, 눈에 띄는",
     "pos": "adjective",
     "example": "One noteworthy result of the survey is the rise in online orders.",
     "level": "advanced",
@@ -27667,7 +27667,7 @@
   {
     "id": "w2541",
     "word": "refuse",
-    "meaning": "거절하다, 거부하다",
+    "meaning": "(하기를) 거부하다",
     "pos": "verb",
     "example": "The hotel refused to accept pets in the guest rooms.",
     "level": "basic",
@@ -28272,7 +28272,7 @@
   {
     "id": "w2596",
     "word": "exact",
-    "meaning": "정확한",
+    "meaning": "정확한, 바로 그",
     "pos": "adjective",
     "example": "Please tell us the exact time of your arrival.",
     "level": "basic",
@@ -28855,7 +28855,7 @@
   {
     "id": "w2649",
     "word": "relieve",
-    "meaning": "완화하다, 덜어 주다",
+    "meaning": "(고통·부담을) 덜어 주다",
     "pos": "verb",
     "example": "This medicine relieves mild headaches within about thirty minutes.",
     "level": "core",
@@ -28910,7 +28910,7 @@
   {
     "id": "w2654",
     "word": "forbid",
-    "meaning": "금지하다",
+    "meaning": "(하지 못하게) 금하다",
     "pos": "verb",
     "example": "Hospital rules forbid the use of phones in the operating rooms.",
     "level": "core",
@@ -29075,7 +29075,7 @@
   {
     "id": "w2669",
     "word": "disturb",
-    "meaning": "방해하다",
+    "meaning": "(일·잠을) 방해하다, 귀찮게 하다",
     "pos": "verb",
     "example": "Hang this sign on the door if you do not want to be disturbed.",
     "level": "core",
@@ -29152,7 +29152,7 @@
   {
     "id": "w2676",
     "word": "harness",
-    "meaning": "활용하다, 이용하다",
+    "meaning": "(자연의 힘을) 동력으로 이용하다",
     "pos": "verb",
     "example": "The farm harnesses wind power to run its storage buildings.",
     "level": "core",
@@ -29449,7 +29449,7 @@
   {
     "id": "w2703",
     "word": "significantly",
-    "meaning": "상당히, 크게",
+    "meaning": "상당히, 눈에 띄게",
     "pos": "adverb",
     "example": "Online orders increased significantly after the website was redesigned.",
     "level": "core",
@@ -29504,7 +29504,7 @@
   {
     "id": "w2708",
     "word": "precisely",
-    "meaning": "정확히",
+    "meaning": "정확하게, 딱",
     "pos": "adverb",
     "example": "The train left the station at precisely ten o'clock.",
     "level": "core",
@@ -29603,7 +29603,7 @@
   {
     "id": "w2717",
     "word": "nonetheless",
-    "meaning": "그럼에도 불구하고",
+    "meaning": "그렇긴 하지만, 그래도",
     "pos": "adverb",
     "example": "The weather was bad; nonetheless, many people came to the fair.",
     "level": "core",
@@ -30439,7 +30439,7 @@
   {
     "id": "w2793",
     "word": "precious",
-    "meaning": "귀중한, 소중한",
+    "meaning": "매우 소중한, 귀한",
     "pos": "adjective",
     "example": "Time is precious, so let's keep the meeting short.",
     "level": "core",
@@ -31715,7 +31715,7 @@
   {
     "id": "w2909",
     "word": "adept",
-    "meaning": "능숙한",
+    "meaning": "숙달된, 능란한",
     "pos": "adjective",
     "example": "She is adept at handling difficult phone calls.",
     "level": "advanced",
@@ -31891,7 +31891,7 @@
   {
     "id": "w2925",
     "word": "foreseeable",
-    "meaning": "예측할 수 있는",
+    "meaning": "예견할 수 있는, 가까운 (미래의)",
     "pos": "adjective",
     "example": "The office will stay closed for the foreseeable future.",
     "level": "advanced",
@@ -32947,7 +32947,7 @@
   {
     "id": "w3021",
     "word": "tidy",
-    "meaning": "깔끔한, 정돈된",
+    "meaning": "잘 정돈된, 말끔한",
     "pos": "adjective",
     "example": "Please keep the shared kitchen tidy for everyone.",
     "level": "advanced",
