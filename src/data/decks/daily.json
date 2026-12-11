@@ -2296,8 +2296,8 @@
     "word": "roommate",
     "meaning": "룸메이트, 함께 사는 사람",
     "pos": "noun",
-    "example": "My roommate always forgets to buy toilet paper.",
-    "exampleKo": "제 룸메이트는 늘 화장지 사는 걸 잊어요.",
+    "example": "My roommate always forgets to replace the toilet paper.",
+    "exampleKo": "제 룸메이트는 늘 화장지 바꿔 두는 걸 잊어요.",
     "level": "basic",
     "tags": [
       "home"
@@ -3532,8 +3532,8 @@
     "word": "shampoo",
     "meaning": "샴푸",
     "pos": "noun",
-    "example": "We're out of shampoo. Can you buy some on the way home?",
-    "exampleKo": "샴푸가 다 떨어졌어요. 집에 오는 길에 좀 사 올래요?",
+    "example": "We're out of shampoo. Can you grab some on the way home?",
+    "exampleKo": "샴푸가 다 떨어졌어요. 집에 오는 길에 좀 챙겨 올래요?",
     "level": "basic",
     "tags": [
       "home"
@@ -4516,8 +4516,8 @@
     "word": "sibling",
     "meaning": "형제자매",
     "pos": "noun",
-    "example": "I have two siblings, an older brother and a younger sister.",
-    "exampleKo": "저는 형제가 둘인데, 오빠와 여동생이에요.",
+    "example": "Do you get along with your sibling, or do you fight a lot?",
+    "exampleKo": "형제자매랑 사이좋아, 아니면 자주 싸워?",
     "level": "core",
     "tags": [
       "daily"
@@ -4564,8 +4564,8 @@
     "word": "apology",
     "meaning": "사과",
     "pos": "noun",
-    "example": "I owe you an apology for what I said yesterday.",
-    "exampleKo": "어제 한 말에 대해 사과해야겠어요.",
+    "example": "I think you deserve an apology for what I said yesterday.",
+    "exampleKo": "어제 내가 한 말은 너한테 사과해야 할 것 같아.",
     "level": "core",
     "tags": [
       "communication"
@@ -11056,8 +11056,8 @@
     "word": "too good to be true",
     "meaning": "믿기 어려울 만큼 좋은",
     "pos": "adjective",
-    "example": "A free trip to Hawaii? That sounds too good to be true.",
-    "exampleKo": "하와이 무료 여행이라고? 믿기 어려울 만큼 좋은 얘기네.",
+    "example": "A week off with no homework? That sounds too good to be true.",
+    "exampleKo": "숙제 없이 일주일 쉰다고? 믿기 어려울 만큼 좋은 얘기네.",
     "level": "advanced",
     "tags": [
       "communication"
@@ -13492,8 +13492,8 @@
     "word": "cross out",
     "meaning": "(줄을 그어) 지우다",
     "pos": "verb",
-    "example": "Cross out the items on the list once you buy them.",
-    "exampleKo": "목록에서 산 물건은 줄을 그어 지워.",
+    "example": "Cross out each chore on the list once you finish it.",
+    "exampleKo": "집안일을 하나 끝낼 때마다 목록에서 줄을 그어 지워.",
     "level": "core",
     "tags": [
       "daily"
@@ -16216,8 +16216,8 @@
     "word": "jump the gun",
     "meaning": "성급하게 굴다",
     "pos": "verb",
-    "example": "Let's not jump the gun and buy tickets before we check the dates.",
-    "exampleKo": "날짜 확인하기 전에 성급하게 표부터 사지 말자.",
+    "example": "Let's not jump the gun and book a trip before we check the dates.",
+    "exampleKo": "날짜 확인하기 전에 성급하게 여행부터 예약하지 말자.",
     "level": "advanced",
     "tags": [
       "daily"
@@ -18568,8 +18568,8 @@
     "word": "parka",
     "meaning": "(모자 달린) 두꺼운 외투, 파카",
     "pos": "noun",
-    "example": "I bought a long parka for the cold winters up north.",
-    "exampleKo": "북쪽의 추운 겨울을 대비해 긴 파카를 샀어요.",
+    "example": "I need a long parka for the cold winters up north.",
+    "exampleKo": "북쪽의 추운 겨울을 나려면 긴 파카가 필요해요.",
     "level": "advanced",
     "tags": [
       "daily"
@@ -21364,8 +21364,8 @@
     "word": "frost",
     "meaning": "서리",
     "pos": "noun",
-    "example": "There was frost on the car windows this morning.",
-    "exampleKo": "오늘 아침 차 유리창에 서리가 끼어 있었어요.",
+    "example": "I had to scrape the frost off my windshield before driving.",
+    "exampleKo": "운전하기 전에 앞유리의 서리를 긁어내야 했어요.",
     "level": "core",
     "tags": [
       "nature"
@@ -21508,8 +21508,8 @@
     "word": "lightning",
     "meaning": "번개",
     "pos": "noun",
-    "example": "A flash of lightning lit up the whole sky.",
-    "exampleKo": "번개가 번쩍하며 하늘 전체를 밝혔어요.",
+    "example": "The dog hid under the bed every time the lightning flashed.",
+    "exampleKo": "번개가 칠 때마다 강아지가 침대 밑에 숨었어요.",
     "level": "core",
     "tags": [
       "nature"
@@ -22360,8 +22360,8 @@
     "word": "unfortunately",
     "meaning": "안타깝게도, 아쉽게도",
     "pos": "adverb",
-    "example": "Unfortunately, the concert was canceled because of the storm.",
-    "exampleKo": "안타깝게도 폭풍 때문에 콘서트가 취소됐어요.",
+    "example": "Unfortunately, I left my umbrella on the bus this morning.",
+    "exampleKo": "아쉽게도 오늘 아침 우산을 버스에 두고 내렸어요.",
     "level": "core",
     "tags": [
       "communication"
@@ -23464,8 +23464,8 @@
     "word": "wherever",
     "meaning": "어디에 ~하든, 어디든지",
     "pos": "conjunction",
-    "example": "My dog follows me wherever I go in the house.",
-    "exampleKo": "우리 강아지는 집 안에서 제가 어디를 가든 따라다녀요.",
+    "example": "You can sit wherever you like; there are no assigned seats.",
+    "exampleKo": "아무 데나 앉아도 돼요, 지정석이 없어요.",
     "level": "advanced",
     "tags": [
       "communication"
@@ -30880,8 +30880,8 @@
     "word": "shake",
     "meaning": "흔들다, 떨다",
     "pos": "verb",
-    "example": "Shake the bottle well before you pour the juice.",
-    "exampleKo": "주스 따르기 전에 병을 잘 흔들어.",
+    "example": "Don't shake the soda can, or it will spray everywhere.",
+    "exampleKo": "탄산음료 캔 흔들지 마, 사방에 튈 거야.",
     "level": "basic",
     "tags": [
       "daily"
@@ -32260,8 +32260,8 @@
     "word": "delight",
     "meaning": "기쁨, 즐거움",
     "pos": "noun",
-    "example": "To our delight, the rain stopped just before the picnic.",
-    "exampleKo": "기쁘게도 소풍 직전에 비가 그쳤어요.",
+    "example": "Much to my delight, my grandma made my favorite soup.",
+    "exampleKo": "할머니가 제가 제일 좋아하는 국을 끓여 주셔서 정말 기뻤어요.",
     "level": "core",
     "tags": [
       "feeling"
@@ -33376,8 +33376,8 @@
     "word": "ribbon",
     "meaning": "리본",
     "pos": "noun",
-    "example": "She tied a red ribbon around the gift box.",
-    "exampleKo": "그녀는 선물 상자에 빨간 리본을 묶었어요.",
+    "example": "My daughter wants a pink ribbon in her hair for the party.",
+    "exampleKo": "딸이 파티 때 머리에 분홍 리본을 달고 싶어 해요.",
     "level": "core",
     "tags": [
       "home"
@@ -33460,8 +33460,8 @@
     "word": "sunrise",
     "meaning": "일출, 해돋이",
     "pos": "noun",
-    "example": "We climbed the mountain early to watch the sunrise.",
-    "exampleKo": "해돋이를 보려고 일찍 산에 올랐어요.",
+    "example": "We stayed up all night talking and watched the sunrise together.",
+    "exampleKo": "밤새 이야기하다가 같이 해돋이를 봤어요.",
     "level": "core",
     "tags": [
       "nature"
