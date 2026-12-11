@@ -389,7 +389,7 @@
     "word": "position",
     "meaning": "직위, 자리",
     "pos": "noun",
-    "example": "The sales position requires some travel, so you should have a license.",
+    "example": "The marketing position requires some travel, so you should have a license.",
     "level": "basic",
     "tags": [
       "hr"
@@ -477,7 +477,7 @@
     "word": "copy",
     "meaning": "사본, 복사본",
     "pos": "noun",
-    "example": "Make a copy of the receipt for your records.",
+    "example": "Make a copy of the signed form for your records.",
     "level": "basic",
     "tags": [
       "office"
@@ -1258,7 +1258,7 @@
     "word": "branch",
     "meaning": "지점, 지사",
     "pos": "noun",
-    "example": "The bank opened a new branch near the station.",
+    "example": "The library opened a new branch near the station.",
     "level": "basic",
     "tags": [
       "office"
@@ -1269,7 +1269,7 @@
     "word": "division",
     "meaning": "(조직의) 부, 부문",
     "pos": "noun",
-    "example": "The sales division reported strong results for the first half of the year.",
+    "example": "The design division reported strong results for the first half of the year.",
     "level": "core",
     "tags": [
       "office"
@@ -1555,7 +1555,7 @@
     "word": "discuss",
     "meaning": "논의하다",
     "pos": "verb",
-    "example": "We need to discuss the budget before Friday.",
+    "example": "We need to discuss the schedule before Friday.",
     "level": "basic",
     "tags": [
       "meeting"
@@ -2259,7 +2259,7 @@
     "word": "within",
     "meaning": "~ 이내에",
     "pos": "preposition",
-    "example": "Returns are accepted within 30 days if you keep the receipt.",
+    "example": "Returns are accepted within 30 days if the item is unused.",
     "level": "basic",
     "tags": [
       "schedule"
@@ -2292,7 +2292,7 @@
     "word": "whereas",
     "meaning": "~인 반면에",
     "pos": "conjunction",
-    "example": "The first plan is cheap, whereas the second is faster.",
+    "example": "The first plan is simple, whereas the second is faster.",
     "level": "advanced",
     "tags": [
       "communication"
@@ -3216,7 +3216,7 @@
     "word": "sponsor",
     "meaning": "후원하다",
     "pos": "verb",
-    "example": "A local bank sponsors the marathon every year.",
+    "example": "A local hospital sponsors the marathon every year.",
     "level": "core",
     "tags": [
       "marketing"
@@ -3799,7 +3799,7 @@
     "word": "quarter",
     "meaning": "분기; 4분의 1",
     "pos": "noun",
-    "example": "Sales rose in the third quarter thanks to the new product line.",
+    "example": "Orders rose in the third quarter thanks to the new product line.",
     "level": "core",
     "tags": [
       "finance"
@@ -3876,7 +3876,7 @@
     "word": "rise",
     "meaning": "오르다, 증가하다",
     "pos": "verb",
-    "example": "Fuel prices usually rise in the summer when more people travel.",
+    "example": "Hotel bookings usually rise in the summer when more people travel.",
     "level": "basic",
     "tags": [
       "finance"
@@ -3887,7 +3887,7 @@
     "word": "drop",
     "meaning": "떨어지다, 하락하다",
     "pos": "verb",
-    "example": "Ticket sales dropped sharply during the week of the storm.",
+    "example": "Visitor numbers dropped sharply during the week of the storm.",
     "level": "basic",
     "tags": [
       "finance"
@@ -3898,7 +3898,7 @@
     "word": "fluctuate",
     "meaning": "(수치가) 오르내리다, 변동하다",
     "pos": "verb",
-    "example": "Vegetable prices fluctuate with the weather throughout the year.",
+    "example": "Vegetable supplies fluctuate with the weather throughout the year.",
     "level": "advanced",
     "tags": [
       "finance"
@@ -3942,7 +3942,7 @@
     "word": "gradual",
     "meaning": "점진적인",
     "pos": "adjective",
-    "example": "We saw a gradual rise in prices over the year.",
+    "example": "We saw a gradual rise in customer visits over the year.",
     "level": "core",
     "tags": [
       "finance"
@@ -3953,7 +3953,7 @@
     "word": "sharp",
     "meaning": "급격한; 날카로운",
     "pos": "adjective",
-    "example": "There was a sharp drop in sales after the holiday.",
+    "example": "There was a sharp drop in website visits after the holiday.",
     "level": "core",
     "tags": [
       "finance"
@@ -4272,7 +4272,7 @@
     "word": "forecast",
     "meaning": "예측, 예보",
     "pos": "noun",
-    "example": "The sales forecast for next year is optimistic.",
+    "example": "The weather forecast for the outdoor event looks good.",
     "level": "core",
     "tags": [
       "business"
@@ -4283,7 +4283,7 @@
     "word": "project",
     "meaning": "예상하다, 추정하다",
     "pos": "verb",
-    "example": "Sales are projected to double in five years.",
+    "example": "Membership is projected to double in five years.",
     "level": "core",
     "tags": [
       "business"
@@ -4382,7 +4382,7 @@
     "word": "delivery",
     "meaning": "배달, 배송",
     "pos": "noun",
-    "example": "Free delivery is available for orders over 30 dollars.",
+    "example": "Next-day delivery is available for orders placed before noon.",
     "level": "basic",
     "tags": [
       "shipping"
@@ -5614,7 +5614,7 @@
     "word": "round-trip",
     "meaning": "왕복의",
     "pos": "adjective",
-    "example": "A round-trip ticket is cheaper than two single tickets.",
+    "example": "A round-trip ticket is easier than booking two separate flights.",
     "level": "core",
     "tags": [
       "travel"
@@ -6175,7 +6175,7 @@
     "word": "ticket",
     "meaning": "표, 입장권",
     "pos": "noun",
-    "example": "Tickets for the summer concert go on sale this Friday at noon.",
+    "example": "Tickets for the summer concert will be available this Friday at noon.",
     "level": "basic",
     "tags": [
       "event"
@@ -7308,7 +7308,7 @@
     "word": "legitimate",
     "meaning": "합법적인, 정당한",
     "pos": "adjective",
-    "example": "The bank checks that every request is legitimate.",
+    "example": "The office checks that every visitor request is legitimate.",
     "level": "advanced",
     "tags": [
       "legal"
@@ -7407,7 +7407,7 @@
     "word": "bolster",
     "meaning": "강화하다, 북돋우다",
     "pos": "verb",
-    "example": "The ad campaign bolstered sales in the spring.",
+    "example": "The online campaign bolstered interest in the new product.",
     "level": "advanced",
     "tags": [
       "general"
@@ -7693,7 +7693,7 @@
     "word": "exceed",
     "meaning": "초과하다, 넘다",
     "pos": "verb",
-    "example": "Sales of the new phone exceeded our expectations this year.",
+    "example": "Orders for the new phone exceeded our expectations this year.",
     "level": "advanced",
     "tags": [
       "general"
@@ -9860,7 +9860,7 @@
     "word": "accordingly",
     "meaning": "그에 따라, 적절히",
     "pos": "adverb",
-    "example": "Prices will change, and the menu will be updated accordingly.",
+    "example": "The schedule will change, and the website will be updated accordingly.",
     "level": "advanced",
     "tags": [
       "adverb"
@@ -9904,7 +9904,7 @@
     "word": "alternatively",
     "meaning": "그 대신에, 또는",
     "pos": "adverb",
-    "example": "You can pay online. Alternatively, visit any branch.",
+    "example": "You can apply online. Alternatively, visit any of our offices.",
     "level": "advanced",
     "tags": [
       "adverb"
@@ -10355,7 +10355,7 @@
     "word": "momentum",
     "meaning": "기세, 추진력",
     "pos": "noun",
-    "example": "The campaign gained momentum after the TV ad.",
+    "example": "The campaign gained momentum after the TV interview.",
     "level": "advanced",
     "tags": [
       "business"
@@ -10432,7 +10432,7 @@
     "word": "projection",
     "meaning": "예상, 추정(치)",
     "pos": "noun",
-    "example": "The sales projections for next year were too optimistic.",
+    "example": "The growth projections for next year were too optimistic.",
     "level": "advanced",
     "tags": [
       "business"
@@ -10575,7 +10575,7 @@
     "word": "adverse",
     "meaning": "불리한, 부정적인",
     "pos": "adjective",
-    "example": "The storm had an adverse effect on sales.",
+    "example": "The storm had an adverse effect on outdoor events.",
     "level": "advanced",
     "tags": [
       "business"
@@ -11807,7 +11807,7 @@
     "word": "brisk",
     "meaning": "활발한, 빠른",
     "pos": "adjective",
-    "example": "Sales of umbrellas were brisk during the rainy season.",
+    "example": "Orders for umbrellas were brisk during the rainy season.",
     "level": "advanced",
     "tags": [
       "retail"
@@ -11840,7 +11840,7 @@
     "word": "compelling",
     "meaning": "설득력 있는, 강렬한",
     "pos": "adjective",
-    "example": "The ad tells a compelling story about the brand.",
+    "example": "The short film tells a compelling story about the brand.",
     "level": "advanced",
     "tags": [
       "marketing"
@@ -12137,7 +12137,7 @@
     "word": "inundate",
     "meaning": "(일·요청이) 쇄도하다",
     "pos": "verb",
-    "example": "We were inundated with calls after the ad aired.",
+    "example": "We were inundated with calls after the interview aired.",
     "level": "advanced",
     "tags": [
       "customer"
@@ -13578,7 +13578,7 @@
     "word": "domestic",
     "meaning": "국내의",
     "pos": "adjective",
-    "example": "Domestic sales rose sharply last quarter, while exports stayed flat.",
+    "example": "Domestic orders rose sharply last quarter, while exports stayed flat.",
     "level": "core",
     "tags": [
       "business"
@@ -14084,7 +14084,7 @@
     "word": "coincide",
     "meaning": "동시에 일어나다, 일치하다",
     "pos": "verb",
-    "example": "The sale will coincide with the holiday weekend.",
+    "example": "The festival will coincide with the holiday weekend.",
     "level": "advanced",
     "tags": [
       "schedule"
@@ -14755,7 +14755,7 @@
     "word": "job opening",
     "meaning": "일자리, 공석",
     "pos": "noun",
-    "example": "We have a job opening in the sales department.",
+    "example": "We have a job opening in the design department.",
     "level": "core",
     "tags": [
       "hr"
@@ -16482,7 +16482,7 @@
     "word": "notwithstanding",
     "meaning": "~에도 불구하고",
     "pos": "preposition",
-    "example": "Notwithstanding the delays, the project finished on budget.",
+    "example": "Notwithstanding the delays, the project finished on time.",
     "level": "advanced",
     "tags": [
       "legal"
@@ -16944,7 +16944,7 @@
     "word": "require",
     "meaning": "필요로 하다, 요구하다",
     "pos": "verb",
-    "example": "This job requires at least two years of sales experience.",
+    "example": "This job requires at least two years of customer service experience.",
     "level": "basic",
     "tags": [
       "rules"
@@ -17494,7 +17494,7 @@
     "word": "administrative",
     "meaning": "행정의, 관리의",
     "pos": "adjective",
-    "example": "She handles all the administrative work for the sales team.",
+    "example": "She handles all the administrative work for the design team.",
     "level": "core",
     "tags": [
       "office"
@@ -17582,7 +17582,7 @@
     "word": "analysis",
     "meaning": "분석",
     "pos": "noun",
-    "example": "A detailed analysis of the data shows that sales peak in December.",
+    "example": "A detailed analysis of the data shows that visits peak in December.",
     "level": "core",
     "tags": [
       "report"
@@ -17659,7 +17659,7 @@
     "word": "boost",
     "meaning": "높이다, 끌어올리다",
     "pos": "verb",
-    "example": "The new advertisement boosted sales by twenty percent.",
+    "example": "The new video boosted visits to our website by twenty percent.",
     "level": "core",
     "tags": [
       "marketing"
@@ -17802,7 +17802,7 @@
     "word": "comparison",
     "meaning": "비교",
     "pos": "noun",
-    "example": "The chart shows a comparison of sales in the two regions.",
+    "example": "The chart shows a comparison of visitor numbers in the two regions.",
     "level": "core",
     "tags": [
       "report"
@@ -18198,7 +18198,7 @@
     "word": "exclude",
     "meaning": "제외하다, 배제하다",
     "pos": "verb",
-    "example": "The prices on this page exclude delivery to islands and mountain areas.",
+    "example": "The delivery dates on this page exclude islands and mountain areas.",
     "level": "core",
     "tags": [
       "rules"
@@ -18451,7 +18451,7 @@
     "word": "interact",
     "meaning": "상호 작용하다, 소통하다",
     "pos": "verb",
-    "example": "Sales staff interact with dozens of customers every day.",
+    "example": "Front desk staff interact with dozens of customers every day.",
     "level": "core",
     "tags": [
       "customer"
@@ -18792,7 +18792,7 @@
     "word": "possess",
     "meaning": "소유하다, 갖추다",
     "pos": "verb",
-    "example": "Candidates for the sales role should possess strong communication skills.",
+    "example": "Candidates for the support role should possess strong communication skills.",
     "level": "core",
     "tags": [
       "hr"
@@ -18946,7 +18946,7 @@
     "word": "conversely",
     "meaning": "반대로, 거꾸로",
     "pos": "adverb",
-    "example": "Sales rose in the north; conversely, they fell in the south.",
+    "example": "Orders rose in the north; conversely, they fell in the south.",
     "level": "advanced",
     "tags": [
       "linking"
@@ -19716,7 +19716,7 @@
     "word": "offset",
     "meaning": "상쇄하다, 벌충하다",
     "pos": "verb",
-    "example": "Higher sales in winter helped offset the slow summer months.",
+    "example": "Busy winter months helped offset the slow summer season.",
     "level": "advanced",
     "tags": [
       "business"
@@ -19881,7 +19881,7 @@
     "word": "counterpart",
     "meaning": "(다른 쪽의) 상대, 대응하는 사람",
     "pos": "noun",
-    "example": "Our sales director met her Japanese counterpart in Tokyo.",
+    "example": "Our marketing director met her Japanese counterpart in Tokyo.",
     "level": "advanced",
     "tags": [
       "business"
@@ -20299,7 +20299,7 @@
     "word": "saturate",
     "meaning": "(시장을) 포화 상태로 만들다",
     "pos": "verb",
-    "example": "Cheap phones have saturated the market, so prices keep falling.",
+    "example": "Similar apps have saturated the market, so it's hard to stand out.",
     "level": "advanced",
     "tags": [
       "marketing"
@@ -20453,7 +20453,7 @@
     "word": "marginal",
     "meaning": "미미한, 근소한",
     "pos": "adjective",
-    "example": "The new layout led to only a marginal improvement in sales.",
+    "example": "The new layout led to only a marginal improvement in visits.",
     "level": "advanced",
     "tags": [
       "report"
@@ -21158,17 +21158,6 @@
     "meaning": "지연시키다",
     "pos": "verb",
     "example": "Bad weather may hold up the shipment for a few days.",
-    "level": "core",
-    "tags": [
-      "shipping"
-    ]
-  },
-  {
-    "id": "w1932",
-    "word": "back order",
-    "meaning": "이월 주문(재고가 없어 나중에 보내는 주문)",
-    "pos": "noun",
-    "example": "The blue chairs are on back order until next month.",
     "level": "core",
     "tags": [
       "shipping"
@@ -23808,7 +23797,7 @@
     "word": "contrary to",
     "meaning": "~와 반대로",
     "pos": "preposition",
-    "example": "Contrary to our forecast, sales rose sharply in the winter.",
+    "example": "Contrary to our forecast, orders rose sharply in the winter.",
     "level": "core",
     "tags": [
       "linking"
@@ -24244,17 +24233,6 @@
     ]
   },
   {
-    "id": "w2219",
-    "word": "utilities",
-    "meaning": "(전기·가스·수도 등) 공공 설비",
-    "pos": "noun",
-    "example": "The landlord takes care of utilities such as water and heating.",
-    "level": "core",
-    "tags": [
-      "realestate"
-    ]
-  },
-  {
     "id": "w2220",
     "word": "furnished",
     "meaning": "가구가 갖춰진",
@@ -24501,7 +24479,7 @@
     "word": "tablet",
     "meaning": "태블릿 컴퓨터; 알약",
     "pos": "noun",
-    "example": "Sales staff use a tablet to show customers our catalog.",
+    "example": "Store staff use a tablet to show customers our catalog.",
     "level": "core",
     "tags": [
       "tech"
@@ -24809,7 +24787,7 @@
     "word": "curriculum",
     "meaning": "교육 과정",
     "pos": "noun",
-    "example": "The training curriculum covers sales, safety, and customer service.",
+    "example": "The training curriculum covers safety, teamwork, and customer service.",
     "level": "core",
     "tags": [
       "education"
@@ -25106,7 +25084,7 @@
     "word": "notably",
     "meaning": "특히, 눈에 띄게",
     "pos": "adverb",
-    "example": "Several cities, notably Busan and Daegu, reported higher sales.",
+    "example": "Several cities, notably Busan and Daegu, reported more visitors.",
     "level": "core",
     "tags": [
       "adverb"
@@ -26008,7 +25986,7 @@
     "word": "vouch",
     "meaning": "(vouch for) 보증하다",
     "pos": "verb",
-    "example": "My former manager can vouch for my experience in sales.",
+    "example": "My former manager can vouch for my experience in customer service.",
     "level": "advanced",
     "tags": [
       "hr"
@@ -28164,7 +28142,7 @@
     "word": "original",
     "meaning": "원래의; 원본의; 독창적인",
     "pos": "adjective",
-    "example": "Please keep the original receipt until the repair is finished.",
+    "example": "Please keep the original warranty card until the repair is finished.",
     "level": "basic",
     "tags": [
       "general"
@@ -32997,6 +32975,28 @@
     "level": "advanced",
     "tags": [
       "communication"
+    ]
+  },
+  {
+    "id": "w3024",
+    "word": "floor manager",
+    "meaning": "매장 관리자, 현장 책임자",
+    "pos": "noun",
+    "example": "Ask the floor manager if you need help finding a product.",
+    "level": "core",
+    "tags": [
+      "retail"
+    ]
+  },
+  {
+    "id": "w3025",
+    "word": "parcel locker",
+    "meaning": "택배 보관함",
+    "pos": "noun",
+    "example": "Your package was left in the parcel locker in the lobby.",
+    "level": "core",
+    "tags": [
+      "shipping"
     ]
   }
 ]

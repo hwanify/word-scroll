@@ -532,8 +532,8 @@
     "word": "strategy",
     "meaning": "전략",
     "pos": "noun",
-    "example": "Sales are slowing down, so we need a new marketing strategy.",
-    "exampleKo": "판매가 둔화되고 있어서 새 마케팅 전략이 필요해요.",
+    "example": "Visits are slowing down, so we need a new marketing strategy.",
+    "exampleKo": "방문이 줄고 있어서 새 마케팅 전략이 필요해요.",
     "level": "core",
     "tags": [
       "planning"
@@ -940,8 +940,8 @@
     "word": "increase",
     "meaning": "늘리다, 증가하다",
     "pos": "verb",
-    "example": "Sales increased by ten percent after we improved the website.",
-    "exampleKo": "웹사이트를 개선한 뒤 매출이 10퍼센트 늘었어요.",
+    "example": "Sign-ups increased by ten percent after we improved the website.",
+    "exampleKo": "웹사이트를 개선한 뒤 가입이 10퍼센트 늘었어요.",
     "level": "basic",
     "tags": [
       "report"
@@ -1588,8 +1588,8 @@
     "word": "forecast",
     "meaning": "예측, 전망",
     "pos": "noun",
-    "example": "The sales forecast for next year looks strong.",
-    "exampleKo": "내년 매출 전망이 좋아 보여요.",
+    "example": "The hiring forecast for next year looks strong.",
+    "exampleKo": "내년 채용 전망이 좋아 보여요.",
     "level": "advanced",
     "tags": [
       "report"
@@ -1840,8 +1840,8 @@
     "word": "respectively",
     "meaning": "각각",
     "pos": "adverb",
-    "example": "Anna and Ben lead sales and design, respectively.",
-    "exampleKo": "애나와 벤은 각각 영업과 디자인을 맡고 있어요.",
+    "example": "Anna and Ben lead marketing and design, respectively.",
+    "exampleKo": "애나와 벤은 각각 마케팅과 디자인을 이끌어요.",
     "level": "advanced",
     "tags": [
       "report"
@@ -1936,8 +1936,8 @@
     "word": "whereas",
     "meaning": "~인 반면에",
     "pos": "conjunction",
-    "example": "Sales rose in Asia, whereas they fell in Europe.",
-    "exampleKo": "아시아에선 매출이 늘었지만 유럽에선 줄었어요.",
+    "example": "Downloads rose in Asia, whereas they fell in Europe.",
+    "exampleKo": "아시아에서는 다운로드가 늘어난 반면 유럽에서는 줄었어요.",
     "level": "advanced",
     "tags": [
       "report"
@@ -4396,8 +4396,8 @@
     "word": "pitch",
     "meaning": "(사업 제안) 발표, 홍보",
     "pos": "noun",
-    "example": "She gave a short pitch to a room full of investors.",
-    "exampleKo": "그녀는 투자자로 가득한 방에서 짧은 사업 발표를 했어요.",
+    "example": "She gave a short pitch to a room full of potential partners.",
+    "exampleKo": "그녀는 잠재 협력사들이 가득한 방에서 짧은 발표를 했어요.",
     "level": "core",
     "tags": [
       "business"
@@ -4936,8 +4936,8 @@
     "word": "assumption",
     "meaning": "가정, 추정",
     "pos": "noun",
-    "example": "Our plan is based on the assumption that sales will grow.",
-    "exampleKo": "저희 계획은 판매가 늘 거라는 가정에 바탕을 둬요.",
+    "example": "Our plan is based on the assumption that demand will grow.",
+    "exampleKo": "우리 계획은 수요가 늘 거라는 가정에 바탕을 두고 있어요.",
     "level": "core",
     "tags": [
       "planning"
@@ -5152,8 +5152,8 @@
     "word": "impact",
     "meaning": "영향, 효과",
     "pos": "noun",
-    "example": "The new rule had a big impact on our sales.",
-    "exampleKo": "새 규칙은 판매에 큰 영향을 미쳤어요.",
+    "example": "The new rule had a big impact on our hiring.",
+    "exampleKo": "새 규정은 우리 채용에 큰 영향을 미쳤어요.",
     "level": "core",
     "tags": [
       "report"
@@ -5404,8 +5404,8 @@
     "word": "track record",
     "meaning": "실적, 이력",
     "pos": "noun",
-    "example": "She has a strong track record in sales.",
-    "exampleKo": "그녀는 영업 분야에서 실적이 탄탄해요.",
+    "example": "She has a strong track record in project management.",
+    "exampleKo": "그녀는 프로젝트 관리에서 뛰어난 실적을 쌓아 왔어요.",
     "level": "core",
     "tags": [
       "hr"
@@ -5764,8 +5764,8 @@
     "word": "alignment",
     "meaning": "일치, 조정",
     "pos": "noun",
-    "example": "We need alignment between the sales and design teams.",
-    "exampleKo": "영업팀과 디자인팀의 방향이 맞아야 해요.",
+    "example": "We need alignment between the marketing and design teams.",
+    "exampleKo": "마케팅팀과 디자인팀 사이에 방향을 맞춰야 해요.",
     "level": "advanced",
     "tags": [
       "planning"
@@ -7048,8 +7048,8 @@
     "word": "lag",
     "meaning": "뒤처지다",
     "pos": "verb",
-    "example": "Our online sales lag behind those of our rivals.",
-    "exampleKo": "저희 온라인 판매는 경쟁사보다 뒤처져 있어요.",
+    "example": "Our app downloads lag behind those of our rivals.",
+    "exampleKo": "우리 앱 다운로드 수는 경쟁사들에 뒤처져 있어요.",
     "level": "advanced",
     "tags": [
       "report"
@@ -15588,18 +15588,6 @@
     ]
   },
   {
-    "id": "b1331",
-    "word": "requirements",
-    "meaning": "요구 사항",
-    "pos": "noun",
-    "example": "The client changed the requirements twice during the project.",
-    "exampleKo": "고객이 프로젝트 도중에 요구 사항을 두 번 바꿨어요.",
-    "level": "core",
-    "tags": [
-      "planning"
-    ]
-  },
-  {
     "id": "b1332",
     "word": "on-call",
     "meaning": "(비상시) 대기 근무 중인",
@@ -18456,18 +18444,6 @@
     ]
   },
   {
-    "id": "b1570",
-    "word": "IT department",
-    "meaning": "IT 부서, 전산팀",
-    "pos": "noun",
-    "example": "Call the IT department if you can't connect to the network.",
-    "exampleKo": "네트워크에 연결이 안 되면 IT 부서에 전화하세요.",
-    "level": "basic",
-    "tags": [
-      "tech"
-    ]
-  },
-  {
     "id": "b1571",
     "word": "password reset",
     "meaning": "비밀번호 재설정",
@@ -19245,18 +19221,6 @@
     "level": "core",
     "tags": [
       "work"
-    ]
-  },
-  {
-    "id": "b1636",
-    "word": "get on board",
-    "meaning": "(계획에) 동참하다, 찬성하다",
-    "pos": "verb",
-    "example": "It took a while for the whole team to get on board with the plan.",
-    "exampleKo": "팀 전체가 그 계획에 동참하기까지 시간이 좀 걸렸어요.",
-    "level": "core",
-    "tags": [
-      "planning"
     ]
   },
   {
@@ -20820,18 +20784,6 @@
     ]
   },
   {
-    "id": "b1767",
-    "word": "a long shot",
-    "meaning": "가능성이 낮은 시도",
-    "pos": "noun",
-    "example": "It's a long shot, but let's ask if they can deliver early.",
-    "exampleKo": "가능성은 낮지만 더 일찍 보내 줄 수 있는지 물어봅시다.",
-    "level": "core",
-    "tags": [
-      "planning"
-    ]
-  },
-  {
     "id": "b1768",
     "word": "jump the gun",
     "meaning": "성급하게 행동하다, 김칫국부터 마시다",
@@ -21597,6 +21549,54 @@
     "level": "basic",
     "tags": [
       "office"
+    ]
+  },
+  {
+    "id": "b1832",
+    "word": "mood board",
+    "meaning": "무드 보드 (분위기 참고용 이미지 모음)",
+    "pos": "noun",
+    "example": "The designer made a mood board with photos, colors and fonts.",
+    "exampleKo": "디자이너가 사진, 색, 글꼴로 무드 보드를 만들었어요.",
+    "level": "core",
+    "tags": [
+      "marketing"
+    ]
+  },
+  {
+    "id": "b1833",
+    "word": "art director",
+    "meaning": "아트 디렉터, 미술 감독",
+    "pos": "noun",
+    "example": "The art director chose the final photo for the cover.",
+    "exampleKo": "아트 디렉터가 표지에 쓸 최종 사진을 골랐어요.",
+    "level": "basic",
+    "tags": [
+      "marketing"
+    ]
+  },
+  {
+    "id": "b1834",
+    "word": "launch party",
+    "meaning": "출시 기념 파티",
+    "pos": "noun",
+    "example": "We invited our first users to the launch party on Friday.",
+    "exampleKo": "금요일 출시 기념 파티에 첫 사용자들을 초대했어요.",
+    "level": "core",
+    "tags": [
+      "event"
+    ]
+  },
+  {
+    "id": "b1835",
+    "word": "color palette",
+    "meaning": "색상 조합, 컬러 팔레트",
+    "pos": "noun",
+    "example": "Use only the colors from our brand's color palette.",
+    "exampleKo": "우리 브랜드 색상 조합에 있는 색만 쓰세요.",
+    "level": "core",
+    "tags": [
+      "marketing"
     ]
   }
 ]
