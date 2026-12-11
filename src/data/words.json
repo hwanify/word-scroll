@@ -2402,7 +2402,7 @@
     "word": "consumer",
     "meaning": "소비자",
     "pos": "noun",
-    "example": "More consumers are buying groceries online than five years ago.",
+    "example": "More consumers now read online reviews before choosing a new phone.",
     "level": "core",
     "tags": [
       "marketing"
@@ -3755,7 +3755,7 @@
     "word": "accountant",
     "meaning": "회계사",
     "pos": "noun",
-    "example": "Our accountant prepares the tax forms every spring.",
+    "example": "Our accountant checks every report carefully before the end of each month.",
     "level": "core",
     "tags": [
       "finance"
@@ -6879,7 +6879,7 @@
     "word": "breach",
     "meaning": "(계약 등의) 위반",
     "pos": "noun",
-    "example": "Late payment is a breach of the agreement.",
+    "example": "Sharing the client's data without permission is a breach of the agreement.",
     "level": "advanced",
     "tags": [
       "legal"
@@ -8232,7 +8232,7 @@
     "word": "supplement",
     "meaning": "보충하다",
     "pos": "verb",
-    "example": "She supplements her income by teaching piano on weekends.",
+    "example": "She supplements her diet with vitamins during the long winter months.",
     "level": "advanced",
     "tags": [
       "general"
@@ -10949,7 +10949,7 @@
     "word": "pursuant to",
     "meaning": "(계약·법에) 의거하여",
     "pos": "preposition",
-    "example": "Pursuant to the contract, payment is due in 30 days.",
+    "example": "Pursuant to the contract, the supplier must deliver the parts within 30 days.",
     "level": "advanced",
     "tags": [
       "linking"
@@ -35523,7 +35523,7 @@
     "word": "graphic",
     "meaning": "그래픽의, 도표의",
     "pos": "adjective",
-    "example": "She works as a graphic designer for an ad firm.",
+    "example": "She works as a graphic designer for a small publishing company.",
     "level": "core",
     "tags": [
       "marketing"
@@ -35644,7 +35644,7 @@
     "word": "imagination",
     "meaning": "상상력",
     "pos": "noun",
-    "example": "The ad campaign shows a lot of imagination.",
+    "example": "The new museum exhibit shows a lot of imagination and humor.",
     "level": "core",
     "tags": [
       "marketing"
@@ -37943,7 +37943,7 @@
     "word": "spark",
     "meaning": "촉발하다, 불러일으키다",
     "pos": "verb",
-    "example": "The new ad is designed to spark interest among teens.",
+    "example": "The new science program is designed to spark interest among teens.",
     "level": "core",
     "tags": [
       "marketing"
@@ -38064,7 +38064,7 @@
     "word": "prominence",
     "meaning": "두드러짐, 명성",
     "pos": "noun",
-    "example": "The brand gained prominence after the award-winning ad.",
+    "example": "The young architect gained prominence after her award-winning library design.",
     "level": "advanced",
     "tags": [
       "marketing"
@@ -38746,7 +38746,7 @@
     "word": "nostalgic",
     "meaning": "향수를 불러일으키는",
     "pos": "adjective",
-    "example": "The ad uses nostalgic music from the 1980s.",
+    "example": "The film uses nostalgic music from the 1980s in almost every scene.",
     "level": "advanced",
     "tags": [
       "marketing"
@@ -40297,7 +40297,7 @@
     "word": "mislead",
     "meaning": "오해하게 하다, 호도하다",
     "pos": "verb",
-    "example": "Ads must not mislead customers about what the product does.",
+    "example": "Product labels must not mislead customers about what the product does.",
     "level": "advanced",
     "tags": [
       "marketing"
@@ -47139,7 +47139,7 @@
     "word": "conviction",
     "meaning": "유죄 판결; 신념",
     "pos": "noun",
-    "example": "The court's conviction of the former director surprised investors.",
+    "example": "The court's conviction of the former director surprised many employees.",
     "level": "advanced",
     "tags": [
       "legal"
@@ -47524,7 +47524,7 @@
     "word": "institutional",
     "meaning": "기관의, 제도적인",
     "pos": "adjective",
-    "example": "Most of the shares are held by institutional investors.",
+    "example": "The report calls for institutional changes to protect the safety of workers.",
     "level": "advanced",
     "tags": [
       "business"
@@ -53948,7 +53948,7 @@
     "word": "take effect",
     "meaning": "(법·규정이) 효력을 발휘하다",
     "pos": "verb",
-    "example": "The new tax rules will take effect at the start of next year.",
+    "example": "The new safety rules will take effect at the start of next year.",
     "level": "advanced",
     "tags": [
       "rules"
