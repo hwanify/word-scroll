@@ -92398,5 +92398,3605 @@
     "tags": [
       "language"
     ]
+  },
+  {
+    "id": "s7705",
+    "word": "finally",
+    "meaning": "마침내, 결국",
+    "pos": "adverb",
+    "example": "After three hours of waiting, the bus finally arrived at the stop.",
+    "exampleKo": "세 시간을 기다린 끝에 버스가 마침내 정류장에 도착했어요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7706",
+    "word": "exactly",
+    "meaning": "정확히, 바로",
+    "pos": "adverb",
+    "example": "Nobody knows exactly how many stars are in our galaxy.",
+    "exampleKo": "우리 은하에 별이 정확히 몇 개 있는지 아무도 몰라요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7707",
+    "word": "simply",
+    "meaning": "그저, 단순히; 간단히",
+    "pos": "adverb",
+    "example": "Some students fail simply because they do not ask for help.",
+    "exampleKo": "어떤 학생은 그저 도움을 청하지 않아서 실패해요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7708",
+    "word": "currently",
+    "meaning": "현재, 지금",
+    "pos": "adverb",
+    "example": "The museum is currently closed for repairs until next spring.",
+    "exampleKo": "박물관은 현재 내년 봄까지 보수 공사로 문을 닫았어요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7709",
+    "word": "recently",
+    "meaning": "최근에",
+    "pos": "adverb",
+    "example": "Scientists recently discovered a new species of frog in Peru.",
+    "exampleKo": "과학자들이 최근 페루에서 새로운 개구리 종을 발견했어요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7710",
+    "word": "absolutely",
+    "meaning": "전적으로, 완전히",
+    "pos": "adverb",
+    "example": "It is absolutely necessary to wear a helmet when you ride a bike.",
+    "exampleKo": "자전거를 탈 때는 헬멧을 꼭 써야 해요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7711",
+    "word": "particularly",
+    "meaning": "특별히, 유난히",
+    "pos": "adverb",
+    "example": "The winter was particularly cold in the northern mountains this year.",
+    "exampleKo": "올해 북부 산지는 겨울이 유난히 추웠어요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7712",
+    "word": "seriously",
+    "meaning": "심각하게; 진지하게",
+    "pos": "adverb",
+    "example": "Doctors say we should take sleep problems seriously.",
+    "exampleKo": "의사들은 수면 문제를 심각하게 받아들여야 한다고 말해요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7713",
+    "word": "directly",
+    "meaning": "곧장, 직접",
+    "pos": "adverb",
+    "example": "Sunlight can damage your eyes if you look at it directly.",
+    "exampleKo": "햇빛을 직접 보면 눈이 상할 수 있어요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7714",
+    "word": "previously",
+    "meaning": "이전에",
+    "pos": "adverb",
+    "example": "The building was previously used as a hospital during the war.",
+    "exampleKo": "그 건물은 전쟁 중에 병원으로 쓰였던 곳이에요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7715",
+    "word": "apparently",
+    "meaning": "보아하니, 듣자 하니",
+    "pos": "adverb",
+    "example": "Apparently, the concert was canceled because of the storm.",
+    "exampleKo": "듣자 하니 폭풍 때문에 음악회가 취소됐대요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7716",
+    "word": "extremely",
+    "meaning": "극도로, 몹시",
+    "pos": "adverb",
+    "example": "Some deep-sea fish live in extremely dark and cold water.",
+    "exampleKo": "어떤 심해어는 몹시 어둡고 차가운 물속에 살아요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7717",
+    "word": "perfectly",
+    "meaning": "완벽하게, 아주",
+    "pos": "adverb",
+    "example": "The colors of the painting match the room perfectly.",
+    "exampleKo": "그림의 색이 방과 완벽하게 어울려요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7718",
+    "word": "normally",
+    "meaning": "보통, 평소에는",
+    "pos": "adverb",
+    "example": "I normally walk to school, but today I took the bus.",
+    "exampleKo": "평소에는 걸어서 학교에 가지만 오늘은 버스를 탔어요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7719",
+    "word": "hopefully",
+    "meaning": "바라건대, 희망을 갖고",
+    "pos": "adverb",
+    "example": "Hopefully, the new medicine will help thousands of patients.",
+    "exampleKo": "바라건대 새 약이 수천 명의 환자를 도울 거예요.",
+    "level": "basic",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s7720",
+    "word": "officially",
+    "meaning": "공식적으로",
+    "pos": "adverb",
+    "example": "The new bridge was officially opened by the mayor last week.",
+    "exampleKo": "새 다리는 지난주 시장이 공식적으로 개통했어요.",
+    "level": "basic",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s7721",
+    "word": "fairly",
+    "meaning": "꽤, 상당히; 공정하게",
+    "pos": "adverb",
+    "example": "The test was fairly easy, so most students passed.",
+    "exampleKo": "시험이 꽤 쉬워서 학생 대부분이 통과했어요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7722",
+    "word": "deeply",
+    "meaning": "깊이, 몹시",
+    "pos": "adverb",
+    "example": "She was deeply moved by the old man's story.",
+    "exampleKo": "그녀는 노인의 이야기에 깊이 감동했어요.",
+    "level": "basic",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s7723",
+    "word": "occasionally",
+    "meaning": "가끔, 이따금",
+    "pos": "adverb",
+    "example": "We occasionally see deer near the edge of the forest.",
+    "exampleKo": "우리는 숲 가장자리에서 이따금 사슴을 봐요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7724",
+    "word": "equally",
+    "meaning": "똑같이, 동등하게",
+    "pos": "adverb",
+    "example": "The prize was divided equally among the four winners.",
+    "exampleKo": "상은 우승자 네 명에게 똑같이 나뉘었어요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7725",
+    "word": "rapidly",
+    "meaning": "빠르게, 급속히",
+    "pos": "adverb",
+    "example": "The city has grown rapidly over the last twenty years.",
+    "exampleKo": "그 도시는 지난 20년 동안 빠르게 성장했어요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7726",
+    "word": "similarly",
+    "meaning": "비슷하게, 마찬가지로",
+    "pos": "adverb",
+    "example": "Twins often dress similarly when they are young.",
+    "exampleKo": "쌍둥이는 어릴 때 비슷하게 옷을 입는 경우가 많아요.",
+    "level": "basic",
+    "tags": [
+      "language"
+    ]
+  },
+  {
+    "id": "s7727",
+    "word": "physically",
+    "meaning": "신체적으로, 육체적으로",
+    "pos": "adverb",
+    "example": "Farm work can be physically demanding for young students.",
+    "exampleKo": "농사일은 어린 학생에게 육체적으로 힘들 수 있어요.",
+    "level": "basic",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "s7728",
+    "word": "mentally",
+    "meaning": "정신적으로",
+    "pos": "adverb",
+    "example": "Long exams in a hot classroom can leave students mentally exhausted.",
+    "exampleKo": "더운 교실에서 보는 긴 시험은 학생들을 정신적으로 지치게 할 수 있어요.",
+    "level": "basic",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s7729",
+    "word": "correctly",
+    "meaning": "바르게, 정확하게",
+    "pos": "adverb",
+    "example": "Only a few students answered the last question correctly.",
+    "exampleKo": "마지막 문제를 바르게 푼 학생은 몇 명뿐이었어요.",
+    "level": "basic",
+    "tags": [
+      "education"
+    ]
+  },
+  {
+    "id": "s7730",
+    "word": "poorly",
+    "meaning": "형편없이, 서툴게",
+    "pos": "adverb",
+    "example": "Plants grow poorly in soil that has too much salt.",
+    "exampleKo": "소금기가 많은 흙에서는 식물이 잘 자라지 못해요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7731",
+    "word": "emotionally",
+    "meaning": "감정적으로, 정서적으로",
+    "pos": "adverb",
+    "example": "Children need to feel safe both physically and emotionally.",
+    "exampleKo": "아이들은 신체적으로나 정서적으로나 안전하다고 느껴야 해요.",
+    "level": "basic",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s7732",
+    "word": "fortunately",
+    "meaning": "다행히도, 운 좋게도",
+    "pos": "adverb",
+    "example": "Fortunately, nobody was hurt when the old tree fell down.",
+    "exampleKo": "다행히 오래된 나무가 쓰러졌을 때 아무도 다치지 않았어요.",
+    "level": "basic",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s7733",
+    "word": "nearly",
+    "meaning": "거의",
+    "pos": "adverb",
+    "example": "Nearly half of the students walk to school every day.",
+    "exampleKo": "학생의 거의 절반이 매일 걸어서 등교해요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7734",
+    "word": "lately",
+    "meaning": "요즘, 최근에",
+    "pos": "adverb",
+    "example": "I have been feeling tired lately because of exams.",
+    "exampleKo": "시험 때문에 요즘 피곤해요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7735",
+    "word": "consistently",
+    "meaning": "한결같이, 꾸준히",
+    "pos": "adverb",
+    "example": "Students who study consistently do better than those who cram.",
+    "exampleKo": "꾸준히 공부하는 학생이 벼락치기하는 학생보다 성적이 좋아요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7736",
+    "word": "temporarily",
+    "meaning": "일시적으로, 임시로",
+    "pos": "adverb",
+    "example": "The library is temporarily closed while the roof is repaired.",
+    "exampleKo": "지붕을 고치는 동안 도서관은 임시로 문을 닫아요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7737",
+    "word": "permanently",
+    "meaning": "영구히, 영원히",
+    "pos": "adverb",
+    "example": "Very loud music at concerts can damage your hearing permanently.",
+    "exampleKo": "공연장의 아주 큰 음악은 청력을 영구히 손상시킬 수 있어요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7738",
+    "word": "instantly",
+    "meaning": "즉시, 곧바로",
+    "pos": "adverb",
+    "example": "The funny video spread instantly across social media last night.",
+    "exampleKo": "그 웃긴 영상은 어젯밤 소셜 미디어에 순식간에 퍼졌어요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7739",
+    "word": "world war",
+    "meaning": "세계 대전",
+    "pos": "noun",
+    "example": "Millions of soldiers died during the First World War.",
+    "exampleKo": "1차 세계 대전 동안 수백만 명의 군인이 죽었어요.",
+    "level": "basic",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "id": "s7740",
+    "word": "civil war",
+    "meaning": "내전",
+    "pos": "noun",
+    "example": "The civil war divided families and destroyed many cities.",
+    "exampleKo": "내전은 가족을 갈라놓고 많은 도시를 파괴했어요.",
+    "level": "basic",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "id": "s7741",
+    "word": "solar system",
+    "meaning": "태양계",
+    "pos": "noun",
+    "example": "Jupiter is the largest planet in our solar system.",
+    "exampleKo": "목성은 태양계에서 가장 큰 행성이에요.",
+    "level": "basic",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s7742",
+    "word": "black hole",
+    "meaning": "블랙홀",
+    "pos": "noun",
+    "example": "Not even light can escape from a black hole.",
+    "exampleKo": "빛조차 블랙홀에서 빠져나올 수 없어요.",
+    "level": "basic",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s7743",
+    "word": "mental health",
+    "meaning": "정신 건강",
+    "pos": "noun",
+    "example": "Regular exercise is good for both body and mental health.",
+    "exampleKo": "규칙적인 운동은 몸과 정신 건강 모두에 좋아요.",
+    "level": "basic",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "s7744",
+    "word": "physical activity",
+    "meaning": "신체 활동",
+    "pos": "noun",
+    "example": "Children need at least an hour of physical activity every day.",
+    "exampleKo": "아이들은 매일 적어도 한 시간의 신체 활동이 필요해요.",
+    "level": "basic",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "s7745",
+    "word": "common sense",
+    "meaning": "상식",
+    "pos": "noun",
+    "example": "It is common sense to look both ways before crossing.",
+    "exampleKo": "건너기 전에 양쪽을 살피는 건 상식이에요.",
+    "level": "basic",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7746",
+    "word": "human nature",
+    "meaning": "인간의 본성",
+    "pos": "noun",
+    "example": "It is human nature to want to be loved and accepted.",
+    "exampleKo": "사랑받고 인정받고 싶어 하는 건 인간의 본성이에요.",
+    "level": "basic",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s7747",
+    "word": "critical thinking",
+    "meaning": "비판적 사고",
+    "pos": "noun",
+    "example": "Good teachers help students develop critical thinking skills.",
+    "exampleKo": "좋은 교사는 학생들이 비판적 사고력을 기르도록 도와요.",
+    "level": "basic",
+    "tags": [
+      "education"
+    ]
+  },
+  {
+    "id": "s7748",
+    "word": "self-control",
+    "meaning": "자제력",
+    "pos": "noun",
+    "example": "It takes great self-control to stop playing games at night.",
+    "exampleKo": "밤에 게임을 그만두려면 대단한 자제력이 필요해요.",
+    "level": "basic",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s7749",
+    "word": "life cycle",
+    "meaning": "생활 주기, 일생",
+    "pos": "noun",
+    "example": "The life cycle of a butterfly has four main stages.",
+    "exampleKo": "나비의 한살이에는 크게 네 단계가 있어요.",
+    "level": "basic",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s7750",
+    "word": "solar power",
+    "meaning": "태양광 발전, 태양 에너지",
+    "pos": "noun",
+    "example": "Many schools now use solar power to light their classrooms.",
+    "exampleKo": "이제 많은 학교가 태양광으로 교실 불을 밝혀요.",
+    "level": "basic",
+    "tags": [
+      "environment"
+    ]
+  },
+  {
+    "id": "s7751",
+    "word": "nuclear power",
+    "meaning": "원자력",
+    "pos": "noun",
+    "example": "Some countries rely on nuclear power for most of their electricity.",
+    "exampleKo": "어떤 나라는 전기 대부분을 원자력에 의존해요.",
+    "level": "basic",
+    "tags": [
+      "environment"
+    ]
+  },
+  {
+    "id": "s7752",
+    "word": "speed of light",
+    "meaning": "빛의 속도",
+    "pos": "noun",
+    "example": "Nothing in the universe can travel faster than the speed of light.",
+    "exampleKo": "우주에서 빛의 속도보다 빨리 이동할 수 있는 것은 없어요.",
+    "level": "basic",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s7753",
+    "word": "decision making",
+    "meaning": "의사 결정",
+    "pos": "noun",
+    "example": "Lack of sleep can affect your decision making the next day.",
+    "exampleKo": "잠이 부족하면 다음 날 의사 결정에 영향을 줄 수 있어요.",
+    "level": "basic",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s7754",
+    "word": "social class",
+    "meaning": "사회 계층",
+    "pos": "noun",
+    "example": "In the past, social class decided what job a person could have.",
+    "exampleKo": "과거에는 사회 계층이 그 사람이 가질 수 있는 직업을 결정했어요.",
+    "level": "basic",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s7755",
+    "word": "formerly",
+    "meaning": "예전에, 이전에는",
+    "pos": "adverb",
+    "example": "The quiet café was formerly a busy train station.",
+    "exampleKo": "그 조용한 카페는 예전에는 붐비는 기차역이었어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7756",
+    "word": "exclusively",
+    "meaning": "오로지, 독점적으로",
+    "pos": "adverb",
+    "example": "Giant pandas in the wild feed almost exclusively on bamboo.",
+    "exampleKo": "야생의 대왕판다는 거의 오로지 대나무만 먹어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7757",
+    "word": "actively",
+    "meaning": "적극적으로, 활발히",
+    "pos": "adverb",
+    "example": "Students who actively take part in class remember more.",
+    "exampleKo": "수업에 적극적으로 참여하는 학생이 더 많이 기억해요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7758",
+    "word": "briefly",
+    "meaning": "잠시; 간단히",
+    "pos": "adverb",
+    "example": "The teacher briefly explained the rules before the game started.",
+    "exampleKo": "선생님은 경기 시작 전에 규칙을 간단히 설명하셨어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7759",
+    "word": "legally",
+    "meaning": "법적으로, 합법적으로",
+    "pos": "adverb",
+    "example": "In many countries, you can legally drive at the age of eighteen.",
+    "exampleKo": "많은 나라에서는 열여덟 살이 되면 법적으로 운전할 수 있어요.",
+    "level": "core",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s7760",
+    "word": "additionally",
+    "meaning": "게다가, 추가로",
+    "pos": "adverb",
+    "example": "The plan is easy to run; additionally, it reduces waste.",
+    "exampleKo": "그 계획은 운영하기 쉽고, 게다가 쓰레기도 줄여요.",
+    "level": "core",
+    "tags": [
+      "language"
+    ]
+  },
+  {
+    "id": "s7761",
+    "word": "practically",
+    "meaning": "(실질적으로) 사실상, 거의 다",
+    "pos": "adverb",
+    "example": "After the storm, the town was practically cut off from the world.",
+    "exampleKo": "폭풍 뒤 그 마을은 사실상 바깥세상과 단절됐어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7762",
+    "word": "partially",
+    "meaning": "부분적으로",
+    "pos": "adverb",
+    "example": "The old castle was partially destroyed during the war.",
+    "exampleKo": "그 오래된 성은 전쟁 중에 일부 파괴됐어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7763",
+    "word": "simultaneously",
+    "meaning": "동시에",
+    "pos": "adverb",
+    "example": "It is hard to read and listen to music simultaneously.",
+    "exampleKo": "책을 읽으면서 동시에 음악을 듣기는 어려워요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7764",
+    "word": "strictly",
+    "meaning": "엄격하게; 엄밀히",
+    "pos": "adverb",
+    "example": "Phones are strictly forbidden during the final exam.",
+    "exampleKo": "기말시험 중에는 휴대폰이 엄격히 금지돼요.",
+    "level": "core",
+    "tags": [
+      "rules"
+    ]
+  },
+  {
+    "id": "s7765",
+    "word": "annually",
+    "meaning": "해마다, 매년",
+    "pos": "adverb",
+    "example": "The festival is held annually in the first week of October.",
+    "exampleKo": "그 축제는 해마다 10월 첫째 주에 열려요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7766",
+    "word": "locally",
+    "meaning": "지역에서, 현지에서",
+    "pos": "adverb",
+    "example": "Buying food that is grown locally reduces transport pollution.",
+    "exampleKo": "지역에서 기른 음식을 사면 운송 오염이 줄어요.",
+    "level": "core",
+    "tags": [
+      "environment"
+    ]
+  },
+  {
+    "id": "s7767",
+    "word": "technically",
+    "meaning": "엄밀히 말하면; 기술적으로",
+    "pos": "adverb",
+    "example": "Technically, a tomato is a fruit, not a vegetable.",
+    "exampleKo": "엄밀히 말하면 토마토는 채소가 아니라 과일이에요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7768",
+    "word": "severely",
+    "meaning": "심하게, 혹독하게",
+    "pos": "adverb",
+    "example": "The village was severely damaged by the flood last summer.",
+    "exampleKo": "지난여름 그 마을은 홍수로 심하게 피해를 입었어요.",
+    "level": "core",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "s7769",
+    "word": "purely",
+    "meaning": "순전히, 오로지",
+    "pos": "adverb",
+    "example": "Some people exercise purely for fun, not to lose weight.",
+    "exampleKo": "어떤 사람들은 살을 빼려는 게 아니라 순전히 재미로 운동해요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7770",
+    "word": "genuinely",
+    "meaning": "진심으로, 진정으로",
+    "pos": "adverb",
+    "example": "She was genuinely surprised by the birthday party.",
+    "exampleKo": "그녀는 생일 파티에 진심으로 놀랐어요.",
+    "level": "core",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s7771",
+    "word": "thoroughly",
+    "meaning": "철저히, 완전히",
+    "pos": "adverb",
+    "example": "Wash the vegetables thoroughly before you cook them.",
+    "exampleKo": "요리하기 전에 채소를 꼼꼼히 씻으세요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7772",
+    "word": "historically",
+    "meaning": "역사적으로",
+    "pos": "adverb",
+    "example": "Historically, the river has been the center of the town's trade.",
+    "exampleKo": "역사적으로 그 강은 마을 교역의 중심이었어요.",
+    "level": "core",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "id": "s7773",
+    "word": "traditionally",
+    "meaning": "전통적으로",
+    "pos": "adverb",
+    "example": "Traditionally, Koreans eat rice cake soup on New Year's Day.",
+    "exampleKo": "전통적으로 한국인은 설날에 떡국을 먹어요.",
+    "level": "core",
+    "tags": [
+      "culture"
+    ]
+  },
+  {
+    "id": "s7774",
+    "word": "politically",
+    "meaning": "정치적으로",
+    "pos": "adverb",
+    "example": "The decision was politically difficult for the new president.",
+    "exampleKo": "그 결정은 새 대통령에게 정치적으로 어려웠어요.",
+    "level": "core",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s7775",
+    "word": "reasonably",
+    "meaning": "상당히, 꽤; 합리적으로",
+    "pos": "adverb",
+    "example": "The weather was reasonably warm for early March.",
+    "exampleKo": "3월 초치고는 날씨가 꽤 따뜻했어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7776",
+    "word": "formally",
+    "meaning": "정식으로, 공식적으로",
+    "pos": "adverb",
+    "example": "The two schools formally agreed to share their libraries.",
+    "exampleKo": "두 학교는 도서관을 함께 쓰기로 정식 합의했어요.",
+    "level": "core",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s7777",
+    "word": "accurately",
+    "meaning": "정확하게",
+    "pos": "adverb",
+    "example": "Modern tools can measure the age of rocks accurately.",
+    "exampleKo": "현대 도구는 암석의 나이를 정확하게 측정할 수 있어요.",
+    "level": "core",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s7778",
+    "word": "desperately",
+    "meaning": "필사적으로, 절실히",
+    "pos": "adverb",
+    "example": "The lost hikers were desperately looking for a way down.",
+    "exampleKo": "길을 잃은 등산객들은 내려갈 길을 필사적으로 찾고 있었어요.",
+    "level": "core",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s7779",
+    "word": "randomly",
+    "meaning": "(규칙 없이) 무작위로",
+    "pos": "adverb",
+    "example": "The computer randomly chooses ten questions for each test.",
+    "exampleKo": "컴퓨터가 시험마다 문제 열 개를 무작위로 골라요.",
+    "level": "core",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s7780",
+    "word": "continuously",
+    "meaning": "(끊기지 않고) 계속해서",
+    "pos": "adverb",
+    "example": "The machine runs continuously for twenty-four hours a day.",
+    "exampleKo": "그 기계는 하루 24시간 쉬지 않고 돌아가요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7781",
+    "word": "substantially",
+    "meaning": "(양·정도가) 상당히, 대폭",
+    "pos": "adverb",
+    "example": "The number of visitors increased substantially after the new road opened.",
+    "exampleKo": "새 도로가 뚫린 뒤 방문객 수가 크게 늘었어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7782",
+    "word": "sincerely",
+    "meaning": "진심으로",
+    "pos": "adverb",
+    "example": "I sincerely hope that you enjoy your stay in Korea.",
+    "exampleKo": "한국에서 즐겁게 지내시길 진심으로 바라요.",
+    "level": "core",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "s7783",
+    "word": "positively",
+    "meaning": "긍정적으로",
+    "pos": "adverb",
+    "example": "Children respond positively when they are praised for effort.",
+    "exampleKo": "아이들은 노력을 칭찬받으면 긍정적으로 반응해요.",
+    "level": "core",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s7784",
+    "word": "critically",
+    "meaning": "비판적으로; 위태롭게",
+    "pos": "adverb",
+    "example": "Students should learn to read news articles critically.",
+    "exampleKo": "학생들은 뉴스 기사를 비판적으로 읽는 법을 배워야 해요.",
+    "level": "core",
+    "tags": [
+      "education"
+    ]
+  },
+  {
+    "id": "s7785",
+    "word": "illegally",
+    "meaning": "불법적으로",
+    "pos": "adverb",
+    "example": "Some fishing boats enter the area illegally at night.",
+    "exampleKo": "어떤 어선들은 밤에 그 구역에 불법으로 들어가요.",
+    "level": "core",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s7786",
+    "word": "extensively",
+    "meaning": "널리, 광범위하게",
+    "pos": "adverb",
+    "example": "The writer traveled extensively in Africa before writing the novel.",
+    "exampleKo": "작가는 그 소설을 쓰기 전에 아프리카 곳곳을 두루 여행했어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7787",
+    "word": "economically",
+    "meaning": "경제적으로",
+    "pos": "adverb",
+    "example": "The region has grown economically since the port was built.",
+    "exampleKo": "항구가 생긴 뒤 그 지역은 경제적으로 성장했어요.",
+    "level": "core",
+    "tags": [
+      "economy"
+    ]
+  },
+  {
+    "id": "s7788",
+    "word": "globally",
+    "meaning": "(지구) 전역에서, 세계적으로",
+    "pos": "adverb",
+    "example": "Plastic pollution is now a problem globally, not just locally.",
+    "exampleKo": "플라스틱 오염은 이제 지역 문제가 아니라 전 세계적인 문제예요.",
+    "level": "core",
+    "tags": [
+      "environment"
+    ]
+  },
+  {
+    "id": "s7789",
+    "word": "collectively",
+    "meaning": "집단적으로, 다 함께",
+    "pos": "adverb",
+    "example": "The students collectively decided to plant trees around the school.",
+    "exampleKo": "학생들은 다 함께 학교 둘레에 나무를 심기로 했어요.",
+    "level": "core",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s7790",
+    "word": "broadly",
+    "meaning": "대체로, 넓게",
+    "pos": "adverb",
+    "example": "Broadly speaking, the results support the original theory.",
+    "exampleKo": "대체로 말하면 결과는 원래 이론을 뒷받침해요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7791",
+    "word": "thankfully",
+    "meaning": "고맙게도, 다행스럽게도",
+    "pos": "adverb",
+    "example": "Thankfully, the rain stopped just before the outdoor concert.",
+    "exampleKo": "고맙게도 야외 음악회 직전에 비가 그쳤어요.",
+    "level": "core",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s7792",
+    "word": "sufficiently",
+    "meaning": "충분히",
+    "pos": "adverb",
+    "example": "Make sure the meat is sufficiently cooked before you eat it.",
+    "exampleKo": "고기를 먹기 전에 충분히 익었는지 확인하세요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7793",
+    "word": "efficiently",
+    "meaning": "효율적으로",
+    "pos": "adverb",
+    "example": "Bees work together efficiently to build their honeycomb.",
+    "exampleKo": "벌들은 효율적으로 협력해 벌집을 지어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7794",
+    "word": "unusually",
+    "meaning": "유별나게, 평소와 달리",
+    "pos": "adverb",
+    "example": "The sea was unusually calm on the morning of the race.",
+    "exampleKo": "경주 날 아침 바다는 평소와 달리 잔잔했어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7795",
+    "word": "ideally",
+    "meaning": "이상적으로는",
+    "pos": "adverb",
+    "example": "Ideally, teenagers should sleep at least eight hours a night.",
+    "exampleKo": "이상적으로는 십 대는 밤에 적어도 여덟 시간은 자야 해요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7796",
+    "word": "ironically",
+    "meaning": "아이러니하게도, 역설적으로",
+    "pos": "adverb",
+    "example": "Ironically, the fire station was the first building to burn.",
+    "exampleKo": "아이러니하게도 소방서가 가장 먼저 불탄 건물이었어요.",
+    "level": "core",
+    "tags": [
+      "language"
+    ]
+  },
+  {
+    "id": "s7797",
+    "word": "appropriately",
+    "meaning": "적절하게",
+    "pos": "adverb",
+    "example": "Students are expected to dress appropriately for the ceremony.",
+    "exampleKo": "학생들은 식에 맞게 적절히 옷을 입어야 해요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7798",
+    "word": "voluntarily",
+    "meaning": "자발적으로",
+    "pos": "adverb",
+    "example": "Many residents voluntarily cleaned the beach after the storm.",
+    "exampleKo": "폭풍이 지나간 뒤 많은 주민이 자발적으로 해변을 청소했어요.",
+    "level": "core",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s7799",
+    "word": "unexpectedly",
+    "meaning": "뜻밖에, 예상외로",
+    "pos": "adverb",
+    "example": "The old man unexpectedly left his house to the village library.",
+    "exampleKo": "그 노인은 뜻밖에도 자기 집을 마을 도서관에 남겼어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7800",
+    "word": "indirectly",
+    "meaning": "간접적으로",
+    "pos": "adverb",
+    "example": "Smoking can indirectly harm the people who live with smokers.",
+    "exampleKo": "흡연은 흡연자와 함께 사는 사람에게 간접적으로 해를 끼칠 수 있어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7801",
+    "word": "negatively",
+    "meaning": "부정적으로",
+    "pos": "adverb",
+    "example": "Too much screen time can negatively affect children's sleep.",
+    "exampleKo": "화면을 너무 오래 보면 아이들의 잠에 나쁜 영향을 줄 수 있어요.",
+    "level": "core",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s7802",
+    "word": "visually",
+    "meaning": "시각적으로",
+    "pos": "adverb",
+    "example": "The museum's new exhibit about the ocean is visually stunning.",
+    "exampleKo": "바다를 주제로 한 박물관의 새 전시는 시각적으로 눈부셔요.",
+    "level": "core",
+    "tags": [
+      "art"
+    ]
+  },
+  {
+    "id": "s7803",
+    "word": "smoothly",
+    "meaning": "순조롭게, 매끄럽게",
+    "pos": "adverb",
+    "example": "The school trip went smoothly, and nobody got lost.",
+    "exampleKo": "수학여행은 순조롭게 진행됐고 아무도 길을 잃지 않았어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7804",
+    "word": "mutually",
+    "meaning": "서로, 상호 간에",
+    "pos": "adverb",
+    "example": "The two countries signed a mutually beneficial trade agreement.",
+    "exampleKo": "두 나라는 서로에게 이익이 되는 무역 협정에 서명했어요.",
+    "level": "core",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s7805",
+    "word": "statistically",
+    "meaning": "통계적으로",
+    "pos": "adverb",
+    "example": "Statistically, flying is much safer than driving a car.",
+    "exampleKo": "통계적으로 비행기는 자동차 운전보다 훨씬 안전해요.",
+    "level": "core",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s7806",
+    "word": "genetically",
+    "meaning": "유전적으로",
+    "pos": "adverb",
+    "example": "Identical twins are genetically almost the same as each other.",
+    "exampleKo": "일란성 쌍둥이는 유전적으로 서로 거의 같아요.",
+    "level": "core",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s7807",
+    "word": "theoretically",
+    "meaning": "이론적으로",
+    "pos": "adverb",
+    "example": "Theoretically, the machine could run forever without fuel.",
+    "exampleKo": "이론적으로는 그 기계가 연료 없이 영원히 돌아갈 수 있어요.",
+    "level": "core",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s7808",
+    "word": "culturally",
+    "meaning": "문화적으로",
+    "pos": "adverb",
+    "example": "The city is culturally rich, with museums on every street.",
+    "exampleKo": "그 도시는 거리마다 박물관이 있어 문화적으로 풍요로워요.",
+    "level": "core",
+    "tags": [
+      "culture"
+    ]
+  },
+  {
+    "id": "s7809",
+    "word": "adequately",
+    "meaning": "적절히, 충분히",
+    "pos": "adverb",
+    "example": "Many schools are not adequately prepared for earthquakes.",
+    "exampleKo": "많은 학교가 지진에 충분히 대비되어 있지 않아요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7810",
+    "word": "universally",
+    "meaning": "보편적으로, 누구에게나",
+    "pos": "adverb",
+    "example": "Music seems to be universally loved across all human cultures.",
+    "exampleKo": "음악은 인류의 모든 문화에서 보편적으로 사랑받는 것 같아요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7811",
+    "word": "peacefully",
+    "meaning": "평화롭게",
+    "pos": "adverb",
+    "example": "The protesters marched peacefully through the city center.",
+    "exampleKo": "시위대는 도심을 평화롭게 행진했어요.",
+    "level": "core",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s7812",
+    "word": "morally",
+    "meaning": "도덕적으로",
+    "pos": "adverb",
+    "example": "Many people believe it is morally wrong to harm animals for fun.",
+    "exampleKo": "많은 사람이 재미로 동물을 해치는 건 도덕적으로 잘못이라고 믿어요.",
+    "level": "core",
+    "tags": [
+      "philosophy"
+    ]
+  },
+  {
+    "id": "s7813",
+    "word": "wisely",
+    "meaning": "현명하게",
+    "pos": "adverb",
+    "example": "Use your summer vacation wisely by reading books you enjoy.",
+    "exampleKo": "좋아하는 책을 읽으며 여름 방학을 현명하게 보내세요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7814",
+    "word": "vastly",
+    "meaning": "엄청나게, 대단히",
+    "pos": "adverb",
+    "example": "Life in the city is vastly different from life on a farm.",
+    "exampleKo": "도시의 삶은 농장의 삶과 엄청나게 달라요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7815",
+    "word": "evidently",
+    "meaning": "(보기에) 분명히, 확실히",
+    "pos": "adverb",
+    "example": "The child was evidently tired after the long journey.",
+    "exampleKo": "긴 여행 뒤 아이는 분명히 지쳐 있었어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7816",
+    "word": "periodically",
+    "meaning": "주기적으로",
+    "pos": "adverb",
+    "example": "The volcano erupts periodically, about every fifty years.",
+    "exampleKo": "그 화산은 약 50년마다 주기적으로 분출해요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7817",
+    "word": "willingly",
+    "meaning": "기꺼이, 자진해서",
+    "pos": "adverb",
+    "example": "The villagers willingly shared their food with the travelers.",
+    "exampleKo": "마을 사람들은 여행자들과 기꺼이 음식을 나눴어요.",
+    "level": "core",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s7818",
+    "word": "silently",
+    "meaning": "조용히, 말없이",
+    "pos": "adverb",
+    "example": "The students sat silently while the principal spoke.",
+    "exampleKo": "교장 선생님이 말씀하시는 동안 학생들은 조용히 앉아 있었어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7819",
+    "word": "immensely",
+    "meaning": "(정도가) 대단히, 무척",
+    "pos": "adverb",
+    "example": "The young children enjoyed their visit to the science museum immensely.",
+    "exampleKo": "어린아이들은 과학관 견학을 엄청나게 즐거워했어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7820",
+    "word": "calmly",
+    "meaning": "침착하게, 차분하게",
+    "pos": "adverb",
+    "example": "The pilot calmly told the passengers to fasten their seat belts.",
+    "exampleKo": "조종사는 승객들에게 안전벨트를 매라고 침착하게 말했어요.",
+    "level": "core",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s7821",
+    "word": "abruptly",
+    "meaning": "갑자기, 불쑥",
+    "pos": "adverb",
+    "example": "The music stopped abruptly when the power went out.",
+    "exampleKo": "정전이 되자 음악이 갑자기 멈췄어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7822",
+    "word": "uniquely",
+    "meaning": "독특하게, 유일하게",
+    "pos": "adverb",
+    "example": "Humans are uniquely able to use complex language.",
+    "exampleKo": "인간만이 복잡한 언어를 쓸 수 있어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7823",
+    "word": "swiftly",
+    "meaning": "신속하게, 재빨리",
+    "pos": "adverb",
+    "example": "The government acted swiftly to help the flood victims.",
+    "exampleKo": "정부는 홍수 피해자를 돕기 위해 신속하게 움직였어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7824",
+    "word": "radically",
+    "meaning": "근본적으로, 급진적으로",
+    "pos": "adverb",
+    "example": "The internet has radically changed the way we communicate.",
+    "exampleKo": "인터넷은 우리가 소통하는 방식을 근본적으로 바꿔 놓았어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7825",
+    "word": "distinctly",
+    "meaning": "뚜렷하게, 분명히",
+    "pos": "adverb",
+    "example": "I distinctly remember the smell of my grandmother's kitchen.",
+    "exampleKo": "할머니 부엌의 냄새가 뚜렷이 기억나요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7826",
+    "word": "systematically",
+    "meaning": "체계적으로",
+    "pos": "adverb",
+    "example": "The scientists systematically tested each sample in the lab.",
+    "exampleKo": "과학자들은 실험실에서 표본을 하나하나 체계적으로 검사했어요.",
+    "level": "core",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s7827",
+    "word": "intensely",
+    "meaning": "강렬하게, 열심히",
+    "pos": "adverb",
+    "example": "The players trained intensely for the final match.",
+    "exampleKo": "선수들은 결승전을 위해 맹렬히 훈련했어요.",
+    "level": "core",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s7828",
+    "word": "progressively",
+    "meaning": "점진적으로, 차츰",
+    "pos": "adverb",
+    "example": "The pain grew progressively worse throughout the night.",
+    "exampleKo": "통증이 밤새 차츰 심해졌어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7829",
+    "word": "eagerly",
+    "meaning": "열렬히, 간절히",
+    "pos": "adverb",
+    "example": "Fans eagerly waited for the band's new album.",
+    "exampleKo": "팬들은 밴드의 새 앨범을 간절히 기다렸어요.",
+    "level": "core",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s7830",
+    "word": "urgently",
+    "meaning": "급히, 다급하게",
+    "pos": "adverb",
+    "example": "The hospital urgently needs blood donors this week.",
+    "exampleKo": "병원은 이번 주 헌혈자가 급히 필요해요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7831",
+    "word": "patiently",
+    "meaning": "참을성 있게",
+    "pos": "adverb",
+    "example": "The fisherman sat patiently by the lake all morning.",
+    "exampleKo": "어부는 오전 내내 호숫가에 참을성 있게 앉아 있었어요.",
+    "level": "core",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s7832",
+    "word": "vaguely",
+    "meaning": "어렴풋이, 막연히",
+    "pos": "adverb",
+    "example": "I vaguely remember visiting this town as a child.",
+    "exampleKo": "어릴 때 이 마을에 왔던 게 어렴풋이 기억나요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7833",
+    "word": "politely",
+    "meaning": "공손하게, 예의 바르게",
+    "pos": "adverb",
+    "example": "The waiter politely asked us to wait for a table.",
+    "exampleKo": "웨이터는 자리가 날 때까지 기다려 달라고 공손하게 부탁했어요.",
+    "level": "core",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "s7834",
+    "word": "strategically",
+    "meaning": "전략적으로",
+    "pos": "adverb",
+    "example": "The castle was strategically built on top of a steep hill.",
+    "exampleKo": "그 성은 가파른 언덕 꼭대기에 전략적으로 지어졌어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7835",
+    "word": "scientifically",
+    "meaning": "과학적으로",
+    "pos": "adverb",
+    "example": "The popular claim about the diet has never been scientifically proven.",
+    "exampleKo": "그 식단에 관한 유명한 주장은 한 번도 과학적으로 증명된 적이 없어요.",
+    "level": "core",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s7836",
+    "word": "mistakenly",
+    "meaning": "잘못하여, 오해하여",
+    "pos": "adverb",
+    "example": "Many people mistakenly believe that bats are blind.",
+    "exampleKo": "많은 사람이 박쥐가 앞을 못 본다고 잘못 믿어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7837",
+    "word": "digitally",
+    "meaning": "디지털 방식으로",
+    "pos": "adverb",
+    "example": "Old photographs can be digitally restored by experts.",
+    "exampleKo": "오래된 사진은 전문가가 디지털 방식으로 복원할 수 있어요.",
+    "level": "core",
+    "tags": [
+      "tech"
+    ]
+  },
+  {
+    "id": "s7838",
+    "word": "environmentally",
+    "meaning": "환경적으로",
+    "pos": "adverb",
+    "example": "Cycling is an environmentally friendly way to travel.",
+    "exampleKo": "자전거 타기는 환경친화적인 이동 방법이에요.",
+    "level": "core",
+    "tags": [
+      "environment"
+    ]
+  },
+  {
+    "id": "s7839",
+    "word": "logically",
+    "meaning": "논리적으로",
+    "pos": "adverb",
+    "example": "A good essay presents its ideas clearly and logically.",
+    "exampleKo": "좋은 에세이는 생각을 분명하고 논리적으로 제시해요.",
+    "level": "core",
+    "tags": [
+      "philosophy"
+    ]
+  },
+  {
+    "id": "s7840",
+    "word": "chiefly",
+    "meaning": "무엇보다도 주로, 대개",
+    "pos": "adverb",
+    "example": "The island's people live chiefly by fishing and farming.",
+    "exampleKo": "그 섬 사람들은 주로 고기잡이와 농사로 살아가요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7841",
+    "word": "verbally",
+    "meaning": "말로, 구두로",
+    "pos": "adverb",
+    "example": "The coach verbally warned the player before giving a red card.",
+    "exampleKo": "코치는 퇴장시키기 전에 그 선수에게 말로 경고했어요.",
+    "level": "core",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "s7842",
+    "word": "confidently",
+    "meaning": "자신 있게",
+    "pos": "adverb",
+    "example": "She stood up and confidently answered the teacher's question.",
+    "exampleKo": "그녀는 일어나서 선생님의 질문에 자신 있게 대답했어요.",
+    "level": "core",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s7843",
+    "word": "visibly",
+    "meaning": "눈에 띄게, 확연히",
+    "pos": "adverb",
+    "example": "The boy was visibly nervous before his piano recital.",
+    "exampleKo": "소년은 피아노 발표회 전에 눈에 띄게 긴장했어요.",
+    "level": "core",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s7844",
+    "word": "enormously",
+    "meaning": "엄청나게, 막대하게",
+    "pos": "adverb",
+    "example": "The internet has enormously increased access to information.",
+    "exampleKo": "인터넷은 정보에 대한 접근성을 엄청나게 높였어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7845",
+    "word": "plainly",
+    "meaning": "분명히; 수수하게",
+    "pos": "adverb",
+    "example": "The sign plainly says that swimming is not allowed here.",
+    "exampleKo": "안내판에 여기서 수영 금지라고 분명히 쓰여 있어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7846",
+    "word": "noticeably",
+    "meaning": "눈에 띄게, 현저히",
+    "pos": "adverb",
+    "example": "The air became noticeably cooler as we climbed higher.",
+    "exampleKo": "높이 오를수록 공기가 눈에 띄게 서늘해졌어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7847",
+    "word": "psychologically",
+    "meaning": "심리적으로",
+    "pos": "adverb",
+    "example": "Losing a pet can be psychologically painful for children.",
+    "exampleKo": "반려동물을 잃는 건 아이에게 심리적으로 고통스러울 수 있어요.",
+    "level": "core",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s7848",
+    "word": "geographically",
+    "meaning": "지리적으로",
+    "pos": "adverb",
+    "example": "The two cities are geographically close but culturally different.",
+    "exampleKo": "두 도시는 지리적으로 가깝지만 문화적으로는 달라요.",
+    "level": "core",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s7849",
+    "word": "fiercely",
+    "meaning": "맹렬하게, 사납게",
+    "pos": "adverb",
+    "example": "The mother bear fiercely protected her cubs from the wolves.",
+    "exampleKo": "어미 곰은 늑대들로부터 새끼들을 맹렬히 지켰어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7850",
+    "word": "spontaneously",
+    "meaning": "자발적으로, 즉흥적으로",
+    "pos": "adverb",
+    "example": "The crowd spontaneously began to sing along with the band.",
+    "exampleKo": "관중이 즉흥적으로 밴드를 따라 노래하기 시작했어요.",
+    "level": "core",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s7851",
+    "word": "realistically",
+    "meaning": "현실적으로",
+    "pos": "adverb",
+    "example": "Realistically, we cannot finish the project by tomorrow.",
+    "exampleKo": "현실적으로 내일까지 프로젝트를 끝낼 수는 없어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7852",
+    "word": "passionately",
+    "meaning": "열정적으로",
+    "pos": "adverb",
+    "example": "The young scientist spoke passionately about saving the oceans.",
+    "exampleKo": "젊은 과학자는 바다를 살리는 일에 대해 열정적으로 말했어요.",
+    "level": "core",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s7853",
+    "word": "selectively",
+    "meaning": "선택적으로",
+    "pos": "adverb",
+    "example": "Farmers selectively breed cows that produce more milk.",
+    "exampleKo": "농부들은 우유를 더 많이 내는 소를 골라 번식시켜요.",
+    "level": "core",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s7854",
+    "word": "blindly",
+    "meaning": "맹목적으로",
+    "pos": "adverb",
+    "example": "We should not blindly believe everything we read online.",
+    "exampleKo": "온라인에서 읽는 모든 걸 맹목적으로 믿어서는 안 돼요.",
+    "level": "core",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s7855",
+    "word": "horizontally",
+    "meaning": "수평으로, 가로로",
+    "pos": "adverb",
+    "example": "Hold the board horizontally so the water stays on top.",
+    "exampleKo": "물이 위에 머물도록 판을 수평으로 들고 있으세요.",
+    "level": "core",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s7856",
+    "word": "vertically",
+    "meaning": "수직으로, 세로로",
+    "pos": "adverb",
+    "example": "Some birds can fly almost vertically into the sky.",
+    "exampleKo": "어떤 새는 하늘로 거의 수직으로 날아오를 수 있어요.",
+    "level": "core",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s7857",
+    "word": "objectively",
+    "meaning": "객관적으로",
+    "pos": "adverb",
+    "example": "Judges must look at all the evidence as objectively as possible.",
+    "exampleKo": "판사는 모든 증거를 최대한 객관적으로 봐야 해요.",
+    "level": "core",
+    "tags": [
+      "philosophy"
+    ]
+  },
+  {
+    "id": "s7858",
+    "word": "boldly",
+    "meaning": "대담하게, 과감하게",
+    "pos": "adverb",
+    "example": "The early explorers boldly sailed into unknown and dangerous waters.",
+    "exampleKo": "초기 탐험가들은 미지의 위험한 바다로 대담하게 항해했어요.",
+    "level": "core",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s7859",
+    "word": "nervously",
+    "meaning": "초조하게, 긴장해서",
+    "pos": "adverb",
+    "example": "The students waited nervously for their exam results.",
+    "exampleKo": "학생들은 시험 결과를 초조하게 기다렸어요.",
+    "level": "core",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s7860",
+    "word": "harshly",
+    "meaning": "가혹하게, 거칠게",
+    "pos": "adverb",
+    "example": "The critic harshly judged the young writer's first novel.",
+    "exampleKo": "비평가는 젊은 작가의 첫 소설을 가혹하게 평가했어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7861",
+    "word": "bravely",
+    "meaning": "용감하게",
+    "pos": "adverb",
+    "example": "The firefighters bravely entered the burning building to save the children.",
+    "exampleKo": "소방관들은 아이들을 구하려고 불타는 건물에 용감하게 들어갔어요.",
+    "level": "core",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s7862",
+    "word": "tragically",
+    "meaning": "비극적으로",
+    "pos": "adverb",
+    "example": "The young poet tragically died at the age of twenty-seven.",
+    "exampleKo": "그 젊은 시인은 스물일곱의 나이에 비극적으로 세상을 떠났어요.",
+    "level": "core",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s7863",
+    "word": "mysteriously",
+    "meaning": "이상하게, 불가사의하게",
+    "pos": "adverb",
+    "example": "The ship mysteriously disappeared in the middle of the ocean.",
+    "exampleKo": "그 배는 바다 한가운데서 불가사의하게 사라졌어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7864",
+    "word": "internally",
+    "meaning": "내부적으로",
+    "pos": "adverb",
+    "example": "The problem was solved internally without help from outside experts.",
+    "exampleKo": "그 문제는 외부 전문가의 도움 없이 내부에서 해결됐어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7865",
+    "word": "comfortably",
+    "meaning": "편안하게; 넉넉히",
+    "pos": "adverb",
+    "example": "The new train can carry four hundred passengers comfortably.",
+    "exampleKo": "새 열차는 승객 400명을 편안하게 태울 수 있어요.",
+    "level": "core",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "s7866",
+    "word": "exceptionally",
+    "meaning": "유난히, 예외적으로",
+    "pos": "adverb",
+    "example": "The students performed exceptionally well in this year's contest.",
+    "exampleKo": "학생들은 올해 대회에서 유난히 좋은 성적을 냈어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7867",
+    "word": "proudly",
+    "meaning": "자랑스럽게",
+    "pos": "adverb",
+    "example": "The boy proudly showed his drawing to the whole class.",
+    "exampleKo": "소년은 반 친구 모두에게 자기 그림을 자랑스럽게 보여 줬어요.",
+    "level": "core",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s7868",
+    "word": "preferably",
+    "meaning": "되도록이면, 가급적",
+    "pos": "adverb",
+    "example": "Drink plenty of water, preferably before you feel thirsty.",
+    "exampleKo": "목마르기 전에, 되도록이면 물을 충분히 마시세요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7869",
+    "word": "narrowly",
+    "meaning": "가까스로, 간신히; 좁게",
+    "pos": "adverb",
+    "example": "The driver narrowly avoided a deer that ran onto the road.",
+    "exampleKo": "운전자는 도로로 뛰어든 사슴을 간신히 피했어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7870",
+    "word": "drastically",
+    "meaning": "대폭, 급격하게",
+    "pos": "adverb",
+    "example": "The number of honeybees has fallen drastically in recent years.",
+    "exampleKo": "최근 몇 년 사이 꿀벌 수가 급격히 줄었어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7871",
+    "word": "aggressively",
+    "meaning": "공격적으로, 적극적으로",
+    "pos": "adverb",
+    "example": "Some dogs bark aggressively when strangers come near the house.",
+    "exampleKo": "어떤 개는 낯선 사람이 집 근처에 오면 사납게 짖어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7872",
+    "word": "violently",
+    "meaning": "격렬하게, 난폭하게",
+    "pos": "adverb",
+    "example": "The ground shook violently for almost a full minute.",
+    "exampleKo": "땅이 거의 1분 동안 격렬하게 흔들렸어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7873",
+    "word": "loosely",
+    "meaning": "느슨하게; 대략적으로",
+    "pos": "adverb",
+    "example": "The movie is loosely based on a true story from the war.",
+    "exampleKo": "그 영화는 전쟁 때의 실화를 대략적으로 바탕으로 했어요.",
+    "level": "core",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7874",
+    "word": "falsely",
+    "meaning": "거짓으로, 부당하게",
+    "pos": "adverb",
+    "example": "The man was falsely accused of stealing from the shop.",
+    "exampleKo": "그 남자는 가게에서 물건을 훔쳤다는 누명을 썼어요.",
+    "level": "core",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s7875",
+    "word": "conveniently",
+    "meaning": "편리하게",
+    "pos": "adverb",
+    "example": "The hotel is conveniently located near the subway station.",
+    "exampleKo": "호텔은 지하철역 근처에 있어 편리해요.",
+    "level": "core",
+    "tags": [
+      "daily"
+    ]
+  },
+  {
+    "id": "s7876",
+    "word": "incorrectly",
+    "meaning": "틀리게, 부정확하게",
+    "pos": "adverb",
+    "example": "Many students spelled the word incorrectly on the test.",
+    "exampleKo": "많은 학생이 시험에서 그 단어의 철자를 틀리게 썼어요.",
+    "level": "core",
+    "tags": [
+      "education"
+    ]
+  },
+  {
+    "id": "s7877",
+    "word": "chemical reaction",
+    "meaning": "화학 반응",
+    "pos": "noun",
+    "example": "Rust forms through a chemical reaction between iron and oxygen.",
+    "exampleKo": "녹은 철과 산소 사이의 화학 반응으로 생겨요.",
+    "level": "core",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s7878",
+    "word": "big bang",
+    "meaning": "빅뱅, 우주 대폭발",
+    "pos": "noun",
+    "example": "Scientists believe the universe began with the big bang.",
+    "exampleKo": "과학자들은 우주가 대폭발로 시작됐다고 믿어요.",
+    "level": "core",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s7879",
+    "word": "virtual reality",
+    "meaning": "가상 현실",
+    "pos": "noun",
+    "example": "Medical students can practice surgery using virtual reality.",
+    "exampleKo": "의대생은 가상 현실로 수술을 연습할 수 있어요.",
+    "level": "core",
+    "tags": [
+      "tech"
+    ]
+  },
+  {
+    "id": "s7880",
+    "word": "research question",
+    "meaning": "연구 질문",
+    "pos": "noun",
+    "example": "A good study begins with a clear research question.",
+    "exampleKo": "좋은 연구는 분명한 연구 질문에서 시작해요.",
+    "level": "core",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s7881",
+    "word": "field study",
+    "meaning": "현장 연구, 야외 조사",
+    "pos": "noun",
+    "example": "The class did a field study of birds in the local wetlands.",
+    "exampleKo": "그 반은 지역 습지에서 새에 대한 야외 조사를 했어요.",
+    "level": "core",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s7882",
+    "word": "light year",
+    "meaning": "광년",
+    "pos": "noun",
+    "example": "The nearest star is more than four light years away from Earth.",
+    "exampleKo": "가장 가까운 별은 지구에서 4광년 넘게 떨어져 있어요.",
+    "level": "core",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s7883",
+    "word": "self-awareness",
+    "meaning": "자기 인식",
+    "pos": "noun",
+    "example": "Writing a diary can help teenagers build self-awareness.",
+    "exampleKo": "일기를 쓰면 십 대가 자기 인식을 기르는 데 도움이 돼요.",
+    "level": "core",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s7884",
+    "word": "problem solving",
+    "meaning": "문제 해결",
+    "pos": "noun",
+    "example": "Puzzles and games can improve children's problem solving.",
+    "exampleKo": "퍼즐과 게임은 아이들의 문제 해결력을 높일 수 있어요.",
+    "level": "core",
+    "tags": [
+      "education"
+    ]
+  },
+  {
+    "id": "s7885",
+    "word": "profoundly",
+    "meaning": "깊이, 심오하게",
+    "pos": "adverb",
+    "example": "The printing press profoundly changed the way people shared knowledge.",
+    "exampleKo": "인쇄기는 사람들이 지식을 나누는 방식을 깊이 바꿔 놓았어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7886",
+    "word": "vividly",
+    "meaning": "생생하게",
+    "pos": "adverb",
+    "example": "I still vividly remember the day my little sister was born.",
+    "exampleKo": "여동생이 태어난 날이 아직도 생생하게 기억나요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s7887",
+    "word": "intrinsically",
+    "meaning": "본질적으로, 본래",
+    "pos": "adverb",
+    "example": "Some philosophers argue that people are intrinsically good.",
+    "exampleKo": "어떤 철학자들은 사람이 본래 선하다고 주장해요.",
+    "level": "advanced",
+    "tags": [
+      "philosophy"
+    ]
+  },
+  {
+    "id": "s7888",
+    "word": "implicitly",
+    "meaning": "암묵적으로, 넌지시",
+    "pos": "adverb",
+    "example": "The story implicitly criticizes the greed of the rich.",
+    "exampleKo": "그 이야기는 부자들의 탐욕을 넌지시 비판해요.",
+    "level": "advanced",
+    "tags": [
+      "language"
+    ]
+  },
+  {
+    "id": "s7889",
+    "word": "figuratively",
+    "meaning": "비유적으로",
+    "pos": "adverb",
+    "example": "The poet was speaking figuratively when she called time a thief.",
+    "exampleKo": "시인이 시간을 도둑이라고 부른 건 비유적으로 한 말이었어요.",
+    "level": "advanced",
+    "tags": [
+      "language"
+    ]
+  },
+  {
+    "id": "s7890",
+    "word": "metaphorically",
+    "meaning": "은유적으로",
+    "pos": "adverb",
+    "example": "The word \"heart\" is often used metaphorically to mean courage.",
+    "exampleKo": "'심장'이라는 말은 흔히 용기를 뜻하는 은유로 쓰여요.",
+    "level": "advanced",
+    "tags": [
+      "language"
+    ]
+  },
+  {
+    "id": "s7891",
+    "word": "sporadically",
+    "meaning": "산발적으로, 이따금",
+    "pos": "adverb",
+    "example": "Fighting continued sporadically in the hills for several weeks.",
+    "exampleKo": "산간 지역에서는 몇 주 동안 산발적으로 전투가 이어졌어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7892",
+    "word": "perpetually",
+    "meaning": "끊임없이, 영원히",
+    "pos": "adverb",
+    "example": "The top of the mountain is perpetually covered in snow.",
+    "exampleKo": "그 산꼭대기는 늘 눈으로 덮여 있어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7893",
+    "word": "exponentially",
+    "meaning": "기하급수적으로",
+    "pos": "adverb",
+    "example": "The number of bacteria can grow exponentially in warm conditions.",
+    "exampleKo": "따뜻한 환경에서는 세균 수가 기하급수적으로 늘 수 있어요.",
+    "level": "advanced",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s7894",
+    "word": "markedly",
+    "meaning": "두드러지게, 현저히",
+    "pos": "adverb",
+    "example": "Air quality improved markedly after the factory was closed.",
+    "exampleKo": "공장이 문을 닫은 뒤 공기 질이 두드러지게 좋아졌어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7895",
+    "word": "marginally",
+    "meaning": "아주 조금, 미미하게",
+    "pos": "adverb",
+    "example": "The new design is only marginally better than the old one.",
+    "exampleKo": "새 디자인은 예전 것보다 아주 조금 나을 뿐이에요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7896",
+    "word": "proportionally",
+    "meaning": "비례하여",
+    "pos": "adverb",
+    "example": "If you double the recipe, increase each ingredient proportionally.",
+    "exampleKo": "조리법 양을 두 배로 늘리면 재료마다 비례해서 늘리세요.",
+    "level": "advanced",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s7897",
+    "word": "whereby",
+    "meaning": "(그것에 의하여) ~하는",
+    "pos": "adverb",
+    "example": "They created a system whereby students can borrow books online.",
+    "exampleKo": "그들은 학생들이 온라인으로 책을 빌릴 수 있는 제도를 만들었어요.",
+    "level": "advanced",
+    "tags": [
+      "language"
+    ]
+  },
+  {
+    "id": "s7898",
+    "word": "inexplicably",
+    "meaning": "설명할 수 없게, 불가사의하게",
+    "pos": "adverb",
+    "example": "The old clock inexplicably started working again after years.",
+    "exampleKo": "그 오래된 시계는 몇 년 만에 불가사의하게 다시 가기 시작했어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7899",
+    "word": "meticulously",
+    "meaning": "꼼꼼하게, 세심하게",
+    "pos": "adverb",
+    "example": "The scientist meticulously recorded every change in the plants.",
+    "exampleKo": "과학자는 식물의 모든 변화를 꼼꼼하게 기록했어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7900",
+    "word": "unequivocally",
+    "meaning": "명백하게, 단호하게",
+    "pos": "adverb",
+    "example": "The study unequivocally shows that smoking causes cancer.",
+    "exampleKo": "그 연구는 흡연이 암을 일으킨다는 걸 명백하게 보여 줘요.",
+    "level": "advanced",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "s7901",
+    "word": "vehemently",
+    "meaning": "격렬하게, 맹렬히",
+    "pos": "adverb",
+    "example": "The villagers vehemently opposed the plan to build a dam.",
+    "exampleKo": "마을 사람들은 댐 건설 계획에 격렬하게 반대했어요.",
+    "level": "advanced",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "s7902",
+    "word": "blatantly",
+    "meaning": "노골적으로, 뻔뻔스럽게",
+    "pos": "adverb",
+    "example": "The angry player blatantly ignored the referee's final warning.",
+    "exampleKo": "화가 난 선수는 심판의 마지막 경고를 노골적으로 무시했어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7903",
+    "word": "arbitrarily",
+    "meaning": "임의로, 제멋대로",
+    "pos": "adverb",
+    "example": "The rules seemed to be applied arbitrarily, without any clear reason.",
+    "exampleKo": "그 규칙은 뚜렷한 이유 없이 제멋대로 적용되는 것 같았어요.",
+    "level": "advanced",
+    "tags": [
+      "philosophy"
+    ]
+  },
+  {
+    "id": "s7904",
+    "word": "unwittingly",
+    "meaning": "자기도 모르게, 무심코",
+    "pos": "adverb",
+    "example": "Travelers can unwittingly carry harmful insects to new places.",
+    "exampleKo": "여행자는 해로운 곤충을 자기도 모르게 새로운 곳으로 옮길 수 있어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7905",
+    "word": "erroneously",
+    "meaning": "잘못하여, 그릇되게",
+    "pos": "adverb",
+    "example": "The mushroom is often erroneously believed to be safe to eat.",
+    "exampleKo": "그 버섯은 먹어도 안전하다고 흔히 잘못 알려져 있어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7906",
+    "word": "categorically",
+    "meaning": "단정적으로, 단호히",
+    "pos": "adverb",
+    "example": "The company categorically denied that it had polluted the river.",
+    "exampleKo": "그 회사는 강을 오염시켰다는 사실을 단호히 부인했어요.",
+    "level": "advanced",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "s7907",
+    "word": "emphatically",
+    "meaning": "힘주어, 단호하게",
+    "pos": "adverb",
+    "example": "The coach emphatically said that the team would not give up.",
+    "exampleKo": "코치는 팀이 포기하지 않을 거라고 힘주어 말했어요.",
+    "level": "advanced",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "s7908",
+    "word": "overtly",
+    "meaning": "공공연하게, 드러내 놓고",
+    "pos": "adverb",
+    "example": "The novel never overtly mentions the war, but it is always present.",
+    "exampleKo": "그 소설은 전쟁을 드러내 놓고 언급하지 않지만 늘 배경에 깔려 있어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7909",
+    "word": "acutely",
+    "meaning": "절실히, 예민하게",
+    "pos": "adverb",
+    "example": "She was acutely aware of the silence in the empty house.",
+    "exampleKo": "그녀는 빈집의 정적을 예민하게 느꼈어요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s7910",
+    "word": "unilaterally",
+    "meaning": "일방적으로",
+    "pos": "adverb",
+    "example": "One country unilaterally decided to leave the agreement.",
+    "exampleKo": "한 나라가 일방적으로 협정에서 탈퇴하기로 했어요.",
+    "level": "advanced",
+    "tags": [
+      "politics"
+    ]
+  },
+  {
+    "id": "s7911",
+    "word": "comparatively",
+    "meaning": "(다른 것과 견주어) 비교적",
+    "pos": "adverb",
+    "example": "The village is comparatively quiet, even in the summer season.",
+    "exampleKo": "그 마을은 여름철에도 비교적 조용해요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7912",
+    "word": "intermittently",
+    "meaning": "간헐적으로, 단속적으로",
+    "pos": "adverb",
+    "example": "It rained intermittently throughout the afternoon of the school picnic.",
+    "exampleKo": "학교 소풍 날 오후 내내 비가 오다 그치다 했어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7913",
+    "word": "disproportionately",
+    "meaning": "불균형하게, 지나치게 많이",
+    "pos": "adverb",
+    "example": "Climate change disproportionately affects the world's poorest people.",
+    "exampleKo": "기후 변화는 세계 최빈층에게 불균형하게 큰 영향을 미쳐요.",
+    "level": "advanced",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s7914",
+    "word": "prematurely",
+    "meaning": "너무 이르게, 조급하게",
+    "pos": "adverb",
+    "example": "The baby was born prematurely, two months before the due date.",
+    "exampleKo": "아기는 예정일보다 두 달 일찍 태어났어요.",
+    "level": "advanced",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "s7915",
+    "word": "subtly",
+    "meaning": "미묘하게, 은근히",
+    "pos": "adverb",
+    "example": "The painter subtly changed the colors to show the passing of time.",
+    "exampleKo": "화가는 시간의 흐름을 보여 주려고 색을 미묘하게 바꿨어요.",
+    "level": "advanced",
+    "tags": [
+      "art"
+    ]
+  },
+  {
+    "id": "s7916",
+    "word": "adversely",
+    "meaning": "불리하게, 해롭게",
+    "pos": "adverb",
+    "example": "Noise from the airport can adversely affect children's learning.",
+    "exampleKo": "공항 소음은 아이들의 학습에 해로운 영향을 줄 수 있어요.",
+    "level": "advanced",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "s7917",
+    "word": "understandably",
+    "meaning": "당연하게도, 이해할 만하게",
+    "pos": "adverb",
+    "example": "The players were understandably upset after the unfair decision.",
+    "exampleKo": "부당한 판정 뒤 선수들이 화가 난 건 당연했어요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s7918",
+    "word": "eternally",
+    "meaning": "영원히, 끝없이",
+    "pos": "adverb",
+    "example": "I will be eternally grateful to the teacher who believed in me.",
+    "exampleKo": "저를 믿어 주신 선생님께 영원히 감사할 거예요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s7919",
+    "word": "concurrently",
+    "meaning": "동시에, 함께",
+    "pos": "adverb",
+    "example": "Two different exhibitions are running concurrently at the museum.",
+    "exampleKo": "박물관에서 두 가지 다른 전시가 동시에 열리고 있어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7920",
+    "word": "instinctively",
+    "meaning": "본능적으로",
+    "pos": "adverb",
+    "example": "Baby sea turtles instinctively move toward the brightest light.",
+    "exampleKo": "새끼 바다거북은 본능적으로 가장 밝은 빛 쪽으로 움직여요.",
+    "level": "advanced",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s7921",
+    "word": "coincidentally",
+    "meaning": "우연히, 공교롭게도",
+    "pos": "adverb",
+    "example": "Coincidentally, the two writers were born on the same day.",
+    "exampleKo": "공교롭게도 두 작가는 같은 날에 태어났어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7922",
+    "word": "momentarily",
+    "meaning": "잠깐, 순간적으로",
+    "pos": "adverb",
+    "example": "The bright flash of light momentarily blinded the photographers.",
+    "exampleKo": "밝은 섬광에 사진가들은 잠깐 앞이 보이지 않았어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7923",
+    "word": "relentlessly",
+    "meaning": "끈질기게, 가차 없이",
+    "pos": "adverb",
+    "example": "The waves relentlessly beat against the rocky shore.",
+    "exampleKo": "파도가 바위 해안을 끊임없이 두들겼어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7924",
+    "word": "uniformly",
+    "meaning": "균일하게, 한결같이",
+    "pos": "adverb",
+    "example": "Spread the paint uniformly so that no streaks remain.",
+    "exampleKo": "얼룩이 남지 않게 페인트를 고르게 펴 바르세요.",
+    "level": "advanced",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s7925",
+    "word": "aesthetically",
+    "meaning": "미적으로",
+    "pos": "adverb",
+    "example": "The building is aesthetically pleasing but hard to heat.",
+    "exampleKo": "그 건물은 미적으로는 보기 좋지만 난방이 어려워요.",
+    "level": "advanced",
+    "tags": [
+      "art"
+    ]
+  },
+  {
+    "id": "s7926",
+    "word": "tentatively",
+    "meaning": "잠정적으로; 머뭇거리며",
+    "pos": "adverb",
+    "example": "The meeting has been tentatively scheduled for next Thursday.",
+    "exampleKo": "회의는 잠정적으로 다음 주 목요일로 잡혔어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7927",
+    "word": "diligently",
+    "meaning": "부지런히, 성실하게",
+    "pos": "adverb",
+    "example": "She studied diligently every evening for the entrance exam.",
+    "exampleKo": "그녀는 입학시험을 위해 매일 저녁 성실하게 공부했어요.",
+    "level": "advanced",
+    "tags": [
+      "education"
+    ]
+  },
+  {
+    "id": "s7928",
+    "word": "strikingly",
+    "meaning": "눈에 띄게, 현저하게",
+    "pos": "adverb",
+    "example": "The two paintings are strikingly similar in style.",
+    "exampleKo": "두 그림은 화풍이 눈에 띄게 비슷해요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7929",
+    "word": "sparsely",
+    "meaning": "드문드문, 희박하게",
+    "pos": "adverb",
+    "example": "The northern region is sparsely populated because of the cold.",
+    "exampleKo": "북부 지역은 추위 때문에 인구가 희박해요.",
+    "level": "advanced",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s7930",
+    "word": "abundantly",
+    "meaning": "풍부하게; 매우",
+    "pos": "adverb",
+    "example": "Wild berries grow abundantly in these hills every summer.",
+    "exampleKo": "여름마다 이 언덕에는 산딸기가 풍부하게 자라요.",
+    "level": "advanced",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s7931",
+    "word": "chronically",
+    "meaning": "만성적으로",
+    "pos": "adverb",
+    "example": "Chronically tired students often have trouble focusing in class.",
+    "exampleKo": "만성적으로 피곤한 학생은 수업에 집중하기 어려운 경우가 많아요.",
+    "level": "advanced",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "s7932",
+    "word": "rationally",
+    "meaning": "이성적으로, 합리적으로",
+    "pos": "adverb",
+    "example": "It is hard to think rationally when you are very angry.",
+    "exampleKo": "몹시 화가 났을 때는 이성적으로 생각하기 어려워요.",
+    "level": "advanced",
+    "tags": [
+      "philosophy"
+    ]
+  },
+  {
+    "id": "s7933",
+    "word": "persistently",
+    "meaning": "끈질기게, 집요하게",
+    "pos": "adverb",
+    "example": "The child persistently asked his parents for a puppy.",
+    "exampleKo": "아이는 부모에게 강아지를 사 달라고 끈질기게 졸랐어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7934",
+    "word": "intuitively",
+    "meaning": "직관적으로",
+    "pos": "adverb",
+    "example": "Good designers know intuitively what users will like.",
+    "exampleKo": "좋은 디자이너는 사용자가 무엇을 좋아할지 직관적으로 알아요.",
+    "level": "advanced",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s7935",
+    "word": "discreetly",
+    "meaning": "조심스럽게, 눈에 띄지 않게",
+    "pos": "adverb",
+    "example": "The nurse discreetly told the patient the test results.",
+    "exampleKo": "간호사는 환자에게 검사 결과를 조심스럽게 알렸어요.",
+    "level": "advanced",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "s7936",
+    "word": "solemnly",
+    "meaning": "엄숙하게, 진지하게",
+    "pos": "adverb",
+    "example": "The new president solemnly promised to protect the constitution.",
+    "exampleKo": "새 대통령은 헌법을 수호하겠다고 엄숙히 약속했어요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s7937",
+    "word": "faintly",
+    "meaning": "희미하게, 어렴풋이",
+    "pos": "adverb",
+    "example": "We could faintly hear music from the house across the river.",
+    "exampleKo": "강 건너 집에서 음악 소리가 희미하게 들렸어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7938",
+    "word": "successively",
+    "meaning": "잇달아, 연속적으로",
+    "pos": "adverb",
+    "example": "The small school team took first place three years successively.",
+    "exampleKo": "그 작은 학교 팀은 3년 잇달아 1등을 했어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7939",
+    "word": "rigorously",
+    "meaning": "엄밀하게, 철저하게",
+    "pos": "adverb",
+    "example": "New medicines must be rigorously tested before doctors can use them.",
+    "exampleKo": "새 약은 의사가 쓰기 전에 엄밀하게 시험해야 해요.",
+    "level": "advanced",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s7940",
+    "word": "predictably",
+    "meaning": "예상대로",
+    "pos": "adverb",
+    "example": "Predictably, the roads were crowded on the first day of the holiday.",
+    "exampleKo": "예상대로 연휴 첫날 도로가 붐볐어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7941",
+    "word": "ideologically",
+    "meaning": "이념적으로",
+    "pos": "adverb",
+    "example": "The two parties are ideologically very far apart.",
+    "exampleKo": "두 정당은 이념적으로 매우 동떨어져 있어요.",
+    "level": "advanced",
+    "tags": [
+      "politics"
+    ]
+  },
+  {
+    "id": "s7942",
+    "word": "densely",
+    "meaning": "빽빽하게, 조밀하게",
+    "pos": "adverb",
+    "example": "Seoul is one of the most densely populated cities in the world.",
+    "exampleKo": "서울은 세계에서 인구가 가장 조밀한 도시 중 하나예요.",
+    "level": "advanced",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s7943",
+    "word": "notoriously",
+    "meaning": "악명 높게, 유명하게도 (나쁜 뜻)",
+    "pos": "adverb",
+    "example": "The mountain road is notoriously dangerous in winter.",
+    "exampleKo": "그 산길은 겨울에 위험하기로 악명이 높아요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7944",
+    "word": "legitimately",
+    "meaning": "합법적으로, 정당하게",
+    "pos": "adverb",
+    "example": "The land was legitimately given to the city by its former owner.",
+    "exampleKo": "그 땅은 이전 주인이 시에 정당하게 기증했어요.",
+    "level": "advanced",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s7945",
+    "word": "spiritually",
+    "meaning": "정신적으로, 영적으로",
+    "pos": "adverb",
+    "example": "Many people feel spiritually refreshed after a walk in the forest.",
+    "exampleKo": "많은 사람이 숲을 걷고 나면 정신이 맑아지는 것을 느껴요.",
+    "level": "advanced",
+    "tags": [
+      "culture"
+    ]
+  },
+  {
+    "id": "s7946",
+    "word": "forcefully",
+    "meaning": "강력하게, 힘차게",
+    "pos": "adverb",
+    "example": "The lawyer argued forcefully that her client was innocent.",
+    "exampleKo": "변호사는 의뢰인이 무죄라고 강력하게 주장했어요.",
+    "level": "advanced",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "s7947",
+    "word": "bitterly",
+    "meaning": "몹시, 쓰라리게; 혹독하게",
+    "pos": "adverb",
+    "example": "The fans were bitterly disappointed by the final score.",
+    "exampleKo": "팬들은 최종 점수에 몹시 실망했어요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s7948",
+    "word": "fondly",
+    "meaning": "다정하게; 그리운 마음으로",
+    "pos": "adverb",
+    "example": "My grandmother fondly remembers her childhood in the mountains.",
+    "exampleKo": "할머니는 산골에서 보낸 어린 시절을 그리운 마음으로 떠올리세요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s7949",
+    "word": "miraculously",
+    "meaning": "기적적으로",
+    "pos": "adverb",
+    "example": "Miraculously, everyone on the boat survived the storm.",
+    "exampleKo": "기적적으로 배에 탄 모두가 폭풍에서 살아남았어요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s7950",
+    "word": "humbly",
+    "meaning": "겸손하게, 겸허하게",
+    "pos": "adverb",
+    "example": "The winner humbly thanked everyone who had helped her.",
+    "exampleKo": "우승자는 자신을 도와준 모든 사람에게 겸손하게 감사했어요.",
+    "level": "advanced",
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "s7951",
+    "word": "undeniably",
+    "meaning": "부인할 수 없게, 틀림없이",
+    "pos": "adverb",
+    "example": "The new stadium is undeniably impressive, but it is very noisy.",
+    "exampleKo": "새 경기장은 틀림없이 인상적이지만 무척 시끄러워요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7952",
+    "word": "decisively",
+    "meaning": "단호하게; 결정적으로",
+    "pos": "adverb",
+    "example": "Good leaders must act decisively during a sudden crisis.",
+    "exampleKo": "훌륭한 지도자는 갑작스러운 위기 때 단호하게 행동해야 해요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7953",
+    "word": "ethically",
+    "meaning": "윤리적으로",
+    "pos": "adverb",
+    "example": "Scientists must treat animals ethically in their experiments.",
+    "exampleKo": "과학자는 실험에서 동물을 윤리적으로 다뤄야 해요.",
+    "level": "advanced",
+    "tags": [
+      "philosophy"
+    ]
+  },
+  {
+    "id": "s7954",
+    "word": "conventionally",
+    "meaning": "관례대로, 통상적으로",
+    "pos": "adverb",
+    "example": "The vegetables were grown conventionally, with chemical fertilizers.",
+    "exampleKo": "그 채소는 화학 비료를 써서 통상적인 방식으로 재배됐어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7955",
+    "word": "delicately",
+    "meaning": "섬세하게, 우아하게",
+    "pos": "adverb",
+    "example": "The flowers on the old vase are delicately painted by hand.",
+    "exampleKo": "오래된 꽃병의 꽃들은 손으로 섬세하게 그려졌어요.",
+    "level": "advanced",
+    "tags": [
+      "art"
+    ]
+  },
+  {
+    "id": "s7956",
+    "word": "unconsciously",
+    "meaning": "무의식적으로",
+    "pos": "adverb",
+    "example": "People often unconsciously copy the body language of their friends.",
+    "exampleKo": "사람들은 흔히 친구의 몸짓을 무의식적으로 따라 해요.",
+    "level": "advanced",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s7957",
+    "word": "passively",
+    "meaning": "수동적으로",
+    "pos": "adverb",
+    "example": "Students learn less when they listen passively to long lectures.",
+    "exampleKo": "학생들은 긴 강의를 수동적으로 들을 때 덜 배워요.",
+    "level": "advanced",
+    "tags": [
+      "education"
+    ]
+  },
+  {
+    "id": "s7958",
+    "word": "experimentally",
+    "meaning": "실험적으로",
+    "pos": "adverb",
+    "example": "The theory was later confirmed experimentally in the laboratory.",
+    "exampleKo": "그 이론은 나중에 실험실에서 실험으로 확인됐어요.",
+    "level": "advanced",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s7959",
+    "word": "infinitely",
+    "meaning": "무한히, 훨씬",
+    "pos": "adverb",
+    "example": "Some scientists believe that the universe may be infinitely large.",
+    "exampleKo": "어떤 과학자들은 우주가 무한히 클지도 모른다고 믿어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7960",
+    "word": "prominently",
+    "meaning": "눈에 잘 띄게, 두드러지게",
+    "pos": "adverb",
+    "example": "The award was displayed prominently in the school's front hall.",
+    "exampleKo": "그 상은 학교 현관에 눈에 잘 띄게 전시됐어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7961",
+    "word": "vigorously",
+    "meaning": "힘차게, 격렬하게",
+    "pos": "adverb",
+    "example": "Stir the mixture vigorously until it becomes smooth.",
+    "exampleKo": "혼합물이 부드러워질 때까지 힘차게 저으세요.",
+    "level": "advanced",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "s7962",
+    "word": "tremendously",
+    "meaning": "엄청나게, 굉장히",
+    "pos": "adverb",
+    "example": "The city has changed tremendously over the past fifty years.",
+    "exampleKo": "그 도시는 지난 50년 동안 엄청나게 변했어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7963",
+    "word": "extraordinarily",
+    "meaning": "비상하게, 엄청나게",
+    "pos": "adverb",
+    "example": "Eagles and some other birds have extraordinarily good eyesight.",
+    "exampleKo": "독수리를 비롯한 몇몇 새는 시력이 비상하게 좋아요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7964",
+    "word": "intimately",
+    "meaning": "밀접하게; 친밀하게",
+    "pos": "adverb",
+    "example": "Language and culture are intimately connected in every society.",
+    "exampleKo": "모든 사회에서 언어와 문화는 밀접하게 연결되어 있어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7965",
+    "word": "biologically",
+    "meaning": "생물학적으로",
+    "pos": "adverb",
+    "example": "Humans and chimpanzees are biologically similar in many surprising ways.",
+    "exampleKo": "인간과 침팬지는 놀라울 만큼 여러 면에서 생물학적으로 비슷해요.",
+    "level": "advanced",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s7966",
+    "word": "mathematically",
+    "meaning": "수학적으로",
+    "pos": "adverb",
+    "example": "The architect proved mathematically that the bridge was safe.",
+    "exampleKo": "건축가는 그 다리가 안전하다는 것을 수학적으로 증명했어요.",
+    "level": "advanced",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s7967",
+    "word": "academically",
+    "meaning": "학업 면에서, 학문적으로",
+    "pos": "adverb",
+    "example": "Students who read for fun tend to do better academically.",
+    "exampleKo": "재미로 책을 읽는 학생이 학업 면에서 더 잘하는 편이에요.",
+    "level": "advanced",
+    "tags": [
+      "education"
+    ]
+  },
+  {
+    "id": "s7968",
+    "word": "venom",
+    "meaning": "(뱀·거미 등의) 독",
+    "pos": "noun",
+    "example": "The venom of some spiders can be used to make medicine.",
+    "exampleKo": "일부 거미의 독은 약을 만드는 데 쓰일 수 있어요.",
+    "level": "advanced",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s7969",
+    "word": "saliva",
+    "meaning": "침, 타액",
+    "pos": "noun",
+    "example": "Saliva begins the process of breaking down food in the mouth.",
+    "exampleKo": "침은 입안에서 음식을 분해하는 과정을 시작해요.",
+    "level": "advanced",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s7970",
+    "word": "fetus",
+    "meaning": "(뱃속의) 태아",
+    "pos": "noun",
+    "example": "The fetus can hear its mother's voice in the last months.",
+    "exampleKo": "태아는 마지막 몇 달 동안 엄마의 목소리를 들을 수 있어요.",
+    "level": "advanced",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s7971",
+    "word": "pharaoh",
+    "meaning": "(고대 이집트의) 파라오",
+    "pos": "noun",
+    "example": "The pharaoh ordered thousands of workers to build his tomb.",
+    "exampleKo": "파라오는 수천 명의 일꾼에게 자기 무덤을 짓게 했어요.",
+    "level": "advanced",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "id": "s7972",
+    "word": "truce",
+    "meaning": "휴전",
+    "pos": "noun",
+    "example": "The two armies agreed to a truce during the winter holidays.",
+    "exampleKo": "두 군대는 겨울 명절 동안 휴전에 합의했어요.",
+    "level": "advanced",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "id": "s7973",
+    "word": "mural",
+    "meaning": "벽화",
+    "pos": "noun",
+    "example": "Local artists painted a colorful mural on the side of the school.",
+    "exampleKo": "지역 화가들이 학교 옆벽에 화려한 벽화를 그렸어요.",
+    "level": "advanced",
+    "tags": [
+      "art"
+    ]
+  },
+  {
+    "id": "s7974",
+    "word": "duet",
+    "meaning": "이중창, 이중주",
+    "pos": "noun",
+    "example": "The two sisters sang a beautiful duet at the school concert.",
+    "exampleKo": "두 자매는 학교 음악회에서 아름다운 이중창을 불렀어요.",
+    "level": "advanced",
+    "tags": [
+      "art"
+    ]
+  },
+  {
+    "id": "s7975",
+    "word": "ensemble",
+    "meaning": "합주단, 앙상블",
+    "pos": "noun",
+    "example": "A small jazz ensemble played in the hotel lobby every evening.",
+    "exampleKo": "작은 재즈 합주단이 매일 저녁 호텔 로비에서 연주했어요.",
+    "level": "advanced",
+    "tags": [
+      "art"
+    ]
+  },
+  {
+    "id": "s7976",
+    "word": "causation",
+    "meaning": "원인과 결과의 관계, 인과성",
+    "pos": "noun",
+    "example": "Correlation between two things does not always prove causation.",
+    "exampleKo": "두 가지 사이의 상관관계가 늘 인과 관계를 증명하지는 않아요.",
+    "level": "advanced",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s7977",
+    "word": "longitudinal study",
+    "meaning": "종단 연구 (같은 대상을 오래 추적하는 연구)",
+    "pos": "noun",
+    "example": "A longitudinal study followed the same children for thirty years.",
+    "exampleKo": "한 종단 연구는 같은 아이들을 30년 동안 추적했어요.",
+    "level": "advanced",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s7978",
+    "word": "experimental group",
+    "meaning": "실험군",
+    "pos": "noun",
+    "example": "The experimental group received the new medicine for six weeks.",
+    "exampleKo": "실험군은 6주 동안 새 약을 받았어요.",
+    "level": "advanced",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s7979",
+    "word": "digestive system",
+    "meaning": "소화 기관, 소화계",
+    "pos": "noun",
+    "example": "Foods rich in fiber help keep the digestive system working well.",
+    "exampleKo": "섬유질이 풍부한 음식은 소화 기관이 잘 돌아가도록 도와요.",
+    "level": "advanced",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s7980",
+    "word": "circulatory system",
+    "meaning": "순환계",
+    "pos": "noun",
+    "example": "The heart is the center of the body's circulatory system.",
+    "exampleKo": "심장은 몸의 순환계의 중심이에요.",
+    "level": "advanced",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s7981",
+    "word": "periodic table",
+    "meaning": "주기율표",
+    "pos": "noun",
+    "example": "Students had to memorize the first twenty elements of the periodic table.",
+    "exampleKo": "학생들은 주기율표의 처음 원소 20개를 외워야 했어요.",
+    "level": "advanced",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s7982",
+    "word": "ozone layer",
+    "meaning": "오존층",
+    "pos": "noun",
+    "example": "The ozone layer protects life on Earth from harmful sunlight.",
+    "exampleKo": "오존층은 해로운 햇빛으로부터 지구 생명체를 보호해요.",
+    "level": "advanced",
+    "tags": [
+      "environment"
+    ]
+  },
+  {
+    "id": "s7983",
+    "word": "sleep deprivation",
+    "meaning": "수면 부족, 수면 박탈",
+    "pos": "noun",
+    "example": "Sleep deprivation can weaken memory and slow down reactions.",
+    "exampleKo": "수면 부족은 기억력을 떨어뜨리고 반응을 느리게 할 수 있어요.",
+    "level": "advanced",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "s7984",
+    "word": "test a hypothesis",
+    "meaning": "가설을 검증하다",
+    "pos": "verb",
+    "example": "Scientists design experiments carefully to test a hypothesis.",
+    "exampleKo": "과학자들은 가설을 검증하려고 실험을 꼼꼼하게 설계해요.",
+    "level": "advanced",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s7985",
+    "word": "emotional intelligence",
+    "meaning": "감성 지능",
+    "pos": "noun",
+    "example": "Leaders with high emotional intelligence understand their team's feelings.",
+    "exampleKo": "감성 지능이 높은 지도자는 팀원들의 감정을 이해해요.",
+    "level": "advanced",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s7986",
+    "word": "growth mindset",
+    "meaning": "성장형 사고방식",
+    "pos": "noun",
+    "example": "Students with a growth mindset see mistakes as chances to learn.",
+    "exampleKo": "성장형 사고방식을 가진 학생은 실수를 배울 기회로 봐요.",
+    "level": "advanced",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s7987",
+    "word": "canopy",
+    "meaning": "(숲의) 우거진 윗부분, 수관층",
+    "pos": "noun",
+    "example": "Many animals in the rainforest never leave the canopy.",
+    "exampleKo": "열대 우림의 많은 동물은 우거진 나무 꼭대기를 결코 떠나지 않아요.",
+    "level": "advanced",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s7988",
+    "word": "thaw",
+    "meaning": "녹다, 해동하다",
+    "pos": "verb",
+    "example": "The frozen river begins to thaw in early April.",
+    "exampleKo": "얼어붙은 강은 4월 초에 녹기 시작해요.",
+    "level": "advanced",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "s7989",
+    "word": "voltage",
+    "meaning": "전압",
+    "pos": "noun",
+    "example": "High voltage power lines can be very dangerous to touch.",
+    "exampleKo": "고압 전선은 만지면 매우 위험할 수 있어요.",
+    "level": "advanced",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s7990",
+    "word": "monumental",
+    "meaning": "기념비적인, 엄청난",
+    "pos": "adjective",
+    "example": "Building the Great Wall was a monumental task.",
+    "exampleKo": "만리장성을 쌓는 일은 엄청난 과업이었어요.",
+    "level": "advanced",
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "id": "s7991",
+    "word": "pathological",
+    "meaning": "병적인, 병리학의",
+    "pos": "adjective",
+    "example": "He had a pathological fear of small, closed spaces.",
+    "exampleKo": "그는 좁고 닫힌 공간을 병적으로 두려워했어요.",
+    "level": "advanced",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s7992",
+    "word": "ornamental",
+    "meaning": "(실용보다) 꾸밈을 위한, 관상용의",
+    "pos": "adjective",
+    "example": "The garden is full of ornamental plants from Japan.",
+    "exampleKo": "정원에는 일본에서 들여온 관상용 식물이 가득해요.",
+    "level": "advanced",
+    "tags": [
+      "art"
+    ]
+  },
+  {
+    "id": "s7993",
+    "word": "advantageous",
+    "meaning": "유리한, 이로운",
+    "pos": "adjective",
+    "example": "Speaking two languages is advantageous in many careers.",
+    "exampleKo": "두 언어를 하는 것은 많은 직업에서 유리해요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s7994",
+    "word": "dysfunctional",
+    "meaning": "제대로 기능하지 않는, 역기능의",
+    "pos": "adjective",
+    "example": "The novel describes a dysfunctional family that rarely talks.",
+    "exampleKo": "그 소설은 거의 대화하지 않는 역기능 가정을 그려요.",
+    "level": "advanced",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s7995",
+    "word": "orbital",
+    "meaning": "궤도의",
+    "pos": "adjective",
+    "example": "The satellite's orbital speed is about eight kilometers per second.",
+    "exampleKo": "그 위성의 궤도 속도는 초속 약 8킬로미터예요.",
+    "level": "advanced",
+    "tags": [
+      "science"
+    ]
+  },
+  {
+    "id": "s7996",
+    "word": "developmental",
+    "meaning": "발달의, 발달상의",
+    "pos": "adjective",
+    "example": "Children reach developmental stages at slightly different ages.",
+    "exampleKo": "아이들은 조금씩 다른 나이에 발달 단계에 이르러요.",
+    "level": "advanced",
+    "tags": [
+      "psychology"
+    ]
+  },
+  {
+    "id": "s7997",
+    "word": "parental",
+    "meaning": "부모의",
+    "pos": "adjective",
+    "example": "Parental support plays a big role in a child's success.",
+    "exampleKo": "부모의 지지는 아이의 성공에 큰 역할을 해요.",
+    "level": "advanced",
+    "tags": [
+      "society"
+    ]
+  },
+  {
+    "id": "s7998",
+    "word": "nutritional",
+    "meaning": "영양의, 영양상의",
+    "pos": "adjective",
+    "example": "Fresh vegetables from the garden have a very high nutritional value.",
+    "exampleKo": "텃밭에서 딴 신선한 채소는 영양가가 아주 높아요.",
+    "level": "advanced",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "s7999",
+    "word": "occupational",
+    "meaning": "직업의, 직업상의",
+    "pos": "adjective",
+    "example": "Back pain is a common occupational problem for drivers.",
+    "exampleKo": "허리 통증은 운전사들에게 흔한 직업병이에요.",
+    "level": "advanced",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "s8000",
+    "word": "vocational",
+    "meaning": "직업 교육의, 직업의",
+    "pos": "adjective",
+    "example": "The vocational school trains students to become electricians.",
+    "exampleKo": "그 직업 학교는 학생들을 전기 기술자로 양성해요.",
+    "level": "advanced",
+    "tags": [
+      "education"
+    ]
+  },
+  {
+    "id": "s8001",
+    "word": "intentional",
+    "meaning": "의도적인, 고의의",
+    "pos": "adjective",
+    "example": "The referee decided that the foul was intentional.",
+    "exampleKo": "심판은 그 반칙이 고의라고 판단했어요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s8002",
+    "word": "transitional",
+    "meaning": "과도기의, 전환기의",
+    "pos": "adjective",
+    "example": "Adolescence is a transitional period between childhood and adulthood.",
+    "exampleKo": "청소년기는 어린 시절과 성인기 사이의 과도기예요.",
+    "level": "advanced",
+    "tags": [
+      "general"
+    ]
+  },
+  {
+    "id": "s8003",
+    "word": "portrayal",
+    "meaning": "묘사, 연기",
+    "pos": "noun",
+    "example": "The actor received praise for his portrayal of a lonely old man.",
+    "exampleKo": "그 배우는 외로운 노인을 연기해 찬사를 받았어요.",
+    "level": "advanced",
+    "tags": [
+      "art"
+    ]
+  },
+  {
+    "id": "s8004",
+    "word": "escalation",
+    "meaning": "(분쟁의) 확대, 악화",
+    "pos": "noun",
+    "example": "Leaders met to prevent further escalation of the conflict.",
+    "exampleKo": "지도자들은 분쟁이 더 확대되는 것을 막으려고 만났어요.",
+    "level": "advanced",
+    "tags": [
+      "politics"
+    ]
   }
 ]
