@@ -940,8 +940,8 @@
     "word": "tease",
     "meaning": "놀리다",
     "pos": "verb",
-    "example": "Stop teasing your little brother, or he'll start crying again.",
-    "exampleKo": "동생 좀 그만 놀려, 또 울겠다.",
+    "example": "Don't tease your little brother, or he'll start crying again.",
+    "exampleKo": "동생 놀리지 마, 또 울겠다.",
     "level": "core",
     "tags": [
       "communication"
@@ -2536,8 +2536,8 @@
     "word": "sneeze",
     "meaning": "재채기하다",
     "pos": "verb",
-    "example": "I can't stop sneezing because of the dust.",
-    "exampleKo": "먼지 때문에 재채기가 멈추지 않아요.",
+    "example": "The dust in this room makes me sneeze again and again.",
+    "exampleKo": "이 방 먼지 때문에 자꾸 재채기가 나요.",
     "level": "basic",
     "tags": [
       "health"
@@ -3616,8 +3616,8 @@
     "word": "giggle",
     "meaning": "킥킥 웃다",
     "pos": "verb",
-    "example": "The kids couldn't stop giggling during the play.",
-    "exampleKo": "아이들은 연극 내내 킥킥거리며 웃음을 참지 못했어요.",
+    "example": "The kids began to giggle when the actor forgot his lines.",
+    "exampleKo": "배우가 대사를 까먹자 아이들이 킥킥거리기 시작했어요.",
     "level": "basic",
     "tags": [
       "feeling"
@@ -5308,8 +5308,8 @@
     "word": "reminisce",
     "meaning": "추억에 잠기다",
     "pos": "verb",
-    "example": "We spent the evening reminiscing about our college days.",
-    "exampleKo": "우리는 대학 시절 추억에 잠겨 저녁을 보냈어요.",
+    "example": "We love to reminisce about our college days whenever we meet.",
+    "exampleKo": "우리는 만날 때마다 대학 시절 이야기를 하며 추억에 잠기는 걸 좋아해요.",
     "level": "advanced",
     "tags": [
       "feeling"
@@ -16804,7 +16804,7 @@
     "word": "dawdle",
     "meaning": "꾸물거리다",
     "pos": "verb",
-    "example": "Stop dawdling and put your shoes on, we're already late.",
+    "example": "Don't dawdle, put your shoes on; we're already late.",
     "exampleKo": "꾸물대지 말고 신발 신어, 벌써 늦었어.",
     "level": "advanced",
     "tags": [
@@ -17728,8 +17728,8 @@
     "word": "sniffle",
     "meaning": "코를 훌쩍이다",
     "pos": "verb",
-    "example": "He kept sniffling during the movie because of his cold.",
-    "exampleKo": "그는 감기 때문에 영화 보는 내내 코를 훌쩍였어요.",
+    "example": "I heard him sniffle all through the movie because of his cold.",
+    "exampleKo": "그가 감기 때문에 영화 내내 코를 훌쩍이는 소리가 들렸어요.",
     "level": "advanced",
     "tags": [
       "health"
@@ -26764,8 +26764,8 @@
     "word": "whine",
     "meaning": "징징거리다, 낑낑대다",
     "pos": "verb",
-    "example": "Stop whining and help me carry these bags inside.",
-    "exampleKo": "그만 징징대고 이 가방들 안으로 나르는 것 좀 도와줘.",
+    "example": "Please don't whine; just help me carry these bags inside.",
+    "exampleKo": "징징대지 말고 이 가방들 안으로 나르는 것 좀 도와줘.",
     "level": "core",
     "tags": [
       "feeling"
@@ -31252,8 +31252,8 @@
     "word": "loser",
     "meaning": "진 사람, 패배자",
     "pos": "noun",
-    "example": "Don't be a sore loser; it's just a board game.",
-    "exampleKo": "진 걸로 너무 속상해하지 마, 그냥 보드게임이잖아.",
+    "example": "The loser of the race has to wash everyone's dishes tonight.",
+    "exampleKo": "경주에서 진 사람이 오늘 밤 모두의 설거지를 해야 해요.",
     "level": "basic",
     "tags": [
       "feeling"
