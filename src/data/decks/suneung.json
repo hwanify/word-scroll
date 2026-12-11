@@ -376,8 +376,8 @@
     "word": "local",
     "meaning": "지역의, 현지의",
     "pos": "adjective",
-    "example": "Our school cafeteria buys vegetables from local farmers.",
-    "exampleKo": "우리 학교 급식실은 지역 농부들에게서 채소를 사요.",
+    "example": "Our school cafeteria uses vegetables grown by local farmers.",
+    "exampleKo": "우리 학교 급식실은 지역 농부들이 기른 채소를 써요.",
     "level": "basic",
     "tags": [
       "society"
@@ -532,8 +532,8 @@
     "word": "provide",
     "meaning": "제공하다",
     "pos": "verb",
-    "example": "The school provides free lunch and books for all students.",
-    "exampleKo": "그 학교는 모든 학생에게 점심과 책을 무료로 제공해요.",
+    "example": "The school provides lunch and textbooks for all students.",
+    "exampleKo": "그 학교는 모든 학생에게 점심과 교과서를 제공해요.",
     "level": "basic",
     "tags": [
       "society"
@@ -1504,8 +1504,8 @@
     "word": "persuade",
     "meaning": "설득하다",
     "pos": "verb",
-    "example": "She persuaded her parents to buy a dog.",
-    "exampleKo": "그녀는 부모님을 설득해서 개를 사게 했어요.",
+    "example": "She persuaded her parents to adopt a dog from the shelter.",
+    "exampleKo": "그녀는 부모님을 설득해서 보호소에서 개를 입양하게 했어요.",
     "level": "core",
     "tags": [
       "language"
@@ -3664,8 +3664,8 @@
     "word": "offer",
     "meaning": "제공하다, 제안하다",
     "pos": "verb",
-    "example": "The museum offers free tours for students on weekends.",
-    "exampleKo": "그 박물관은 주말에 학생들에게 무료 관람 안내를 제공해요.",
+    "example": "The museum offers guided tours for students on weekends.",
+    "exampleKo": "그 박물관은 주말에 학생들에게 안내 관람을 제공해요.",
     "level": "basic",
     "tags": [
       "society"
@@ -4144,8 +4144,8 @@
     "word": "separate",
     "meaning": "분리하다, 나누다",
     "pos": "verb",
-    "example": "Please separate paper and plastic before you throw them away.",
-    "exampleKo": "버리기 전에 종이와 플라스틱을 분리해 주세요.",
+    "example": "A thin wall is all that separates our classroom from the library.",
+    "exampleKo": "얇은 벽 하나가 우리 교실과 도서관을 나누고 있어요.",
     "level": "basic",
     "tags": [
       "environment"
@@ -4552,8 +4552,8 @@
     "word": "wealth",
     "meaning": "부, 재산",
     "pos": "noun",
-    "example": "Health is a kind of wealth that cannot be bought.",
-    "exampleKo": "건강은 살 수 없는 일종의 재산이에요.",
+    "example": "Many people believe that good health is the greatest wealth of all.",
+    "exampleKo": "많은 사람이 건강이야말로 가장 큰 재산이라고 믿어요.",
     "level": "basic",
     "tags": [
       "economy"
@@ -4864,8 +4864,8 @@
     "word": "condition",
     "meaning": "상태, 조건",
     "pos": "noun",
-    "example": "The old house was in poor condition when they bought it.",
-    "exampleKo": "그들이 샀을 때 그 오래된 집은 상태가 좋지 않았어요.",
+    "example": "The old house was in poor condition when they moved in.",
+    "exampleKo": "그들이 이사 왔을 때 그 오래된 집은 상태가 좋지 않았어요.",
     "level": "basic",
     "tags": [
       "health"
@@ -5176,8 +5176,8 @@
     "word": "equipment",
     "meaning": "장비",
     "pos": "noun",
-    "example": "The lab bought new equipment to study tiny living things.",
-    "exampleKo": "그 연구실은 아주 작은 생물을 연구하려고 새 장비를 샀어요.",
+    "example": "The lab got new equipment to study tiny living things.",
+    "exampleKo": "그 연구실은 아주 작은 생물을 연구하려고 새 장비를 들였어요.",
     "level": "basic",
     "tags": [
       "science"
@@ -7168,8 +7168,8 @@
     "word": "surplus",
     "meaning": "과잉, 남는 양",
     "pos": "noun",
-    "example": "The farm sold its surplus vegetables at the market.",
-    "exampleKo": "그 농장은 남는 채소를 시장에서 팔았어요.",
+    "example": "In autumn, the village stores its surplus rice for the long winter.",
+    "exampleKo": "가을에 마을은 남는 쌀을 긴 겨울에 대비해 저장해요.",
     "level": "advanced",
     "tags": [
       "economy"
@@ -14128,8 +14128,8 @@
     "word": "prescription",
     "meaning": "처방전",
     "pos": "noun",
-    "example": "You need a prescription from a doctor to buy this medicine.",
-    "exampleKo": "이 약을 사려면 의사의 처방전이 필요해요.",
+    "example": "The doctor wrote a prescription for my cough and sore throat.",
+    "exampleKo": "의사가 기침과 목 아픔에 먹을 처방전을 써 주었어요.",
     "level": "core",
     "tags": [
       "health"
@@ -17704,8 +17704,8 @@
     "word": "bureaucracy",
     "meaning": "관료제, 관료주의",
     "pos": "noun",
-    "example": "Too much bureaucracy slows down even simple decisions.",
-    "exampleKo": "지나친 관료주의는 간단한 결정조차 늦춰요.",
+    "example": "Students often complain that school bureaucracy makes simple requests take weeks.",
+    "exampleKo": "학생들은 학교의 관료주의 때문에 간단한 요청도 몇 주씩 걸린다고 자주 불평해요.",
     "level": "advanced",
     "tags": [
       "society"
@@ -19192,8 +19192,8 @@
     "word": "proponent",
     "meaning": "지지자, 옹호자",
     "pos": "noun",
-    "example": "She is a strong proponent of free school meals.",
-    "exampleKo": "그녀는 무상 급식을 강하게 지지해요.",
+    "example": "She is a strong proponent of longer recess for young children.",
+    "exampleKo": "그녀는 어린아이들의 쉬는 시간을 늘리자고 강하게 주장해요.",
     "level": "advanced",
     "tags": [
       "society"
@@ -21424,8 +21424,8 @@
     "word": "duration",
     "meaning": "지속 기간",
     "pos": "noun",
-    "example": "Please stay in your seats for the duration of the flight.",
-    "exampleKo": "비행하는 동안 자리에 앉아 계세요.",
+    "example": "Students must stay silent for the entire duration of the exam.",
+    "exampleKo": "학생들은 시험 시간 내내 조용히 있어야 해요.",
     "level": "core",
     "tags": [
       "general"
@@ -22000,8 +22000,8 @@
     "word": "globalization",
     "meaning": "세계화",
     "pos": "noun",
-    "example": "Globalization has made it easy to buy products from other countries.",
-    "exampleKo": "세계화로 다른 나라 제품을 쉽게 살 수 있게 됐어요.",
+    "example": "Globalization has made foreign food and music part of daily life.",
+    "exampleKo": "세계화로 외국 음식과 음악이 일상의 일부가 되었어요.",
     "level": "core",
     "tags": [
       "economy"
@@ -27376,8 +27376,8 @@
     "word": "plethora",
     "meaning": "과다, 많음",
     "pos": "noun",
-    "example": "The Internet offers a plethora of free learning tools.",
-    "exampleKo": "인터넷에는 무료 학습 도구가 넘쳐나요.",
+    "example": "The Internet offers a plethora of online learning tools.",
+    "exampleKo": "인터넷에는 온라인 학습 도구가 넘쳐나요.",
     "level": "advanced",
     "tags": [
       "general"
@@ -27508,8 +27508,8 @@
     "word": "pristine",
     "meaning": "원래의, 깨끗한",
     "pos": "adjective",
-    "example": "The island is famous for its pristine beaches.",
-    "exampleKo": "그 섬은 깨끗한 해변으로 유명해요.",
+    "example": "Scientists hope to keep the Antarctic in its pristine condition.",
+    "exampleKo": "과학자들은 남극을 원래의 깨끗한 상태로 지키고 싶어 해요.",
     "level": "advanced",
     "tags": [
       "environment"
@@ -29200,8 +29200,8 @@
     "word": "steel",
     "meaning": "강철",
     "pos": "noun",
-    "example": "The bridge is made of steel and concrete.",
-    "exampleKo": "그 다리는 강철과 콘크리트로 만들어졌어요.",
+    "example": "The rise of steel production changed how cities were built in the 1800s.",
+    "exampleKo": "1800년대에 강철 생산이 늘면서 도시를 짓는 방식이 바뀌었어요.",
     "level": "basic",
     "tags": [
       "science"
@@ -30172,8 +30172,8 @@
     "word": "preservation",
     "meaning": "보존",
     "pos": "noun",
-    "example": "The group works for the preservation of old buildings.",
-    "exampleKo": "그 단체는 옛 건물을 보존하는 일을 해요.",
+    "example": "Cold, dry air helped the preservation of the ancient mummies.",
+    "exampleKo": "차고 건조한 공기가 고대 미라의 보존에 도움이 되었어요.",
     "level": "core",
     "tags": [
       "environment"
@@ -32284,8 +32284,8 @@
     "word": "dilapidated",
     "meaning": "낡아 빠진, 허물어진",
     "pos": "adjective",
-    "example": "They bought a dilapidated house and fixed it up.",
-    "exampleKo": "그들은 다 허물어진 집을 사서 수리했어요.",
+    "example": "They moved into a dilapidated house and slowly fixed it up.",
+    "exampleKo": "그들은 다 허물어진 집에 이사 와서 천천히 수리했어요.",
     "level": "advanced",
     "tags": [
       "home"
@@ -32800,8 +32800,8 @@
     "word": "incumbent",
     "meaning": "재임 중인, 의무로서 지워지는",
     "pos": "adjective",
-    "example": "The incumbent mayor is running for a second term.",
-    "exampleKo": "현 시장이 재선에 도전하고 있어요.",
+    "example": "The incumbent president faced tough questions during the televised debate.",
+    "exampleKo": "현직 대통령은 텔레비전 토론에서 어려운 질문을 받았어요.",
     "level": "advanced",
     "tags": [
       "society"
@@ -32812,8 +32812,8 @@
     "word": "indigent",
     "meaning": "궁핍한, 가난한",
     "pos": "adjective",
-    "example": "The clinic offers free care to indigent patients.",
-    "exampleKo": "그 진료소는 가난한 환자들에게 무료로 진료해 줘요.",
+    "example": "The clinic offers care to indigent patients who have nowhere else to go.",
+    "exampleKo": "그 진료소는 달리 갈 곳이 없는 가난한 환자들을 돌봐요.",
     "level": "advanced",
     "tags": [
       "society"
@@ -35548,8 +35548,8 @@
     "word": "unscrupulous",
     "meaning": "부도덕한, 파렴치한",
     "pos": "adjective",
-    "example": "Unscrupulous sellers sold fake medicine online to worried parents.",
-    "exampleKo": "파렴치한 판매자들이 걱정하는 부모들에게 가짜 약을 온라인으로 팔았어요.",
+    "example": "Unscrupulous websites spread fake medical advice to worried parents.",
+    "exampleKo": "파렴치한 웹사이트들이 걱정하는 부모들에게 가짜 의학 정보를 퍼뜨렸어요.",
     "level": "advanced",
     "tags": [
       "philosophy"
@@ -36592,8 +36592,8 @@
     "word": "maximum",
     "meaning": "최대, 최고",
     "pos": "noun",
-    "example": "The elevator can carry a maximum of ten people.",
-    "exampleKo": "그 엘리베이터는 최대 열 명까지 태울 수 있어요.",
+    "example": "Each answer should be a maximum of one hundred words.",
+    "exampleKo": "답은 하나당 최대 100단어여야 해요.",
     "level": "basic",
     "tags": [
       "general"
@@ -36988,8 +36988,8 @@
     "word": "senior",
     "meaning": "연장자의, 선배의",
     "pos": "adjective",
-    "example": "Senior citizens can ride the subway for free in Seoul.",
-    "exampleKo": "서울에서는 노인이 지하철을 무료로 탈 수 있어요.",
+    "example": "Senior citizens have special seats near the doors on Seoul subways.",
+    "exampleKo": "서울 지하철에는 문 근처에 노인을 위한 자리가 따로 있어요.",
     "level": "basic",
     "tags": [
       "society"
@@ -37792,8 +37792,8 @@
     "word": "recommendation",
     "meaning": "추천, 권고",
     "pos": "noun",
-    "example": "I bought this novel on my teacher's recommendation.",
-    "exampleKo": "선생님의 추천으로 이 소설을 샀어요.",
+    "example": "I read this novel on my teacher's recommendation.",
+    "exampleKo": "선생님의 추천으로 이 소설을 읽었어요.",
     "level": "basic",
     "tags": [
       "communication"
@@ -39436,8 +39436,8 @@
     "word": "mechanical",
     "meaning": "기계의, 기계적인",
     "pos": "adjective",
-    "example": "The flight was delayed because of a mechanical problem.",
-    "exampleKo": "기계 결함으로 비행기가 지연됐어요.",
+    "example": "The old clock still works because of its simple mechanical parts.",
+    "exampleKo": "그 오래된 시계는 단순한 기계 부품 덕분에 아직도 작동해요.",
     "level": "core",
     "tags": [
       "science"
@@ -40264,8 +40264,8 @@
     "word": "secondhand",
     "meaning": "중고의; 간접적인",
     "pos": "adjective",
-    "example": "He bought a secondhand guitar from a music store downtown.",
-    "exampleKo": "그는 시내 악기점에서 중고 기타를 샀어요.",
+    "example": "He learned to play on a secondhand guitar from his uncle.",
+    "exampleKo": "그는 삼촌에게 받은 중고 기타로 연주를 배웠어요.",
     "level": "core",
     "tags": [
       "economy"
@@ -43864,8 +43864,8 @@
     "word": "benefactor",
     "meaning": "후원자, 은인",
     "pos": "noun",
-    "example": "An unknown benefactor paid for the children's new playground.",
-    "exampleKo": "알려지지 않은 후원자가 아이들의 새 놀이터를 마련해 주었어요.",
+    "example": "An unknown benefactor built a new playground for the village children.",
+    "exampleKo": "알려지지 않은 후원자가 마을 아이들을 위해 새 놀이터를 지어 주었어요.",
     "level": "advanced",
     "tags": [
       "society"
@@ -48328,8 +48328,8 @@
     "word": "length",
     "meaning": "길이",
     "pos": "noun",
-    "example": "Measure the length of the table before you buy a cloth.",
-    "exampleKo": "식탁보를 사기 전에 식탁 길이를 재세요.",
+    "example": "Measure the length of the table before you make a cloth for it.",
+    "exampleKo": "식탁보를 만들기 전에 식탁 길이를 재세요.",
     "level": "basic",
     "tags": [
       "science"
@@ -59476,8 +59476,8 @@
     "word": "intermission",
     "meaning": "(공연의) 휴식 시간",
     "pos": "noun",
-    "example": "We bought snacks during the intermission between the two halves of the show.",
-    "exampleKo": "우리는 공연 중간 휴식 시간에 간식을 샀어요.",
+    "example": "We stretched our legs during the intermission between the two halves of the show.",
+    "exampleKo": "우리는 공연 중간 휴식 시간에 다리를 쭉 폈어요.",
     "level": "advanced",
     "tags": [
       "art"
@@ -59692,8 +59692,8 @@
     "word": "attainment",
     "meaning": "성취, 달성",
     "pos": "noun",
-    "example": "The school measures the attainment of each student every term.",
-    "exampleKo": "학교는 학기마다 학생 개개인의 성취도를 측정해요.",
+    "example": "Hard work alone does not guarantee the attainment of every goal.",
+    "exampleKo": "노력만으로 모든 목표를 이룰 수 있는 건 아니에요.",
     "level": "advanced",
     "tags": [
       "education"
@@ -68476,8 +68476,8 @@
     "word": "worldwide",
     "meaning": "전 세계적으로",
     "pos": "adverb",
-    "example": "The singer's new album sold millions of copies worldwide.",
-    "exampleKo": "그 가수의 새 앨범은 전 세계적으로 수백만 장 팔렸어요.",
+    "example": "The singer's new song has been streamed millions of times worldwide.",
+    "exampleKo": "그 가수의 신곡은 전 세계적으로 수백만 번 재생됐어요.",
     "level": "core",
     "tags": [
       "society"
@@ -70444,8 +70444,8 @@
     "word": "alcoholic",
     "meaning": "술의, 알코올이 든",
     "pos": "adjective",
-    "example": "Teenagers are not allowed to buy alcoholic drinks.",
-    "exampleKo": "십 대는 술을 살 수 없어요.",
+    "example": "Teenagers are not allowed to drink alcoholic beverages in Korea.",
+    "exampleKo": "한국에서 십 대는 술을 마실 수 없어요.",
     "level": "core",
     "tags": [
       "health"
@@ -70900,8 +70900,8 @@
     "word": "pharmacy",
     "meaning": "약국",
     "pos": "noun",
-    "example": "You can buy cold medicine at the pharmacy near the hospital.",
-    "exampleKo": "병원 근처 약국에서 감기약을 살 수 있어요.",
+    "example": "You can get cold medicine at the pharmacy near the hospital.",
+    "exampleKo": "병원 근처 약국에서 감기약을 구할 수 있어요.",
     "level": "core",
     "tags": [
       "health"

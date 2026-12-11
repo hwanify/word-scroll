@@ -2872,8 +2872,8 @@
     "word": "provide",
     "meaning": "제공하다",
     "pos": "verb",
-    "example": "We provide free training for all new members.",
-    "exampleKo": "저희는 모든 신입 회원에게 무료 교육을 제공해요.",
+    "example": "We provide hands-on training for all new members of the team.",
+    "exampleKo": "저희는 모든 신입 팀원에게 실습 위주 교육을 제공해요.",
     "level": "basic",
     "tags": [
       "business"
@@ -3640,8 +3640,8 @@
     "word": "name tag",
     "meaning": "이름표",
     "pos": "noun",
-    "example": "Please wear your name tag during the conference.",
-    "exampleKo": "학회 동안 이름표를 달아 주세요.",
+    "example": "Pick up your name tag at the front desk before the session.",
+    "exampleKo": "세션 전에 안내 데스크에서 이름표를 받아 가세요.",
     "level": "basic",
     "tags": [
       "event"
@@ -5884,8 +5884,8 @@
     "word": "regulatory",
     "meaning": "규제의, 단속하는",
     "pos": "adjective",
-    "example": "The new medicine still needs regulatory approval before it can be sold.",
-    "exampleKo": "새 약은 판매되기 전에 아직 규제 당국의 승인이 필요해요.",
+    "example": "The new medicine still needs regulatory approval before it reaches patients.",
+    "exampleKo": "새 약은 환자에게 쓰이기 전에 아직 규제 당국의 승인이 필요해요.",
     "level": "advanced",
     "tags": [
       "legal"
@@ -8884,8 +8884,8 @@
     "word": "coworking",
     "meaning": "공유 업무 공간의",
     "pos": "adjective",
-    "example": "Many freelancers rent desks in a coworking space downtown.",
-    "exampleKo": "많은 프리랜서가 시내 공유 오피스에 책상을 빌려요.",
+    "example": "Many freelancers share desks in a coworking space downtown.",
+    "exampleKo": "많은 프리랜서가 시내 공유 오피스에서 책상을 함께 써요.",
     "level": "core",
     "tags": [
       "office"
@@ -10780,8 +10780,8 @@
     "word": "incubator",
     "meaning": "창업 보육 기관",
     "pos": "noun",
-    "example": "The university incubator gives new startups free office space.",
-    "exampleKo": "대학 창업 보육 센터는 새 스타트업에 사무 공간을 무료로 줘요.",
+    "example": "The university incubator gives new startups office space and mentoring.",
+    "exampleKo": "대학 창업 보육 센터는 새 스타트업에 사무 공간과 멘토링을 제공해요.",
     "level": "advanced",
     "tags": [
       "business"
@@ -16312,8 +16312,8 @@
     "word": "naysayer",
     "meaning": "반대만 하는 사람, 비관론자",
     "pos": "noun",
-    "example": "The naysayers were wrong, and the new product sold out in a week.",
-    "exampleKo": "비관론자들의 예상과 달리 새 제품은 일주일 만에 다 팔렸어요.",
+    "example": "The naysayers were wrong, and the new product was a huge hit.",
+    "exampleKo": "비관론자들의 예상과 달리 새 제품은 크게 성공했어요.",
     "level": "advanced",
     "tags": [
       "work"
@@ -18868,8 +18868,8 @@
     "word": "coworking space",
     "meaning": "공유 오피스",
     "pos": "noun",
-    "example": "Our small team rents desks in a coworking space downtown.",
-    "exampleKo": "우리 작은 팀은 시내 공유 오피스에서 책상을 빌려 써요.",
+    "example": "Our small team works out of a coworking space downtown.",
+    "exampleKo": "우리 작은 팀은 시내 공유 오피스에서 일해요.",
     "level": "core",
     "tags": [
       "office"
@@ -23080,8 +23080,8 @@
     "word": "moderator",
     "meaning": "사회자, 진행자",
     "pos": "noun",
-    "example": "The moderator kept each speaker to five minutes.",
-    "exampleKo": "사회자가 연사마다 발언 시간을 5분으로 맞췄어요.",
+    "example": "The moderator opened the panel by introducing each guest.",
+    "exampleKo": "사회자가 패널 토론을 시작하며 게스트를 한 명씩 소개했어요.",
     "level": "advanced",
     "tags": [
       "event"
@@ -29956,8 +29956,8 @@
     "word": "unilateral",
     "meaning": "일방적인",
     "pos": "adjective",
-    "example": "The supplier made a unilateral decision to change the delivery days.",
-    "exampleKo": "공급업체가 일방적으로 배송 요일을 바꾸기로 결정했어요.",
+    "example": "A unilateral change to the contract is not allowed without written consent.",
+    "exampleKo": "서면 동의 없이 계약을 일방적으로 바꿀 수는 없어요.",
     "level": "advanced",
     "tags": [
       "business"

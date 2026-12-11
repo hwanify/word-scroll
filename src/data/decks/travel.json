@@ -448,8 +448,8 @@
     "word": "souvenir",
     "meaning": "기념품",
     "pos": "noun",
-    "example": "I bought a small souvenir for my sister.",
-    "exampleKo": "여동생에게 줄 작은 기념품을 샀어요.",
+    "example": "I picked out a small souvenir for my sister at the market.",
+    "exampleKo": "시장에서 여동생에게 줄 작은 기념품을 골랐어요.",
     "level": "basic",
     "tags": [
       "sightseeing"
@@ -832,8 +832,8 @@
     "word": "customs",
     "meaning": "세관",
     "pos": "noun",
-    "example": "We waited an hour to get through customs.",
-    "exampleKo": "세관을 통과하는 데 한 시간 기다렸어요.",
+    "example": "Our bags were checked carefully when we went through customs.",
+    "exampleKo": "세관을 지날 때 가방을 꼼꼼히 검사받았어요.",
     "level": "core",
     "tags": [
       "airport"
@@ -1024,8 +1024,8 @@
     "word": "admission",
     "meaning": "입장",
     "pos": "noun",
-    "example": "Admission is free for children under six and adults over seventy.",
-    "exampleKo": "여섯 살 미만 어린이와 일흔 살 넘은 어른은 입장이 무료예요.",
+    "example": "Admission to the castle ends one hour before closing time.",
+    "exampleKo": "성 입장은 문 닫기 한 시간 전에 마감돼요.",
     "level": "core",
     "tags": [
       "sightseeing"
@@ -1036,8 +1036,8 @@
     "word": "scenic",
     "meaning": "경치가 좋은",
     "pos": "adjective",
-    "example": "We took the scenic route along the coast.",
-    "exampleKo": "해안을 따라 경치 좋은 길로 갔어요.",
+    "example": "The scenic train ride through the mountains took about three hours.",
+    "exampleKo": "산을 지나는 경치 좋은 기차 여행은 세 시간쯤 걸렸어요.",
     "level": "core",
     "tags": [
       "sightseeing"
@@ -1120,8 +1120,8 @@
     "word": "license",
     "meaning": "면허(증)",
     "pos": "noun",
-    "example": "To rent a car here, you need an international driver's license.",
-    "exampleKo": "여기서 차를 빌리려면 국제 운전면허증이 필요해요.",
+    "example": "Always carry your license when you drive a car in another country.",
+    "exampleKo": "다른 나라에서 차를 운전할 때는 항상 면허증을 가지고 다니세요.",
     "level": "core",
     "tags": [
       "transport"
@@ -1780,8 +1780,8 @@
     "word": "amenity",
     "meaning": "편의 시설, 편의 용품",
     "pos": "noun",
-    "example": "Free Wi-Fi is a basic amenity these days.",
-    "exampleKo": "요즘 무료 와이파이는 기본 편의 시설이에요.",
+    "example": "Wi-Fi is a basic amenity that most travelers expect these days.",
+    "exampleKo": "요즘 와이파이는 대부분의 여행객이 기대하는 기본 편의 시설이에요.",
     "level": "advanced",
     "tags": [
       "hotel"
@@ -2368,8 +2368,8 @@
     "word": "aisle seat",
     "meaning": "통로 쪽 좌석",
     "pos": "noun",
-    "example": "I always ask for an aisle seat on long flights.",
-    "exampleKo": "장거리 비행에서는 항상 통로 쪽 자리를 달라고 해요.",
+    "example": "An aisle seat makes it easier to stretch your legs on long flights.",
+    "exampleKo": "통로 쪽 좌석이면 장거리 비행에서 다리를 펴기 더 쉬워요.",
     "level": "basic",
     "tags": [
       "airport"
@@ -2680,8 +2680,8 @@
     "word": "ticket office",
     "meaning": "매표소",
     "pos": "noun",
-    "example": "You can buy train tickets at the ticket office.",
-    "exampleKo": "기차표는 매표소에서 살 수 있어요.",
+    "example": "The ticket office at the station opens at six in the morning.",
+    "exampleKo": "역 매표소는 아침 6시에 문을 열어요.",
     "level": "basic",
     "tags": [
       "transport"
@@ -2860,8 +2860,8 @@
     "word": "closed",
     "meaning": "닫힌, 휴무인",
     "pos": "adjective",
-    "example": "Most shops are closed on public holidays, so buy snacks today.",
-    "exampleKo": "공휴일에는 가게가 대부분 문을 닫으니 오늘 간식을 사 두세요.",
+    "example": "Most shops are closed on public holidays, so get snacks today.",
+    "exampleKo": "공휴일에는 가게가 대부분 문을 닫으니 오늘 간식을 챙겨 두세요.",
     "level": "basic",
     "tags": [
       "sightseeing"
@@ -2884,8 +2884,8 @@
     "word": "gift",
     "meaning": "선물",
     "pos": "noun",
-    "example": "I bought a small gift for my host family.",
-    "exampleKo": "홈스테이 가족에게 줄 작은 선물을 샀어요.",
+    "example": "I brought a small gift from Korea for my host family.",
+    "exampleKo": "홈스테이 가족에게 줄 작은 선물을 한국에서 가져왔어요.",
     "level": "basic",
     "tags": [
       "retail"
@@ -3472,8 +3472,8 @@
     "word": "domestic",
     "meaning": "국내의",
     "pos": "adjective",
-    "example": "Domestic flights leave from Terminal 2, so take the free shuttle.",
-    "exampleKo": "국내선은 2터미널에서 출발하니 무료 셔틀을 타세요.",
+    "example": "Domestic flights leave from Terminal 2, so take the shuttle there.",
+    "exampleKo": "국내선은 2터미널에서 출발하니 셔틀을 타고 가세요.",
     "level": "core",
     "tags": [
       "airport"
@@ -3700,8 +3700,8 @@
     "word": "minibar",
     "meaning": "객실 미니바",
     "pos": "noun",
-    "example": "The drinks in the minibar are not free.",
-    "exampleKo": "미니바 음료는 무료가 아니에요.",
+    "example": "The minibar in our room was full of drinks and snacks.",
+    "exampleKo": "우리 방 미니바에는 음료와 간식이 가득했어요.",
     "level": "core",
     "tags": [
       "hotel"
@@ -3952,8 +3952,8 @@
     "word": "food stall",
     "meaning": "음식 노점",
     "pos": "noun",
-    "example": "We bought dumplings from a food stall by the river.",
-    "exampleKo": "강가 음식 노점에서 만두를 샀어요.",
+    "example": "We had dumplings at a food stall by the river.",
+    "exampleKo": "강가 음식 노점에서 만두를 먹었어요.",
     "level": "core",
     "tags": [
       "food"
@@ -5068,8 +5068,8 @@
     "word": "hospitable",
     "meaning": "환대하는, 친절한",
     "pos": "adjective",
-    "example": "The villagers were very hospitable and invited us to dinner.",
-    "exampleKo": "마을 사람들은 아주 친절하게 우리를 저녁 식사에 초대했어요.",
+    "example": "Our hospitable hosts made us feel at home from the first day.",
+    "exampleKo": "친절한 집주인 덕분에 첫날부터 집처럼 편하게 지냈어요.",
     "level": "advanced",
     "tags": [
       "culture"
@@ -5284,8 +5284,8 @@
     "word": "audio guide",
     "meaning": "음성 안내기",
     "pos": "noun",
-    "example": "You can rent an audio guide at the entrance.",
-    "exampleKo": "입구에서 음성 안내기를 빌릴 수 있어요.",
+    "example": "The audio guide explains each painting in six different languages.",
+    "exampleKo": "음성 안내기는 그림마다 여섯 개 언어로 설명해 줘요.",
     "level": "core",
     "tags": [
       "sightseeing"
@@ -5596,8 +5596,8 @@
     "word": "painkiller",
     "meaning": "진통제",
     "pos": "noun",
-    "example": "Can I buy painkillers without a prescription here?",
-    "exampleKo": "여기서는 처방전 없이 진통제를 살 수 있나요?",
+    "example": "Can I get painkillers without a prescription here?",
+    "exampleKo": "여기서는 처방전 없이 진통제를 구할 수 있나요?",
     "level": "core",
     "tags": [
       "health"
@@ -6076,8 +6076,8 @@
     "word": "canoe",
     "meaning": "카누",
     "pos": "noun",
-    "example": "You can rent a canoe at the dock and explore the river.",
-    "exampleKo": "선착장에서 카누를 빌려 강을 둘러볼 수 있어요.",
+    "example": "We took a canoe from the dock and explored the quiet river.",
+    "exampleKo": "선착장에서 카누를 타고 조용한 강을 둘러봤어요.",
     "level": "basic",
     "tags": [
       "sightseeing"
@@ -6220,7 +6220,7 @@
     "word": "Wi-Fi",
     "meaning": "와이파이",
     "pos": "noun",
-    "example": "Is there free Wi-Fi in the rooms, or only in the lobby?",
+    "example": "Is there Wi-Fi in the rooms, or only in the lobby?",
     "exampleKo": "객실에서도 와이파이가 되나요, 아니면 로비에서만 되나요?",
     "level": "basic",
     "tags": [
@@ -6280,8 +6280,8 @@
     "word": "toiletries",
     "meaning": "세면도구",
     "pos": "noun",
-    "example": "The hotel gives free toiletries like shampoo and toothpaste.",
-    "exampleKo": "그 호텔은 샴푸와 치약 같은 세면도구를 무료로 줘요.",
+    "example": "The hotel provides toiletries like shampoo and toothpaste in every room.",
+    "exampleKo": "그 호텔은 객실마다 샴푸와 치약 같은 세면도구를 갖춰 두고 있어요.",
     "level": "core",
     "tags": [
       "hotel"
@@ -6304,8 +6304,8 @@
     "word": "stairs",
     "meaning": "계단",
     "pos": "noun",
-    "example": "The elevator is broken, so we have to take the stairs.",
-    "exampleKo": "엘리베이터가 고장 나서 계단으로 가야 해요.",
+    "example": "Our room is on the third floor, so we'll use the stairs.",
+    "exampleKo": "방이 3층이라 계단으로 갈 거예요.",
     "level": "basic",
     "tags": [
       "direction"
@@ -8140,8 +8140,8 @@
     "word": "photo ID",
     "meaning": "사진이 있는 신분증",
     "pos": "noun",
-    "example": "You need a photo ID to rent a bike at the station.",
-    "exampleKo": "역에서 자전거를 빌리려면 사진이 있는 신분증이 필요해요.",
+    "example": "You need a photo ID to check in at the hostel.",
+    "exampleKo": "호스텔에 체크인하려면 사진이 있는 신분증이 필요해요.",
     "level": "core",
     "tags": [
       "rules"
@@ -8344,8 +8344,8 @@
     "word": "shuttle bus",
     "meaning": "셔틀버스",
     "pos": "noun",
-    "example": "A free shuttle bus runs between the hotel and the beach.",
-    "exampleKo": "호텔과 해변 사이에 무료 셔틀버스가 다녀요.",
+    "example": "A shuttle bus runs between the hotel and the beach every thirty minutes.",
+    "exampleKo": "호텔과 해변 사이에 셔틀버스가 30분마다 다녀요.",
     "level": "core",
     "tags": [
       "transport"
@@ -8380,8 +8380,8 @@
     "word": "driver's license",
     "meaning": "운전면허증",
     "pos": "noun",
-    "example": "You need your driver's license and passport to rent a car.",
-    "exampleKo": "차를 빌리려면 운전면허증과 여권이 필요해요.",
+    "example": "Police may ask to see your driver's license and passport at checkpoints.",
+    "exampleKo": "검문소에서 경찰이 운전면허증과 여권을 보자고 할 수 있어요.",
     "level": "core",
     "tags": [
       "transport"
@@ -8584,8 +8584,8 @@
     "word": "international driving permit",
     "meaning": "국제 운전면허증",
     "pos": "noun",
-    "example": "Get an international driving permit before you rent a car abroad.",
-    "exampleKo": "해외에서 차를 빌리기 전에 국제 운전면허증을 발급받으세요.",
+    "example": "Get an international driving permit before you drive abroad.",
+    "exampleKo": "해외에서 운전하기 전에 국제 운전면허증을 발급받으세요.",
     "level": "advanced",
     "tags": [
       "transport"
@@ -9076,8 +9076,8 @@
     "word": "visitor center",
     "meaning": "방문자 센터",
     "pos": "noun",
-    "example": "Stop at the visitor center for free maps of the hiking trails.",
-    "exampleKo": "방문자 센터에 들러 등산로 지도를 무료로 받으세요.",
+    "example": "Stop at the visitor center for maps of the hiking trails.",
+    "exampleKo": "방문자 센터에 들러 등산로 지도를 받으세요.",
     "level": "advanced",
     "tags": [
       "sightseeing"
@@ -9712,8 +9712,8 @@
     "word": "soft drink",
     "meaning": "탄산음료, 청량음료",
     "pos": "noun",
-    "example": "Soft drinks and water are free with every lunch set.",
-    "exampleKo": "점심 세트마다 탄산음료와 물이 함께 나와요.",
+    "example": "Every lunch set comes with a soft drink or a bottle of water.",
+    "exampleKo": "점심 세트마다 탄산음료나 물 한 병이 함께 나와요.",
     "level": "basic",
     "tags": [
       "food"
@@ -9964,8 +9964,8 @@
     "word": "walking tour",
     "meaning": "도보 투어",
     "pos": "noun",
-    "example": "The free walking tour starts in front of the city hall at ten.",
-    "exampleKo": "무료 도보 투어는 10시에 시청 앞에서 시작해요.",
+    "example": "The walking tour starts in front of the city hall at ten.",
+    "exampleKo": "도보 투어는 10시에 시청 앞에서 시작해요.",
     "level": "basic",
     "tags": [
       "sightseeing"
@@ -10180,8 +10180,8 @@
     "word": "perfume",
     "meaning": "향수",
     "pos": "noun",
-    "example": "I bought a small bottle of perfume at the duty-free shop.",
-    "exampleKo": "면세점에서 작은 향수 한 병을 샀어요.",
+    "example": "I picked out a small bottle of perfume as a gift for my mother.",
+    "exampleKo": "엄마에게 드릴 선물로 작은 향수 한 병을 골랐어요.",
     "level": "basic",
     "tags": [
       "retail"
@@ -10384,8 +10384,8 @@
     "word": "stall",
     "meaning": "(시장의) 가판대, 노점",
     "pos": "noun",
-    "example": "We bought fresh mango juice from a small stall by the beach.",
-    "exampleKo": "해변 옆 작은 노점에서 신선한 망고 주스를 샀어요.",
+    "example": "We drank fresh mango juice at a small stall by the beach.",
+    "exampleKo": "해변 옆 작은 노점에서 신선한 망고 주스를 마셨어요.",
     "level": "core",
     "tags": [
       "retail"
@@ -10396,8 +10396,8 @@
     "word": "cosmetics",
     "meaning": "화장품",
     "pos": "noun",
-    "example": "The duty-free area has a large section for cosmetics.",
-    "exampleKo": "면세 구역에는 화장품 코너가 넓게 있어요.",
+    "example": "The airport has a large section for cosmetics near Gate 10.",
+    "exampleKo": "공항 10번 탑승구 근처에 화장품 코너가 넓게 있어요.",
     "level": "core",
     "tags": [
       "retail"
@@ -10408,8 +10408,8 @@
     "word": "keychain",
     "meaning": "열쇠고리",
     "pos": "noun",
-    "example": "I bought a small keychain for each of my coworkers.",
-    "exampleKo": "동료마다 작은 열쇠고리를 하나씩 샀어요.",
+    "example": "I picked up a small keychain for each of my coworkers.",
+    "exampleKo": "동료마다 줄 작은 열쇠고리를 하나씩 골랐어요.",
     "level": "core",
     "tags": [
       "retail"
@@ -10936,8 +10936,8 @@
     "word": "room upgrade",
     "meaning": "객실 업그레이드",
     "pos": "noun",
-    "example": "We got a free room upgrade because it was our anniversary.",
-    "exampleKo": "기념일이라서 객실을 무료로 업그레이드받았어요.",
+    "example": "The hotel gave us a room upgrade because it was our anniversary.",
+    "exampleKo": "기념일이라서 호텔이 객실을 업그레이드해 줬어요.",
     "level": "core",
     "tags": [
       "hotel"
@@ -14464,8 +14464,8 @@
     "word": "pilot",
     "meaning": "조종사, 기장",
     "pos": "noun",
-    "example": "The pilot announced that we would land twenty minutes early.",
-    "exampleKo": "기장은 우리가 20분 일찍 착륙할 거라고 안내했어요.",
+    "example": "The pilot asked everyone to fasten their seat belts because of turbulence.",
+    "exampleKo": "기장이 난기류 때문에 모두 안전벨트를 매 달라고 했어요.",
     "level": "basic",
     "tags": [
       "airport"
@@ -14716,8 +14716,8 @@
     "word": "taco",
     "meaning": "타코",
     "pos": "noun",
-    "example": "We bought fish tacos from a food truck near the beach.",
-    "exampleKo": "우리는 해변 근처 푸드 트럭에서 생선 타코를 샀어요.",
+    "example": "We had fish tacos from a food truck near the beach.",
+    "exampleKo": "우리는 해변 근처 푸드 트럭에서 생선 타코를 먹었어요.",
     "level": "basic",
     "tags": [
       "food"
@@ -14812,8 +14812,8 @@
     "word": "convenience store",
     "meaning": "편의점",
     "pos": "noun",
-    "example": "You can buy snacks and phone chargers at any convenience store.",
-    "exampleKo": "간식과 휴대폰 충전기는 어느 편의점에서든 살 수 있어요.",
+    "example": "You can find snacks and phone chargers at any convenience store.",
+    "exampleKo": "간식과 휴대폰 충전기는 어느 편의점에서든 찾을 수 있어요.",
     "level": "basic",
     "tags": [
       "daily"
@@ -15028,8 +15028,8 @@
     "word": "one-way",
     "meaning": "편도의; 일방통행의",
     "pos": "adjective",
-    "example": "I bought a one-way ticket because I'm not sure when I'll return.",
-    "exampleKo": "언제 돌아올지 몰라서 편도 표를 샀어요.",
+    "example": "This is a one-way street, so we have to drive around the block.",
+    "exampleKo": "여기는 일방통행이라 한 블록을 돌아가야 해요.",
     "level": "basic",
     "tags": [
       "transport"
@@ -15676,8 +15676,8 @@
     "word": "herbal tea",
     "meaning": "허브차",
     "pos": "noun",
-    "example": "The guesthouse offers free herbal tea in the evening.",
-    "exampleKo": "그 게스트하우스는 저녁에 허브차를 무료로 내줘요.",
+    "example": "The guesthouse serves herbal tea to guests in the evening.",
+    "exampleKo": "그 게스트하우스는 저녁에 손님들에게 허브차를 내줘요.",
     "level": "core",
     "tags": [
       "food"
@@ -15700,8 +15700,8 @@
     "word": "crepe",
     "meaning": "크레이프",
     "pos": "noun",
-    "example": "We bought a banana crepe from a stand near the cathedral.",
-    "exampleKo": "우리는 대성당 근처 가판대에서 바나나 크레이프를 샀어요.",
+    "example": "We shared a banana crepe from a stand near the cathedral.",
+    "exampleKo": "우리는 대성당 근처 가판대에서 바나나 크레이프를 나눠 먹었어요.",
     "level": "core",
     "tags": [
       "food"
@@ -16576,8 +16576,8 @@
     "word": "baguette",
     "meaning": "바게트",
     "pos": "noun",
-    "example": "We bought a fresh baguette and some cheese for a picnic.",
-    "exampleKo": "우리는 피크닉을 하려고 갓 구운 바게트와 치즈를 샀어요.",
+    "example": "We packed a fresh baguette and some cheese for a picnic.",
+    "exampleKo": "우리는 피크닉 가려고 갓 구운 바게트와 치즈를 챙겼어요.",
     "level": "basic",
     "tags": [
       "food"
@@ -16636,8 +16636,8 @@
     "word": "pretzel",
     "meaning": "프레첼",
     "pos": "noun",
-    "example": "You can buy warm pretzels at the stands around the square.",
-    "exampleKo": "광장 주변 가판대에서 따뜻한 프레첼을 살 수 있어요.",
+    "example": "The stands around the square serve warm pretzels all day long.",
+    "exampleKo": "광장 주변 가판대에는 하루 종일 따뜻한 프레첼이 있어요.",
     "level": "basic",
     "tags": [
       "food"
@@ -16840,8 +16840,8 @@
     "word": "sandwich",
     "meaning": "샌드위치",
     "pos": "noun",
-    "example": "We bought sandwiches at the station for the long train ride.",
-    "exampleKo": "긴 기차 여행에 먹으려고 역에서 샌드위치를 샀어요.",
+    "example": "We packed sandwiches for the long train ride to the coast.",
+    "exampleKo": "해안까지 가는 긴 기차 여행에 먹으려고 샌드위치를 쌌어요.",
     "level": "basic",
     "tags": [
       "food"
@@ -17164,8 +17164,8 @@
     "word": "t-shirt",
     "meaning": "티셔츠",
     "pos": "noun",
-    "example": "I bought a t-shirt with the city's name on it.",
-    "exampleKo": "도시 이름이 적힌 티셔츠를 하나 샀어요.",
+    "example": "I got a t-shirt with the city's name printed on it.",
+    "exampleKo": "도시 이름이 찍힌 티셔츠를 하나 장만했어요.",
     "level": "basic",
     "tags": [
       "retail"
@@ -17548,8 +17548,8 @@
     "word": "pineapple",
     "meaning": "파인애플",
     "pos": "noun",
-    "example": "The island's sweet pineapple is sold on every corner.",
-    "exampleKo": "그 섬의 달콤한 파인애플은 모퉁이마다 팔아요.",
+    "example": "The island's sweet pineapple grows in huge fields near the coast.",
+    "exampleKo": "그 섬의 달콤한 파인애플은 해안 근처 넓은 밭에서 자라요.",
     "level": "core",
     "tags": [
       "food"
