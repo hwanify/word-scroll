@@ -1478,7 +1478,7 @@
     "word": "organize",
     "meaning": "준비하다, 조직하다",
     "pos": "verb",
-    "example": "Who is organizing the farewell dinner for Ms. Park next Friday?",
+    "example": "Who will organize the farewell dinner for Ms. Park next Friday?",
     "level": "basic",
     "tags": [
       "event"
@@ -12632,7 +12632,7 @@
     "word": "examine",
     "meaning": "검토하다, 살펴보다",
     "pos": "verb",
-    "example": "A man is examining some papers at a desk by the window.",
+    "example": "The inspector will examine the papers on the desk before signing them.",
     "level": "basic",
     "tags": [
       "work"
@@ -12731,7 +12731,7 @@
     "word": "browse",
     "meaning": "둘러보다, 훑어보다",
     "pos": "verb",
-    "example": "Some customers are browsing the shelves in the bookstore.",
+    "example": "Customers like to browse the shelves before choosing a book.",
     "level": "basic",
     "tags": [
       "retail"
@@ -15624,7 +15624,7 @@
     "word": "contemplate",
     "meaning": "고려하다, 숙고하다",
     "pos": "verb",
-    "example": "The firm is contemplating a move to a larger office.",
+    "example": "The firm may contemplate a move to a larger office next year.",
     "level": "advanced",
     "tags": [
       "planning"
@@ -20255,7 +20255,7 @@
     "word": "refine",
     "meaning": "개량하다, 세련되게 하다",
     "pos": "verb",
-    "example": "The team spent a month refining the design of the new app.",
+    "example": "The team needs another month to refine the design of the new app.",
     "level": "advanced",
     "tags": [
       "product"
@@ -23324,7 +23324,7 @@
     "word": "slice",
     "meaning": "얇게 썰다",
     "pos": "verb",
-    "example": "The chef is slicing bread for the lunch buffet.",
+    "example": "The chef will slice the bread just before the lunch buffet opens.",
     "level": "core",
     "tags": [
       "food"
@@ -25436,7 +25436,7 @@
     "word": "paddle",
     "meaning": "(노로) 젓다",
     "pos": "verb",
-    "example": "Two people are paddling a canoe across the calm lake.",
+    "example": "Two people paddle a canoe across the calm lake at sunrise.",
     "level": "advanced",
     "tags": [
       "daily"
@@ -27988,7 +27988,7 @@
     "word": "investigate",
     "meaning": "조사하다",
     "pos": "verb",
-    "example": "The airline is investigating why the flight was delayed.",
+    "example": "The airline will investigate why the flight was delayed for three hours.",
     "level": "basic",
     "tags": [
       "rules"
@@ -29187,7 +29187,7 @@
     "word": "compose",
     "meaning": "작성하다; 구성하다; 작곡하다",
     "pos": "verb",
-    "example": "She spent an hour composing a reply to the customer's complaint.",
+    "example": "It took her an hour to compose a reply to the customer's complaint.",
     "level": "core",
     "tags": [
       "communication"
