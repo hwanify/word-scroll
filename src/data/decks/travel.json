@@ -23998,5 +23998,2405 @@
     "tags": [
       "transport"
     ]
+  },
+  {
+    "id": "t2022",
+    "word": "liquids bag",
+    "meaning": "(보안 검색용) 액체류 투명 봉투",
+    "pos": "noun",
+    "example": "Put your shampoo and lotion in the clear liquids bag.",
+    "exampleKo": "샴푸랑 로션은 투명 액체류 봉투에 넣으세요.",
+    "level": "advanced",
+    "tags": [
+      "airport"
+    ]
+  },
+  {
+    "id": "t2023",
+    "word": "pat-down",
+    "meaning": "몸수색",
+    "pos": "noun",
+    "example": "The alarm went off, so I had to get a quick pat-down.",
+    "exampleKo": "경보가 울려서 간단한 몸수색을 받아야 했어요.",
+    "level": "advanced",
+    "tags": [
+      "airport"
+    ]
+  },
+  {
+    "id": "t2024",
+    "word": "power adapter",
+    "meaning": "전원 어댑터, 변환 플러그",
+    "pos": "noun",
+    "example": "Don't forget a power adapter, because the outlets here are different.",
+    "exampleKo": "여기는 콘센트가 다르니까 변환 플러그 잊지 마세요.",
+    "level": "basic",
+    "tags": [
+      "travel"
+    ]
+  },
+  {
+    "id": "t2025",
+    "word": "compression socks",
+    "meaning": "압박 양말",
+    "pos": "noun",
+    "example": "Wearing compression socks on long flights helps your legs feel better.",
+    "exampleKo": "장거리 비행 때 압박 양말을 신으면 다리가 한결 편해요.",
+    "level": "advanced",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "t2026",
+    "word": "high-speed rail",
+    "meaning": "고속 철도",
+    "pos": "noun",
+    "example": "The high-speed rail gets you from Seoul to Busan in under three hours.",
+    "exampleKo": "고속 철도를 타면 서울에서 부산까지 세 시간도 안 걸려요.",
+    "level": "core",
+    "tags": [
+      "transport"
+    ]
+  },
+  {
+    "id": "t2027",
+    "word": "hop-on hop-off bus",
+    "meaning": "(자유 승하차) 시티 투어 버스",
+    "pos": "noun",
+    "example": "We took the hop-on hop-off bus to see all the main sights.",
+    "exampleKo": "주요 명소를 다 보려고 시티 투어 버스를 탔어요.",
+    "level": "core",
+    "tags": [
+      "sightseeing"
+    ]
+  },
+  {
+    "id": "t2028",
+    "word": "canceled flight",
+    "meaning": "결항편",
+    "pos": "noun",
+    "example": "After our canceled flight, the airline put us on a morning flight.",
+    "exampleKo": "비행기가 결항된 뒤 항공사가 아침 비행기로 바꿔 줬어요.",
+    "level": "basic",
+    "tags": [
+      "airport"
+    ]
+  },
+  {
+    "id": "t2029",
+    "word": "seat assignment",
+    "meaning": "좌석 배정",
+    "pos": "noun",
+    "example": "You can choose your seat assignment online when you check in.",
+    "exampleKo": "체크인할 때 온라인으로 좌석을 직접 고를 수 있어요.",
+    "level": "core",
+    "tags": [
+      "airport"
+    ]
+  },
+  {
+    "id": "t2030",
+    "word": "air traffic control",
+    "meaning": "항공 교통 관제",
+    "pos": "noun",
+    "example": "We waited on the runway for permission from air traffic control.",
+    "exampleKo": "관제탑 허가를 기다리며 활주로에서 대기했어요.",
+    "level": "advanced",
+    "tags": [
+      "airport"
+    ]
+  },
+  {
+    "id": "t2031",
+    "word": "hard-shell suitcase",
+    "meaning": "하드 케이스 여행 가방",
+    "pos": "noun",
+    "example": "A hard-shell suitcase protects fragile souvenirs better than a soft bag.",
+    "exampleKo": "하드 케이스 가방이 천 가방보다 깨지기 쉬운 기념품을 더 잘 지켜 줘요.",
+    "level": "advanced",
+    "tags": [
+      "travel"
+    ]
+  },
+  {
+    "id": "t2032",
+    "word": "duffel bag",
+    "meaning": "더플백, 원통형 가방",
+    "pos": "noun",
+    "example": "I packed everything for the weekend in one small duffel bag.",
+    "exampleKo": "주말 짐을 작은 더플백 하나에 다 챙겼어요.",
+    "level": "core",
+    "tags": [
+      "travel"
+    ]
+  },
+  {
+    "id": "t2033",
+    "word": "travel-size",
+    "meaning": "여행용 소형의",
+    "pos": "adjective",
+    "example": "I always pack travel-size bottles of shampoo and toothpaste.",
+    "exampleKo": "나는 항상 여행용 소형 샴푸와 치약을 챙겨요.",
+    "level": "core",
+    "tags": [
+      "travel"
+    ]
+  },
+  {
+    "id": "t2034",
+    "word": "vacation rental",
+    "meaning": "휴가용 임대 숙소",
+    "pos": "noun",
+    "example": "We stayed in a vacation rental with a kitchen and a garden.",
+    "exampleKo": "주방과 정원이 있는 휴가용 숙소에 묵었어요.",
+    "level": "advanced",
+    "tags": [
+      "hotel"
+    ]
+  },
+  {
+    "id": "t2035",
+    "word": "private bathroom",
+    "meaning": "전용 욕실",
+    "pos": "noun",
+    "example": "Does the room have a private bathroom or a shared one?",
+    "exampleKo": "방에 전용 욕실이 있나요, 아니면 공용인가요?",
+    "level": "basic",
+    "tags": [
+      "hotel"
+    ]
+  },
+  {
+    "id": "t2036",
+    "word": "communal kitchen",
+    "meaning": "공용 주방",
+    "pos": "noun",
+    "example": "Guests at the hostel can cook dinner in the communal kitchen.",
+    "exampleKo": "호스텔 손님은 공용 주방에서 저녁을 해 먹을 수 있어요.",
+    "level": "advanced",
+    "tags": [
+      "hotel"
+    ]
+  },
+  {
+    "id": "t2037",
+    "word": "common room",
+    "meaning": "(숙소) 공용 휴게실",
+    "pos": "noun",
+    "example": "We met travelers from five countries in the hostel's common room.",
+    "exampleKo": "호스텔 공용 휴게실에서 다섯 나라에서 온 여행자들을 만났어요.",
+    "level": "core",
+    "tags": [
+      "hotel"
+    ]
+  },
+  {
+    "id": "t2038",
+    "word": "room number",
+    "meaning": "객실 번호",
+    "pos": "noun",
+    "example": "Please tell me your room number and last name.",
+    "exampleKo": "객실 번호와 성을 말씀해 주세요.",
+    "level": "basic",
+    "tags": [
+      "hotel"
+    ]
+  },
+  {
+    "id": "t2039",
+    "word": "fast pass",
+    "meaning": "(놀이공원) 빠른 입장권",
+    "pos": "noun",
+    "example": "With a fast pass, we skipped the long lines for the rides.",
+    "exampleKo": "빠른 입장권 덕분에 놀이기구 긴 줄을 건너뛰었어요.",
+    "level": "core",
+    "tags": [
+      "sightseeing"
+    ]
+  },
+  {
+    "id": "t2040",
+    "word": "harbor cruise",
+    "meaning": "항구 유람선 관광",
+    "pos": "noun",
+    "example": "We took an evening harbor cruise to see the city lights.",
+    "exampleKo": "도시 불빛을 보려고 저녁 항구 유람선을 탔어요.",
+    "level": "core",
+    "tags": [
+      "sightseeing"
+    ]
+  },
+  {
+    "id": "t2041",
+    "word": "fishing village",
+    "meaning": "어촌 마을",
+    "pos": "noun",
+    "example": "We had grilled fish in a quiet fishing village by the sea.",
+    "exampleKo": "바닷가 조용한 어촌 마을에서 생선구이를 먹었어요.",
+    "level": "core",
+    "tags": [
+      "sightseeing"
+    ]
+  },
+  {
+    "id": "t2042",
+    "word": "brunch spot",
+    "meaning": "브런치 가게",
+    "pos": "noun",
+    "example": "Our host recommended a cozy brunch spot near the river.",
+    "exampleKo": "숙소 주인이 강가 근처 아늑한 브런치 가게를 추천해 줬어요.",
+    "level": "core",
+    "tags": [
+      "food"
+    ]
+  },
+  {
+    "id": "t2043",
+    "word": "rooftop restaurant",
+    "meaning": "옥상 레스토랑",
+    "pos": "noun",
+    "example": "We watched the sunset from a rooftop restaurant downtown.",
+    "exampleKo": "시내 옥상 레스토랑에서 해 지는 걸 봤어요.",
+    "level": "core",
+    "tags": [
+      "food"
+    ]
+  },
+  {
+    "id": "t2044",
+    "word": "local market",
+    "meaning": "현지 시장",
+    "pos": "noun",
+    "example": "We tasted fresh mangoes at the local market this morning.",
+    "exampleKo": "오늘 아침 현지 시장에서 신선한 망고를 맛봤어요.",
+    "level": "basic",
+    "tags": [
+      "retail"
+    ]
+  },
+  {
+    "id": "t2045",
+    "word": "local beer",
+    "meaning": "현지 맥주",
+    "pos": "noun",
+    "example": "Let's try a local beer with our seafood dinner tonight.",
+    "exampleKo": "오늘 해산물 저녁에 현지 맥주 한번 마셔 보자.",
+    "level": "basic",
+    "tags": [
+      "food"
+    ]
+  },
+  {
+    "id": "t2046",
+    "word": "craft beer",
+    "meaning": "수제 맥주",
+    "pos": "noun",
+    "example": "This small brewery is famous for its craft beer.",
+    "exampleKo": "이 작은 양조장은 수제 맥주로 유명해요.",
+    "level": "core",
+    "tags": [
+      "food"
+    ]
+  },
+  {
+    "id": "t2047",
+    "word": "no ice",
+    "meaning": "얼음 빼고",
+    "pos": "noun",
+    "example": "One lemonade with no ice, please; my teeth are sensitive.",
+    "exampleKo": "레모네이드 하나 얼음 빼고 주세요, 이가 시려서요.",
+    "level": "basic",
+    "tags": [
+      "food"
+    ]
+  },
+  {
+    "id": "t2048",
+    "word": "extra sauce",
+    "meaning": "소스 추가",
+    "pos": "noun",
+    "example": "Can I have some extra sauce on the side?",
+    "exampleKo": "소스를 따로 좀 더 주실 수 있나요?",
+    "level": "basic",
+    "tags": [
+      "food"
+    ]
+  },
+  {
+    "id": "t2049",
+    "word": "drugstore",
+    "meaning": "드러그스토어 (약·생활용품 가게)",
+    "pos": "noun",
+    "example": "There's a drugstore on the corner if you need sunscreen.",
+    "exampleKo": "선크림이 필요하면 모퉁이에 드러그스토어가 있어요.",
+    "level": "core",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "t2050",
+    "word": "antacid",
+    "meaning": "제산제, 위장약",
+    "pos": "noun",
+    "example": "I took an antacid after eating too much spicy food.",
+    "exampleKo": "매운 음식을 너무 많이 먹어서 제산제를 먹었어요.",
+    "level": "advanced",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "t2051",
+    "word": "allergy pills",
+    "meaning": "알레르기약",
+    "pos": "noun",
+    "example": "I always carry allergy pills in case of pollen or cats.",
+    "exampleKo": "꽃가루나 고양이 때문에 늘 알레르기약을 갖고 다녀요.",
+    "level": "core",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "t2052",
+    "word": "blister plaster",
+    "meaning": "물집 밴드",
+    "pos": "noun",
+    "example": "After hiking all day, I needed a blister plaster on my heel.",
+    "exampleKo": "하루 종일 걸었더니 뒤꿈치에 물집 밴드를 붙여야 했어요.",
+    "level": "advanced",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "t2053",
+    "word": "modest clothing",
+    "meaning": "노출이 적은 옷차림",
+    "pos": "noun",
+    "example": "Visitors must wear modest clothing inside the temple.",
+    "exampleKo": "사원 안에서는 노출이 적은 옷을 입어야 해요.",
+    "level": "core",
+    "tags": [
+      "rules"
+    ]
+  },
+  {
+    "id": "t2054",
+    "word": "no littering",
+    "meaning": "쓰레기 투기 금지",
+    "pos": "noun",
+    "example": "The sign on the beach says \"No littering\" in three languages.",
+    "exampleKo": "해변 표지판에 쓰레기 투기 금지라고 세 언어로 적혀 있어요.",
+    "level": "core",
+    "tags": [
+      "rules"
+    ]
+  },
+  {
+    "id": "t2055",
+    "word": "smoking area",
+    "meaning": "흡연 구역",
+    "pos": "noun",
+    "example": "Smoking is only allowed in the smoking area outside.",
+    "exampleKo": "흡연은 바깥 흡연 구역에서만 허용돼요.",
+    "level": "basic",
+    "tags": [
+      "rules"
+    ]
+  },
+  {
+    "id": "t2056",
+    "word": "exit only",
+    "meaning": "출구 전용",
+    "pos": "noun",
+    "example": "You can't go in through this door; it's exit only.",
+    "exampleKo": "이 문으로는 못 들어가요, 출구 전용이에요.",
+    "level": "basic",
+    "tags": [
+      "rules"
+    ]
+  },
+  {
+    "id": "t2057",
+    "word": "bus route",
+    "meaning": "버스 노선",
+    "pos": "noun",
+    "example": "This bus route goes past the castle and the old market.",
+    "exampleKo": "이 버스 노선은 성과 옛 시장을 지나가요.",
+    "level": "basic",
+    "tags": [
+      "transport"
+    ]
+  },
+  {
+    "id": "t2058",
+    "word": "bus schedule",
+    "meaning": "버스 시간표",
+    "pos": "noun",
+    "example": "According to the bus schedule, the next bus comes at noon.",
+    "exampleKo": "버스 시간표에 따르면 다음 버스는 정오에 와요.",
+    "level": "basic",
+    "tags": [
+      "transport"
+    ]
+  },
+  {
+    "id": "t2059",
+    "word": "scooter rental",
+    "meaning": "스쿠터 대여",
+    "pos": "noun",
+    "example": "We found a scooter rental shop near the beach.",
+    "exampleKo": "해변 근처에서 스쿠터 대여점을 찾았어요.",
+    "level": "core",
+    "tags": [
+      "transport"
+    ]
+  },
+  {
+    "id": "t2060",
+    "word": "jump-start",
+    "meaning": "(방전된 차의) 시동을 걸어 주다",
+    "pos": "verb",
+    "example": "A kind driver helped us jump-start our rental car.",
+    "exampleKo": "친절한 운전자가 렌터카 시동 거는 걸 도와줬어요.",
+    "level": "advanced",
+    "tags": [
+      "transport"
+    ]
+  },
+  {
+    "id": "t2061",
+    "word": "wander around",
+    "meaning": "이리저리 돌아다니다",
+    "pos": "verb",
+    "example": "We love to wander around the old streets without a map.",
+    "exampleKo": "우리는 지도 없이 옛 골목을 이리저리 돌아다니는 걸 좋아해요.",
+    "level": "core",
+    "tags": [
+      "sightseeing"
+    ]
+  },
+  {
+    "id": "t2062",
+    "word": "make a connection",
+    "meaning": "(비행기) 연결편을 타다",
+    "pos": "verb",
+    "example": "We only had forty minutes to make a connection in Dubai.",
+    "exampleKo": "두바이에서 연결편을 타기까지 40분밖에 없었어요.",
+    "level": "advanced",
+    "tags": [
+      "airport"
+    ]
+  },
+  {
+    "id": "t2063",
+    "word": "cancel a booking",
+    "meaning": "예약을 취소하다",
+    "pos": "verb",
+    "example": "How late can I cancel a booking at this hotel?",
+    "exampleKo": "이 호텔은 예약을 언제까지 취소할 수 있나요?",
+    "level": "core",
+    "tags": [
+      "hotel"
+    ]
+  },
+  {
+    "id": "t2064",
+    "word": "soak up the atmosphere",
+    "meaning": "분위기를 만끽하다",
+    "pos": "verb",
+    "example": "Sit in a café on the square and soak up the atmosphere.",
+    "exampleKo": "광장 카페에 앉아서 분위기를 만끽해 보세요.",
+    "level": "advanced",
+    "tags": [
+      "sightseeing"
+    ]
+  },
+  {
+    "id": "t2065",
+    "word": "backpack across",
+    "meaning": "배낭여행으로 ~을 돌다",
+    "pos": "verb",
+    "example": "After college, I want to backpack across South America for six months.",
+    "exampleKo": "대학 졸업하면 6개월 동안 남미를 배낭여행하고 싶어요.",
+    "level": "advanced",
+    "tags": [
+      "travel"
+    ]
+  },
+  {
+    "id": "t2066",
+    "word": "jet off",
+    "meaning": "(비행기로) 훌쩍 떠나다",
+    "pos": "verb",
+    "example": "They jet off to the beach every winter to escape the cold.",
+    "exampleKo": "그들은 추위를 피해 겨울마다 바닷가로 훌쩍 떠나요.",
+    "level": "advanced",
+    "tags": [
+      "travel"
+    ]
+  },
+  {
+    "id": "t2067",
+    "word": "live like a local",
+    "meaning": "현지인처럼 지내다",
+    "pos": "verb",
+    "example": "Staying in a small guesthouse lets you live like a local.",
+    "exampleKo": "작은 게스트하우스에 묵으면 현지인처럼 지낼 수 있어요.",
+    "level": "core",
+    "tags": [
+      "travel"
+    ]
+  },
+  {
+    "id": "t2068",
+    "word": "go through customs",
+    "meaning": "세관을 통과하다",
+    "pos": "verb",
+    "example": "After we go through customs, we'll look for the train to the city.",
+    "exampleKo": "세관을 통과하면 시내 가는 기차를 찾을 거예요.",
+    "level": "core",
+    "tags": [
+      "airport"
+    ]
+  },
+  {
+    "id": "t2069",
+    "word": "check a bag",
+    "meaning": "짐을 부치다",
+    "pos": "verb",
+    "example": "Do you want to check a bag, or just take it on board?",
+    "exampleKo": "짐을 부치시겠어요, 아니면 기내에 들고 타시겠어요?",
+    "level": "basic",
+    "tags": [
+      "airport"
+    ]
+  },
+  {
+    "id": "t2070",
+    "word": "mini fridge",
+    "meaning": "(객실) 소형 냉장고",
+    "pos": "noun",
+    "example": "There's cold water in the mini fridge under the TV.",
+    "exampleKo": "TV 아래 소형 냉장고에 시원한 물이 있어요.",
+    "level": "basic",
+    "tags": [
+      "hotel"
+    ]
+  },
+  {
+    "id": "t2071",
+    "word": "extra pillow",
+    "meaning": "여분 베개",
+    "pos": "noun",
+    "example": "Could you bring an extra pillow to room 512, please?",
+    "exampleKo": "512호에 베개 하나 더 가져다주시겠어요?",
+    "level": "basic",
+    "tags": [
+      "hotel"
+    ]
+  },
+  {
+    "id": "t2072",
+    "word": "travel journal",
+    "meaning": "여행 일기",
+    "pos": "noun",
+    "example": "I write in my travel journal every night before bed.",
+    "exampleKo": "매일 밤 자기 전에 여행 일기를 써요.",
+    "level": "core",
+    "tags": [
+      "travel"
+    ]
+  },
+  {
+    "id": "t2073",
+    "word": "solo trip",
+    "meaning": "혼자 떠나는 여행",
+    "pos": "noun",
+    "example": "My first solo trip was to Japan when I was twenty.",
+    "exampleKo": "스무 살 때 처음 혼자 떠난 여행지는 일본이었어요.",
+    "level": "basic",
+    "tags": [
+      "travel"
+    ]
+  },
+  {
+    "id": "t2074",
+    "word": "spring break",
+    "meaning": "봄방학",
+    "pos": "noun",
+    "example": "Lots of students travel to the beach during spring break.",
+    "exampleKo": "많은 학생이 봄방학에 바닷가로 여행을 가요.",
+    "level": "basic",
+    "tags": [
+      "travel"
+    ]
+  },
+  {
+    "id": "t2075",
+    "word": "hiking trail",
+    "meaning": "등산로",
+    "pos": "noun",
+    "example": "The hiking trail to the waterfall takes about two hours.",
+    "exampleKo": "폭포까지 가는 등산로는 두 시간 정도 걸려요.",
+    "level": "basic",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "t2076",
+    "word": "for here",
+    "meaning": "(여기서) 먹고 갈게요",
+    "pos": "adverb",
+    "example": "\"For here or to go?\" \"For here, please. We'll sit by the window.\"",
+    "exampleKo": "\"드시고 가세요, 가져가세요?\" \"먹고 갈게요. 창가에 앉을게요.\"",
+    "level": "basic",
+    "tags": [
+      "food"
+    ]
+  },
+  {
+    "id": "t2077",
+    "word": "no flash",
+    "meaning": "플래시 사용 금지",
+    "pos": "noun",
+    "example": "You can take pictures in the gallery, but no flash, please.",
+    "exampleKo": "미술관에서 사진은 찍어도 되지만 플래시는 쓰지 마세요.",
+    "level": "basic",
+    "tags": [
+      "rules"
+    ]
+  },
+  {
+    "id": "t2078",
+    "word": "take off your shoes",
+    "meaning": "신발을 벗다",
+    "pos": "verb",
+    "example": "You need to take off your shoes before entering the temple.",
+    "exampleKo": "사원에 들어가기 전에 신발을 벗어야 해요.",
+    "level": "basic",
+    "tags": [
+      "culture"
+    ]
+  },
+  {
+    "id": "t2079",
+    "word": "ID check",
+    "meaning": "신분증 확인",
+    "pos": "noun",
+    "example": "There's an ID check at the door, so bring your passport.",
+    "exampleKo": "입구에서 신분증 확인을 하니까 여권을 챙기세요.",
+    "level": "core",
+    "tags": [
+      "rules"
+    ]
+  },
+  {
+    "id": "t2080",
+    "word": "tourist police",
+    "meaning": "관광 경찰",
+    "pos": "noun",
+    "example": "If someone steals your bag, report it to the tourist police.",
+    "exampleKo": "누가 가방을 훔쳐 가면 관광 경찰에 신고하세요.",
+    "level": "core",
+    "tags": [
+      "rules"
+    ]
+  },
+  {
+    "id": "t2081",
+    "word": "terraced fields",
+    "meaning": "계단식 논밭",
+    "pos": "noun",
+    "example": "The terraced fields on the hillside look green and golden in autumn.",
+    "exampleKo": "언덕의 계단식 논밭은 가을이면 초록빛과 금빛으로 물들어요.",
+    "level": "advanced",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "t2082",
+    "word": "tea field",
+    "meaning": "차밭",
+    "pos": "noun",
+    "example": "We walked through the green tea fields on Jeju Island.",
+    "exampleKo": "제주도의 푸른 차밭을 걸었어요.",
+    "level": "core",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "t2083",
+    "word": "lavender field",
+    "meaning": "라벤더 밭",
+    "pos": "noun",
+    "example": "In July, the lavender fields smell sweet for miles.",
+    "exampleKo": "7월이면 라벤더 밭 향기가 멀리까지 퍼져요.",
+    "level": "core",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "t2084",
+    "word": "sunflower field",
+    "meaning": "해바라기 밭",
+    "pos": "noun",
+    "example": "We took family photos in a bright yellow sunflower field.",
+    "exampleKo": "노란 해바라기 밭에서 가족사진을 찍었어요.",
+    "level": "core",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "t2085",
+    "word": "cherry blossoms",
+    "meaning": "벚꽃",
+    "pos": "noun",
+    "example": "The cherry blossoms in Tokyo usually bloom in early April.",
+    "exampleKo": "도쿄 벚꽃은 보통 4월 초에 피어요.",
+    "level": "basic",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "t2086",
+    "word": "autumn leaves",
+    "meaning": "단풍",
+    "pos": "noun",
+    "example": "We drove through the mountains to see the autumn leaves.",
+    "exampleKo": "단풍을 보러 산길을 드라이브했어요.",
+    "level": "basic",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "t2087",
+    "word": "Milky Way",
+    "meaning": "은하수",
+    "pos": "noun",
+    "example": "Far from the city lights, you can see the Milky Way clearly.",
+    "exampleKo": "도시 불빛에서 멀리 떨어지면 은하수가 선명하게 보여요.",
+    "level": "core",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "t2088",
+    "word": "meteor shower",
+    "meaning": "유성우",
+    "pos": "noun",
+    "example": "We lay on the beach to watch the meteor shower.",
+    "exampleKo": "해변에 누워서 유성우를 봤어요.",
+    "level": "advanced",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "t2089",
+    "word": "solar eclipse",
+    "meaning": "일식",
+    "pos": "noun",
+    "example": "Thousands of tourists traveled to watch the total solar eclipse.",
+    "exampleKo": "수천 명의 관광객이 개기 일식을 보러 왔어요.",
+    "level": "advanced",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "t2090",
+    "word": "sea cave",
+    "meaning": "해식 동굴, 바다 동굴",
+    "pos": "noun",
+    "example": "We kayaked into a dark sea cave along the coast.",
+    "exampleKo": "해안을 따라 카약을 타고 어두운 바다 동굴로 들어갔어요.",
+    "level": "advanced",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "t2091",
+    "word": "black sand beach",
+    "meaning": "검은 모래 해변",
+    "pos": "noun",
+    "example": "The black sand beach in Iceland gets very hot in the sun.",
+    "exampleKo": "아이슬란드의 검은 모래 해변은 햇볕에 아주 뜨거워져요.",
+    "level": "advanced",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "t2092",
+    "word": "lifeguard tower",
+    "meaning": "안전 요원 감시탑",
+    "pos": "noun",
+    "example": "Let's put our towels down near the lifeguard tower.",
+    "exampleKo": "수건은 안전 요원 감시탑 근처에 펴자.",
+    "level": "core",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "t2093",
+    "word": "dive boat",
+    "meaning": "다이빙 보트",
+    "pos": "noun",
+    "example": "The dive boat leaves the harbor at seven every morning.",
+    "exampleKo": "다이빙 보트는 매일 아침 7시에 항구를 떠나요.",
+    "level": "advanced",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "t2094",
+    "word": "reef shark",
+    "meaning": "암초상어",
+    "pos": "noun",
+    "example": "We saw a small reef shark while snorkeling near the island.",
+    "exampleKo": "섬 근처에서 스노클링하다가 작은 암초상어를 봤어요.",
+    "level": "advanced",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "t2095",
+    "word": "manta ray",
+    "meaning": "만타가오리",
+    "pos": "noun",
+    "example": "A giant manta ray swam slowly right beneath our boat.",
+    "exampleKo": "거대한 만타가오리가 우리 배 바로 아래로 천천히 헤엄쳐 갔어요.",
+    "level": "advanced",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "t2096",
+    "word": "hermit crab",
+    "meaning": "소라게",
+    "pos": "noun",
+    "example": "The kids watched a hermit crab carry its shell across the sand.",
+    "exampleKo": "아이들은 소라게가 껍데기를 지고 모래를 건너가는 걸 지켜봤어요.",
+    "level": "advanced",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "t2097",
+    "word": "bouldering",
+    "meaning": "볼더링 (로프 없이 하는 암벽 등반)",
+    "pos": "noun",
+    "example": "We tried bouldering at an indoor climbing gym in Bangkok.",
+    "exampleKo": "방콕의 실내 클라이밍장에서 볼더링을 해 봤어요.",
+    "level": "advanced",
+    "tags": [
+      "sightseeing"
+    ]
+  },
+  {
+    "id": "t2098",
+    "word": "caving",
+    "meaning": "동굴 탐험",
+    "pos": "noun",
+    "example": "Caving in these limestone hills requires a guide and a helmet.",
+    "exampleKo": "이 석회암 언덕에서 동굴 탐험을 하려면 가이드와 헬멧이 필요해요.",
+    "level": "advanced",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "t2099",
+    "word": "public bath",
+    "meaning": "대중목욕탕",
+    "pos": "noun",
+    "example": "Many towns in Japan have a public bath with hot spring water.",
+    "exampleKo": "일본의 많은 마을에는 온천수를 쓰는 대중목욕탕이 있어요.",
+    "level": "core",
+    "tags": [
+      "culture"
+    ]
+  },
+  {
+    "id": "t2100",
+    "word": "foot massage",
+    "meaning": "발 마사지",
+    "pos": "noun",
+    "example": "A foot massage felt amazing after walking all over the city.",
+    "exampleKo": "도시를 온종일 걸은 뒤 받은 발 마사지는 정말 좋았어요.",
+    "level": "basic",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "t2101",
+    "word": "yoga retreat",
+    "meaning": "요가 수련 여행",
+    "pos": "noun",
+    "example": "She went on a yoga retreat in Bali for two weeks.",
+    "exampleKo": "그녀는 2주 동안 발리로 요가 수련 여행을 갔어요.",
+    "level": "advanced",
+    "tags": [
+      "travel"
+    ]
+  },
+  {
+    "id": "t2102",
+    "word": "ski lesson",
+    "meaning": "스키 강습",
+    "pos": "noun",
+    "example": "My kids took a ski lesson on their first morning in the mountains.",
+    "exampleKo": "아이들은 산에서의 첫날 아침에 스키 강습을 받았어요.",
+    "level": "basic",
+    "tags": [
+      "sightseeing"
+    ]
+  },
+  {
+    "id": "t2103",
+    "word": "dog sledding",
+    "meaning": "개썰매 타기",
+    "pos": "noun",
+    "example": "Dog sledding across the snow was the highlight of our trip to Finland.",
+    "exampleKo": "눈 위를 달린 개썰매가 핀란드 여행의 하이라이트였어요.",
+    "level": "advanced",
+    "tags": [
+      "sightseeing"
+    ]
+  },
+  {
+    "id": "t2104",
+    "word": "side street",
+    "meaning": "큰길에서 갈라진 옆길",
+    "pos": "noun",
+    "example": "The best noodle shop is hidden on a small side street.",
+    "exampleKo": "최고의 국숫집은 작은 옆길에 숨어 있어요.",
+    "level": "basic",
+    "tags": [
+      "direction"
+    ]
+  },
+  {
+    "id": "t2105",
+    "word": "underground mall",
+    "meaning": "지하상가",
+    "pos": "noun",
+    "example": "When it rains, we walk through the underground mall to the station.",
+    "exampleKo": "비 오면 지하상가를 지나서 역까지 걸어가요.",
+    "level": "core",
+    "tags": [
+      "retail"
+    ]
+  },
+  {
+    "id": "t2106",
+    "word": "city gate",
+    "meaning": "성문",
+    "pos": "noun",
+    "example": "Walk through the ancient city gate to enter the old town.",
+    "exampleKo": "옛 성문을 지나면 구시가지로 들어가요.",
+    "level": "core",
+    "tags": [
+      "sightseeing"
+    ]
+  },
+  {
+    "id": "t2107",
+    "word": "art district",
+    "meaning": "예술 지구",
+    "pos": "noun",
+    "example": "The art district has galleries and murals on almost every street.",
+    "exampleKo": "예술 지구엔 거의 골목마다 갤러리와 벽화가 있어요.",
+    "level": "core",
+    "tags": [
+      "sightseeing"
+    ]
+  },
+  {
+    "id": "t2108",
+    "word": "nightlife",
+    "meaning": "밤 문화, 밤의 유흥",
+    "pos": "noun",
+    "example": "The city is famous for its lively nightlife and music clubs.",
+    "exampleKo": "그 도시는 활기찬 밤 문화와 음악 클럽으로 유명해요.",
+    "level": "core",
+    "tags": [
+      "sightseeing"
+    ]
+  },
+  {
+    "id": "t2109",
+    "word": "live music",
+    "meaning": "라이브 음악",
+    "pos": "noun",
+    "example": "We had dinner at a small pub with live music.",
+    "exampleKo": "라이브 음악이 나오는 작은 펍에서 저녁을 먹었어요.",
+    "level": "basic",
+    "tags": [
+      "culture"
+    ]
+  },
+  {
+    "id": "t2110",
+    "word": "jazz bar",
+    "meaning": "재즈 바",
+    "pos": "noun",
+    "example": "We ended the night at a cozy jazz bar near the river.",
+    "exampleKo": "강가 근처 아늑한 재즈 바에서 밤을 마무리했어요.",
+    "level": "core",
+    "tags": [
+      "culture"
+    ]
+  },
+  {
+    "id": "t2111",
+    "word": "karaoke room",
+    "meaning": "노래방",
+    "pos": "noun",
+    "example": "We sang our favorite songs for two hours in a karaoke room.",
+    "exampleKo": "노래방에서 두 시간 동안 좋아하는 노래를 불렀어요.",
+    "level": "basic",
+    "tags": [
+      "culture"
+    ]
+  },
+  {
+    "id": "t2112",
+    "word": "room change",
+    "meaning": "객실 변경",
+    "pos": "noun",
+    "example": "The room was too noisy, so we asked for a room change.",
+    "exampleKo": "방이 너무 시끄러워서 객실 변경을 요청했어요.",
+    "level": "core",
+    "tags": [
+      "hotel"
+    ]
+  },
+  {
+    "id": "t2113",
+    "word": "clogged drain",
+    "meaning": "막힌 배수구",
+    "pos": "noun",
+    "example": "The bathroom sink has a clogged drain, so the water stays in it.",
+    "exampleKo": "욕실 세면대 배수구가 막혀서 물이 안 내려가요.",
+    "level": "advanced",
+    "tags": [
+      "hotel"
+    ]
+  },
+  {
+    "id": "t2114",
+    "word": "locked out",
+    "meaning": "(문이 잠겨) 못 들어가는",
+    "pos": "adjective",
+    "example": "I left my key card inside, and now I'm locked out.",
+    "exampleKo": "방 안에 카드 키를 두고 나와서 문이 잠겨 못 들어가요.",
+    "level": "core",
+    "tags": [
+      "hotel"
+    ]
+  },
+  {
+    "id": "t2115",
+    "word": "damaged suitcase",
+    "meaning": "파손된 여행 가방",
+    "pos": "noun",
+    "example": "Report a damaged suitcase at the airline desk before leaving the airport.",
+    "exampleKo": "공항을 나가기 전에 항공사 데스크에 파손된 가방을 신고하세요.",
+    "level": "advanced",
+    "tags": [
+      "airport"
+    ]
+  },
+  {
+    "id": "t2116",
+    "word": "emergency contact",
+    "meaning": "비상 연락처",
+    "pos": "noun",
+    "example": "Write an emergency contact on the back page of your passport.",
+    "exampleKo": "여권 뒷장에 비상 연락처를 적어 두세요.",
+    "level": "core",
+    "tags": [
+      "travel"
+    ]
+  },
+  {
+    "id": "t2117",
+    "word": "window table",
+    "meaning": "창가 자리",
+    "pos": "noun",
+    "example": "We'd like a window table so we can see the harbor.",
+    "exampleKo": "항구가 보이게 창가 자리로 부탁드려요.",
+    "level": "basic",
+    "tags": [
+      "food"
+    ]
+  },
+  {
+    "id": "t2118",
+    "word": "catch of the day",
+    "meaning": "오늘 잡은 생선 요리",
+    "pos": "noun",
+    "example": "The waiter recommended the catch of the day, grilled with lemon.",
+    "exampleKo": "종업원이 레몬을 곁들여 구운 오늘의 생선 요리를 추천했어요.",
+    "level": "advanced",
+    "tags": [
+      "food"
+    ]
+  },
+  {
+    "id": "t2119",
+    "word": "soup of the day",
+    "meaning": "오늘의 수프",
+    "pos": "noun",
+    "example": "The soup of the day is pumpkin with a little cream.",
+    "exampleKo": "오늘의 수프는 크림을 살짝 넣은 호박 수프예요.",
+    "level": "basic",
+    "tags": [
+      "food"
+    ]
+  },
+  {
+    "id": "t2120",
+    "word": "house special",
+    "meaning": "가게 대표 메뉴",
+    "pos": "noun",
+    "example": "Try the house special; it's a spicy seafood stew.",
+    "exampleKo": "대표 메뉴 드셔 보세요, 매콤한 해물 스튜예요.",
+    "level": "core",
+    "tags": [
+      "food"
+    ]
+  },
+  {
+    "id": "t2121",
+    "word": "local delicacy",
+    "meaning": "현지 별미",
+    "pos": "noun",
+    "example": "Fried grasshoppers are a local delicacy in this region.",
+    "exampleKo": "메뚜기 튀김은 이 지역의 별미예요.",
+    "level": "advanced",
+    "tags": [
+      "food"
+    ]
+  },
+  {
+    "id": "t2122",
+    "word": "finger food",
+    "meaning": "손으로 집어 먹는 음식",
+    "pos": "noun",
+    "example": "The party served finger food like mini sandwiches and fruit.",
+    "exampleKo": "파티에서는 미니 샌드위치랑 과일 같은 핑거 푸드가 나왔어요.",
+    "level": "core",
+    "tags": [
+      "food"
+    ]
+  },
+  {
+    "id": "t2123",
+    "word": "aftertaste",
+    "meaning": "뒷맛",
+    "pos": "noun",
+    "example": "This tea has a sweet aftertaste that stays on your tongue.",
+    "exampleKo": "이 차는 혀에 오래 남는 달콤한 뒷맛이 있어요.",
+    "level": "advanced",
+    "tags": [
+      "food"
+    ]
+  },
+  {
+    "id": "t2124",
+    "word": "pop-up store",
+    "meaning": "팝업 스토어",
+    "pos": "noun",
+    "example": "A pop-up store opened near the station for the summer festival.",
+    "exampleKo": "여름 축제를 맞아 역 근처에 팝업 스토어가 열렸어요.",
+    "level": "core",
+    "tags": [
+      "retail"
+    ]
+  },
+  {
+    "id": "t2125",
+    "word": "bus lane",
+    "meaning": "버스 전용 차로",
+    "pos": "noun",
+    "example": "Taxis can't drive in the bus lane during rush hour.",
+    "exampleKo": "출퇴근 시간에는 택시가 버스 전용 차로로 못 다녀요.",
+    "level": "core",
+    "tags": [
+      "transport"
+    ]
+  },
+  {
+    "id": "t2126",
+    "word": "taxi app",
+    "meaning": "택시 앱",
+    "pos": "noun",
+    "example": "It's easier to use a taxi app than to wave down a cab.",
+    "exampleKo": "택시를 손 흔들어 잡는 것보다 택시 앱을 쓰는 게 쉬워요.",
+    "level": "basic",
+    "tags": [
+      "transport"
+    ]
+  },
+  {
+    "id": "t2127",
+    "word": "transit card",
+    "meaning": "교통카드",
+    "pos": "noun",
+    "example": "Tap your transit card on the reader when you get on the bus.",
+    "exampleKo": "버스 탈 때 교통카드를 단말기에 대세요.",
+    "level": "basic",
+    "tags": [
+      "transport"
+    ]
+  },
+  {
+    "id": "t2128",
+    "word": "tourist pass",
+    "meaning": "관광 패스",
+    "pos": "noun",
+    "example": "The tourist pass gets you into ten museums and all city buses.",
+    "exampleKo": "관광 패스로 박물관 열 곳과 시내버스를 모두 이용할 수 있어요.",
+    "level": "core",
+    "tags": [
+      "sightseeing"
+    ]
+  },
+  {
+    "id": "t2129",
+    "word": "long-distance bus",
+    "meaning": "장거리 버스",
+    "pos": "noun",
+    "example": "We took a long-distance bus through the mountains to the coast.",
+    "exampleKo": "산을 넘어 해안까지 장거리 버스를 탔어요.",
+    "level": "core",
+    "tags": [
+      "transport"
+    ]
+  },
+  {
+    "id": "t2130",
+    "word": "overnight ferry",
+    "meaning": "야간 페리",
+    "pos": "noun",
+    "example": "We slept in a small cabin on the overnight ferry to the island.",
+    "exampleKo": "섬으로 가는 야간 페리의 작은 선실에서 잤어요.",
+    "level": "advanced",
+    "tags": [
+      "transport"
+    ]
+  },
+  {
+    "id": "t2131",
+    "word": "car ferry",
+    "meaning": "카페리, 차량 운반선",
+    "pos": "noun",
+    "example": "We drove our rental car onto the car ferry to the island.",
+    "exampleKo": "렌터카를 몰고 섬으로 가는 카페리에 올랐어요.",
+    "level": "advanced",
+    "tags": [
+      "transport"
+    ]
+  },
+  {
+    "id": "t2132",
+    "word": "cruise terminal",
+    "meaning": "크루즈 터미널",
+    "pos": "noun",
+    "example": "Taxis wait outside the cruise terminal when the ships arrive.",
+    "exampleKo": "배가 도착하면 크루즈 터미널 밖에 택시들이 기다려요.",
+    "level": "advanced",
+    "tags": [
+      "transport"
+    ]
+  },
+  {
+    "id": "t2133",
+    "word": "UV index",
+    "meaning": "자외선 지수",
+    "pos": "noun",
+    "example": "The UV index is very high today, so wear a hat.",
+    "exampleKo": "오늘 자외선 지수가 아주 높으니 모자를 쓰세요.",
+    "level": "advanced",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "t2134",
+    "word": "pollen count",
+    "meaning": "꽃가루 농도",
+    "pos": "noun",
+    "example": "The pollen count is high this week, so bring your allergy pills.",
+    "exampleKo": "이번 주 꽃가루 농도가 높으니 알레르기약 챙기세요.",
+    "level": "advanced",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "t2135",
+    "word": "air quality",
+    "meaning": "공기 질",
+    "pos": "noun",
+    "example": "Check the air quality before you go running outside.",
+    "exampleKo": "밖에서 달리기 전에 공기 질을 확인하세요.",
+    "level": "core",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "t2136",
+    "word": "sandstorm",
+    "meaning": "모래 폭풍",
+    "pos": "noun",
+    "example": "A sandstorm closed the desert road for most of the day.",
+    "exampleKo": "모래 폭풍 때문에 사막 도로가 거의 하루 종일 막혔어요.",
+    "level": "advanced",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "t2137",
+    "word": "flash flood",
+    "meaning": "갑작스러운 홍수",
+    "pos": "noun",
+    "example": "Heavy rain upstream can cause a flash flood in the canyon.",
+    "exampleKo": "상류에 폭우가 오면 협곡에 갑자기 홍수가 날 수 있어요.",
+    "level": "advanced",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "t2138",
+    "word": "room with a view",
+    "meaning": "전망 좋은 방",
+    "pos": "noun",
+    "example": "We asked for a room with a view of the mountains.",
+    "exampleKo": "산이 보이는 전망 좋은 방을 요청했어요.",
+    "level": "core",
+    "tags": [
+      "hotel"
+    ]
+  },
+  {
+    "id": "t2139",
+    "word": "kiddie pool",
+    "meaning": "어린이 수영장",
+    "pos": "noun",
+    "example": "The little ones splashed happily in the kiddie pool all morning.",
+    "exampleKo": "꼬마들은 아침 내내 어린이 수영장에서 신나게 물장구쳤어요.",
+    "level": "core",
+    "tags": [
+      "hotel"
+    ]
+  },
+  {
+    "id": "t2140",
+    "word": "laundry service",
+    "meaning": "세탁 서비스",
+    "pos": "noun",
+    "example": "The hotel laundry service returns your clothes the next morning.",
+    "exampleKo": "호텔 세탁 서비스는 다음 날 아침에 옷을 돌려줘요.",
+    "level": "basic",
+    "tags": [
+      "hotel"
+    ]
+  },
+  {
+    "id": "t2141",
+    "word": "welcome drink",
+    "meaning": "웰컴 드링크",
+    "pos": "noun",
+    "example": "They handed us a cold welcome drink as soon as we arrived.",
+    "exampleKo": "도착하자마자 시원한 웰컴 드링크를 건네줬어요.",
+    "level": "core",
+    "tags": [
+      "hotel"
+    ]
+  },
+  {
+    "id": "t2142",
+    "word": "boarding pass",
+    "meaning": "탑승권",
+    "pos": "noun",
+    "example": "Have your boarding pass and passport ready at the gate.",
+    "exampleKo": "게이트에서 탑승권과 여권을 준비해 주세요.",
+    "level": "basic",
+    "tags": [
+      "airport"
+    ]
+  },
+  {
+    "id": "t2143",
+    "word": "kiosk",
+    "meaning": "무인 단말기, 키오스크",
+    "pos": "noun",
+    "example": "You can print your boarding pass at the self-service kiosk.",
+    "exampleKo": "셀프 키오스크에서 탑승권을 출력할 수 있어요.",
+    "level": "core",
+    "tags": [
+      "airport"
+    ]
+  },
+  {
+    "id": "t2144",
+    "word": "towel rack",
+    "meaning": "수건걸이",
+    "pos": "noun",
+    "example": "Hang your towel on the towel rack if you want to use it again.",
+    "exampleKo": "다시 쓰실 수건은 수건걸이에 걸어 두세요.",
+    "level": "basic",
+    "tags": [
+      "hotel"
+    ]
+  },
+  {
+    "id": "t2145",
+    "word": "continental breakfast",
+    "meaning": "간단한 유럽식 아침 식사",
+    "pos": "noun",
+    "example": "The continental breakfast includes bread, jam, cheese, and coffee.",
+    "exampleKo": "유럽식 아침 식사에는 빵, 잼, 치즈, 커피가 나와요.",
+    "level": "core",
+    "tags": [
+      "hotel"
+    ]
+  },
+  {
+    "id": "t2146",
+    "word": "memorial",
+    "meaning": "추모비, 기념관",
+    "pos": "noun",
+    "example": "We laid flowers at the war memorial in the city park.",
+    "exampleKo": "시립 공원의 전쟁 추모비에 꽃을 놓았어요.",
+    "level": "core",
+    "tags": [
+      "sightseeing"
+    ]
+  },
+  {
+    "id": "t2147",
+    "word": "cutlery",
+    "meaning": "(나이프·포크 등) 식사 도구",
+    "pos": "noun",
+    "example": "Could we get clean cutlery? This fork is dirty.",
+    "exampleKo": "깨끗한 식사 도구 좀 주시겠어요? 이 포크가 더러워요.",
+    "level": "core",
+    "tags": [
+      "food"
+    ]
+  },
+  {
+    "id": "t2148",
+    "word": "emergency room",
+    "meaning": "응급실",
+    "pos": "noun",
+    "example": "We rushed to the emergency room after he cut his hand.",
+    "exampleKo": "그가 손을 베여서 응급실로 급히 갔어요.",
+    "level": "basic",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "t2149",
+    "word": "parking space",
+    "meaning": "주차 공간",
+    "pos": "noun",
+    "example": "It took us twenty minutes to find a parking space downtown.",
+    "exampleKo": "시내에서 주차 공간 찾는 데 20분 걸렸어요.",
+    "level": "basic",
+    "tags": [
+      "transport"
+    ]
+  },
+  {
+    "id": "t2150",
+    "word": "breakdown",
+    "meaning": "(차량) 고장",
+    "pos": "noun",
+    "example": "Our car had a breakdown on the highway, so we called for help.",
+    "exampleKo": "고속도로에서 차가 고장 나서 도움을 요청했어요.",
+    "level": "core",
+    "tags": [
+      "transport"
+    ]
+  },
+  {
+    "id": "t2151",
+    "word": "book a room",
+    "meaning": "방을 예약하다",
+    "pos": "verb",
+    "example": "I'd like to book a room for two nights, please.",
+    "exampleKo": "2박으로 방을 예약하고 싶어요.",
+    "level": "basic",
+    "tags": [
+      "hotel"
+    ]
+  },
+  {
+    "id": "t2152",
+    "word": "go through security",
+    "meaning": "보안 검색대를 통과하다",
+    "pos": "verb",
+    "example": "You must go through security at least an hour before boarding.",
+    "exampleKo": "탑승 최소 한 시간 전에 보안 검색대를 통과해야 해요.",
+    "level": "basic",
+    "tags": [
+      "airport"
+    ]
+  },
+  {
+    "id": "t2153",
+    "word": "blend in",
+    "meaning": "(주변에) 자연스럽게 섞이다",
+    "pos": "verb",
+    "example": "Wearing local clothes helped us blend in at the festival.",
+    "exampleKo": "현지 옷을 입어서 축제에서 자연스럽게 어울릴 수 있었어요.",
+    "level": "core",
+    "tags": [
+      "culture"
+    ]
+  },
+  {
+    "id": "t2154",
+    "word": "skyscraper",
+    "meaning": "고층 빌딩, 마천루",
+    "pos": "noun",
+    "example": "The view from the top of the skyscraper was amazing at night.",
+    "exampleKo": "밤에 그 고층 빌딩 꼭대기에서 본 전망이 끝내줬어요.",
+    "level": "core",
+    "tags": [
+      "sightseeing"
+    ]
+  },
+  {
+    "id": "t2155",
+    "word": "landslide",
+    "meaning": "산사태",
+    "pos": "noun",
+    "example": "A landslide blocked the mountain road after the heavy rain.",
+    "exampleKo": "폭우 뒤 산사태로 산길이 막혔어요.",
+    "level": "advanced",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "t2156",
+    "word": "road closure",
+    "meaning": "도로 통제, 도로 폐쇄",
+    "pos": "noun",
+    "example": "Because of a road closure, the bus took a long detour.",
+    "exampleKo": "도로 통제 때문에 버스가 한참 돌아갔어요.",
+    "level": "core",
+    "tags": [
+      "transport"
+    ]
+  },
+  {
+    "id": "t2157",
+    "word": "bulkhead seat",
+    "meaning": "(칸막이 바로 뒤) 맨 앞 좌석",
+    "pos": "noun",
+    "example": "Parents with babies often get a bulkhead seat with more space.",
+    "exampleKo": "아기를 동반한 부모는 공간이 넓은 맨 앞 좌석을 받는 경우가 많아요.",
+    "level": "advanced",
+    "tags": [
+      "airport"
+    ]
+  },
+  {
+    "id": "t2158",
+    "word": "codeshare flight",
+    "meaning": "공동 운항편",
+    "pos": "noun",
+    "example": "This is a codeshare flight, so check in with the partner airline.",
+    "exampleKo": "이건 공동 운항편이라 제휴 항공사에서 체크인하세요.",
+    "level": "advanced",
+    "tags": [
+      "airport"
+    ]
+  },
+  {
+    "id": "t2159",
+    "word": "immigration officer",
+    "meaning": "출입국 심사관",
+    "pos": "noun",
+    "example": "The immigration officer asked how long I would stay in the country.",
+    "exampleKo": "출입국 심사관이 그 나라에 얼마나 머물 건지 물었어요.",
+    "level": "core",
+    "tags": [
+      "airport"
+    ]
+  },
+  {
+    "id": "t2160",
+    "word": "biometric passport",
+    "meaning": "전자 여권",
+    "pos": "noun",
+    "example": "You need a biometric passport to use the automatic gates.",
+    "exampleKo": "자동 출입국 심사대를 쓰려면 전자 여권이 필요해요.",
+    "level": "advanced",
+    "tags": [
+      "rules"
+    ]
+  },
+  {
+    "id": "t2161",
+    "word": "fingerprint scan",
+    "meaning": "지문 스캔",
+    "pos": "noun",
+    "example": "At immigration, every visitor has to do a quick fingerprint scan.",
+    "exampleKo": "입국 심사 때 모든 방문객은 간단한 지문 스캔을 해야 해요.",
+    "level": "advanced",
+    "tags": [
+      "airport"
+    ]
+  },
+  {
+    "id": "t2162",
+    "word": "rack railway",
+    "meaning": "톱니바퀴 산악 철도",
+    "pos": "noun",
+    "example": "A rack railway climbs the steep mountain to the glacier station.",
+    "exampleKo": "톱니바퀴 철도가 가파른 산을 올라 빙하역까지 가요.",
+    "level": "advanced",
+    "tags": [
+      "transport"
+    ]
+  },
+  {
+    "id": "t2163",
+    "word": "heritage railway",
+    "meaning": "관광용 옛 철도",
+    "pos": "noun",
+    "example": "We rode an old steam train on a heritage railway in Wales.",
+    "exampleKo": "웨일스에서 관광용 옛 철도의 증기 기관차를 탔어요.",
+    "level": "advanced",
+    "tags": [
+      "sightseeing"
+    ]
+  },
+  {
+    "id": "t2164",
+    "word": "sleeper berth",
+    "meaning": "(야간열차) 침대칸 침대",
+    "pos": "noun",
+    "example": "I slept well in the lower sleeper berth on the night train.",
+    "exampleKo": "야간열차 아래쪽 침대칸에서 푹 잤어요.",
+    "level": "advanced",
+    "tags": [
+      "transport"
+    ]
+  },
+  {
+    "id": "t2165",
+    "word": "cairn",
+    "meaning": "(길 표시용) 돌무더기",
+    "pos": "noun",
+    "example": "Follow the stone cairns when the trail disappears in the fog.",
+    "exampleKo": "안개 때문에 길이 안 보이면 돌무더기를 따라가세요.",
+    "level": "advanced",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "t2166",
+    "word": "day hike",
+    "meaning": "당일 산행",
+    "pos": "noun",
+    "example": "The lake makes a perfect day hike from the village.",
+    "exampleKo": "그 호수는 마을에서 당일 산행으로 딱 좋아요.",
+    "level": "core",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "t2167",
+    "word": "overnight hike",
+    "meaning": "1박 산행",
+    "pos": "noun",
+    "example": "For the overnight hike, bring a tent and warm clothes.",
+    "exampleKo": "1박 산행에는 텐트와 따뜻한 옷을 챙기세요.",
+    "level": "advanced",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "t2168",
+    "word": "fire pit",
+    "meaning": "(야외) 화로",
+    "pos": "noun",
+    "example": "We roasted marshmallows around the fire pit at the campsite.",
+    "exampleKo": "캠핑장 화로 주변에서 마시멜로를 구웠어요.",
+    "level": "core",
+    "tags": [
+      "hotel"
+    ]
+  },
+  {
+    "id": "t2169",
+    "word": "picnic table",
+    "meaning": "피크닉 테이블",
+    "pos": "noun",
+    "example": "We ate our sandwiches at a picnic table by the lake.",
+    "exampleKo": "호숫가 피크닉 테이블에서 샌드위치를 먹었어요.",
+    "level": "basic",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "t2170",
+    "word": "hidden beach",
+    "meaning": "숨은 해변",
+    "pos": "noun",
+    "example": "A local fisherman told us about a hidden beach behind the cliffs.",
+    "exampleKo": "현지 어부가 절벽 뒤 숨은 해변을 알려 줬어요.",
+    "level": "core",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "t2171",
+    "word": "night dive",
+    "meaning": "야간 다이빙",
+    "pos": "noun",
+    "example": "On our night dive, we saw glowing plankton and sleeping fish.",
+    "exampleKo": "야간 다이빙에서 빛나는 플랑크톤과 잠든 물고기를 봤어요.",
+    "level": "advanced",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "t2172",
+    "word": "wreck dive",
+    "meaning": "난파선 다이빙",
+    "pos": "noun",
+    "example": "The wreck dive took us down to an old cargo ship.",
+    "exampleKo": "난파선 다이빙으로 오래된 화물선까지 내려갔어요.",
+    "level": "advanced",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "t2173",
+    "word": "dive master",
+    "meaning": "다이빙 가이드",
+    "pos": "noun",
+    "example": "The dive master checked our equipment before we entered the water.",
+    "exampleKo": "다이빙 가이드가 입수 전에 장비를 점검했어요.",
+    "level": "advanced",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "t2174",
+    "word": "paddleboard",
+    "meaning": "패들보드",
+    "pos": "noun",
+    "example": "I fell off my paddleboard three times on the first day.",
+    "exampleKo": "첫날 패들보드에서 세 번이나 떨어졌어요.",
+    "level": "advanced",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "t2175",
+    "word": "kitesurfing",
+    "meaning": "카이트서핑",
+    "pos": "noun",
+    "example": "The windy beach is a popular spot for kitesurfing.",
+    "exampleKo": "바람 부는 그 해변은 카이트서핑 명소예요.",
+    "level": "advanced",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "t2176",
+    "word": "sea lion",
+    "meaning": "바다사자",
+    "pos": "noun",
+    "example": "A sea lion was sleeping on the pier right next to the boats.",
+    "exampleKo": "바다사자가 배들 바로 옆 부두에서 자고 있었어요.",
+    "level": "core",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "t2177",
+    "word": "penguin colony",
+    "meaning": "펭귄 서식지",
+    "pos": "noun",
+    "example": "At dusk, tiny penguins waddle home to the penguin colony.",
+    "exampleKo": "해 질 녘이면 작은 펭귄들이 뒤뚱뒤뚱 서식지로 돌아가요.",
+    "level": "advanced",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "t2178",
+    "word": "bird sanctuary",
+    "meaning": "조류 보호 구역",
+    "pos": "noun",
+    "example": "The wetland is a bird sanctuary, so keep your voice down.",
+    "exampleKo": "그 습지는 조류 보호 구역이니 목소리를 낮추세요.",
+    "level": "advanced",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "t2179",
+    "word": "wildlife reserve",
+    "meaning": "야생 동물 보호 구역",
+    "pos": "noun",
+    "example": "We spotted elephants and zebras in the wildlife reserve.",
+    "exampleKo": "야생 동물 보호 구역에서 코끼리와 얼룩말을 봤어요.",
+    "level": "advanced",
+    "tags": [
+      "nature"
+    ]
+  },
+  {
+    "id": "t2180",
+    "word": "trekking permit",
+    "meaning": "트레킹 허가증",
+    "pos": "noun",
+    "example": "You need a trekking permit to hike in this national park.",
+    "exampleKo": "이 국립공원에서 트레킹하려면 허가증이 필요해요.",
+    "level": "advanced",
+    "tags": [
+      "rules"
+    ]
+  },
+  {
+    "id": "t2181",
+    "word": "roof tent",
+    "meaning": "(차 위) 루프탑 텐트",
+    "pos": "noun",
+    "example": "We slept in a roof tent on top of our rental car.",
+    "exampleKo": "렌터카 지붕 위 루프탑 텐트에서 잤어요.",
+    "level": "advanced",
+    "tags": [
+      "travel"
+    ]
+  },
+  {
+    "id": "t2182",
+    "word": "fuel gauge",
+    "meaning": "연료계",
+    "pos": "noun",
+    "example": "Keep an eye on the fuel gauge on long desert roads.",
+    "exampleKo": "긴 사막 도로에서는 연료계를 잘 지켜보세요.",
+    "level": "core",
+    "tags": [
+      "transport"
+    ]
+  },
+  {
+    "id": "t2183",
+    "word": "boarding announcement",
+    "meaning": "탑승 안내 방송",
+    "pos": "noun",
+    "example": "Listen for the boarding announcement; our gate might change.",
+    "exampleKo": "게이트가 바뀔 수도 있으니 탑승 안내 방송을 잘 들으세요.",
+    "level": "core",
+    "tags": [
+      "airport"
+    ]
+  },
+  {
+    "id": "t2184",
+    "word": "ground staff",
+    "meaning": "(공항) 지상 근무 직원",
+    "pos": "noun",
+    "example": "The ground staff helped my grandmother into a wheelchair at the gate.",
+    "exampleKo": "지상 직원이 게이트에서 할머니가 휠체어에 타시도록 도와줬어요.",
+    "level": "core",
+    "tags": [
+      "airport"
+    ]
+  },
+  {
+    "id": "t2185",
+    "word": "check-in deadline",
+    "meaning": "체크인 마감 시간",
+    "pos": "noun",
+    "example": "The check-in deadline for this flight is forty-five minutes before departure.",
+    "exampleKo": "이 항공편의 체크인 마감은 출발 45분 전이에요.",
+    "level": "core",
+    "tags": [
+      "airport"
+    ]
+  },
+  {
+    "id": "t2186",
+    "word": "visa extension",
+    "meaning": "비자 연장",
+    "pos": "noun",
+    "example": "If you want to stay longer, apply for a visa extension early.",
+    "exampleKo": "더 머물고 싶으면 비자 연장을 일찍 신청하세요.",
+    "level": "advanced",
+    "tags": [
+      "rules"
+    ]
+  },
+  {
+    "id": "t2187",
+    "word": "safety card",
+    "meaning": "(기내) 안전 수칙 카드",
+    "pos": "noun",
+    "example": "Please read the safety card in the seat pocket in front of you.",
+    "exampleKo": "앞 좌석 주머니에 있는 안전 수칙 카드를 읽어 주세요.",
+    "level": "core",
+    "tags": [
+      "airport"
+    ]
+  },
+  {
+    "id": "t2188",
+    "word": "safety demonstration",
+    "meaning": "(기내) 안전 시범",
+    "pos": "noun",
+    "example": "The flight attendants gave a safety demonstration before takeoff.",
+    "exampleKo": "이륙 전에 승무원들이 안전 시범을 보였어요.",
+    "level": "core",
+    "tags": [
+      "airport"
+    ]
+  },
+  {
+    "id": "t2189",
+    "word": "personal item",
+    "meaning": "(기내 반입) 개인 소지품",
+    "pos": "noun",
+    "example": "You can bring one carry-on and one personal item like a small backpack.",
+    "exampleKo": "기내용 가방 하나와 작은 배낭 같은 개인 소지품 하나를 가져갈 수 있어요.",
+    "level": "core",
+    "tags": [
+      "airport"
+    ]
+  },
+  {
+    "id": "t2190",
+    "word": "laptop bag",
+    "meaning": "노트북 가방",
+    "pos": "noun",
+    "example": "Take your laptop out of your laptop bag at security.",
+    "exampleKo": "보안 검색 때 노트북 가방에서 노트북을 꺼내세요.",
+    "level": "basic",
+    "tags": [
+      "travel"
+    ]
+  },
+  {
+    "id": "t2191",
+    "word": "family room",
+    "meaning": "가족실",
+    "pos": "noun",
+    "example": "We booked a family room with two big beds for the kids.",
+    "exampleKo": "아이들을 위해 큰 침대 두 개가 있는 가족실을 예약했어요.",
+    "level": "basic",
+    "tags": [
+      "hotel"
+    ]
+  },
+  {
+    "id": "t2192",
+    "word": "temple stay",
+    "meaning": "템플 스테이 (사찰 체험)",
+    "pos": "noun",
+    "example": "During our temple stay, we woke up at four for morning prayers.",
+    "exampleKo": "템플 스테이 동안 새벽 4시에 일어나 아침 예불을 드렸어요.",
+    "level": "advanced",
+    "tags": [
+      "culture"
+    ]
+  },
+  {
+    "id": "t2193",
+    "word": "eco-lodge",
+    "meaning": "친환경 숙소",
+    "pos": "noun",
+    "example": "We stayed in an eco-lodge powered by solar panels in the jungle.",
+    "exampleKo": "정글 속 태양광으로 운영되는 친환경 숙소에 묵었어요.",
+    "level": "advanced",
+    "tags": [
+      "hotel"
+    ]
+  },
+  {
+    "id": "t2194",
+    "word": "log cabin",
+    "meaning": "통나무집",
+    "pos": "noun",
+    "example": "We spent a snowy week in a log cabin by the lake.",
+    "exampleKo": "호숫가 통나무집에서 눈 내리는 일주일을 보냈어요.",
+    "level": "basic",
+    "tags": [
+      "hotel"
+    ]
+  },
+  {
+    "id": "t2195",
+    "word": "street parade",
+    "meaning": "거리 퍼레이드",
+    "pos": "noun",
+    "example": "The street parade had dancers, drums, and giant colorful puppets.",
+    "exampleKo": "거리 퍼레이드에는 무용수, 북, 거대한 알록달록 인형이 나왔어요.",
+    "level": "core",
+    "tags": [
+      "sightseeing"
+    ]
+  },
+  {
+    "id": "t2196",
+    "word": "food festival",
+    "meaning": "음식 축제",
+    "pos": "noun",
+    "example": "The town holds a food festival every autumn by the harbor.",
+    "exampleKo": "그 마을은 매년 가을 항구에서 음식 축제를 열어요.",
+    "level": "basic",
+    "tags": [
+      "food"
+    ]
+  },
+  {
+    "id": "t2197",
+    "word": "music festival",
+    "meaning": "음악 축제",
+    "pos": "noun",
+    "example": "We camped for three days at a big summer music festival.",
+    "exampleKo": "큰 여름 음악 축제에서 사흘 동안 캠핑했어요.",
+    "level": "basic",
+    "tags": [
+      "culture"
+    ]
+  },
+  {
+    "id": "t2198",
+    "word": "horse-drawn carriage",
+    "meaning": "마차",
+    "pos": "noun",
+    "example": "We rode a horse-drawn carriage around the old town square.",
+    "exampleKo": "구시가지 광장을 마차를 타고 한 바퀴 돌았어요.",
+    "level": "advanced",
+    "tags": [
+      "sightseeing"
+    ]
+  },
+  {
+    "id": "t2199",
+    "word": "camel trek",
+    "meaning": "낙타 트레킹",
+    "pos": "noun",
+    "example": "Our camel trek across the desert ended at a quiet oasis camp.",
+    "exampleKo": "사막을 가로지르는 낙타 트레킹은 조용한 오아시스 캠프에서 끝났어요.",
+    "level": "advanced",
+    "tags": [
+      "sightseeing"
+    ]
+  },
+  {
+    "id": "t2200",
+    "word": "village tour",
+    "meaning": "마을 투어",
+    "pos": "noun",
+    "example": "A local guide led our village tour and introduced us to farmers.",
+    "exampleKo": "현지 가이드가 마을 투어를 이끌며 농부들을 소개해 줬어요.",
+    "level": "core",
+    "tags": [
+      "sightseeing"
+    ]
+  },
+  {
+    "id": "t2201",
+    "word": "brewery tour",
+    "meaning": "양조장 견학",
+    "pos": "noun",
+    "example": "On the brewery tour, we learned how beer is made from barley.",
+    "exampleKo": "양조장 견학에서 보리로 맥주를 만드는 법을 배웠어요.",
+    "level": "advanced",
+    "tags": [
+      "sightseeing"
+    ]
+  },
+  {
+    "id": "t2202",
+    "word": "hot spring town",
+    "meaning": "온천 마을",
+    "pos": "noun",
+    "example": "We spent two relaxing nights in a small hot spring town.",
+    "exampleKo": "작은 온천 마을에서 편안한 이틀 밤을 보냈어요.",
+    "level": "core",
+    "tags": [
+      "sightseeing"
+    ]
+  },
+  {
+    "id": "t2203",
+    "word": "ski town",
+    "meaning": "스키 마을",
+    "pos": "noun",
+    "example": "The little ski town fills up with visitors every December.",
+    "exampleKo": "그 작은 스키 마을은 매년 12월이면 방문객으로 가득 차요.",
+    "level": "core",
+    "tags": [
+      "sightseeing"
+    ]
+  },
+  {
+    "id": "t2204",
+    "word": "beach town",
+    "meaning": "해변 마을",
+    "pos": "noun",
+    "example": "We drove down the coast and stopped in a sleepy beach town.",
+    "exampleKo": "해안을 따라 내려가다가 한적한 해변 마을에 들렀어요.",
+    "level": "basic",
+    "tags": [
+      "sightseeing"
+    ]
+  },
+  {
+    "id": "t2205",
+    "word": "border town",
+    "meaning": "국경 마을",
+    "pos": "noun",
+    "example": "We stopped for lunch in a small border town before crossing into Laos.",
+    "exampleKo": "라오스로 넘어가기 전에 작은 국경 마을에서 점심을 먹었어요.",
+    "level": "advanced",
+    "tags": [
+      "sightseeing"
+    ]
+  },
+  {
+    "id": "t2206",
+    "word": "ghost town",
+    "meaning": "유령 마을, 버려진 마을",
+    "pos": "noun",
+    "example": "The old mining village is now a ghost town full of empty houses.",
+    "exampleKo": "옛 광산 마을은 이제 빈집만 가득한 유령 마을이에요.",
+    "level": "advanced",
+    "tags": [
+      "sightseeing"
+    ]
+  },
+  {
+    "id": "t2207",
+    "word": "noodle shop",
+    "meaning": "국숫집",
+    "pos": "noun",
+    "example": "The tiny noodle shop near our hotel was open until midnight.",
+    "exampleKo": "호텔 근처 작은 국숫집은 자정까지 열었어요.",
+    "level": "basic",
+    "tags": [
+      "food"
+    ]
+  },
+  {
+    "id": "t2208",
+    "word": "fine dining",
+    "meaning": "고급 레스토랑 요리",
+    "pos": "noun",
+    "example": "For our anniversary, we tried fine dining at a famous French restaurant.",
+    "exampleKo": "결혼기념일에 유명한 프랑스 레스토랑에서 고급 요리를 먹어 봤어요.",
+    "level": "advanced",
+    "tags": [
+      "food"
+    ]
+  },
+  {
+    "id": "t2209",
+    "word": "hole-in-the-wall",
+    "meaning": "작고 허름한 맛집",
+    "pos": "noun",
+    "example": "The best ramen in town is served at a little hole-in-the-wall.",
+    "exampleKo": "이 동네 최고의 라멘은 작고 허름한 가게에서 나와요.",
+    "level": "advanced",
+    "tags": [
+      "food"
+    ]
+  },
+  {
+    "id": "t2210",
+    "word": "ice cream parlor",
+    "meaning": "아이스크림 가게",
+    "pos": "noun",
+    "example": "We cooled off at an old ice cream parlor near the beach.",
+    "exampleKo": "해변 근처 오래된 아이스크림 가게에서 더위를 식혔어요.",
+    "level": "core",
+    "tags": [
+      "food"
+    ]
+  },
+  {
+    "id": "t2211",
+    "word": "fresh juice",
+    "meaning": "생과일주스",
+    "pos": "noun",
+    "example": "I ordered a fresh juice made with mango and passion fruit.",
+    "exampleKo": "망고와 패션프루트로 만든 생과일주스를 주문했어요.",
+    "level": "basic",
+    "tags": [
+      "food"
+    ]
+  },
+  {
+    "id": "t2212",
+    "word": "coconut water",
+    "meaning": "코코넛 워터",
+    "pos": "noun",
+    "example": "Drinking cold coconut water on the beach is the best.",
+    "exampleKo": "해변에서 시원한 코코넛 워터를 마시는 게 최고예요.",
+    "level": "core",
+    "tags": [
+      "food"
+    ]
+  },
+  {
+    "id": "t2213",
+    "word": "bubble tea",
+    "meaning": "버블티",
+    "pos": "noun",
+    "example": "We waited in line for bubble tea at a famous shop in Taipei.",
+    "exampleKo": "타이베이의 유명한 가게에서 버블티를 마시려고 줄을 섰어요.",
+    "level": "basic",
+    "tags": [
+      "food"
+    ]
+  },
+  {
+    "id": "t2214",
+    "word": "soy milk",
+    "meaning": "두유",
+    "pos": "noun",
+    "example": "Could I have my latte with soy milk instead of regular milk?",
+    "exampleKo": "라테를 일반 우유 대신 두유로 해 주실 수 있나요?",
+    "level": "basic",
+    "tags": [
+      "food"
+    ]
+  },
+  {
+    "id": "t2215",
+    "word": "shellfish allergy",
+    "meaning": "갑각류·조개류 알레르기",
+    "pos": "noun",
+    "example": "I have a shellfish allergy, so no shrimp or crab, please.",
+    "exampleKo": "갑각류 알레르기가 있어서 새우나 게는 빼 주세요.",
+    "level": "core",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "t2216",
+    "word": "peanut allergy",
+    "meaning": "땅콩 알레르기",
+    "pos": "noun",
+    "example": "My son has a peanut allergy; does this sauce contain nuts?",
+    "exampleKo": "아들이 땅콩 알레르기가 있는데, 이 소스에 견과류가 들어가나요?",
+    "level": "core",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "t2217",
+    "word": "spice level",
+    "meaning": "맵기 정도",
+    "pos": "noun",
+    "example": "You can choose the spice level from one to five.",
+    "exampleKo": "맵기는 1단계부터 5단계까지 고를 수 있어요.",
+    "level": "core",
+    "tags": [
+      "food"
+    ]
+  },
+  {
+    "id": "t2218",
+    "word": "bee sting",
+    "meaning": "벌에 쏘임",
+    "pos": "noun",
+    "example": "Put some ice on the bee sting to bring down the swelling.",
+    "exampleKo": "벌에 쏘인 곳에 얼음을 대서 붓기를 가라앉히세요.",
+    "level": "core",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "t2219",
+    "word": "sprained ankle",
+    "meaning": "삔 발목, 발목 염좌",
+    "pos": "noun",
+    "example": "I got a sprained ankle hiking down the rocky trail.",
+    "exampleKo": "바위투성이 길을 내려오다 발목을 삐었어요.",
+    "level": "core",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "t2220",
+    "word": "water purification tablets",
+    "meaning": "정수 알약",
+    "pos": "noun",
+    "example": "Bring water purification tablets if you plan to drink from streams.",
+    "exampleKo": "개울물을 마실 계획이면 정수 알약을 챙기세요.",
+    "level": "advanced",
+    "tags": [
+      "health"
+    ]
+  },
+  {
+    "id": "t2221",
+    "word": "bag drop counter",
+    "meaning": "(셀프 체크인 후) 짐 맡기는 카운터",
+    "pos": "noun",
+    "example": "After checking in online, take your suitcase to the bag drop counter.",
+    "exampleKo": "온라인 체크인 후 짐 맡기는 카운터로 가방을 가져가세요.",
+    "level": "core",
+    "tags": [
+      "airport"
+    ]
   }
 ]
