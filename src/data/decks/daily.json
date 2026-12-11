@@ -1610,7 +1610,7 @@
   {
     "id": "d0142",
     "word": "reconcile",
-    "meaning": "화해하다",
+    "meaning": "(갈등을 풀고) 화해하다, 조화시키다",
     "pos": "verb",
     "example": "After not speaking for a year, the two friends finally reconciled.",
     "exampleKo": "일 년 동안 말도 안 하던 두 친구가 마침내 화해했어요.",
@@ -2078,7 +2078,7 @@
   {
     "id": "d0181",
     "word": "in spite of",
-    "meaning": "~에도 불구하고",
+    "meaning": "~임에도, ~에도 불구하고",
     "pos": "preposition",
     "example": "We kept smiling in spite of everything that went wrong that day.",
     "exampleKo": "그날 일이 다 꼬였는데도 우리는 계속 웃었어요.",
@@ -3434,7 +3434,7 @@
   {
     "id": "d0294",
     "word": "neat",
-    "meaning": "깔끔한, 정돈된",
+    "meaning": "단정한, 깔끔한",
     "pos": "adjective",
     "example": "Keep your desk neat so you can find things easily.",
     "exampleKo": "물건을 쉽게 찾을 수 있게 책상을 깔끔하게 해 두세요.",
@@ -3482,7 +3482,7 @@
   {
     "id": "d0298",
     "word": "housework",
-    "meaning": "집안일",
+    "meaning": "(청소·빨래 등) 집안일, 가사",
     "pos": "noun",
     "example": "We split the housework so no one does too much.",
     "exampleKo": "아무도 너무 많이 하지 않게 집안일을 나눠서 해요.",
@@ -4406,7 +4406,7 @@
   {
     "id": "d0375",
     "word": "thoughtful",
-    "meaning": "사려 깊은",
+    "meaning": "생각이 깊은, 배려하는",
     "pos": "adjective",
     "example": "Thank you for the flowers. That was very thoughtful.",
     "exampleKo": "꽃 고마워요. 정말 사려 깊었어요.",
@@ -6242,7 +6242,7 @@
   {
     "id": "d0528",
     "word": "worn out",
-    "meaning": "녹초가 된",
+    "meaning": "지쳐 버린, 기진맥진한",
     "pos": "adjective",
     "example": "I'm completely worn out after moving boxes all day.",
     "exampleKo": "하루 종일 상자를 옮겼더니 완전히 녹초예요.",
@@ -7334,7 +7334,7 @@
   {
     "id": "d0619",
     "word": "hurry up",
-    "meaning": "서두르다",
+    "meaning": "서둘러, 빨리 해 (재촉)",
     "pos": "verb",
     "example": "Hurry up, or we're going to miss the beginning of the movie.",
     "exampleKo": "서둘러, 안 그러면 영화 시작 부분을 놓칠 거야.",
@@ -8510,7 +8510,7 @@
   {
     "id": "d0720",
     "word": "yell",
-    "meaning": "소리치다",
+    "meaning": "고함치다, 외치다",
     "pos": "verb",
     "example": "You don't have to yell; I can hear you just fine.",
     "exampleKo": "소리 지를 필요 없어. 잘 들리거든.",
@@ -9074,7 +9074,7 @@
   {
     "id": "d0767",
     "word": "pop in",
-    "meaning": "잠깐 들르다",
+    "meaning": "(잠깐) 들르다, 얼굴만 비치다",
     "pos": "verb",
     "example": "Feel free to pop in for coffee whenever you're nearby.",
     "exampleKo": "근처에 오면 언제든 커피 마시러 잠깐 들러.",
@@ -9254,7 +9254,7 @@
   {
     "id": "d0782",
     "word": "stop by",
-    "meaning": "잠깐 들르다",
+    "meaning": "(가는 길에) 들르다",
     "pos": "verb",
     "example": "I'll stop by your place after work to return your book.",
     "exampleKo": "퇴근하고 책 돌려주러 너희 집에 잠깐 들를게.",
@@ -9422,7 +9422,7 @@
   {
     "id": "d0796",
     "word": "wind down",
-    "meaning": "긴장을 풀다, 쉬다",
+    "meaning": "(하루를 마치고) 긴장을 풀다, 마무리하다",
     "pos": "verb",
     "example": "I like to read for a while to wind down before bed.",
     "exampleKo": "나는 자기 전에 긴장을 풀려고 잠깐 책을 읽어요.",
@@ -9746,7 +9746,7 @@
   {
     "id": "d0823",
     "word": "once in a while",
-    "meaning": "가끔, 이따금",
+    "meaning": "가끔, 어쩌다 한 번",
     "pos": "adverb",
     "example": "It's nice to eat out once in a while instead of cooking.",
     "exampleKo": "가끔은 요리하는 대신 외식하는 것도 좋아요.",
@@ -10166,7 +10166,7 @@
   {
     "id": "d0858",
     "word": "moved",
-    "meaning": "감동한",
+    "meaning": "(마음이) 뭉클한, 감동받은",
     "pos": "adjective",
     "example": "I was really moved by the letter my students wrote me.",
     "exampleKo": "학생들이 써 준 편지에 정말 감동했어요.",
@@ -11042,7 +11042,7 @@
   {
     "id": "d0931",
     "word": "tie the knot",
-    "meaning": "결혼하다",
+    "meaning": "결혼하다 (구어: 화촉을 밝히다)",
     "pos": "verb",
     "example": "My cousin and her boyfriend are going to tie the knot in May.",
     "exampleKo": "사촌 언니와 남자 친구가 5월에 결혼해요.",
@@ -13334,7 +13334,7 @@
   {
     "id": "d1123",
     "word": "be careful",
-    "meaning": "조심하다",
+    "meaning": "조심해, 주의하다",
     "pos": "verb",
     "example": "Be careful, the pan is still hot from the stove.",
     "exampleKo": "조심해, 팬이 아직 불에서 내려서 뜨거워.",
@@ -13658,7 +13658,7 @@
   {
     "id": "d1150",
     "word": "lock out",
-    "meaning": "(열쇠가 없어) 못 들어가게 되다",
+    "meaning": "(문을 잠가) 밖에 두다, 못 들어오게 하다",
     "pos": "verb",
     "example": "If you lock out the cat, she'll cry at the door all night.",
     "exampleKo": "고양이를 밖에 두고 문을 잠그면 밤새 문 앞에서 울 거야.",
@@ -14198,7 +14198,7 @@
   {
     "id": "d1195",
     "word": "make fun of",
-    "meaning": "놀리다",
+    "meaning": "비웃다, 놀림감으로 삼다",
     "pos": "verb",
     "example": "It's not nice to make fun of people's accents.",
     "exampleKo": "사람들 말투를 놀리는 건 좋지 않아.",
@@ -16946,7 +16946,7 @@
   {
     "id": "d1424",
     "word": "gobble",
-    "meaning": "게걸스럽게 먹다",
+    "meaning": "허겁지겁 먹다",
     "pos": "verb",
     "example": "The kids gobbled their lunch and ran back outside to play.",
     "exampleKo": "아이들은 점심을 허겁지겁 먹고 다시 밖으로 놀러 나갔어요.",
@@ -18038,7 +18038,7 @@
   {
     "id": "d1515",
     "word": "jaw",
-    "meaning": "턱",
+    "meaning": "턱, 턱뼈",
     "pos": "noun",
     "example": "My jaw hurts from chewing gum all afternoon.",
     "exampleKo": "오후 내내 껌을 씹었더니 턱이 아파요.",
@@ -19070,7 +19070,7 @@
   {
     "id": "d1601",
     "word": "sofa",
-    "meaning": "소파",
+    "meaning": "소파 (응접 의자)",
     "pos": "noun",
     "example": "The cat sleeps on the sofa all afternoon.",
     "exampleKo": "고양이는 오후 내내 소파에서 자요.",

@@ -2642,7 +2642,7 @@
   {
     "id": "s0223",
     "word": "notwithstanding",
-    "meaning": "~에도 불구하고",
+    "meaning": "~에도 불구하고 (격식)",
     "pos": "preposition",
     "example": "Notwithstanding the bad weather, the team finished the bridge on time.",
     "exampleKo": "궂은 날씨에도 불구하고 팀은 다리를 제때 완성했어요.",
@@ -3950,7 +3950,7 @@
   {
     "id": "s0332",
     "word": "refuse",
-    "meaning": "거절하다",
+    "meaning": "(하기를) 거부하다",
     "pos": "verb",
     "example": "The old man refused to leave the house where he was born.",
     "exampleKo": "노인은 자신이 태어난 집을 떠나기를 거부했어요.",
@@ -5210,7 +5210,7 @@
   {
     "id": "s0437",
     "word": "exact",
-    "meaning": "정확한",
+    "meaning": "정확한, 바로 그",
     "pos": "adjective",
     "example": "Nobody knows the exact number of stars in the sky.",
     "exampleKo": "하늘에 있는 별의 정확한 수는 아무도 몰라요.",
@@ -5822,7 +5822,7 @@
   {
     "id": "s0488",
     "word": "outcome",
-    "meaning": "결과",
+    "meaning": "(최종) 결과, 성과",
     "pos": "noun",
     "example": "Nobody could predict the outcome of the close election.",
     "exampleKo": "접전이었던 선거의 결과는 아무도 예측할 수 없었어요.",
@@ -8030,7 +8030,7 @@
   {
     "id": "s0673",
     "word": "enroll",
-    "meaning": "등록하다",
+    "meaning": "(강좌·학교에) 등록하다",
     "pos": "verb",
     "example": "She enrolled in an online course on world history.",
     "exampleKo": "그녀는 세계사 온라인 강좌에 등록했어요.",
@@ -8102,7 +8102,7 @@
   {
     "id": "s0679",
     "word": "evident",
-    "meaning": "분명한, 명백한",
+    "meaning": "(증거로 보아) 분명한, 명백히 드러난",
     "pos": "adjective",
     "example": "It was evident from her face that she was tired.",
     "exampleKo": "그녀의 얼굴을 보면 피곤하다는 게 분명했어요.",
@@ -8198,7 +8198,7 @@
   {
     "id": "s0687",
     "word": "anticipate",
-    "meaning": "예상하다, 기대하다",
+    "meaning": "예상하다, 미리 내다보다",
     "pos": "verb",
     "example": "Good players anticipate where the ball will go next.",
     "exampleKo": "뛰어난 선수는 공이 다음에 어디로 갈지 예상해요.",
@@ -8474,7 +8474,7 @@
   {
     "id": "s0710",
     "word": "concentrate",
-    "meaning": "집중하다",
+    "meaning": "(정신을) 집중하다, 전념하다",
     "pos": "verb",
     "example": "It is hard to concentrate when your phone keeps buzzing.",
     "exampleKo": "휴대폰이 계속 울리면 집중하기 어려워요.",
@@ -8798,7 +8798,7 @@
   {
     "id": "s0737",
     "word": "diverse",
-    "meaning": "다양한",
+    "meaning": "다양한, 가지각색의",
     "pos": "adjective",
     "example": "The city is home to people from diverse cultural backgrounds.",
     "exampleKo": "그 도시에는 다양한 문화적 배경을 가진 사람들이 살아요.",
@@ -8954,7 +8954,7 @@
   {
     "id": "s0750",
     "word": "evaluate",
-    "meaning": "평가하다",
+    "meaning": "(가치를) 평가하다, 따지다",
     "pos": "verb",
     "example": "Learn to evaluate sources before you trust what you read online.",
     "exampleKo": "인터넷에서 읽은 것을 믿기 전에 출처를 평가하는 법을 배우세요.",
@@ -9242,7 +9242,7 @@
   {
     "id": "s0774",
     "word": "inspect",
-    "meaning": "조사하다, 검사하다",
+    "meaning": "(꼼꼼히) 점검하다, 검사하다",
     "pos": "verb",
     "example": "Workers inspect the bridge for cracks every spring.",
     "exampleKo": "작업자들은 매년 봄 다리에 금이 갔는지 검사해요.",
@@ -10550,7 +10550,7 @@
   {
     "id": "s0883",
     "word": "deal",
-    "meaning": "다루다, 처리하다",
+    "meaning": "(문제를) 다루다, 처리하다 (deal with)",
     "pos": "verb",
     "example": "Every student must learn how to deal with stress.",
     "exampleKo": "모든 학생은 스트레스를 다루는 법을 배워야 해요.",
@@ -11702,7 +11702,7 @@
   {
     "id": "s0979",
     "word": "instant",
-    "meaning": "즉각적인",
+    "meaning": "즉석의, 순간적인",
     "pos": "adjective",
     "example": "The new song was an instant success around the world.",
     "exampleKo": "그 신곡은 곧바로 세계적으로 큰 성공을 거뒀어요.",
@@ -12278,7 +12278,7 @@
   {
     "id": "s1027",
     "word": "prison",
-    "meaning": "감옥",
+    "meaning": "교도소, 감옥",
     "pos": "noun",
     "example": "The man was sent to prison for ten years.",
     "exampleKo": "그 남자는 10년 동안 감옥에 갇혔어요.",
@@ -12962,7 +12962,7 @@
   {
     "id": "s1084",
     "word": "hinder",
-    "meaning": "방해하다",
+    "meaning": "(진행을) 방해하다, 저해하다",
     "pos": "verb",
     "example": "Heavy snow hindered the rescue team's progress up the mountain.",
     "exampleKo": "폭설 때문에 구조대가 산을 오르는 데 방해를 받았어요.",
@@ -14186,7 +14186,7 @@
   {
     "id": "s1186",
     "word": "prohibit",
-    "meaning": "금지하다",
+    "meaning": "(법·규칙으로) 금지하다",
     "pos": "verb",
     "example": "The new law prohibits smoking inside all public buildings and parks.",
     "exampleKo": "새 법은 모든 공공건물과 공원 안에서 흡연을 금지해요.",
@@ -15686,7 +15686,7 @@
   {
     "id": "s1311",
     "word": "complicated",
-    "meaning": "복잡한",
+    "meaning": "복잡한, 까다로운",
     "pos": "adjective",
     "example": "The instructions for the new game were too complicated.",
     "exampleKo": "새 게임의 설명서는 너무 복잡했어요.",
@@ -17090,7 +17090,7 @@
   {
     "id": "s1428",
     "word": "thrive",
-    "meaning": "번성하다, 잘 자라다",
+    "meaning": "번창하다, 잘 자라다",
     "pos": "verb",
     "example": "Cactuses thrive in hot and dry places where few plants survive.",
     "exampleKo": "선인장은 식물이 거의 살아남지 못하는 덥고 건조한 곳에서 잘 자라요.",
@@ -17318,7 +17318,7 @@
   {
     "id": "s1447",
     "word": "vanish",
-    "meaning": "사라지다",
+    "meaning": "(갑자기) 사라지다, 자취를 감추다",
     "pos": "verb",
     "example": "The sun vanished behind the dark clouds just before the storm.",
     "exampleKo": "폭풍 직전에 해가 먹구름 뒤로 사라졌어요.",
@@ -18074,7 +18074,7 @@
   {
     "id": "s1510",
     "word": "disdain",
-    "meaning": "경멸",
+    "meaning": "업신여김, 경멸",
     "pos": "noun",
     "example": "The critic spoke of the film with obvious disdain.",
     "exampleKo": "그 평론가는 노골적으로 경멸하며 그 영화를 이야기했어요.",
@@ -18350,7 +18350,7 @@
   {
     "id": "s1533",
     "word": "facet",
-    "meaning": "측면, 양상",
+    "meaning": "(여러 면 중 한) 측면, 면",
     "pos": "noun",
     "example": "Music touches every facet of our daily lives.",
     "exampleKo": "음악은 우리 일상의 모든 면에 닿아 있어요.",
@@ -18458,7 +18458,7 @@
   {
     "id": "s1542",
     "word": "hamper",
-    "meaning": "방해하다",
+    "meaning": "(움직임을) 방해하다, 어렵게 하다",
     "pos": "verb",
     "example": "Bad weather hampered efforts to find the missing hikers.",
     "exampleKo": "나쁜 날씨 때문에 실종된 등산객 수색이 어려웠어요.",
@@ -18998,7 +18998,7 @@
   {
     "id": "s1587",
     "word": "pertinent",
-    "meaning": "관련 있는, 적절한",
+    "meaning": "(직접) 관련 있는, 적절한 (격식)",
     "pos": "adjective",
     "example": "Please ask only questions that are pertinent to today's topic.",
     "exampleKo": "오늘 주제와 관련 있는 질문만 해 주세요.",
@@ -19142,7 +19142,7 @@
   {
     "id": "s1599",
     "word": "prevalent",
-    "meaning": "널리 퍼진, 만연한",
+    "meaning": "널리 퍼진, 일반적인",
     "pos": "adjective",
     "example": "Eye problems are becoming more prevalent among young people.",
     "exampleKo": "젊은 사람들 사이에서 눈 질환이 점점 흔해지고 있어요.",
@@ -19550,7 +19550,7 @@
   {
     "id": "s1633",
     "word": "stringent",
-    "meaning": "엄격한",
+    "meaning": "(규정·기준이) 엄중한",
     "pos": "adjective",
     "example": "The lab has stringent rules about wearing safety glasses.",
     "exampleKo": "그 실험실은 보안경 착용에 대한 규칙이 엄격해요.",
@@ -20150,7 +20150,7 @@
   {
     "id": "s1683",
     "word": "ban",
-    "meaning": "금지하다",
+    "meaning": "(공식적으로) 금지하다",
     "pos": "verb",
     "example": "The city banned cars from the old town center.",
     "exampleKo": "시는 옛 도심에 차가 들어오는 걸 금지했어요.",
@@ -21182,7 +21182,7 @@
   {
     "id": "s1769",
     "word": "depict",
-    "meaning": "묘사하다, 그리다",
+    "meaning": "(그림·글로) 묘사하다, 그리다",
     "pos": "verb",
     "example": "The painting depicts a busy market in the old city.",
     "exampleKo": "그 그림은 옛 도시의 붐비는 시장을 묘사해요.",
@@ -22562,7 +22562,7 @@
   {
     "id": "s1884",
     "word": "aggravate",
-    "meaning": "악화시키다",
+    "meaning": "악화시키다, 더 심하게 하다",
     "pos": "verb",
     "example": "Scratching the rash will only aggravate it, so try to leave it alone.",
     "exampleKo": "발진을 긁으면 더 악화될 뿐이니 그냥 두세요.",
@@ -23102,7 +23102,7 @@
   {
     "id": "s1930",
     "word": "dearth",
-    "meaning": "부족, 결핍",
+    "meaning": "(필요한 것의) 부족, 결핍 (격식)",
     "pos": "noun",
     "example": "There is a dearth of green space in the city center.",
     "exampleKo": "도심에는 녹지가 부족해요.",
@@ -23402,7 +23402,7 @@
   {
     "id": "s1955",
     "word": "dwindle",
-    "meaning": "줄어들다",
+    "meaning": "(점점) 줄어들다, 작아지다",
     "pos": "verb",
     "example": "The number of wild tigers continues to dwindle.",
     "exampleKo": "야생 호랑이 수가 계속 줄어들고 있어요.",
@@ -24218,7 +24218,7 @@
   {
     "id": "s2023",
     "word": "irrevocable",
-    "meaning": "되돌릴 수 없는",
+    "meaning": "취소할 수 없는, 변경할 수 없는",
     "pos": "adjective",
     "example": "Once you post something online, the decision can be irrevocable.",
     "exampleKo": "인터넷에 한번 올리면 되돌릴 수 없을 수도 있어요.",
@@ -24686,7 +24686,7 @@
   {
     "id": "s2062",
     "word": "herd",
-    "meaning": "떼, 무리",
+    "meaning": "(소·양 등 짐승의) 떼",
     "pos": "noun",
     "example": "A herd of elephants walked slowly toward the river.",
     "exampleKo": "코끼리 떼가 강 쪽으로 천천히 걸어갔어요.",
@@ -24902,7 +24902,7 @@
   {
     "id": "s2080",
     "word": "liberty",
-    "meaning": "자유",
+    "meaning": "(권리로서의) 자유",
     "pos": "noun",
     "example": "People fought for liberty and equal rights for many years.",
     "exampleKo": "사람들은 오랜 세월 자유와 평등한 권리를 위해 싸웠어요.",
@@ -24914,7 +24914,7 @@
   {
     "id": "s2081",
     "word": "load",
-    "meaning": "짐, 부담",
+    "meaning": "(실은) 짐, 적재량",
     "pos": "noun",
     "example": "The truck was carrying a heavy load of sand.",
     "exampleKo": "트럭이 모래를 잔뜩 싣고 가고 있었어요.",
@@ -25610,7 +25610,7 @@
   {
     "id": "s2139",
     "word": "astonish",
-    "meaning": "깜짝 놀라게 하다",
+    "meaning": "깜짝 놀라게 하다, 경악하게 하다",
     "pos": "verb",
     "example": "The magician astonished the crowd with his final trick.",
     "exampleKo": "마술사는 마지막 마술로 관중을 깜짝 놀라게 했어요.",
@@ -25874,7 +25874,7 @@
   {
     "id": "s2161",
     "word": "categorize",
-    "meaning": "분류하다",
+    "meaning": "범주로 나누다, 분류하다",
     "pos": "verb",
     "example": "The school library categorizes books by subject and reading level.",
     "exampleKo": "학교 도서관은 책을 주제와 읽기 수준별로 분류해요.",
@@ -26102,7 +26102,7 @@
   {
     "id": "s2180",
     "word": "legacy",
-    "meaning": "유산",
+    "meaning": "유산, 남긴 업적",
     "pos": "noun",
     "example": "The king's greatest legacy was the Korean alphabet.",
     "exampleKo": "그 왕의 가장 위대한 유산은 한글이었어요.",
@@ -26114,7 +26114,7 @@
   {
     "id": "s2181",
     "word": "lethal",
-    "meaning": "치명적인",
+    "meaning": "치명적인, 목숨을 앗아 가는",
     "pos": "adjective",
     "example": "Some snakes carry a lethal poison, so never touch one in the wild.",
     "exampleKo": "어떤 뱀은 치명적인 독이 있으니 야생에서 절대 만지지 마세요.",
@@ -26138,7 +26138,7 @@
   {
     "id": "s2183",
     "word": "likelihood",
-    "meaning": "가능성",
+    "meaning": "가능성, 있음직함",
     "pos": "noun",
     "example": "Wearing a seat belt reduces the likelihood of serious injury.",
     "exampleKo": "안전띠를 매면 크게 다칠 가능성이 줄어요.",
@@ -26150,7 +26150,7 @@
   {
     "id": "s2184",
     "word": "limitation",
-    "meaning": "한계, 제한",
+    "meaning": "한계, 약점",
     "pos": "noun",
     "example": "Every study has its limitations, so we should read the results carefully.",
     "exampleKo": "모든 연구에는 한계가 있으니 결과를 신중하게 읽어야 해요.",
@@ -26234,7 +26234,7 @@
   {
     "id": "s2191",
     "word": "maritime",
-    "meaning": "바다의, 해양의",
+    "meaning": "바다의, 해상의 (항해·무역)",
     "pos": "adjective",
     "example": "Korea has a long maritime history of trade with its neighbors.",
     "exampleKo": "한국은 이웃 나라와 바다로 교역한 오랜 역사가 있어요.",
@@ -27062,7 +27062,7 @@
   {
     "id": "s2260",
     "word": "minuscule",
-    "meaning": "아주 작은",
+    "meaning": "극히 작은, 미세한",
     "pos": "adjective",
     "example": "The amount of sugar in the drink is minuscule.",
     "exampleKo": "그 음료에 든 설탕은 아주 적어요.",
@@ -27110,7 +27110,7 @@
   {
     "id": "s2264",
     "word": "nebulous",
-    "meaning": "모호한, 흐릿한",
+    "meaning": "모호한, 막연한 (격식)",
     "pos": "adjective",
     "example": "His plans for the future are still nebulous.",
     "exampleKo": "그의 장래 계획은 아직 막연해요.",
@@ -27278,7 +27278,7 @@
   {
     "id": "s2278",
     "word": "paucity",
-    "meaning": "부족, 결핍",
+    "meaning": "극소량, 아주 적음",
     "pos": "noun",
     "example": "The paucity of evidence made it hard to reach a conclusion.",
     "exampleKo": "증거가 부족해서 결론을 내리기 어려웠어요.",
@@ -28034,7 +28034,7 @@
   {
     "id": "s2341",
     "word": "squander",
-    "meaning": "낭비하다",
+    "meaning": "(돈·기회를) 헛되이 쓰다, 탕진하다",
     "pos": "verb",
     "example": "Do not squander your free time on things you do not enjoy.",
     "exampleKo": "즐겁지도 않은 일에 자유 시간을 낭비하지 마세요.",
@@ -28130,7 +28130,7 @@
   {
     "id": "s2349",
     "word": "succinct",
-    "meaning": "간결한",
+    "meaning": "간단명료한",
     "pos": "adjective",
     "example": "Please give a succinct summary in three sentences.",
     "exampleKo": "세 문장으로 간결하게 요약해 주세요.",
@@ -28286,7 +28286,7 @@
   {
     "id": "s2362",
     "word": "tranquil",
-    "meaning": "고요한, 평온한",
+    "meaning": "고요한, 평화로운",
     "pos": "adjective",
     "example": "The temple sits in a tranquil valley far from the city.",
     "exampleKo": "그 절은 도시에서 멀리 떨어진 고요한 계곡에 있어요.",
@@ -28538,7 +28538,7 @@
   {
     "id": "s2383",
     "word": "adamant",
-    "meaning": "단호한, 확고한",
+    "meaning": "(의견을) 굽히지 않는, 단호한",
     "pos": "adjective",
     "example": "She was adamant that she had locked the door.",
     "exampleKo": "그녀는 문을 잠갔다고 단호하게 말했어요.",
@@ -28550,7 +28550,7 @@
   {
     "id": "s2384",
     "word": "adept",
-    "meaning": "능숙한",
+    "meaning": "숙달된, 능란한",
     "pos": "adjective",
     "example": "My uncle is adept at fixing old bicycles and radios.",
     "exampleKo": "삼촌은 오래된 자전거와 라디오를 고치는 데 능숙해요.",
@@ -29402,7 +29402,7 @@
   {
     "id": "s2455",
     "word": "tomb",
-    "meaning": "무덤",
+    "meaning": "무덤, 묘",
     "pos": "noun",
     "example": "The king's tomb was found full of gold.",
     "exampleKo": "그 왕의 무덤은 금으로 가득한 채 발견됐어요.",
@@ -29942,7 +29942,7 @@
   {
     "id": "s2500",
     "word": "nonetheless",
-    "meaning": "그럼에도 불구하고",
+    "meaning": "그렇긴 하지만, 그래도",
     "pos": "adverb",
     "example": "The task was difficult; nonetheless, they finished it on time.",
     "exampleKo": "그 일은 어려웠지만 그럼에도 그들은 제때 끝냈어요.",
@@ -30986,7 +30986,7 @@
   {
     "id": "s2587",
     "word": "scarcity",
-    "meaning": "부족, 결핍",
+    "meaning": "희소성, 드묾",
     "pos": "noun",
     "example": "Water scarcity is a serious problem in many dry regions.",
     "exampleKo": "물 부족은 많은 건조 지역에서 심각한 문제예요.",
@@ -31106,7 +31106,7 @@
   {
     "id": "s2597",
     "word": "shortcoming",
-    "meaning": "단점, 결점",
+    "meaning": "결점, 부족한 점",
     "pos": "noun",
     "example": "Every plan has its shortcomings, but this one has the fewest.",
     "exampleKo": "모든 계획에는 단점이 있지만 이 계획이 가장 적어요.",
@@ -31394,7 +31394,7 @@
   {
     "id": "s2621",
     "word": "substantial",
-    "meaning": "상당한",
+    "meaning": "(양·크기가) 상당한, 꽤 많은",
     "pos": "adjective",
     "example": "The new law made a substantial difference to air quality.",
     "exampleKo": "새 법은 공기 질에 상당한 변화를 가져왔어요.",
@@ -31778,7 +31778,7 @@
   {
     "id": "s2653",
     "word": "ailment",
-    "meaning": "병, 질환",
+    "meaning": "(가벼운) 병, 질환",
     "pos": "noun",
     "example": "Grandmother uses herbal tea for small ailments like colds.",
     "exampleKo": "할머니는 감기 같은 가벼운 병에 약초 차를 쓰세요.",
@@ -31982,7 +31982,7 @@
   {
     "id": "s2670",
     "word": "cogent",
-    "meaning": "설득력 있는",
+    "meaning": "설득력 있는, 타당한",
     "pos": "adjective",
     "example": "She made a cogent argument for later school start times.",
     "exampleKo": "그녀는 등교 시간을 늦춰야 한다는 설득력 있는 주장을 폈어요.",
@@ -32186,7 +32186,7 @@
   {
     "id": "s2687",
     "word": "deleterious",
-    "meaning": "해로운",
+    "meaning": "해로운, 유해한 (격식)",
     "pos": "adjective",
     "example": "Lack of sleep has deleterious effects on memory.",
     "exampleKo": "수면 부족은 기억력에 해로운 영향을 줘요.",
@@ -32294,7 +32294,7 @@
   {
     "id": "s2696",
     "word": "diminutive",
-    "meaning": "아주 작은",
+    "meaning": "아주 작은, 소형의",
     "pos": "adjective",
     "example": "The diminutive dog barked louder than the big ones.",
     "exampleKo": "그 조그만 개가 큰 개들보다 더 크게 짖었어요.",
@@ -32522,7 +32522,7 @@
   {
     "id": "s2715",
     "word": "fickle",
-    "meaning": "변덕스러운",
+    "meaning": "변덕스러운, 잘 변하는",
     "pos": "adjective",
     "example": "Fashion is fickle, and trends change every season.",
     "exampleKo": "유행은 변덕스러워서 계절마다 바뀌어요.",
@@ -32606,7 +32606,7 @@
   {
     "id": "s2722",
     "word": "hackneyed",
-    "meaning": "진부한",
+    "meaning": "진부한, 상투적인",
     "pos": "adjective",
     "example": "The story is full of hackneyed phrases like \"happily ever after.\"",
     "exampleKo": "그 이야기는 \"오래오래 행복하게\" 같은 진부한 표현으로 가득해요.",
@@ -32834,7 +32834,7 @@
   {
     "id": "s2741",
     "word": "infamous",
-    "meaning": "악명 높은",
+    "meaning": "악명 높은, 오명이 난",
     "pos": "adjective",
     "example": "The prison is infamous for its harsh conditions.",
     "exampleKo": "그 감옥은 가혹한 환경으로 악명 높아요.",
@@ -32966,7 +32966,7 @@
   {
     "id": "s2752",
     "word": "malevolent",
-    "meaning": "악의적인",
+    "meaning": "악의에 찬, 적의가 있는",
     "pos": "adjective",
     "example": "The story's malevolent witch tries to trick the children.",
     "exampleKo": "그 이야기 속 악의적인 마녀는 아이들을 속이려 해요.",
@@ -33134,7 +33134,7 @@
   {
     "id": "s2766",
     "word": "placate",
-    "meaning": "달래다, 진정시키다",
+    "meaning": "(화난 사람을) 달래다",
     "pos": "verb",
     "example": "The company tried to placate angry customers with an apology.",
     "exampleKo": "그 회사는 화난 고객들을 사과로 달래려 했어요.",
@@ -33398,7 +33398,7 @@
   {
     "id": "s2788",
     "word": "accentuate",
-    "meaning": "강조하다, 두드러지게 하다",
+    "meaning": "(특징을) 두드러지게 하다, 강조하다",
     "pos": "verb",
     "example": "The bright lights accentuate the colors of the paintings.",
     "exampleKo": "밝은 조명이 그림의 색을 두드러지게 해요.",
@@ -33842,7 +33842,7 @@
   {
     "id": "s2825",
     "word": "fervent",
-    "meaning": "열렬한",
+    "meaning": "열렬한, 강렬한",
     "pos": "adjective",
     "example": "She is a fervent believer in equal education for all.",
     "exampleKo": "그녀는 모두를 위한 평등한 교육을 열렬히 믿어요.",
@@ -34634,7 +34634,7 @@
   {
     "id": "s2891",
     "word": "trace",
-    "meaning": "흔적, 자취",
+    "meaning": "흔적, 미량",
     "pos": "noun",
     "example": "The thief left no trace behind, so the police had no clues.",
     "exampleKo": "도둑이 아무 흔적도 남기지 않아서 경찰은 단서가 없었어요.",
@@ -34970,7 +34970,7 @@
   {
     "id": "s2919",
     "word": "vapor",
-    "meaning": "증기",
+    "meaning": "증기, 수증기",
     "pos": "noun",
     "example": "Water vapor rises from the lake on cold mornings.",
     "exampleKo": "추운 아침이면 호수에서 수증기가 피어올라요.",
@@ -35018,7 +35018,7 @@
   {
     "id": "s2923",
     "word": "velocity",
-    "meaning": "속도",
+    "meaning": "속도, 속력 (과학)",
     "pos": "noun",
     "example": "The velocity of the wind reached eighty kilometers an hour.",
     "exampleKo": "바람의 속도가 시속 80킬로미터에 이르렀어요.",
@@ -35522,7 +35522,7 @@
   {
     "id": "s2965",
     "word": "transitory",
-    "meaning": "일시적인, 덧없는",
+    "meaning": "일시적인, 오래가지 않는",
     "pos": "adjective",
     "example": "The joy of winning was transitory, and soon we were tired again.",
     "exampleKo": "이긴 기쁨은 잠깐이었고 우리는 곧 다시 지쳤어요.",
@@ -36386,7 +36386,7 @@
   {
     "id": "s3037",
     "word": "fate",
-    "meaning": "운명",
+    "meaning": "운명, 숙명",
     "pos": "noun",
     "example": "Some people believe that fate decides who we will meet.",
     "exampleKo": "어떤 사람들은 우리가 누구를 만날지 운명이 정한다고 믿어요.",
@@ -37502,7 +37502,7 @@
   {
     "id": "s3130",
     "word": "harmful",
-    "meaning": "해로운",
+    "meaning": "해로운, 해가 되는",
     "pos": "adjective",
     "example": "Too much sugar is harmful to your teeth and your heart.",
     "exampleKo": "설탕을 너무 많이 먹으면 치아와 심장에 해로워요.",
@@ -38282,7 +38282,7 @@
   {
     "id": "s3195",
     "word": "deadly",
-    "meaning": "치명적인",
+    "meaning": "치명적인, 몹시 위험한",
     "pos": "adjective",
     "example": "The disease was deadly before a vaccine was developed.",
     "exampleKo": "백신이 개발되기 전에는 그 병이 치명적이었어요.",
@@ -38318,7 +38318,7 @@
   {
     "id": "s3198",
     "word": "dependence",
-    "meaning": "의존",
+    "meaning": "의존, 의지",
     "pos": "noun",
     "example": "Our dependence on smartphones has grown quickly in the last decade.",
     "exampleKo": "지난 10년 사이 스마트폰에 대한 우리의 의존이 빠르게 커졌어요.",
@@ -38882,7 +38882,7 @@
   {
     "id": "s3245",
     "word": "gigantic",
-    "meaning": "거대한",
+    "meaning": "거대한, 어마어마한",
     "pos": "adjective",
     "example": "A gigantic wave hit the coast after the earthquake.",
     "exampleKo": "지진 후 거대한 파도가 해안을 덮쳤어요.",
@@ -38894,7 +38894,7 @@
   {
     "id": "s3246",
     "word": "graceful",
-    "meaning": "우아한",
+    "meaning": "우아한, 품위 있는",
     "pos": "adjective",
     "example": "Swans look graceful on the water, but they paddle hard underneath.",
     "exampleKo": "백조는 물 위에서 우아해 보이지만 물 아래에서는 힘껏 발을 저어요.",
@@ -39386,7 +39386,7 @@
   {
     "id": "s3287",
     "word": "litter",
-    "meaning": "쓰레기",
+    "meaning": "(길에 버린) 쓰레기",
     "pos": "noun",
     "example": "Volunteers picked up litter along the beach on Saturday.",
     "exampleKo": "자원봉사자들이 토요일에 해변을 따라 쓰레기를 주웠어요.",
@@ -39806,7 +39806,7 @@
   {
     "id": "s3322",
     "word": "pollute",
-    "meaning": "오염시키다",
+    "meaning": "오염시키다, 더럽히다",
     "pos": "verb",
     "example": "Chemicals from the factory polluted the river for years.",
     "exampleKo": "공장의 화학 물질이 수년 동안 강을 오염시켰어요.",
@@ -40154,7 +40154,7 @@
   {
     "id": "s3351",
     "word": "rid",
-    "meaning": "없애다, 제거하다",
+    "meaning": "(~을) 없애다, 제거하다 (rid A of B)",
     "pos": "verb",
     "example": "It took weeks to get rid of the smell of smoke in the house.",
     "exampleKo": "집 안의 연기 냄새를 없애는 데 몇 주가 걸렸어요.",
@@ -40202,7 +40202,7 @@
   {
     "id": "s3355",
     "word": "rude",
-    "meaning": "무례한",
+    "meaning": "무례한, 예의 없는",
     "pos": "adjective",
     "example": "It is rude to check your phone while someone is talking to you.",
     "exampleKo": "누가 말하고 있을 때 휴대폰을 보는 건 무례해요.",
@@ -40214,7 +40214,7 @@
   {
     "id": "s3356",
     "word": "sacred",
-    "meaning": "신성한",
+    "meaning": "신성한, 성스러운",
     "pos": "adjective",
     "example": "The mountain is sacred to the people who live around it.",
     "exampleKo": "그 산은 주변에 사는 사람들에게 신성한 곳이에요.",
@@ -40310,7 +40310,7 @@
   {
     "id": "s3364",
     "word": "shiver",
-    "meaning": "떨다",
+    "meaning": "(추위로) 떨다",
     "pos": "verb",
     "example": "We were shivering after swimming in the cold lake.",
     "exampleKo": "차가운 호수에서 수영한 뒤 우리는 덜덜 떨었어요.",
@@ -40466,7 +40466,7 @@
   {
     "id": "s3377",
     "word": "stimulation",
-    "meaning": "자극",
+    "meaning": "자극, 흥분",
     "pos": "noun",
     "example": "Babies need a lot of stimulation, such as talking and play.",
     "exampleKo": "아기에게는 말 걸기나 놀이 같은 자극이 많이 필요해요.",
@@ -40598,7 +40598,7 @@
   {
     "id": "s3388",
     "word": "swarm",
-    "meaning": "떼, 무리",
+    "meaning": "(벌레 등의) 떼, 무리",
     "pos": "noun",
     "example": "A swarm of bees flew out of the old tree.",
     "exampleKo": "오래된 나무에서 벌 떼가 날아 나왔어요.",
@@ -40694,7 +40694,7 @@
   {
     "id": "s3396",
     "word": "terrify",
-    "meaning": "겁먹게 하다",
+    "meaning": "겁에 질리게 하다, 몹시 무섭게 하다",
     "pos": "verb",
     "example": "Loud thunder can terrify small dogs, so keep them inside during storms.",
     "exampleKo": "큰 천둥소리는 작은 개를 겁먹게 할 수 있으니 폭풍 때는 안에 두세요.",
@@ -42194,7 +42194,7 @@
   {
     "id": "s3521",
     "word": "listless",
-    "meaning": "무기력한",
+    "meaning": "기운 없는, 무기력한",
     "pos": "adjective",
     "example": "The heat made everyone feel tired and listless.",
     "exampleKo": "더위 때문에 모두가 지치고 무기력해졌어요.",
@@ -42314,7 +42314,7 @@
   {
     "id": "s3531",
     "word": "mercurial",
-    "meaning": "변덕스러운",
+    "meaning": "(기분이) 변덕스러운, 종잡을 수 없는",
     "pos": "adjective",
     "example": "The artist was famous for his mercurial moods.",
     "exampleKo": "그 예술가는 변덕스러운 기분으로 유명했어요.",
@@ -43082,7 +43082,7 @@
   {
     "id": "s3595",
     "word": "sanguine",
-    "meaning": "낙관적인",
+    "meaning": "(어려운 상황에서도) 낙관적인, 자신만만한",
     "pos": "adjective",
     "example": "The coach was sanguine about the team's chances this season.",
     "exampleKo": "코치는 이번 시즌 팀의 가능성을 낙관했어요.",
@@ -43682,7 +43682,7 @@
   {
     "id": "s3645",
     "word": "zenith",
-    "meaning": "정점, 절정",
+    "meaning": "정점, 전성기",
     "pos": "noun",
     "example": "The empire reached its zenith in the fifteenth century.",
     "exampleKo": "그 제국은 15세기에 정점에 이르렀어요.",
@@ -43694,7 +43694,7 @@
   {
     "id": "s3646",
     "word": "zest",
-    "meaning": "열정, 열의",
+    "meaning": "열정, 강한 흥미",
     "pos": "noun",
     "example": "Even at eighty, my grandmother has a great zest for life.",
     "exampleKo": "여든에도 할머니는 삶에 대한 열정이 대단하세요.",
@@ -43706,7 +43706,7 @@
   {
     "id": "s3647",
     "word": "affable",
-    "meaning": "상냥한, 붙임성 있는",
+    "meaning": "상냥한, 붙임성 있는 (격식)",
     "pos": "adjective",
     "example": "The affable librarian always helps students find the right books.",
     "exampleKo": "상냥한 사서는 학생들이 알맞은 책을 찾도록 늘 도와줘요.",
@@ -43850,7 +43850,7 @@
   {
     "id": "s3659",
     "word": "avarice",
-    "meaning": "탐욕",
+    "meaning": "탐욕 (문어)",
     "pos": "noun",
     "example": "The story warns against the dangers of avarice.",
     "exampleKo": "그 이야기는 탐욕의 위험을 경고해요.",
@@ -44222,7 +44222,7 @@
   {
     "id": "s3690",
     "word": "indict",
-    "meaning": "기소하다",
+    "meaning": "(정식으로) 기소하다",
     "pos": "verb",
     "example": "The former mayor was indicted for lying to investigators about the fire.",
     "exampleKo": "전 시장은 화재에 관해 수사관에게 거짓말한 혐의로 기소됐어요.",
@@ -44378,7 +44378,7 @@
   {
     "id": "s3703",
     "word": "progeny",
-    "meaning": "자손, 후손",
+    "meaning": "자손, 자녀 (격식)",
     "pos": "noun",
     "example": "The plant's progeny inherited its resistance to disease.",
     "exampleKo": "그 식물의 자손은 병에 대한 저항력을 물려받았어요.",
@@ -46142,7 +46142,7 @@
   {
     "id": "s3850",
     "word": "soothe",
-    "meaning": "달래다, 진정시키다",
+    "meaning": "(통증·마음을) 진정시키다, 누그러뜨리다",
     "pos": "verb",
     "example": "The mother sang softly to soothe her crying baby.",
     "exampleKo": "엄마는 우는 아기를 달래려고 나지막이 노래를 불렀어요.",
@@ -46334,7 +46334,7 @@
   {
     "id": "s3866",
     "word": "arouse",
-    "meaning": "불러일으키다",
+    "meaning": "(감정을) 불러일으키다, 자극하다",
     "pos": "verb",
     "example": "The strange noise from the attic aroused our curiosity.",
     "exampleKo": "다락방에서 나는 이상한 소리가 우리의 호기심을 불러일으켰어요.",
@@ -46430,7 +46430,7 @@
   {
     "id": "s3874",
     "word": "console",
-    "meaning": "위로하다",
+    "meaning": "(슬픔에 빠진 사람을) 위로하다, 달래다",
     "pos": "verb",
     "example": "Her friends tried to console her after she lost the race.",
     "exampleKo": "경주에서 진 그녀를 친구들이 위로하려 애썼어요.",
@@ -46694,7 +46694,7 @@
   {
     "id": "s3896",
     "word": "torment",
-    "meaning": "고통, 괴로움",
+    "meaning": "(정신적) 고통, 고뇌",
     "pos": "noun",
     "example": "Waiting for the test results was a torment for the whole family.",
     "exampleKo": "검사 결과를 기다리는 일은 온 가족에게 고통이었어요.",
@@ -46898,7 +46898,7 @@
   {
     "id": "s3913",
     "word": "bewilder",
-    "meaning": "어리둥절하게 하다",
+    "meaning": "어리둥절하게 하다, 당황하게 하다",
     "pos": "verb",
     "example": "The sudden change of plans seemed to bewilder everyone in the room.",
     "exampleKo": "갑작스러운 계획 변경에 방 안의 모두가 어리둥절해하는 것 같았어요.",
@@ -47066,7 +47066,7 @@
   {
     "id": "s3927",
     "word": "jeopardy",
-    "meaning": "위험",
+    "meaning": "위험 (in jeopardy)",
     "pos": "noun",
     "example": "The forest fire put hundreds of homes in jeopardy.",
     "exampleKo": "산불로 수백 채의 집이 위험에 처했어요.",
@@ -47102,7 +47102,7 @@
   {
     "id": "s3930",
     "word": "prosecute",
-    "meaning": "기소하다",
+    "meaning": "기소하다, 소송을 제기하다",
     "pos": "verb",
     "example": "The company was prosecuted for polluting the river for ten years.",
     "exampleKo": "그 회사는 10년간 강을 오염시킨 혐의로 기소되었어요.",
@@ -47846,7 +47846,7 @@
   {
     "id": "s3992",
     "word": "detest",
-    "meaning": "몹시 싫어하다",
+    "meaning": "혐오하다, 몹시 싫어하다",
     "pos": "verb",
     "example": "My little sister detests the sound of chalk on a blackboard.",
     "exampleKo": "내 여동생은 칠판에 분필 긁히는 소리를 질색해요.",
@@ -48482,7 +48482,7 @@
   {
     "id": "s4045",
     "word": "danger",
-    "meaning": "위험",
+    "meaning": "위험, 위협",
     "pos": "noun",
     "example": "The sign warns swimmers of the danger of strong currents.",
     "exampleKo": "표지판은 수영하는 사람들에게 강한 물살의 위험을 경고해요.",
@@ -48950,7 +48950,7 @@
   {
     "id": "s4084",
     "word": "regard",
-    "meaning": "여기다, 간주하다",
+    "meaning": "여기다, 바라보다",
     "pos": "verb",
     "example": "Many people regard the old bridge as a symbol of the city.",
     "exampleKo": "많은 사람이 그 옛 다리를 도시의 상징으로 여겨요.",
@@ -49142,7 +49142,7 @@
   {
     "id": "s4100",
     "word": "relation",
-    "meaning": "관계",
+    "meaning": "(사물 사이의) 관계, 관련",
     "pos": "noun",
     "example": "Scientists are studying the relation between diet and mood.",
     "exampleKo": "과학자들은 식단과 기분의 관계를 연구하고 있어요.",
@@ -49346,7 +49346,7 @@
   {
     "id": "s4117",
     "word": "accountable",
-    "meaning": "책임이 있는",
+    "meaning": "(해명할) 책임이 있는",
     "pos": "adjective",
     "example": "Leaders should be held accountable for their decisions.",
     "exampleKo": "지도자는 자기 결정에 책임을 져야 해요.",
@@ -49514,7 +49514,7 @@
   {
     "id": "s4131",
     "word": "capability",
-    "meaning": "능력, 역량",
+    "meaning": "(할 수 있는) 능력, 역량",
     "pos": "noun",
     "example": "The new phone has the capability to translate speech instantly.",
     "exampleKo": "새 휴대폰에는 말을 즉시 번역하는 기능이 있어요.",
@@ -51674,7 +51674,7 @@
   {
     "id": "s4311",
     "word": "emancipation",
-    "meaning": "해방",
+    "meaning": "(노예·속박에서의) 해방",
     "pos": "noun",
     "example": "The emancipation of the workers was celebrated across the country.",
     "exampleKo": "노동자들의 해방은 전국에서 축하받았어요.",
@@ -52286,7 +52286,7 @@
   {
     "id": "s4362",
     "word": "deadlock",
-    "meaning": "교착 상태",
+    "meaning": "(협상의) 교착 상태",
     "pos": "noun",
     "example": "The talks reached a deadlock, and neither side would give in.",
     "exampleKo": "협상은 교착 상태에 빠졌고 어느 쪽도 물러서지 않았어요.",
@@ -52502,7 +52502,7 @@
   {
     "id": "s4380",
     "word": "recollect",
-    "meaning": "기억해 내다, 회상하다",
+    "meaning": "기억해 내다 (격식)",
     "pos": "verb",
     "example": "I can't recollect where I put my glasses this morning.",
     "exampleKo": "오늘 아침 안경을 어디 뒀는지 기억이 안 나요.",
@@ -54770,7 +54770,7 @@
   {
     "id": "s4569",
     "word": "infectious",
-    "meaning": "전염성의",
+    "meaning": "감염성의, 전염되는",
     "pos": "adjective",
     "example": "Measles is a highly infectious disease that spreads quickly in schools.",
     "exampleKo": "홍역은 학교에서 빠르게 퍼지는 전염성이 아주 강한 병이에요.",
@@ -54914,7 +54914,7 @@
   {
     "id": "s4581",
     "word": "questionable",
-    "meaning": "의심스러운",
+    "meaning": "문제가 있는, 신뢰하기 어려운",
     "pos": "adjective",
     "example": "The study used questionable methods, so few experts trusted it.",
     "exampleKo": "그 연구는 미심쩍은 방법을 써서 믿는 전문가가 거의 없었어요.",
@@ -55082,7 +55082,7 @@
   {
     "id": "s4595",
     "word": "anticipation",
-    "meaning": "기대, 예상",
+    "meaning": "기대, 기대감",
     "pos": "noun",
     "example": "The children waited for the holiday with great anticipation.",
     "exampleKo": "아이들은 큰 기대를 품고 방학을 기다렸어요.",
@@ -55298,7 +55298,7 @@
   {
     "id": "s4613",
     "word": "contamination",
-    "meaning": "오염",
+    "meaning": "오염, 더러움",
     "pos": "noun",
     "example": "Water contamination near the factory made many residents sick.",
     "exampleKo": "공장 근처의 물 오염으로 많은 주민이 병에 걸렸어요.",
@@ -56762,7 +56762,7 @@
   {
     "id": "s4735",
     "word": "garrulous",
-    "meaning": "수다스러운, 말이 많은",
+    "meaning": "수다스러운 (격식)",
     "pos": "adjective",
     "example": "The garrulous old man told us stories for two hours.",
     "exampleKo": "말 많은 노인은 두 시간 동안 우리에게 이야기를 들려줬어요.",
@@ -56822,7 +56822,7 @@
   {
     "id": "s4740",
     "word": "ardor",
-    "meaning": "열정, 열의",
+    "meaning": "열정, 열의 (문어)",
     "pos": "noun",
     "example": "The young scientist pursued her research with great ardor.",
     "exampleKo": "그 젊은 과학자는 대단한 열정으로 연구에 매달렸어요.",
@@ -58310,7 +58310,7 @@
   {
     "id": "s4864",
     "word": "commendable",
-    "meaning": "칭찬할 만한",
+    "meaning": "칭찬할 만한, 훌륭한",
     "pos": "adjective",
     "example": "Her effort to help the new students was truly commendable.",
     "exampleKo": "새로 온 학생들을 도우려는 그녀의 노력은 정말 칭찬할 만했어요.",
@@ -58574,7 +58574,7 @@
   {
     "id": "s4886",
     "word": "innumerable",
-    "meaning": "셀 수 없이 많은",
+    "meaning": "셀 수 없이 많은 (격식)",
     "pos": "adjective",
     "example": "Innumerable stars filled the sky above the desert.",
     "exampleKo": "사막 위 하늘에 셀 수 없이 많은 별이 가득했어요.",
@@ -58766,7 +58766,7 @@
   {
     "id": "s4902",
     "word": "nonsensical",
-    "meaning": "터무니없는, 말도 안 되는",
+    "meaning": "터무니없는, 무의미한",
     "pos": "adjective",
     "example": "The child told a nonsensical story about a flying elephant.",
     "exampleKo": "아이는 하늘을 나는 코끼리에 관한 말도 안 되는 이야기를 했어요.",
@@ -58838,7 +58838,7 @@
   {
     "id": "s4908",
     "word": "inescapable",
-    "meaning": "피할 수 없는",
+    "meaning": "벗어날 수 없는",
     "pos": "adjective",
     "example": "The conclusion was inescapable: the plan had failed.",
     "exampleKo": "결론은 피할 수 없었어요, 계획은 실패했어요.",
@@ -59402,7 +59402,7 @@
   {
     "id": "s4955",
     "word": "venomous",
-    "meaning": "독이 있는",
+    "meaning": "독이 있는 (독침·독니로)",
     "pos": "adjective",
     "example": "Only a few kinds of spiders are truly venomous to humans.",
     "exampleKo": "사람에게 정말 독이 있는 거미는 몇 종류뿐이에요.",
@@ -60122,7 +60122,7 @@
   {
     "id": "s5015",
     "word": "unbelievable",
-    "meaning": "믿을 수 없는, 놀라운",
+    "meaning": "믿기 어려운, 놀라운",
     "pos": "adjective",
     "example": "The view from the top of the mountain was unbelievable.",
     "exampleKo": "산꼭대기에서 본 경치는 믿을 수 없을 만큼 멋졌어요.",
@@ -61214,7 +61214,7 @@
   {
     "id": "s5106",
     "word": "violation",
-    "meaning": "위반, 침해",
+    "meaning": "위반",
     "pos": "noun",
     "example": "Parking in front of a fire station is a serious violation.",
     "exampleKo": "소방서 앞에 주차하는 건 심각한 위반이에요.",
@@ -61646,7 +61646,7 @@
   {
     "id": "s5142",
     "word": "credibility",
-    "meaning": "신뢰성",
+    "meaning": "신뢰도, 믿을 만함",
     "pos": "noun",
     "example": "The newspaper lost its credibility after printing false stories.",
     "exampleKo": "그 신문은 거짓 기사를 실은 뒤 신뢰를 잃었어요.",
@@ -61838,7 +61838,7 @@
   {
     "id": "s5158",
     "word": "unlawful",
-    "meaning": "불법의",
+    "meaning": "불법의, 위법의 (격식)",
     "pos": "adjective",
     "example": "Entering someone's home without their permission is unlawful in most countries.",
     "exampleKo": "대부분의 나라에서 허락 없이 남의 집에 들어가는 건 불법이에요.",
@@ -61886,7 +61886,7 @@
   {
     "id": "s5162",
     "word": "accomplishment",
-    "meaning": "성취, 업적",
+    "meaning": "(노력으로 이룬) 성취, 업적",
     "pos": "noun",
     "example": "Finishing the marathon was the greatest accomplishment of her life.",
     "exampleKo": "마라톤 완주는 그녀 인생 최고의 성취였어요.",
@@ -62270,7 +62270,7 @@
   {
     "id": "s5194",
     "word": "plentiful",
-    "meaning": "풍부한",
+    "meaning": "풍부한, 넉넉한",
     "pos": "adjective",
     "example": "Fish were plentiful in the river before the factory opened.",
     "exampleKo": "공장이 생기기 전에는 강에 물고기가 풍부했어요.",
@@ -62282,7 +62282,7 @@
   {
     "id": "s5195",
     "word": "unavoidable",
-    "meaning": "피할 수 없는",
+    "meaning": "피치 못할, 어쩔 수 없는",
     "pos": "adjective",
     "example": "Some mistakes are unavoidable when you try something new.",
     "exampleKo": "새로운 걸 시도할 때 어떤 실수는 피할 수 없어요.",
@@ -63290,7 +63290,7 @@
   {
     "id": "s5279",
     "word": "foreseeable",
-    "meaning": "예측할 수 있는",
+    "meaning": "예견할 수 있는, 가까운 (미래의)",
     "pos": "adjective",
     "example": "The road will stay closed for the foreseeable future.",
     "exampleKo": "그 도로는 당분간 계속 폐쇄될 거예요.",
@@ -64142,7 +64142,7 @@
   {
     "id": "s5350",
     "word": "underway",
-    "meaning": "진행 중인",
+    "meaning": "(이미) 진행 중인, 시작된",
     "pos": "adjective",
     "example": "Repairs to the old bridge are already underway.",
     "exampleKo": "낡은 다리의 보수 공사가 이미 진행 중이에요.",
@@ -64418,7 +64418,7 @@
   {
     "id": "s5373",
     "word": "wholly",
-    "meaning": "완전히, 전적으로",
+    "meaning": "전적으로, 온전히",
     "pos": "adverb",
     "example": "I am not wholly convinced that his story is true.",
     "exampleKo": "그의 이야기가 사실이라고 완전히 확신하지는 못하겠어요.",
@@ -66506,7 +66506,7 @@
   {
     "id": "s5547",
     "word": "obligatory",
-    "meaning": "의무적인, 필수의",
+    "meaning": "(규칙상) 의무로 정해진",
     "pos": "adjective",
     "example": "Wearing a helmet is obligatory for all riders in the race.",
     "exampleKo": "경주에 나가는 모든 선수는 헬멧을 꼭 써야 해요.",
@@ -68618,7 +68618,7 @@
   {
     "id": "s5723",
     "word": "afterwards",
-    "meaning": "그 후에, 나중에",
+    "meaning": "그 후에",
     "pos": "adverb",
     "example": "We watched the movie and went for ice cream afterwards.",
     "exampleKo": "우리는 영화를 보고 그 후에 아이스크림을 먹으러 갔어요.",
@@ -69122,7 +69122,7 @@
   {
     "id": "s5765",
     "word": "unnecessary",
-    "meaning": "불필요한",
+    "meaning": "불필요한, 필요 없는",
     "pos": "adjective",
     "example": "Turn off unnecessary lights to save electricity at home.",
     "exampleKo": "집에서 전기를 아끼려면 불필요한 불은 끄세요.",
@@ -71270,7 +71270,7 @@
   {
     "id": "s5944",
     "word": "refusal",
-    "meaning": "거절, 거부",
+    "meaning": "거부, 거절",
     "pos": "noun",
     "example": "Her polite refusal did not hurt anyone's feelings.",
     "exampleKo": "그녀의 정중한 거절은 누구의 기분도 상하게 하지 않았어요.",

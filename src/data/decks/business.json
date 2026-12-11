@@ -2630,7 +2630,7 @@
   {
     "id": "b0246",
     "word": "hand in",
-    "meaning": "제출하다",
+    "meaning": "(과제·서류를) 내다, 제출하다",
     "pos": "verb",
     "example": "Please hand in your reports by Thursday afternoon.",
     "exampleKo": "목요일 오후까지 보고서를 제출해 주세요.",
@@ -3074,7 +3074,7 @@
   {
     "id": "b0283",
     "word": "deal with",
-    "meaning": "처리하다, 다루다",
+    "meaning": "(문제를) 처리하다, 대처하다",
     "pos": "verb",
     "example": "She knows how to deal with difficult customers.",
     "exampleKo": "그녀는 까다로운 손님을 다루는 법을 알아요.",
@@ -4070,7 +4070,7 @@
   {
     "id": "b0367",
     "word": "reach out",
-    "meaning": "연락하다",
+    "meaning": "(먼저) 연락을 취하다",
     "pos": "verb",
     "example": "Feel free to reach out if you have any questions.",
     "exampleKo": "궁금한 게 있으면 언제든 연락 주세요.",
@@ -5690,7 +5690,7 @@
   {
     "id": "b0503",
     "word": "underway",
-    "meaning": "진행 중인",
+    "meaning": "(이미) 진행 중인, 시작된",
     "pos": "adjective",
     "example": "Work on the new office is already underway.",
     "exampleKo": "새 사무실 공사가 이미 진행 중이에요.",
@@ -8417,7 +8417,7 @@
     "meaning": "(이메일 끝인사) 감사합니다, 안녕히 계세요",
     "pos": "noun",
     "example": "I ended the email with \"Kind regards\" and my full name.",
-    "exampleKo": "나는 이메일을 \"Kind regards\"와 내 이름으로 마무리했어요.",
+    "exampleKo": "저는 이메일을 \"Kind regards\"와 제 이름으로 마무리했어요.",
     "level": "basic",
     "tags": [
       "email"
@@ -8910,7 +8910,7 @@
     "pos": "verb",
     "example": "The company plans to reskill factory workers for office jobs.",
     "exampleKo": "회사는 공장 직원들을 사무직으로 재교육할 계획이에요.",
-    "level": "core",
+    "level": "advanced",
     "tags": [
       "hr"
     ]
@@ -8994,7 +8994,7 @@
     "pos": "noun",
     "example": "The designer drew a simple wireframe of the home screen first.",
     "exampleKo": "디자이너는 먼저 홈 화면의 간단한 설계도를 그렸어요.",
-    "level": "core",
+    "level": "advanced",
     "tags": [
       "tech"
     ]
@@ -9018,7 +9018,7 @@
     "pos": "noun",
     "example": "The team pushed a hotfix after users reported the app was crashing.",
     "exampleKo": "사용자들이 앱이 꺼진다고 알리자 팀은 긴급 수정을 배포했어요.",
-    "level": "core",
+    "level": "advanced",
     "tags": [
       "tech"
     ]
@@ -10722,7 +10722,7 @@
     "pos": "verb",
     "example": "She championed the idea of a quiet room for focused work.",
     "exampleKo": "그녀는 집중 업무용 조용한 방을 만들자는 생각을 앞장서서 밀었어요.",
-    "level": "advanced",
+    "level": "core",
     "tags": [
       "work"
     ]
@@ -12230,7 +12230,7 @@
   {
     "id": "b1051",
     "word": "get started",
-    "meaning": "시작하다",
+    "meaning": "시작하다, 착수하다",
     "pos": "verb",
     "example": "Everyone is here, so let's get started with the first item.",
     "exampleKo": "다 모였으니 첫 번째 안건부터 시작합시다.",
@@ -12590,7 +12590,7 @@
   {
     "id": "b1081",
     "word": "move up",
-    "meaning": "(일정을) 앞당기다",
+    "meaning": "(일정을) 앞으로 당기다",
     "pos": "verb",
     "example": "Can we move up the review to Tuesday instead of Thursday?",
     "exampleKo": "검토를 목요일 말고 화요일로 앞당길 수 있을까요?",
@@ -20606,7 +20606,7 @@
   {
     "id": "b1752",
     "word": "rephrase",
-    "meaning": "(다른 말로) 바꿔 말하다",
+    "meaning": "(다르게) 고쳐 말하다",
     "pos": "verb",
     "example": "Let me rephrase that so it's easier to understand.",
     "exampleKo": "더 이해하기 쉽게 다르게 말해 볼게요.",
@@ -23214,7 +23214,7 @@
     "pos": "verb",
     "example": "We need better tools before we can scale the service.",
     "exampleKo": "서비스 규모를 늘리기 전에 더 나은 도구가 필요해요.",
-    "level": "advanced",
+    "level": "core",
     "tags": [
       "business"
     ]
@@ -23550,7 +23550,7 @@
     "pos": "noun",
     "example": "The new machines reduced the need for heavy manual labor.",
     "exampleKo": "새 기계 덕분에 힘든 육체노동이 덜 필요해졌어요.",
-    "level": "advanced",
+    "level": "core",
     "tags": [
       "hr"
     ]
