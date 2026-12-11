@@ -244,8 +244,8 @@
     "word": "text",
     "meaning": "문자를 보내다",
     "pos": "verb",
-    "example": "Text me when you get home so I know you're safe.",
-    "exampleKo": "집에 도착하면 무사한지 알 수 있게 문자 보내 줘.",
+    "example": "I'll text you the address once I find it.",
+    "exampleKo": "주소 찾으면 문자로 보내 줄게.",
     "level": "basic",
     "tags": [
       "communication"
@@ -12700,8 +12700,8 @@
     "word": "brush your teeth",
     "meaning": "이를 닦다",
     "pos": "verb",
-    "example": "Don't forget to brush your teeth before you go to bed.",
-    "exampleKo": "자기 전에 이 닦는 거 잊지 마.",
+    "example": "Brush your teeth for two minutes, and don't forget the back ones.",
+    "exampleKo": "이는 2분 동안 닦고, 안쪽 이도 잊지 마.",
     "level": "basic",
     "tags": [
       "daily"
@@ -12818,7 +12818,7 @@
   {
     "id": "d1080",
     "word": "heel",
-    "meaning": "발뒤꿈치; 굽",
+    "meaning": "발뒤꿈치",
     "pos": "noun",
     "example": "These new shoes are rubbing the back of my heel.",
     "exampleKo": "새 신발이 발뒤꿈치 뒤쪽에 쓸려요.",
@@ -13634,7 +13634,7 @@
   {
     "id": "d1148",
     "word": "let go",
-    "meaning": "놓다, 잊어버리다",
+    "meaning": "(손을) 놓다, 놓아주다",
     "pos": "verb",
     "example": "It's been a year, so it's time to let go of the past.",
     "exampleKo": "1년이나 지났으니 이제 과거는 잊을 때야.",

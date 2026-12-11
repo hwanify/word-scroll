@@ -928,8 +928,8 @@
     "word": "abandon",
     "meaning": "버리다, 포기하다",
     "pos": "verb",
-    "example": "They had to abandon the plan because of the cost.",
-    "exampleKo": "비용 때문에 그들은 그 계획을 포기해야 했어요.",
+    "example": "They had to abandon the plan because of the bad weather.",
+    "exampleKo": "그들은 악천후 때문에 그 계획을 포기해야 했어요.",
     "level": "core",
     "tags": [
       "society"
@@ -2260,8 +2260,8 @@
     "word": "manipulate",
     "meaning": "조작하다, 교묘히 다루다",
     "pos": "verb",
-    "example": "Some advertisements try to manipulate our feelings to sell products.",
-    "exampleKo": "어떤 광고는 물건을 팔려고 우리 감정을 교묘히 조작하려 해요.",
+    "example": "Some commercials try to manipulate our feelings to sell products.",
+    "exampleKo": "어떤 광고 영상은 물건을 팔려고 우리 감정을 조종하려 해요.",
     "level": "advanced",
     "tags": [
       "psychology"
@@ -3952,8 +3952,8 @@
     "word": "refuse",
     "meaning": "거절하다",
     "pos": "verb",
-    "example": "The shop owner refused to sell the old painting at any cost.",
-    "exampleKo": "가게 주인은 어떤 조건에도 그 오래된 그림을 팔지 않겠다고 했어요.",
+    "example": "The old man refused to leave the house where he was born.",
+    "exampleKo": "노인은 자신이 태어난 집을 떠나기를 거부했어요.",
     "level": "basic",
     "tags": [
       "society"
@@ -7060,8 +7060,8 @@
     "word": "soar",
     "meaning": "급증하다, 치솟다",
     "pos": "verb",
-    "example": "Ice cream sales soar whenever the weather gets hot.",
-    "exampleKo": "날씨가 더워질 때마다 아이스크림 판매가 치솟아요.",
+    "example": "Ice cream orders soar whenever the weather gets hot.",
+    "exampleKo": "날씨가 더워질 때마다 아이스크림 주문이 치솟아요.",
     "level": "core",
     "tags": [
       "general"
@@ -15760,8 +15760,8 @@
     "word": "conscience",
     "meaning": "양심",
     "pos": "noun",
-    "example": "His conscience told him to return the lost wallet.",
-    "exampleKo": "그의 양심은 잃어버린 지갑을 돌려주라고 말했어요.",
+    "example": "His conscience told him to return the lost phone to its owner.",
+    "exampleKo": "양심이 그에게 잃어버린 휴대폰을 주인에게 돌려주라고 말했어요.",
     "level": "core",
     "tags": [
       "philosophy"
@@ -18160,8 +18160,8 @@
     "word": "dubious",
     "meaning": "의심스러운, 미심쩍은",
     "pos": "adjective",
-    "example": "I am dubious about the claims made in this advertisement.",
-    "exampleKo": "이 광고에 나온 주장들이 좀 미심쩍어요.",
+    "example": "I am dubious about the claims made in this commercial.",
+    "exampleKo": "이 광고 영상의 주장들이 미심쩍어요.",
     "level": "advanced",
     "tags": [
       "psychology"
@@ -21112,8 +21112,8 @@
     "word": "deceive",
     "meaning": "속이다",
     "pos": "verb",
-    "example": "The advertisement was designed to deceive customers about the product.",
-    "exampleKo": "그 광고는 제품에 대해 소비자를 속이도록 만들어졌어요.",
+    "example": "The label was designed to deceive customers about the product.",
+    "exampleKo": "그 라벨은 제품에 대해 소비자를 속이려고 만들어졌어요.",
     "level": "core",
     "tags": [
       "psychology"
@@ -29476,8 +29476,8 @@
     "word": "twist",
     "meaning": "비틀다, 꼬다",
     "pos": "verb",
-    "example": "She twisted her ankle while running down the stairs.",
-    "exampleKo": "그녀는 계단을 뛰어 내려가다가 발목을 삐었어요.",
+    "example": "Twist the lid to the left to open the jar.",
+    "exampleKo": "병을 열려면 뚜껑을 왼쪽으로 돌리세요.",
     "level": "basic",
     "tags": [
       "general"
@@ -29896,8 +29896,8 @@
     "word": "moreover",
     "meaning": "게다가, 더욱이",
     "pos": "adverb",
-    "example": "The hotel was cheap; moreover, it was close to the beach.",
-    "exampleKo": "그 호텔은 저렴했고, 게다가 해변과도 가까웠어요.",
+    "example": "The hotel was quiet; moreover, it was close to the beach.",
+    "exampleKo": "그 호텔은 조용했고, 게다가 해변과도 가까웠어요.",
     "level": "core",
     "tags": [
       "language"
@@ -41548,8 +41548,8 @@
     "word": "estrange",
     "meaning": "멀어지게 하다, 소원하게 하다",
     "pos": "verb",
-    "example": "A long argument over money estranged the two brothers.",
-    "exampleKo": "돈을 둘러싼 긴 다툼으로 두 형제는 사이가 멀어졌어요.",
+    "example": "A long argument over the family house estranged the two brothers.",
+    "exampleKo": "가족 집을 둘러싼 오랜 다툼으로 두 형제는 사이가 멀어졌어요.",
     "level": "advanced",
     "tags": [
       "feeling"
@@ -41776,8 +41776,8 @@
     "word": "glut",
     "meaning": "과잉 공급",
     "pos": "noun",
-    "example": "A glut of apples this year has pushed prices down.",
-    "exampleKo": "올해 사과가 과잉 공급돼서 가격이 내려갔어요.",
+    "example": "A glut of apples this year has left many farmers worried.",
+    "exampleKo": "올해 사과가 넘쳐나서 많은 농부가 걱정하고 있어요.",
     "level": "advanced",
     "tags": [
       "economy"
@@ -42400,8 +42400,8 @@
     "word": "nefarious",
     "meaning": "사악한, 극악한",
     "pos": "adjective",
-    "example": "The detective finally uncovered the gang's nefarious plans to rob the bank.",
-    "exampleKo": "형사는 마침내 은행을 털려던 조직의 사악한 계획을 밝혀냈어요.",
+    "example": "The detective finally uncovered the gang's nefarious plans to steal the painting.",
+    "exampleKo": "형사는 마침내 그림을 훔치려는 일당의 사악한 계획을 밝혀냈어요.",
     "level": "advanced",
     "tags": [
       "society"
@@ -68992,8 +68992,8 @@
     "word": "photograph",
     "meaning": "사진",
     "pos": "noun",
-    "example": "She keeps an old photograph of her grandparents in her wallet.",
-    "exampleKo": "그녀는 조부모님의 옛날 사진을 지갑에 넣고 다녀요.",
+    "example": "She keeps an old photograph of her grandparents in her diary.",
+    "exampleKo": "그녀는 조부모님의 오래된 사진을 일기장에 넣어 다녀요.",
     "level": "core",
     "tags": [
       "art"

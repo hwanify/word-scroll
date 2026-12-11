@@ -7,13 +7,13 @@
 
 | 단어장 | 지금 | 목표 | 레벨 목표 (기본 · 핵심 · 고급) | 메모 |
 |---|---|---|---|---|
-| 수능 | 6,000 | 6,000 | 1,500 · 2,400 · 2,100 | 교과서·모의고사 지문에 나오는 주제(과학·사회·심리·환경·역사·예술)별로. 늘릴 땐 핵심·고급 위주 |
-| 토익 | 3,000 | 3,000 | 700 · 1,250 · 1,050 | 파트별(사진 묘사·공지·광고 등) 빈 주제 채우기 |
-| 일상 회화 | 2,000 | 2,000 | 550 · 830 · 620 | 숙어·구동사·대화 표현 절반 가까이, 토익 겹침 10% 이하 |
-| 비즈니스 | 1,800 | 1,800 | 500 · 750 · 550 | 토익과 겹침 30% 이하(토익에 없는 단어 위주), 메일·회의·보고·협상·스타트업 표현 |
-| 여행 영어 | 1,400 | 1,400 | 440 · 560 · 400 | 공항·숙소·식당·교통·관광·쇼핑·응급 상황별로 |
+| 수능 | 6,000 | 6,500 | 1,550 · 2,600 · 2,350 | 교과서·모의고사 지문에 나오는 주제(과학·사회·심리·환경·역사·예술)별로. 늘릴 땐 핵심·고급 위주 |
+| 토익 | 3,000 | 3,700 | 850 · 1,550 · 1,300 | 파트별(사진 묘사·공지·광고 등) 빈 주제 채우기 |
+| 일상 회화 | 2,000 | 2,500 | 650 · 1,050 · 800 | 숙어·구동사·대화 표현 절반 가까이, 토익 겹침 10% 이하 |
+| 비즈니스 | 1,800 | 2,000 | 540 · 830 · 630 | 토익과 겹침 30% 이하(토익에 없는 단어 위주), 메일·회의·보고·협상·스타트업 표현 |
+| 여행 영어 | 1,400 | 1,600 | 500 · 620 · 480 | 공항·숙소·식당·교통·관광·쇼핑·응급 상황별로 |
 
-1차 목표(수능 3,000 · 토익 1,500 · 일상 600 · 비즈니스 600 · 여행 500), 2차 목표(수능 4,000 · 토익 2,000 · 일상 1,000 · 비즈니스 1,000 · 여행 800)는 12/10에 달성. 3차 목표(수능 5,000 · 토익 2,500 · 일상 1,500 · 비즈니스 1,500 · 여행 1,200, 모두 11,700개)도 12/10에 달성. 위는 4차 목표 (모두 14,200개, 12/11 달성). 수능은 남은 후보가 파생어 위주라 뜻이 겹치지 않는지 꼭 확인.
+1차 목표(수능 3,000 · 토익 1,500 · 일상 600 · 비즈니스 600 · 여행 500), 2차 목표(수능 4,000 · 토익 2,000 · 일상 1,000 · 비즈니스 1,000 · 여행 800)는 12/10에 달성. 3차 목표(수능 5,000 · 토익 2,500 · 일상 1,500 · 비즈니스 1,500 · 여행 1,200, 모두 11,700개)도 12/10에 달성. 4차 목표(수능 6,000 · 토익 3,000 · 일상 2,000 · 비즈니스 1,800 · 여행 1,400, 모두 14,200개)도 12/11에 달성. 위는 5차 목표 (모두 16,300개). 수능·비즈니스·여행은 남은 후보가 적어서 수능은 학술 어휘(고급), 비즈니스는 토익 겹침 30% 안에서 토익 단어도, 여행은 상황 숙어·음식·지형 위주로. 수능은 남은 후보가 파생어 위주라 뜻이 겹치지 않는지 꼭 확인.
 
 ## 품질 기준
 
@@ -53,7 +53,11 @@
 23. [x] 수능 +700 (기본 +140 · 핵심 +300 · 고급 +260) → 6,000개
 24. [x] 토익 +500 (기본 +100 · 핵심 +200 · 고급 +200, 비즈니스에 있는 단어 빼고) → 3,000개 + 여행 +200 → 1,400개
 25. [x] 일상 회화 +500 → 2,000개 + 비즈니스 +300 (토익에 없는 단어만) → 1,800개
-26. [ ] 전체 점검 + 5차 목표 (표기만 다른 같은 단어 찾기: helpdesk↔help desk, go-live↔go live 처럼 띄어쓰기·하이픈만 다른 것, 명사·구동사 짝(breakup↔break up)도 확인)
+26. [x] 전체 점검 + 5차 목표 (표기만 다른 같은 단어 찾기: helpdesk↔help desk, go-live↔go live 처럼 띄어쓰기·하이픈만 다른 것, 명사·구동사 짝(breakup↔break up)도 확인)
+27. [ ] 토익 +700 (기본 +150 · 핵심 +300 · 고급 +250, 비즈니스에 있는 단어 빼고) → 3,700개
+28. [ ] 수능 +500 (기본 +50 · 핵심 +200 · 고급 +250, 학술 어휘 위주) → 6,500개 + 여행 +200 → 1,600개
+29. [ ] 일상 회화 +500 (토익에 없는 단어만) → 2,500개 + 비즈니스 +200 (토익 겹침 30% 이하) → 2,000개
+30. [ ] 전체 점검 + 6차 목표
 
 ## 기록
 
@@ -84,3 +88,4 @@
 | 12/10 | 23번 수능 +700 (기본 140: 정치·사회 기관(parliament·ministry·agency 등), 교통·여행, 예술가·직업, 동물, 일상 동사(borrow·lend·whisper·sneeze 등) · 핵심 300: 부사(afterwards·nowadays·surprisingly 등), 사회·보건(healthcare·citizenship·pharmacy 등), 생활 형용사·동사(cozy·sticky·giggle·sprinkle 등), 학교생활(dormitory·counselor·audition 등) · 고급 260: 법·정치(constitutional·referendum·judiciary 등), 과학(enzyme·oxidation·seismic 등), 추상 명사·형용사(willingness·existential·complementary 등)). 남은 후보가 적어 wordfreq 상위 6만 단어에서 수능에 없는 것을 뽑고 사람 이름·지명은 영어 사전 목록으로 걸러 고름. 새 단어와 거의 같은 말 5개는 넣으며 바로 바꿈(experimentation·intent·ethic·exam·geographic → supplementary·quiz·understatement·notebook·hiking), 뜻 구분 7개(effectiveness·commend·script·systemic·technological·national·resurrection). 퀴즈 전체 점검 테스트가 보기 글자를 모든 단어장에서 찾아 다른 단어장의 같은 글자 뜻과 헷갈리던 것을 같은 단어장 안에서 찾도록 고침(여행 accommodate의 보기 acclimate "적응하다"가 수능 adapt로 잘못 잡힘), 여행 acclimate 뜻을 "(기후·환경에) 적응하다"로 | 수능 6,000개 (1,500 · 2,401 · 2,099) 4차 목표 달성. 모두 12,700개. 같은 뜻 수능 1,530쌍(대부분 보통 동의어). 남은 점검: 수능 "기본인데 드문" 16개(sculptor·fasten·kneel·sneeze·tickle 등 쉬운 동작·직업이라 그대로 둠). 수능 후보는 이제 거의 바닥(남은 건 전문 용어·고유 명사). 다음은 24번 토익 +500 · 여행 +200 |
 | 12/11 | 24번 토익 +500, 비즈니스에 있는 단어는 뺌 (기본 100: 사무실에서 쓰는 일반 동사·형용사(consider·focus·comfortable 등) · 핵심 200: 동사 75·부사 29·형용사 96(업무 상황 예문으로 새로 씀) · 고급 200: 보고·계약·운영 문서에 나오는 동사·형용사). 수능에는 있고 토익에 없던 일반 단어를 사무 예문으로 채움. 원래 있던 숙어와 거의 같은 말 3개는 넣으며 바로 바꿈(abide·refrain·dispose → harness·rebuild·steer, 이미 abide by·refrain from·dispose of가 있음), 뜻 다듬기 4개(restrictive·technological·predominant·intermediate). 여행 +200 (기본 72: 음식·음료·동물·동네 시설·바다 놀이 · 핵심 77: 숙소·바다·날씨·공항 짐·교통·문화 체험 · 고급 51: 지형(ravine·atoll·mangrove 등)·배·성·숙어(set foot in·soak up the sun·itchy feet 등)·규칙(curfew·trespass·smuggle)). 남은 후보가 적어 주제별로 모아 여행 단어장에 없는 것만 고름. 원래 있던 말과 거의 같은 12개는 넣기 전에 뺌(reef↔coral reef·entree↔entrée·heatwave↔heat wave·checked baggage↔checked bag·vendor↔street vendor 등), 넣은 뒤 2개 바꿈(staircase·amusement park → hot air balloon·sand castle, stairs·theme park와 겹침), picnic area 뜻에서 "휴게소" 뺌 | 토익 3,000개 (700 · 1,250 · 1,050), 여행 1,400개 (452 · 557 · 391, 토익 겹침 16%). 모두 13,400개. 같은 뜻 토익 419→577(새 일반 단어끼리 보통 동의어, 퀴즈가 서로 보기로 안 냄), 여행 92. 남은 점검: 여행 후보는 이제 음식 이름·지형 용어 정도만 남음. 다음은 25번 일상 +500 · 비즈니스 +300 |
 | 12/11 | 25번 일상 회화 +500 (기본 144: 신체·옷·집 물건·주방 도구·음식 재료·날씨·동네 장소·대화 표현(you know·excuse me·as usual 등) · 핵심 215: 요리 동사·맛 형용사·휴대폰·SNS·학교생활·취미·감정 명사(boredom·gratitude·relief 등)·부사·접속사·가족 호칭 · 고급 141: 덜 흔한 생활 명사(eyelid·grater·tweezers·icicle 등)·숙어(green thumb·sore loser·throw a fit 등)·구동사(choke up·act up·bundle up 등)). 일상은 구동사·숙어가 거의 바닥이라 생활 명사·형용사 위주로 채움. 원래 있던 말과 거의 같은 7개는 넣기 전에 뺌(gums↔gum·sock↔socks·remote control↔remote·hair dryer↔hairdryer·log out↔log off 등), 넣은 뒤 breakup → drawing(break up과 겹침), 뜻 다듬기 13개(assignment·throat·hood·stale 등). 비즈니스 +300, 모두 토익에 없는 단어 (기본 80: IT·문서·채용 기본 용어(template·browser·offer letter·start date 등) · 핵심 130: 데이터 지표(baseline·spike·response rate 등)·발표·회의 표현·업무 숙어(get the ball rolling·keep me posted·read between the lines 등) · 고급 90: 개발 용어(frontend·debug·changelog 등)·법무(injunction·subpoena·waiver 등)·조직 문화(nepotism·camaraderie·yes-man 등)·관용구(nip it in the bud·par for the course 등)). 원래 있던 말과 같은 18개는 넣기 전에 뺌(beta↔beta version·FYI↔for your information·MVP↔minimum viable product 등), 넣은 뒤 띄어쓰기·하이픈만 다른 같은 단어 10개를 바꿈(help desk↔helpdesk·go live↔go-live·post-mortem↔postmortem·out of office↔out-of-office 등 → job hunt·get the hang of·talk shop·soft copy 등) | 일상 회화 2,000개 (564 · 835 · 601, 토익 겹침 10%), 비즈니스 1,800개 (500 · 750 · 550, 토익 겹침 12%). 4차 목표 모두 달성 (모두 14,200개). 같은 뜻 일상 158 · 비즈니스 112. 남은 점검: 일상 토익 겹침이 딱 10%라 더 늘리면 토익에 없는 단어로, 비즈니스는 토익에 없는 후보가 거의 바닥(남은 건 전문 용어), 표기만 다른 같은 단어가 다른 단어장에도 있는지 26번에서 확인. 다음은 26번 전체 점검 + 5차 목표 |
+| 12/11 | 26번 전체 점검. 띄어쓰기·하이픈·관사만 다른 같은 단어 9쌍 정리(토익 back order↔backorder·utilities↔utility → floor manager·parcel locker, 여행 seatbelt↔seat belt·sand castle↔sandcastle·hot air balloon↔hot-air balloon → ice rink·observatory·fishing trip, 비즈니스 requirements↔requirement·a long shot↔long shot·IT department↔department·get on board↔on board → mood board·art director·launch party·color palette, 옛 id는 다시 안 씀), 뜻 다듬기 2개(일상 heel·let go). 명사·구동사 짝(checkout↔check out·workout↔work out 등 19쌍)은 품사와 쓰임이 달라 그대로 둠. 돈을 떠올리게 하는 말(sales·price·budget·receipt·bank·ad 등)이 단어와 상관없이 들어간 예문 77개를 다시 씀(토익 53·수능 12·비즈니스 11·여행 1, 단어 자체가 돈과 관련된 reimburse·revenue·tax 등은 그대로). 같은 예문을 두 단어가 함께 쓰던 6쌍 중 하나씩 새로 씀(twist·heritage·front desk·stamp·text·brush your teeth). 5차 목표 정하기(모두 16,300개) | 모두 14,200개 그대로. 모든 단어장에서 예문 해석 빠짐 0, 예문에 단어 없음 0, 예문 길이 벗어남 0, 같은 예문 0. 남은 점검: 수능 같은 뜻 1,530쌍·토익 577쌍(대부분 보통 동의어). 다음은 27번 토익 +700 |
