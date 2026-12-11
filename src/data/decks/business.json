@@ -21598,5 +21598,2405 @@
     "tags": [
       "marketing"
     ]
+  },
+  {
+    "id": "b1836",
+    "word": "director",
+    "meaning": "(부서의) 책임자, 이사",
+    "pos": "noun",
+    "example": "The marketing director will join our meeting after lunch.",
+    "exampleKo": "마케팅 책임자가 점심 후에 우리 회의에 들어올 거예요.",
+    "level": "basic",
+    "tags": [
+      "work"
+    ]
+  },
+  {
+    "id": "b1837",
+    "word": "executive",
+    "meaning": "임원, 경영진",
+    "pos": "noun",
+    "example": "Two executives from headquarters are visiting our office next week.",
+    "exampleKo": "다음 주에 본사 임원 두 분이 우리 사무실을 방문해요.",
+    "level": "basic",
+    "tags": [
+      "work"
+    ]
+  },
+  {
+    "id": "b1838",
+    "word": "founder",
+    "meaning": "창업자, 설립자",
+    "pos": "noun",
+    "example": "The founder still answers some customer emails herself.",
+    "exampleKo": "창업자는 지금도 고객 이메일 일부에 직접 답해요.",
+    "level": "basic",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "b1839",
+    "word": "phone call",
+    "meaning": "전화 통화",
+    "pos": "noun",
+    "example": "I have a quick phone call with the supplier at ten.",
+    "exampleKo": "10시에 공급업체와 짧은 전화 통화가 있어요.",
+    "level": "basic",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "b1840",
+    "word": "brand",
+    "meaning": "브랜드, 상표",
+    "pos": "noun",
+    "example": "Our brand is known for simple and friendly design.",
+    "exampleKo": "우리 브랜드는 단순하고 친근한 디자인으로 알려져 있어요.",
+    "level": "basic",
+    "tags": [
+      "marketing"
+    ]
+  },
+  {
+    "id": "b1841",
+    "word": "logo",
+    "meaning": "로고, 상징 마크",
+    "pos": "noun",
+    "example": "The designer showed us three new versions of the logo.",
+    "exampleKo": "디자이너가 로고 새 버전 세 개를 보여 줬어요.",
+    "level": "basic",
+    "tags": [
+      "marketing"
+    ]
+  },
+  {
+    "id": "b1842",
+    "word": "campaign",
+    "meaning": "(홍보) 캠페인, 운동",
+    "pos": "noun",
+    "example": "The spring campaign will start on social media next Monday.",
+    "exampleKo": "봄 캠페인은 다음 주 월요일부터 소셜 미디어에서 시작해요.",
+    "level": "basic",
+    "tags": [
+      "marketing"
+    ]
+  },
+  {
+    "id": "b1843",
+    "word": "consumer",
+    "meaning": "소비자",
+    "pos": "noun",
+    "example": "Consumers today want clear information about how products are made.",
+    "exampleKo": "요즘 소비자들은 제품이 어떻게 만들어지는지 분명히 알고 싶어 해요.",
+    "level": "basic",
+    "tags": [
+      "marketing"
+    ]
+  },
+  {
+    "id": "b1844",
+    "word": "candidate",
+    "meaning": "(채용) 후보자, 지원자",
+    "pos": "noun",
+    "example": "We have three strong candidates for the designer position.",
+    "exampleKo": "디자이너 자리에 유력한 후보가 세 명 있어요.",
+    "level": "basic",
+    "tags": [
+      "hr"
+    ]
+  },
+  {
+    "id": "b1845",
+    "word": "copy",
+    "meaning": "사본, (인쇄물의) 한 부",
+    "pos": "noun",
+    "example": "Please bring a printed copy of the contract to the meeting.",
+    "exampleKo": "회의에 계약서 출력본 한 부를 가져와 주세요.",
+    "level": "basic",
+    "tags": [
+      "office"
+    ]
+  },
+  {
+    "id": "b1846",
+    "word": "lobby",
+    "meaning": "(건물) 로비",
+    "pos": "noun",
+    "example": "Let's meet in the lobby at nine and go up together.",
+    "exampleKo": "9시에 로비에서 만나서 같이 올라가요.",
+    "level": "basic",
+    "tags": [
+      "office"
+    ]
+  },
+  {
+    "id": "b1847",
+    "word": "reception",
+    "meaning": "안내 데스크, 접수처",
+    "pos": "noun",
+    "example": "Please sign in at reception when you arrive.",
+    "exampleKo": "도착하시면 안내 데스크에서 방문 기록을 남겨 주세요.",
+    "level": "basic",
+    "tags": [
+      "office"
+    ]
+  },
+  {
+    "id": "b1848",
+    "word": "front desk",
+    "meaning": "프런트, 안내 창구",
+    "pos": "noun",
+    "example": "Your package is waiting for you at the front desk.",
+    "exampleKo": "택배가 안내 창구에 와 있어요.",
+    "level": "basic",
+    "tags": [
+      "office"
+    ]
+  },
+  {
+    "id": "b1849",
+    "word": "projector",
+    "meaning": "프로젝터, 영사기",
+    "pos": "noun",
+    "example": "The projector isn't working, so let's share the screen instead.",
+    "exampleKo": "프로젝터가 안 되니까 대신 화면을 공유해요.",
+    "level": "basic",
+    "tags": [
+      "office"
+    ]
+  },
+  {
+    "id": "b1850",
+    "word": "whiteboard",
+    "meaning": "화이트보드",
+    "pos": "noun",
+    "example": "She drew the whole process on the whiteboard for us.",
+    "exampleKo": "그녀가 화이트보드에 전체 과정을 그려 줬어요.",
+    "level": "basic",
+    "tags": [
+      "office"
+    ]
+  },
+  {
+    "id": "b1851",
+    "word": "software",
+    "meaning": "소프트웨어",
+    "pos": "noun",
+    "example": "The new scheduling software saves us hours every week.",
+    "exampleKo": "새 일정 관리 소프트웨어 덕분에 매주 몇 시간씩 아껴요.",
+    "level": "basic",
+    "tags": [
+      "tech"
+    ]
+  },
+  {
+    "id": "b1852",
+    "word": "server",
+    "meaning": "서버",
+    "pos": "noun",
+    "example": "The server went down for an hour during the update.",
+    "exampleKo": "업데이트 중에 서버가 한 시간 동안 다운됐어요.",
+    "level": "basic",
+    "tags": [
+      "tech"
+    ]
+  },
+  {
+    "id": "b1853",
+    "word": "database",
+    "meaning": "데이터베이스",
+    "pos": "noun",
+    "example": "All client contacts are stored in one shared database.",
+    "exampleKo": "모든 고객 연락처는 공유 데이터베이스 하나에 저장돼요.",
+    "level": "basic",
+    "tags": [
+      "tech"
+    ]
+  },
+  {
+    "id": "b1854",
+    "word": "signature",
+    "meaning": "서명",
+    "pos": "noun",
+    "example": "Please add your phone number to your email signature.",
+    "exampleKo": "이메일 서명에 전화번호를 추가해 주세요.",
+    "level": "basic",
+    "tags": [
+      "email"
+    ]
+  },
+  {
+    "id": "b1855",
+    "word": "complaint",
+    "meaning": "불만, 항의",
+    "pos": "noun",
+    "example": "We received a complaint about the slow delivery last week.",
+    "exampleKo": "지난주 느린 배송에 대한 항의를 받았어요.",
+    "level": "basic",
+    "tags": [
+      "customer"
+    ]
+  },
+  {
+    "id": "b1856",
+    "word": "ticket",
+    "meaning": "(문의·요청) 접수 건, 티켓",
+    "pos": "noun",
+    "example": "I opened a support ticket about the broken login page.",
+    "exampleKo": "로그인 페이지 오류 건으로 지원 요청을 접수했어요.",
+    "level": "basic",
+    "tags": [
+      "customer"
+    ]
+  },
+  {
+    "id": "b1857",
+    "word": "survey",
+    "meaning": "설문 조사",
+    "pos": "noun",
+    "example": "About eighty percent of staff answered the job survey.",
+    "exampleKo": "직원 약 80퍼센트가 업무 설문에 응답했어요.",
+    "level": "basic",
+    "tags": [
+      "report"
+    ]
+  },
+  {
+    "id": "b1858",
+    "word": "rating",
+    "meaning": "평점, 등급",
+    "pos": "noun",
+    "example": "The app's rating went up after we fixed the bugs.",
+    "exampleKo": "버그를 고친 뒤 앱 평점이 올랐어요.",
+    "level": "basic",
+    "tags": [
+      "customer"
+    ]
+  },
+  {
+    "id": "b1859",
+    "word": "summary",
+    "meaning": "요약",
+    "pos": "noun",
+    "example": "Can you send me a short summary of the call?",
+    "exampleKo": "통화 내용을 짧게 요약해서 보내 줄래요?",
+    "level": "basic",
+    "tags": [
+      "report"
+    ]
+  },
+  {
+    "id": "b1860",
+    "word": "inform",
+    "meaning": "알리다, 통보하다",
+    "pos": "verb",
+    "example": "Please inform the team that the meeting has moved to Thursday.",
+    "exampleKo": "회의가 목요일로 옮겨졌다고 팀에 알려 주세요.",
+    "level": "basic",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "b1861",
+    "word": "warehouse",
+    "meaning": "창고, 물류 창고",
+    "pos": "noun",
+    "example": "The new warehouse is twice as large as the old one.",
+    "exampleKo": "새 창고는 예전 창고보다 두 배나 커요.",
+    "level": "basic",
+    "tags": [
+      "shipping"
+    ]
+  },
+  {
+    "id": "b1862",
+    "word": "business trip",
+    "meaning": "출장",
+    "pos": "noun",
+    "example": "I'll be on a business trip to Tokyo all next week.",
+    "exampleKo": "다음 주 내내 도쿄로 출장 가 있을 거예요.",
+    "level": "basic",
+    "tags": [
+      "schedule"
+    ]
+  },
+  {
+    "id": "b1863",
+    "word": "conference call",
+    "meaning": "전화 회의, 다자간 통화",
+    "pos": "noun",
+    "example": "We have a conference call with the London team at four.",
+    "exampleKo": "4시에 런던 팀과 전화 회의가 있어요.",
+    "level": "basic",
+    "tags": [
+      "meeting"
+    ]
+  },
+  {
+    "id": "b1864",
+    "word": "folder",
+    "meaning": "폴더, 서류철",
+    "pos": "noun",
+    "example": "All the meeting notes are in the shared folder.",
+    "exampleKo": "회의 메모는 모두 공유 폴더에 있어요.",
+    "level": "basic",
+    "tags": [
+      "office"
+    ]
+  },
+  {
+    "id": "b1865",
+    "word": "overtime",
+    "meaning": "초과 근무, 야근",
+    "pos": "noun",
+    "example": "We worked overtime every day before the product launch.",
+    "exampleKo": "제품 출시 전에 매일 야근했어요.",
+    "level": "basic",
+    "tags": [
+      "work"
+    ]
+  },
+  {
+    "id": "b1866",
+    "word": "promotion",
+    "meaning": "승진, 홍보",
+    "pos": "noun",
+    "example": "She got a promotion after leading the big project.",
+    "exampleKo": "그녀는 큰 프로젝트를 이끈 뒤 승진했어요.",
+    "level": "basic",
+    "tags": [
+      "hr"
+    ]
+  },
+  {
+    "id": "b1867",
+    "word": "minutes",
+    "meaning": "회의록",
+    "pos": "noun",
+    "example": "Who's taking the minutes at today's meeting with the design team?",
+    "exampleKo": "오늘 디자인팀과의 회의에서 회의록은 누가 쓰나요?",
+    "level": "basic",
+    "tags": [
+      "meeting"
+    ]
+  },
+  {
+    "id": "b1868",
+    "word": "workshop",
+    "meaning": "워크숍, 연수회",
+    "pos": "noun",
+    "example": "All new managers must attend a two-day leadership workshop.",
+    "exampleKo": "신임 관리자는 모두 이틀짜리 리더십 워크숍에 참석해야 해요.",
+    "level": "basic",
+    "tags": [
+      "event"
+    ]
+  },
+  {
+    "id": "b1869",
+    "word": "draft",
+    "meaning": "초안",
+    "pos": "noun",
+    "example": "I'll send you the first draft of the report tonight.",
+    "exampleKo": "오늘 밤에 보고서 초안을 보내 드릴게요.",
+    "level": "basic",
+    "tags": [
+      "report"
+    ]
+  },
+  {
+    "id": "b1870",
+    "word": "policy",
+    "meaning": "정책, 방침",
+    "pos": "noun",
+    "example": "Our policy is to reply to every customer within a day.",
+    "exampleKo": "모든 고객에게 하루 안에 답하는 게 우리 방침이에요.",
+    "level": "basic",
+    "tags": [
+      "rules"
+    ]
+  },
+  {
+    "id": "b1871",
+    "word": "applicant",
+    "meaning": "지원자",
+    "pos": "noun",
+    "example": "Each applicant will have a short video interview first.",
+    "exampleKo": "지원자는 모두 먼저 짧은 화상 면접을 봐요.",
+    "level": "core",
+    "tags": [
+      "hr"
+    ]
+  },
+  {
+    "id": "b1872",
+    "word": "handbook",
+    "meaning": "안내서, (직원) 편람",
+    "pos": "noun",
+    "example": "You'll find the leave rules in the employee handbook.",
+    "exampleKo": "휴가 규정은 직원 편람에 나와 있어요.",
+    "level": "core",
+    "tags": [
+      "hr"
+    ]
+  },
+  {
+    "id": "b1873",
+    "word": "release",
+    "meaning": "출시하다, 공개하다",
+    "pos": "verb",
+    "example": "We plan to release the new version of the app in May.",
+    "exampleKo": "5월에 앱 새 버전을 출시할 계획이에요.",
+    "level": "core",
+    "tags": [
+      "tech"
+    ]
+  },
+  {
+    "id": "b1874",
+    "word": "inquiry",
+    "meaning": "문의, 질문",
+    "pos": "noun",
+    "example": "We answer every customer inquiry within twenty-four hours.",
+    "exampleKo": "모든 고객 문의에 24시간 안에 답해요.",
+    "level": "core",
+    "tags": [
+      "customer"
+    ]
+  },
+  {
+    "id": "b1875",
+    "word": "notify",
+    "meaning": "(공식적으로) 통지하다, 알려 주다",
+    "pos": "verb",
+    "example": "The system will notify you when your report is approved.",
+    "exampleKo": "보고서가 승인되면 시스템이 알려 줄 거예요.",
+    "level": "core",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "b1876",
+    "word": "expand",
+    "meaning": "확장하다, 넓히다",
+    "pos": "verb",
+    "example": "The company wants to expand into Southeast Asia next year.",
+    "exampleKo": "회사는 내년에 동남아시아로 사업을 확장하려고 해요.",
+    "level": "core",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "b1877",
+    "word": "distribute",
+    "meaning": "나누어 주다, 배포하다",
+    "pos": "verb",
+    "example": "Please distribute these handouts before the session begins.",
+    "exampleKo": "세션이 시작되기 전에 이 유인물을 나눠 주세요.",
+    "level": "core",
+    "tags": [
+      "work"
+    ]
+  },
+  {
+    "id": "b1878",
+    "word": "delivery date",
+    "meaning": "납품일, 배송일",
+    "pos": "noun",
+    "example": "The client asked us to move the delivery date up a week.",
+    "exampleKo": "고객이 납품일을 일주일 앞당겨 달라고 했어요.",
+    "level": "core",
+    "tags": [
+      "shipping"
+    ]
+  },
+  {
+    "id": "b1879",
+    "word": "approval",
+    "meaning": "승인, 결재",
+    "pos": "noun",
+    "example": "We need the director's approval before we order the parts.",
+    "exampleKo": "부품을 주문하기 전에 책임자의 승인이 필요해요.",
+    "level": "core",
+    "tags": [
+      "planning"
+    ]
+  },
+  {
+    "id": "b1880",
+    "word": "trend",
+    "meaning": "동향, 추세",
+    "pos": "noun",
+    "example": "We track design trends closely to keep our products fresh.",
+    "exampleKo": "제품을 새롭게 유지하려고 디자인 동향을 꼼꼼히 살펴요.",
+    "level": "core",
+    "tags": [
+      "marketing"
+    ]
+  },
+  {
+    "id": "b1881",
+    "word": "target",
+    "meaning": "목표, 대상",
+    "pos": "noun",
+    "example": "Our target is to reply to every email by end of day.",
+    "exampleKo": "그날 안에 모든 이메일에 답하는 게 우리 목표예요.",
+    "level": "core",
+    "tags": [
+      "planning"
+    ]
+  },
+  {
+    "id": "b1882",
+    "word": "mission",
+    "meaning": "사명, 임무",
+    "pos": "noun",
+    "example": "Our mission is to make learning easy for everyone.",
+    "exampleKo": "우리의 사명은 모두가 쉽게 배울 수 있게 하는 거예요.",
+    "level": "core",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "b1883",
+    "word": "vision",
+    "meaning": "비전, 미래상",
+    "pos": "noun",
+    "example": "The new CEO shared her vision for the next ten years.",
+    "exampleKo": "새 대표가 앞으로 10년의 비전을 공유했어요.",
+    "level": "core",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "b1884",
+    "word": "partnership",
+    "meaning": "협력 관계, 제휴",
+    "pos": "noun",
+    "example": "We formed a partnership with a local design school.",
+    "exampleKo": "지역 디자인 학교와 제휴를 맺었어요.",
+    "level": "core",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "b1885",
+    "word": "enterprise",
+    "meaning": "기업, 대규모 사업체",
+    "pos": "noun",
+    "example": "Our software is used by large enterprises around the world.",
+    "exampleKo": "우리 소프트웨어는 전 세계 대기업들이 써요.",
+    "level": "core",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "b1886",
+    "word": "corporation",
+    "meaning": "기업, 법인",
+    "pos": "noun",
+    "example": "He left a big corporation to start his own studio.",
+    "exampleKo": "그는 대기업을 나와 자기 스튜디오를 차렸어요.",
+    "level": "core",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "b1887",
+    "word": "subsidiary",
+    "meaning": "자회사",
+    "pos": "noun",
+    "example": "The subsidiary in Vietnam handles most of our production.",
+    "exampleKo": "베트남 자회사가 생산 대부분을 맡고 있어요.",
+    "level": "core",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "b1888",
+    "word": "entrepreneur",
+    "meaning": "기업가, 창업가",
+    "pos": "noun",
+    "example": "She became an entrepreneur after ten years at a big firm.",
+    "exampleKo": "그녀는 대기업에서 10년을 일한 뒤 창업가가 되었어요.",
+    "level": "core",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "b1889",
+    "word": "press release",
+    "meaning": "보도 자료",
+    "pos": "noun",
+    "example": "We'll send out a press release on the day of the launch.",
+    "exampleKo": "출시 당일에 보도 자료를 배포할 거예요.",
+    "level": "core",
+    "tags": [
+      "marketing"
+    ]
+  },
+  {
+    "id": "b1890",
+    "word": "publicity",
+    "meaning": "홍보, 언론의 관심",
+    "pos": "noun",
+    "example": "The charity event brought our brand a lot of good publicity.",
+    "exampleKo": "그 자선 행사 덕분에 우리 브랜드가 좋은 관심을 많이 받았어요.",
+    "level": "core",
+    "tags": [
+      "marketing"
+    ]
+  },
+  {
+    "id": "b1891",
+    "word": "spokesperson",
+    "meaning": "대변인",
+    "pos": "noun",
+    "example": "A company spokesperson answered questions from reporters after the event.",
+    "exampleKo": "행사 후 회사 대변인이 기자들의 질문에 답했어요.",
+    "level": "core",
+    "tags": [
+      "marketing"
+    ]
+  },
+  {
+    "id": "b1892",
+    "word": "reputation",
+    "meaning": "평판, 명성",
+    "pos": "noun",
+    "example": "One bad review can hurt a small shop's reputation.",
+    "exampleKo": "나쁜 후기 하나가 작은 가게의 평판을 해칠 수 있어요.",
+    "level": "core",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "b1893",
+    "word": "sustainability",
+    "meaning": "지속 가능성",
+    "pos": "noun",
+    "example": "Sustainability is now a key part of our product design.",
+    "exampleKo": "지속 가능성은 이제 우리 제품 디자인의 핵심이에요.",
+    "level": "core",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "b1894",
+    "word": "workforce",
+    "meaning": "노동 인력, 전체 직원",
+    "pos": "noun",
+    "example": "Nearly half of our workforce works from home twice a week.",
+    "exampleKo": "전체 직원의 절반 가까이가 일주일에 이틀 재택근무를 해요.",
+    "level": "core",
+    "tags": [
+      "hr"
+    ]
+  },
+  {
+    "id": "b1895",
+    "word": "contractor",
+    "meaning": "도급업자, 외부 계약자",
+    "pos": "noun",
+    "example": "We hired a contractor to rebuild the office kitchen.",
+    "exampleKo": "사무실 탕비실을 새로 꾸미려고 외부 업체를 불렀어요.",
+    "level": "core",
+    "tags": [
+      "work"
+    ]
+  },
+  {
+    "id": "b1896",
+    "word": "trainee",
+    "meaning": "수습 직원, 연수생",
+    "pos": "noun",
+    "example": "Each trainee works with a mentor for the first three months.",
+    "exampleKo": "수습 직원은 처음 석 달 동안 멘토와 함께 일해요.",
+    "level": "core",
+    "tags": [
+      "hr"
+    ]
+  },
+  {
+    "id": "b1897",
+    "word": "supervisor",
+    "meaning": "감독관, 상사",
+    "pos": "noun",
+    "example": "Ask your supervisor before you change the schedule.",
+    "exampleKo": "일정을 바꾸기 전에 상사에게 물어보세요.",
+    "level": "core",
+    "tags": [
+      "work"
+    ]
+  },
+  {
+    "id": "b1898",
+    "word": "qualification",
+    "meaning": "자격, 자격 요건",
+    "pos": "noun",
+    "example": "A design degree is not a required qualification for this role.",
+    "exampleKo": "디자인 학위가 이 직무의 필수 자격은 아니에요.",
+    "level": "core",
+    "tags": [
+      "hr"
+    ]
+  },
+  {
+    "id": "b1899",
+    "word": "certification",
+    "meaning": "자격증, 인증",
+    "pos": "noun",
+    "example": "He got a project management certification last spring.",
+    "exampleKo": "그는 지난봄에 프로젝트 관리 자격증을 땄어요.",
+    "level": "core",
+    "tags": [
+      "hr"
+    ]
+  },
+  {
+    "id": "b1900",
+    "word": "portfolio",
+    "meaning": "작품집, 포트폴리오",
+    "pos": "noun",
+    "example": "Please attach a portfolio with three of your best projects.",
+    "exampleKo": "가장 잘한 프로젝트 세 개를 담은 포트폴리오를 첨부해 주세요.",
+    "level": "core",
+    "tags": [
+      "hr"
+    ]
+  },
+  {
+    "id": "b1901",
+    "word": "credentials",
+    "meaning": "자격 증명, 경력",
+    "pos": "noun",
+    "example": "Her credentials made her the clear choice for the job.",
+    "exampleKo": "경력과 자격 덕분에 그녀가 그 자리에 단연 적임자였어요.",
+    "level": "core",
+    "tags": [
+      "hr"
+    ]
+  },
+  {
+    "id": "b1902",
+    "word": "orientation",
+    "meaning": "오리엔테이션, 신입 안내 교육",
+    "pos": "noun",
+    "example": "New hires spend their first morning at orientation.",
+    "exampleKo": "신입 사원은 첫날 오전을 오리엔테이션으로 보내요.",
+    "level": "core",
+    "tags": [
+      "hr"
+    ]
+  },
+  {
+    "id": "b1903",
+    "word": "ethics",
+    "meaning": "윤리, 도덕 규범",
+    "pos": "noun",
+    "example": "Every employee takes a short ethics course each year.",
+    "exampleKo": "모든 직원은 매년 짧은 윤리 교육을 들어요.",
+    "level": "core",
+    "tags": [
+      "rules"
+    ]
+  },
+  {
+    "id": "b1904",
+    "word": "finalize",
+    "meaning": "마무리하다, 확정하다",
+    "pos": "verb",
+    "example": "We need to finalize the schedule by Friday afternoon.",
+    "exampleKo": "금요일 오후까지 일정을 확정해야 해요.",
+    "level": "core",
+    "tags": [
+      "planning"
+    ]
+  },
+  {
+    "id": "b1905",
+    "word": "circulate",
+    "meaning": "(문서를) 돌리다, 회람시키다",
+    "pos": "verb",
+    "example": "I'll circulate the agenda to everyone before the meeting.",
+    "exampleKo": "회의 전에 모두에게 안건을 돌릴게요.",
+    "level": "core",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "b1906",
+    "word": "archive",
+    "meaning": "보관하다, 기록 보관소에 넣다",
+    "pos": "verb",
+    "example": "Please archive old project files instead of deleting them.",
+    "exampleKo": "오래된 프로젝트 파일은 지우지 말고 보관해 주세요.",
+    "level": "core",
+    "tags": [
+      "office"
+    ]
+  },
+  {
+    "id": "b1907",
+    "word": "logistics",
+    "meaning": "물류, 세부 계획",
+    "pos": "noun",
+    "example": "She handles the logistics for all our overseas events.",
+    "exampleKo": "그녀가 우리 해외 행사의 세부 준비를 모두 맡고 있어요.",
+    "level": "core",
+    "tags": [
+      "shipping"
+    ]
+  },
+  {
+    "id": "b1908",
+    "word": "inventory",
+    "meaning": "재고, 재고 목록",
+    "pos": "noun",
+    "example": "We check the inventory at the end of every month.",
+    "exampleKo": "매달 말에 재고를 확인해요.",
+    "level": "core",
+    "tags": [
+      "shipping"
+    ]
+  },
+  {
+    "id": "b1909",
+    "word": "shipment",
+    "meaning": "수송품, 선적",
+    "pos": "noun",
+    "example": "The next shipment of parts will arrive on Tuesday.",
+    "exampleKo": "다음 부품 물량은 화요일에 도착해요.",
+    "level": "core",
+    "tags": [
+      "shipping"
+    ]
+  },
+  {
+    "id": "b1910",
+    "word": "courier",
+    "meaning": "택배 회사, 배달원",
+    "pos": "noun",
+    "example": "A courier will pick up the samples this afternoon.",
+    "exampleKo": "오늘 오후에 택배 기사가 샘플을 가지러 올 거예요.",
+    "level": "core",
+    "tags": [
+      "shipping"
+    ]
+  },
+  {
+    "id": "b1911",
+    "word": "shortage",
+    "meaning": "부족, 결핍",
+    "pos": "noun",
+    "example": "A shortage of chips delayed our production for weeks.",
+    "exampleKo": "칩 부족으로 생산이 몇 주 동안 늦어졌어요.",
+    "level": "core",
+    "tags": [
+      "work"
+    ]
+  },
+  {
+    "id": "b1912",
+    "word": "surplus",
+    "meaning": "잉여, 남는 분량",
+    "pos": "noun",
+    "example": "We donated the surplus office chairs to a local school.",
+    "exampleKo": "남는 사무용 의자를 지역 학교에 기증했어요.",
+    "level": "core",
+    "tags": [
+      "shipping"
+    ]
+  },
+  {
+    "id": "b1913",
+    "word": "retailer",
+    "meaning": "소매업체, 소매상",
+    "pos": "noun",
+    "example": "Our products are now on the shelves of three major retailers.",
+    "exampleKo": "이제 대형 소매업체 세 곳의 매장에 우리 제품이 진열돼 있어요.",
+    "level": "core",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "b1914",
+    "word": "vendor",
+    "meaning": "공급업체, 판매업체",
+    "pos": "noun",
+    "example": "We're comparing two vendors for our new laptops.",
+    "exampleKo": "새 노트북 공급업체 두 곳을 비교하고 있어요.",
+    "level": "core",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "b1915",
+    "word": "manufacturer",
+    "meaning": "제조업체, 제조사",
+    "pos": "noun",
+    "example": "The manufacturer promised to fix the problem in the next batch.",
+    "exampleKo": "제조사는 다음 생산분에서 문제를 고치겠다고 약속했어요.",
+    "level": "core",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "b1916",
+    "word": "assembly line",
+    "meaning": "조립 라인",
+    "pos": "noun",
+    "example": "The new robots doubled the speed of the assembly line.",
+    "exampleKo": "새 로봇 덕분에 조립 라인 속도가 두 배가 됐어요.",
+    "level": "core",
+    "tags": [
+      "work"
+    ]
+  },
+  {
+    "id": "b1917",
+    "word": "quality control",
+    "meaning": "품질 관리",
+    "pos": "noun",
+    "example": "Every unit goes through quality control before it ships.",
+    "exampleKo": "모든 제품은 출하 전에 품질 검사를 거쳐요.",
+    "level": "core",
+    "tags": [
+      "work"
+    ]
+  },
+  {
+    "id": "b1918",
+    "word": "defect",
+    "meaning": "결함, 불량",
+    "pos": "noun",
+    "example": "We found a small defect in the screen of some units.",
+    "exampleKo": "일부 제품의 화면에서 작은 결함을 발견했어요.",
+    "level": "core",
+    "tags": [
+      "product"
+    ]
+  },
+  {
+    "id": "b1919",
+    "word": "recall",
+    "meaning": "(제품) 리콜, 회수",
+    "pos": "noun",
+    "example": "The company announced a recall of ten thousand chargers.",
+    "exampleKo": "회사는 충전기 1만 개를 리콜한다고 발표했어요.",
+    "level": "core",
+    "tags": [
+      "product"
+    ]
+  },
+  {
+    "id": "b1920",
+    "word": "output",
+    "meaning": "생산량, 산출물",
+    "pos": "noun",
+    "example": "The factory's output rose by twenty percent this year.",
+    "exampleKo": "올해 공장 생산량이 20퍼센트 늘었어요.",
+    "level": "core",
+    "tags": [
+      "work"
+    ]
+  },
+  {
+    "id": "b1921",
+    "word": "capacity",
+    "meaning": "수용력, 생산 능력",
+    "pos": "noun",
+    "example": "The new plant will double our production capacity.",
+    "exampleKo": "새 공장이 생기면 생산 능력이 두 배가 돼요.",
+    "level": "core",
+    "tags": [
+      "work"
+    ]
+  },
+  {
+    "id": "b1922",
+    "word": "maintenance",
+    "meaning": "유지 보수, 정비",
+    "pos": "noun",
+    "example": "The elevator is closed today for regular maintenance.",
+    "exampleKo": "정기 점검 때문에 오늘 엘리베이터 운행을 멈춰요.",
+    "level": "core",
+    "tags": [
+      "office"
+    ]
+  },
+  {
+    "id": "b1923",
+    "word": "negotiation",
+    "meaning": "협상, 교섭",
+    "pos": "noun",
+    "example": "After weeks of negotiation, both sides finally agreed.",
+    "exampleKo": "몇 주간의 협상 끝에 양측이 마침내 합의했어요.",
+    "level": "core",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "b1924",
+    "word": "counterpart",
+    "meaning": "(대응 관계의) 상대, 상대방",
+    "pos": "noun",
+    "example": "I'll talk to my counterpart at the Seoul office tomorrow.",
+    "exampleKo": "내일 서울 사무소에서 같은 일을 맡은 담당자와 이야기할게요.",
+    "level": "core",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "b1925",
+    "word": "terms",
+    "meaning": "(계약) 조건, 조항",
+    "pos": "noun",
+    "example": "Please read the terms carefully before you sign anything.",
+    "exampleKo": "무언가에 서명하기 전에 조건을 꼼꼼히 읽어 주세요.",
+    "level": "core",
+    "tags": [
+      "contract"
+    ]
+  },
+  {
+    "id": "b1926",
+    "word": "clause",
+    "meaning": "(계약서의) 조항",
+    "pos": "noun",
+    "example": "The contract has a clause about working from home.",
+    "exampleKo": "계약서에 재택근무에 관한 조항이 있어요.",
+    "level": "core",
+    "tags": [
+      "legal"
+    ]
+  },
+  {
+    "id": "b1927",
+    "word": "breach",
+    "meaning": "위반, 침해",
+    "pos": "noun",
+    "example": "Sharing those files would be a breach of the agreement.",
+    "exampleKo": "그 파일을 공유하면 계약 위반이 돼요.",
+    "level": "core",
+    "tags": [
+      "legal"
+    ]
+  },
+  {
+    "id": "b1928",
+    "word": "dispute",
+    "meaning": "분쟁, 논쟁",
+    "pos": "noun",
+    "example": "The two companies settled the dispute without going to court.",
+    "exampleKo": "두 회사는 법정에 가지 않고 분쟁을 해결했어요.",
+    "level": "core",
+    "tags": [
+      "legal"
+    ]
+  },
+  {
+    "id": "b1929",
+    "word": "lawsuit",
+    "meaning": "소송",
+    "pos": "noun",
+    "example": "The company is facing a lawsuit over a broken promise.",
+    "exampleKo": "그 회사는 약속 불이행으로 소송을 당했어요.",
+    "level": "core",
+    "tags": [
+      "legal"
+    ]
+  },
+  {
+    "id": "b1930",
+    "word": "patent",
+    "meaning": "특허, 특허권",
+    "pos": "noun",
+    "example": "We applied for a patent on our new battery design.",
+    "exampleKo": "새 배터리 설계로 특허를 신청했어요.",
+    "level": "core",
+    "tags": [
+      "legal"
+    ]
+  },
+  {
+    "id": "b1931",
+    "word": "copyright",
+    "meaning": "저작권",
+    "pos": "noun",
+    "example": "Check the copyright before you use any photo in the slides.",
+    "exampleKo": "슬라이드에 사진을 쓰기 전에 저작권을 확인하세요.",
+    "level": "core",
+    "tags": [
+      "legal"
+    ]
+  },
+  {
+    "id": "b1932",
+    "word": "satisfaction",
+    "meaning": "만족, 만족도",
+    "pos": "noun",
+    "example": "Customer satisfaction rose after we added live chat support.",
+    "exampleKo": "실시간 채팅 지원을 추가한 뒤 고객 만족도가 올랐어요.",
+    "level": "core",
+    "tags": [
+      "customer"
+    ]
+  },
+  {
+    "id": "b1933",
+    "word": "testimonial",
+    "meaning": "추천의 글, 사용 후기",
+    "pos": "noun",
+    "example": "We put three customer testimonials on our home page.",
+    "exampleKo": "홈페이지에 고객 추천 후기 세 개를 올렸어요.",
+    "level": "core",
+    "tags": [
+      "marketing"
+    ]
+  },
+  {
+    "id": "b1934",
+    "word": "hotline",
+    "meaning": "상담 전화, 직통 전화",
+    "pos": "noun",
+    "example": "Call the hotline if you have problems after hours.",
+    "exampleKo": "업무 시간 이후에 문제가 생기면 상담 전화로 연락하세요.",
+    "level": "core",
+    "tags": [
+      "customer"
+    ]
+  },
+  {
+    "id": "b1935",
+    "word": "permission",
+    "meaning": "허가, (접근) 권한",
+    "pos": "noun",
+    "example": "You don't have permission to edit this shared folder.",
+    "exampleKo": "이 공유 폴더를 편집할 권한이 없어요.",
+    "level": "core",
+    "tags": [
+      "tech"
+    ]
+  },
+  {
+    "id": "b1936",
+    "word": "cloud storage",
+    "meaning": "클라우드 저장 공간",
+    "pos": "noun",
+    "example": "All our design files are kept in cloud storage now.",
+    "exampleKo": "이제 디자인 파일은 모두 클라우드 저장 공간에 보관해요.",
+    "level": "core",
+    "tags": [
+      "tech"
+    ]
+  },
+  {
+    "id": "b1937",
+    "word": "firewall",
+    "meaning": "방화벽",
+    "pos": "noun",
+    "example": "The firewall blocked the file, so I couldn't download it.",
+    "exampleKo": "방화벽이 파일을 막아서 내려받을 수 없었어요.",
+    "level": "core",
+    "tags": [
+      "tech"
+    ]
+  },
+  {
+    "id": "b1938",
+    "word": "beta test",
+    "meaning": "베타 테스트, 시험 운영",
+    "pos": "noun",
+    "example": "About two hundred users joined the beta test of the app.",
+    "exampleKo": "약 200명의 사용자가 앱 베타 테스트에 참여했어요.",
+    "level": "core",
+    "tags": [
+      "tech"
+    ]
+  },
+  {
+    "id": "b1939",
+    "word": "desk phone",
+    "meaning": "사무실 유선 전화",
+    "pos": "noun",
+    "example": "I rarely use my desk phone since everyone uses chat now.",
+    "exampleKo": "요즘은 다들 메신저를 써서 사무실 전화는 거의 안 써요.",
+    "level": "core",
+    "tags": [
+      "office"
+    ]
+  },
+  {
+    "id": "b1940",
+    "word": "extension",
+    "meaning": "내선 번호, 연장",
+    "pos": "noun",
+    "example": "You can reach me directly at extension two-oh-four.",
+    "exampleKo": "내선 204번으로 저에게 바로 연락하실 수 있어요.",
+    "level": "core",
+    "tags": [
+      "office"
+    ]
+  },
+  {
+    "id": "b1941",
+    "word": "filing cabinet",
+    "meaning": "서류 보관함",
+    "pos": "noun",
+    "example": "The old contracts are in the gray filing cabinet.",
+    "exampleKo": "예전 계약서는 회색 서류함에 있어요.",
+    "level": "core",
+    "tags": [
+      "office"
+    ]
+  },
+  {
+    "id": "b1942",
+    "word": "coordinate",
+    "meaning": "조정하다, 조율하다",
+    "pos": "verb",
+    "example": "She will coordinate the schedules of all three teams.",
+    "exampleKo": "그녀가 세 팀의 일정을 모두 조율할 거예요.",
+    "level": "core",
+    "tags": [
+      "planning"
+    ]
+  },
+  {
+    "id": "b1943",
+    "word": "evaluate",
+    "meaning": "평가하다",
+    "pos": "verb",
+    "example": "We'll evaluate the pilot program at the end of the month.",
+    "exampleKo": "월말에 시범 프로그램을 평가할 거예요.",
+    "level": "core",
+    "tags": [
+      "report"
+    ]
+  },
+  {
+    "id": "b1944",
+    "word": "assess",
+    "meaning": "(상황을) 판단하다, 가늠하다",
+    "pos": "verb",
+    "example": "Let's assess the risks before we choose a new vendor.",
+    "exampleKo": "새 공급업체를 고르기 전에 위험 요소를 따져 봐요.",
+    "level": "core",
+    "tags": [
+      "report"
+    ]
+  },
+  {
+    "id": "b1945",
+    "word": "monitor",
+    "meaning": "감시하다, 계속 지켜보다",
+    "pos": "verb",
+    "example": "We monitor the website closely during big events.",
+    "exampleKo": "큰 행사 동안에는 웹사이트를 면밀히 지켜봐요.",
+    "level": "core",
+    "tags": [
+      "tech"
+    ]
+  },
+  {
+    "id": "b1946",
+    "word": "authorize",
+    "meaning": "권한을 주다, 허가하다",
+    "pos": "verb",
+    "example": "Only the team lead can authorize changes to the schedule.",
+    "exampleKo": "팀장만 일정 변경을 허가할 수 있어요.",
+    "level": "core",
+    "tags": [
+      "rules"
+    ]
+  },
+  {
+    "id": "b1947",
+    "word": "motivate",
+    "meaning": "동기를 부여하다, 의욕을 북돋우다",
+    "pos": "verb",
+    "example": "Good managers know how to motivate people without pressure.",
+    "exampleKo": "좋은 관리자는 압박 없이 사람들의 의욕을 북돋울 줄 알아요.",
+    "level": "core",
+    "tags": [
+      "hr"
+    ]
+  },
+  {
+    "id": "b1948",
+    "word": "objective",
+    "meaning": "(구체적) 목표, 목적",
+    "pos": "noun",
+    "example": "The main objective of this meeting is to set priorities.",
+    "exampleKo": "이번 회의의 주요 목적은 우선순위를 정하는 거예요.",
+    "level": "core",
+    "tags": [
+      "planning"
+    ]
+  },
+  {
+    "id": "b1949",
+    "word": "mandatory",
+    "meaning": "의무적인, 필수의",
+    "pos": "adjective",
+    "example": "Safety training is mandatory for everyone in the factory.",
+    "exampleKo": "공장에 있는 모든 사람은 안전 교육을 꼭 받아야 해요.",
+    "level": "core",
+    "tags": [
+      "rules"
+    ]
+  },
+  {
+    "id": "b1950",
+    "word": "optional",
+    "meaning": "선택적인, 선택 사항인",
+    "pos": "adjective",
+    "example": "The Friday workshop is optional, but it's really helpful.",
+    "exampleKo": "금요일 워크숍은 선택이지만 정말 도움이 돼요.",
+    "level": "core",
+    "tags": [
+      "rules"
+    ]
+  },
+  {
+    "id": "b1951",
+    "word": "furlough",
+    "meaning": "일시 휴직",
+    "pos": "noun",
+    "example": "Many factory workers were put on furlough during the shutdown.",
+    "exampleKo": "가동 중단 기간에 많은 공장 직원이 일시 휴직에 들어갔어요.",
+    "level": "advanced",
+    "tags": [
+      "hr"
+    ]
+  },
+  {
+    "id": "b1952",
+    "word": "mentee",
+    "meaning": "멘티, 지도를 받는 사람",
+    "pos": "noun",
+    "example": "I meet my mentee every two weeks to talk about her goals.",
+    "exampleKo": "격주로 멘티를 만나 그녀의 목표에 대해 이야기해요.",
+    "level": "advanced",
+    "tags": [
+      "hr"
+    ]
+  },
+  {
+    "id": "b1953",
+    "word": "referral",
+    "meaning": "추천, 소개",
+    "pos": "noun",
+    "example": "We hired our best engineer through an employee referral.",
+    "exampleKo": "직원 추천으로 우리 팀 최고의 엔지니어를 채용했어요.",
+    "level": "advanced",
+    "tags": [
+      "hr"
+    ]
+  },
+  {
+    "id": "b1954",
+    "word": "standup",
+    "meaning": "(짧은) 스탠드업 회의",
+    "pos": "noun",
+    "example": "Our team has a ten-minute standup every morning at nine.",
+    "exampleKo": "우리 팀은 매일 아침 9시에 10분짜리 스탠드업 회의를 해요.",
+    "level": "advanced",
+    "tags": [
+      "meeting"
+    ]
+  },
+  {
+    "id": "b1955",
+    "word": "huddle",
+    "meaning": "(짧은) 즉석 회의",
+    "pos": "noun",
+    "example": "Let's have a quick huddle before the client arrives.",
+    "exampleKo": "고객이 오기 전에 잠깐 모여서 얘기해요.",
+    "level": "advanced",
+    "tags": [
+      "meeting"
+    ]
+  },
+  {
+    "id": "b1956",
+    "word": "retreat",
+    "meaning": "(단합) 수련회, 워크숍 여행",
+    "pos": "noun",
+    "example": "The annual team retreat helps us plan the year ahead.",
+    "exampleKo": "연례 팀 수련회는 한 해 계획을 세우는 데 도움이 돼요.",
+    "level": "advanced",
+    "tags": [
+      "event"
+    ]
+  },
+  {
+    "id": "b1957",
+    "word": "keynote",
+    "meaning": "기조연설",
+    "pos": "noun",
+    "example": "The CEO will give the keynote at the tech conference.",
+    "exampleKo": "대표가 기술 콘퍼런스에서 기조연설을 할 거예요.",
+    "level": "advanced",
+    "tags": [
+      "event"
+    ]
+  },
+  {
+    "id": "b1958",
+    "word": "panel",
+    "meaning": "토론단, 패널",
+    "pos": "noun",
+    "example": "She was invited to speak on a panel about remote work.",
+    "exampleKo": "그녀는 원격 근무에 관한 패널 토론에 연사로 초대받았어요.",
+    "level": "advanced",
+    "tags": [
+      "event"
+    ]
+  },
+  {
+    "id": "b1959",
+    "word": "moderator",
+    "meaning": "사회자, 진행자",
+    "pos": "noun",
+    "example": "The moderator kept each speaker to five minutes.",
+    "exampleKo": "사회자가 연사마다 발언 시간을 5분으로 맞췄어요.",
+    "level": "advanced",
+    "tags": [
+      "event"
+    ]
+  },
+  {
+    "id": "b1960",
+    "word": "revision",
+    "meaning": "수정, 개정판",
+    "pos": "noun",
+    "example": "The client asked for one more revision of the design.",
+    "exampleKo": "고객이 디자인을 한 번 더 수정해 달라고 했어요.",
+    "level": "advanced",
+    "tags": [
+      "report"
+    ]
+  },
+  {
+    "id": "b1961",
+    "word": "go-ahead",
+    "meaning": "허가, 진행 승인",
+    "pos": "noun",
+    "example": "We finally got the go-ahead to start the new project.",
+    "exampleKo": "드디어 새 프로젝트를 시작해도 된다는 승인을 받았어요.",
+    "level": "advanced",
+    "tags": [
+      "planning"
+    ]
+  },
+  {
+    "id": "b1962",
+    "word": "paperwork",
+    "meaning": "서류 작업, 서류",
+    "pos": "noun",
+    "example": "I spent the whole morning on paperwork for the new hire.",
+    "exampleKo": "신입 직원 서류 작업으로 오전을 다 보냈어요.",
+    "level": "advanced",
+    "tags": [
+      "office"
+    ]
+  },
+  {
+    "id": "b1963",
+    "word": "audit",
+    "meaning": "(회계·업무) 감사, 점검",
+    "pos": "noun",
+    "example": "The safety audit found two problems in the warehouse.",
+    "exampleKo": "안전 점검에서 창고의 문제 두 가지가 발견됐어요.",
+    "level": "advanced",
+    "tags": [
+      "report"
+    ]
+  },
+  {
+    "id": "b1964",
+    "word": "regulation",
+    "meaning": "규정, 규제",
+    "pos": "noun",
+    "example": "New regulations require us to store data inside the country.",
+    "exampleKo": "새 규정에 따라 데이터를 국내에 저장해야 해요.",
+    "level": "advanced",
+    "tags": [
+      "rules"
+    ]
+  },
+  {
+    "id": "b1965",
+    "word": "guideline",
+    "meaning": "지침, 가이드라인",
+    "pos": "noun",
+    "example": "Follow the brand guidelines when you design the poster.",
+    "exampleKo": "포스터를 디자인할 때 브랜드 지침을 따르세요.",
+    "level": "advanced",
+    "tags": [
+      "rules"
+    ]
+  },
+  {
+    "id": "b1966",
+    "word": "procedure",
+    "meaning": "절차, 순서",
+    "pos": "noun",
+    "example": "Please follow the usual procedure for reporting an accident.",
+    "exampleKo": "사고를 보고할 때는 평소 절차를 따라 주세요.",
+    "level": "advanced",
+    "tags": [
+      "rules"
+    ]
+  },
+  {
+    "id": "b1967",
+    "word": "projection",
+    "meaning": "예측, 추정치",
+    "pos": "noun",
+    "example": "Our user growth projections for next year look strong.",
+    "exampleKo": "내년 사용자 증가 예측치가 좋아 보여요.",
+    "level": "advanced",
+    "tags": [
+      "report"
+    ]
+  },
+  {
+    "id": "b1968",
+    "word": "contingency",
+    "meaning": "만일의 사태, 비상 대책",
+    "pos": "noun",
+    "example": "We need a contingency plan in case the shipment is late.",
+    "exampleKo": "물건이 늦게 도착할 경우에 대비한 비상 계획이 필요해요.",
+    "level": "advanced",
+    "tags": [
+      "planning"
+    ]
+  },
+  {
+    "id": "b1969",
+    "word": "prototype",
+    "meaning": "시제품, 원형",
+    "pos": "noun",
+    "example": "The engineers will show us the first prototype on Friday.",
+    "exampleKo": "엔지니어들이 금요일에 첫 시제품을 보여 줄 거예요.",
+    "level": "advanced",
+    "tags": [
+      "tech"
+    ]
+  },
+  {
+    "id": "b1970",
+    "word": "scale",
+    "meaning": "(규모를) 늘리다, 확장하다",
+    "pos": "verb",
+    "example": "We need better tools before we can scale the service.",
+    "exampleKo": "서비스 규모를 늘리기 전에 더 나은 도구가 필요해요.",
+    "level": "advanced",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "b1971",
+    "word": "sync up",
+    "meaning": "(진행 상황을) 맞춰 보다, 의견을 맞추다",
+    "pos": "verb",
+    "example": "Let's sync up after lunch to review the design changes.",
+    "exampleKo": "점심 후에 디자인 변경 사항을 같이 맞춰 봐요.",
+    "level": "advanced",
+    "tags": [
+      "meeting"
+    ]
+  },
+  {
+    "id": "b1972",
+    "word": "I hope this email finds you well",
+    "meaning": "잘 지내고 계시길 바랍니다 (이메일 첫인사)",
+    "pos": "noun",
+    "example": "I hope this email finds you well after your long trip.",
+    "exampleKo": "긴 출장 후 잘 지내고 계시길 바랍니다.",
+    "level": "advanced",
+    "tags": [
+      "email"
+    ]
+  },
+  {
+    "id": "b1973",
+    "word": "feel free to reach out",
+    "meaning": "언제든 편하게 연락 주세요",
+    "pos": "verb",
+    "example": "Feel free to reach out if anything in the report is unclear.",
+    "exampleKo": "보고서에서 불분명한 점이 있으면 언제든 편하게 연락 주세요.",
+    "level": "advanced",
+    "tags": [
+      "email"
+    ]
+  },
+  {
+    "id": "b1974",
+    "word": "just following up",
+    "meaning": "다시 한번 확인차 연락드려요",
+    "pos": "noun",
+    "example": "Just following up on my email about the meeting room.",
+    "exampleKo": "회의실 관련해 보낸 메일 확인차 다시 연락드려요.",
+    "level": "advanced",
+    "tags": [
+      "email"
+    ]
+  },
+  {
+    "id": "b1975",
+    "word": "freight",
+    "meaning": "화물, 화물 운송",
+    "pos": "noun",
+    "example": "The freight arrived at the port two days late.",
+    "exampleKo": "화물이 이틀 늦게 항구에 도착했어요.",
+    "level": "advanced",
+    "tags": [
+      "shipping"
+    ]
+  },
+  {
+    "id": "b1976",
+    "word": "backlog",
+    "meaning": "밀린 일, 적체된 업무",
+    "pos": "noun",
+    "example": "We have a huge backlog of support tickets after the holiday.",
+    "exampleKo": "연휴가 끝나고 지원 요청이 엄청나게 밀려 있어요.",
+    "level": "advanced",
+    "tags": [
+      "work"
+    ]
+  },
+  {
+    "id": "b1977",
+    "word": "stockpile",
+    "meaning": "비축하다, 쌓아 두다",
+    "pos": "verb",
+    "example": "Some stores began to stockpile masks before the winter.",
+    "exampleKo": "일부 매장은 겨울을 앞두고 마스크를 비축하기 시작했어요.",
+    "level": "advanced",
+    "tags": [
+      "shipping"
+    ]
+  },
+  {
+    "id": "b1978",
+    "word": "distributor",
+    "meaning": "유통업체, 배급사",
+    "pos": "noun",
+    "example": "We signed with a new distributor to reach more cities.",
+    "exampleKo": "더 많은 도시에 닿으려고 새 유통업체와 계약했어요.",
+    "level": "advanced",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "b1979",
+    "word": "wholesaler",
+    "meaning": "도매업자, 도매상",
+    "pos": "noun",
+    "example": "The wholesaler supplies fresh vegetables to fifty restaurants.",
+    "exampleKo": "그 도매업자는 식당 50곳에 신선한 채소를 공급해요.",
+    "level": "advanced",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "b1980",
+    "word": "sourcing",
+    "meaning": "(원자재·인력) 조달, 공급처 확보",
+    "pos": "noun",
+    "example": "Good sourcing means finding reliable partners for every part.",
+    "exampleKo": "좋은 조달이란 모든 부품마다 믿을 만한 협력사를 찾는 거예요.",
+    "level": "advanced",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "b1981",
+    "word": "offshoring",
+    "meaning": "해외 이전, 해외 위탁",
+    "pos": "noun",
+    "example": "The company moved away from offshoring and opened a local plant.",
+    "exampleKo": "회사는 해외 위탁을 그만두고 국내 공장을 열었어요.",
+    "level": "advanced",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "b1982",
+    "word": "production line",
+    "meaning": "생산 라인",
+    "pos": "noun",
+    "example": "A broken machine stopped the production line for two hours.",
+    "exampleKo": "기계 고장으로 생산 라인이 두 시간 동안 멈췄어요.",
+    "level": "advanced",
+    "tags": [
+      "work"
+    ]
+  },
+  {
+    "id": "b1983",
+    "word": "throughput",
+    "meaning": "처리량",
+    "pos": "noun",
+    "example": "The new server doubled the throughput of our system.",
+    "exampleKo": "새 서버 덕분에 시스템 처리량이 두 배가 됐어요.",
+    "level": "advanced",
+    "tags": [
+      "tech"
+    ]
+  },
+  {
+    "id": "b1984",
+    "word": "final offer",
+    "meaning": "최종 제안",
+    "pos": "noun",
+    "example": "This is our final offer, so please think it over.",
+    "exampleKo": "이게 저희의 최종 제안이니 잘 생각해 보세요.",
+    "level": "advanced",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "b1985",
+    "word": "NDA",
+    "meaning": "비밀 유지 계약서",
+    "pos": "noun",
+    "example": "You'll need to sign an NDA before we share the design.",
+    "exampleKo": "디자인을 공유하기 전에 비밀 유지 계약서에 서명하셔야 해요.",
+    "level": "advanced",
+    "tags": [
+      "legal"
+    ]
+  },
+  {
+    "id": "b1986",
+    "word": "troubleshoot",
+    "meaning": "문제를 해결하다, 원인을 찾아 고치다",
+    "pos": "verb",
+    "example": "The IT team is still trying to troubleshoot the login error.",
+    "exampleKo": "IT팀이 아직 로그인 오류의 원인을 찾고 있어요.",
+    "level": "advanced",
+    "tags": [
+      "tech"
+    ]
+  },
+  {
+    "id": "b1987",
+    "word": "login credentials",
+    "meaning": "로그인 정보 (아이디·비밀번호)",
+    "pos": "noun",
+    "example": "Never share your login credentials with anyone, even coworkers.",
+    "exampleKo": "로그인 정보는 동료를 포함해 누구에게도 알려 주지 마세요.",
+    "level": "advanced",
+    "tags": [
+      "tech"
+    ]
+  },
+  {
+    "id": "b1988",
+    "word": "intercom",
+    "meaning": "인터폰, 구내 방송",
+    "pos": "noun",
+    "example": "The receptionist called me on the intercom about my visitor.",
+    "exampleKo": "안내 직원이 인터폰으로 방문객이 왔다고 알려 줬어요.",
+    "level": "advanced",
+    "tags": [
+      "office"
+    ]
+  },
+  {
+    "id": "b1989",
+    "word": "letterhead",
+    "meaning": "(회사명이 인쇄된) 편지지 상단, 공식 서식",
+    "pos": "noun",
+    "example": "Please print the official letter on company letterhead.",
+    "exampleKo": "공식 서신은 회사 서식 용지에 인쇄해 주세요.",
+    "level": "advanced",
+    "tags": [
+      "office"
+    ]
+  },
+  {
+    "id": "b1990",
+    "word": "shredder",
+    "meaning": "문서 파쇄기",
+    "pos": "noun",
+    "example": "Put old documents with personal data in the shredder.",
+    "exampleKo": "개인 정보가 있는 오래된 문서는 파쇄기에 넣으세요.",
+    "level": "advanced",
+    "tags": [
+      "office"
+    ]
+  },
+  {
+    "id": "b1991",
+    "word": "execute",
+    "meaning": "실행하다, 수행하다",
+    "pos": "verb",
+    "example": "The plan is good, but we need people who can execute it.",
+    "exampleKo": "계획은 좋지만 그걸 실행할 사람이 필요해요.",
+    "level": "advanced",
+    "tags": [
+      "planning"
+    ]
+  },
+  {
+    "id": "b1992",
+    "word": "tactic",
+    "meaning": "전술, 작전",
+    "pos": "noun",
+    "example": "Starting a user forum was a smart tactic to keep people engaged.",
+    "exampleKo": "사용자 포럼을 연 건 사람들의 참여를 유지하는 영리한 전술이었어요.",
+    "level": "advanced",
+    "tags": [
+      "planning"
+    ]
+  },
+  {
+    "id": "b1993",
+    "word": "constraint",
+    "meaning": "제약, 제한",
+    "pos": "noun",
+    "example": "Time is our biggest constraint on this project.",
+    "exampleKo": "이번 프로젝트에서 가장 큰 제약은 시간이에요.",
+    "level": "advanced",
+    "tags": [
+      "planning"
+    ]
+  },
+  {
+    "id": "b1994",
+    "word": "collaborative",
+    "meaning": "협력하는, 공동의",
+    "pos": "adjective",
+    "example": "Our office has an open, collaborative layout with few walls.",
+    "exampleKo": "우리 사무실은 벽이 거의 없는 개방형 협업 구조예요.",
+    "level": "advanced",
+    "tags": [
+      "work"
+    ]
+  },
+  {
+    "id": "b1995",
+    "word": "state-of-the-art",
+    "meaning": "최첨단의, 최신식의",
+    "pos": "adjective",
+    "example": "The new lab has state-of-the-art equipment for testing batteries.",
+    "exampleKo": "새 연구실에는 배터리 시험용 최첨단 장비가 있어요.",
+    "level": "advanced",
+    "tags": [
+      "tech"
+    ]
+  },
+  {
+    "id": "b1996",
+    "word": "endorsement",
+    "meaning": "지지, 공개적 추천",
+    "pos": "noun",
+    "example": "The product got a strong endorsement from a famous chef.",
+    "exampleKo": "그 제품은 유명 요리사에게서 강한 지지를 받았어요.",
+    "level": "advanced",
+    "tags": [
+      "marketing"
+    ]
+  },
+  {
+    "id": "b1997",
+    "word": "carbon footprint",
+    "meaning": "탄소 발자국",
+    "pos": "noun",
+    "example": "We cut our carbon footprint by holding more video meetings.",
+    "exampleKo": "화상 회의를 늘려 탄소 발자국을 줄였어요.",
+    "level": "advanced",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "b1998",
+    "word": "labor",
+    "meaning": "노동, 노동력",
+    "pos": "noun",
+    "example": "The new machines reduced the need for heavy manual labor.",
+    "exampleKo": "새 기계 덕분에 힘든 육체노동이 덜 필요해졌어요.",
+    "level": "advanced",
+    "tags": [
+      "hr"
+    ]
+  },
+  {
+    "id": "b1999",
+    "word": "manpower",
+    "meaning": "인력, 인원",
+    "pos": "noun",
+    "example": "We don't have enough manpower to finish this by Friday.",
+    "exampleKo": "금요일까지 이걸 끝낼 인력이 부족해요.",
+    "level": "advanced",
+    "tags": [
+      "hr"
+    ]
+  },
+  {
+    "id": "b2000",
+    "word": "liaison",
+    "meaning": "연락 담당자, 연락 창구",
+    "pos": "noun",
+    "example": "She acts as the liaison between our team and the client.",
+    "exampleKo": "그녀가 우리 팀과 고객 사이의 연락 창구 역할을 해요.",
+    "level": "advanced",
+    "tags": [
+      "work"
+    ]
+  },
+  {
+    "id": "b2001",
+    "word": "temp",
+    "meaning": "임시직 직원",
+    "pos": "noun",
+    "example": "We hired two temps to help during the busy season.",
+    "exampleKo": "바쁜 시기를 돕도록 임시직 직원 두 명을 뽑았어요.",
+    "level": "advanced",
+    "tags": [
+      "hr"
+    ]
+  },
+  {
+    "id": "b2002",
+    "word": "apprentice",
+    "meaning": "견습생, 도제",
+    "pos": "noun",
+    "example": "He started as an apprentice and now runs the whole workshop.",
+    "exampleKo": "그는 견습생으로 시작해 지금은 작업장 전체를 운영해요.",
+    "level": "advanced",
+    "tags": [
+      "hr"
+    ]
+  },
+  {
+    "id": "b2003",
+    "word": "induction",
+    "meaning": "(신입) 입사 교육",
+    "pos": "noun",
+    "example": "The induction for new staff takes place on the first Monday.",
+    "exampleKo": "신입 직원 입사 교육은 첫째 월요일에 열려요.",
+    "level": "advanced",
+    "tags": [
+      "hr"
+    ]
+  },
+  {
+    "id": "b2004",
+    "word": "innovate",
+    "meaning": "혁신하다, 새로 도입하다",
+    "pos": "verb",
+    "example": "Small teams often innovate faster than large companies.",
+    "exampleKo": "작은 팀이 큰 회사보다 더 빨리 혁신하는 경우가 많아요.",
+    "level": "advanced",
+    "tags": [
+      "business"
+    ]
+  },
+  {
+    "id": "b2005",
+    "word": "behind schedule",
+    "meaning": "일정보다 늦은",
+    "pos": "adjective",
+    "example": "The building project is three weeks behind schedule.",
+    "exampleKo": "건물 공사가 일정보다 3주 늦어지고 있어요.",
+    "level": "advanced",
+    "tags": [
+      "schedule"
+    ]
+  },
+  {
+    "id": "b2006",
+    "word": "ahead of schedule",
+    "meaning": "일정보다 앞선",
+    "pos": "adjective",
+    "example": "Thanks to the team, we finished the app ahead of schedule.",
+    "exampleKo": "팀 덕분에 앱을 예정보다 일찍 끝냈어요.",
+    "level": "advanced",
+    "tags": [
+      "schedule"
+    ]
+  },
+  {
+    "id": "b2007",
+    "word": "on the back burner",
+    "meaning": "뒷전으로, 보류 중인",
+    "pos": "adverb",
+    "example": "We've put the new website on the back burner for now.",
+    "exampleKo": "새 웹사이트 작업은 일단 뒤로 미뤄 뒀어요.",
+    "level": "advanced",
+    "tags": [
+      "planning"
+    ]
+  },
+  {
+    "id": "b2008",
+    "word": "hands-on",
+    "meaning": "직접 해 보는, 실무적인",
+    "pos": "adjective",
+    "example": "The training is very hands-on, so bring your laptop.",
+    "exampleKo": "교육이 실습 위주니까 노트북을 가져오세요.",
+    "level": "advanced",
+    "tags": [
+      "work"
+    ]
+  },
+  {
+    "id": "b2009",
+    "word": "wear many hats",
+    "meaning": "여러 역할을 동시에 맡다",
+    "pos": "verb",
+    "example": "At a small startup, everyone has to wear many hats.",
+    "exampleKo": "작은 스타트업에서는 모두가 여러 역할을 동시에 맡아야 해요.",
+    "level": "advanced",
+    "tags": [
+      "work"
+    ]
+  },
+  {
+    "id": "b2010",
+    "word": "tight deadline",
+    "meaning": "빠듯한 마감",
+    "pos": "noun",
+    "example": "We're working on a tight deadline, so please reply quickly.",
+    "exampleKo": "마감이 빠듯하니 빨리 답해 주세요.",
+    "level": "advanced",
+    "tags": [
+      "schedule"
+    ]
+  },
+  {
+    "id": "b2011",
+    "word": "follow-up meeting",
+    "meaning": "후속 회의",
+    "pos": "noun",
+    "example": "Let's set up a follow-up meeting to review the results.",
+    "exampleKo": "결과를 검토할 후속 회의를 잡아요.",
+    "level": "advanced",
+    "tags": [
+      "meeting"
+    ]
+  },
+  {
+    "id": "b2012",
+    "word": "client visit",
+    "meaning": "고객사 방문",
+    "pos": "noun",
+    "example": "I have a client visit in Busan on Thursday morning.",
+    "exampleKo": "목요일 오전에 부산에서 고객사 방문이 있어요.",
+    "level": "advanced",
+    "tags": [
+      "work"
+    ]
+  },
+  {
+    "id": "b2013",
+    "word": "site visit",
+    "meaning": "현장 방문, 현장 답사",
+    "pos": "noun",
+    "example": "The engineers will make a site visit before the work begins.",
+    "exampleKo": "공사를 시작하기 전에 엔지니어들이 현장을 방문할 거예요.",
+    "level": "advanced",
+    "tags": [
+      "work"
+    ]
+  },
+  {
+    "id": "b2014",
+    "word": "trade show",
+    "meaning": "무역 박람회, 업계 전시회",
+    "pos": "noun",
+    "example": "We met many new partners at the trade show in Las Vegas.",
+    "exampleKo": "라스베이거스 무역 박람회에서 새로운 협력사를 많이 만났어요.",
+    "level": "advanced",
+    "tags": [
+      "event"
+    ]
+  },
+  {
+    "id": "b2015",
+    "word": "handshake",
+    "meaning": "악수",
+    "pos": "noun",
+    "example": "He greeted each guest with a firm handshake and a smile.",
+    "exampleKo": "그는 손님마다 힘 있는 악수와 미소로 맞이했어요.",
+    "level": "advanced",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "b2016",
+    "word": "lanyard",
+    "meaning": "목걸이 줄, 출입증 끈",
+    "pos": "noun",
+    "example": "I keep my office pass on a blue lanyard around my neck.",
+    "exampleKo": "사원증을 파란 목걸이 줄에 걸어 목에 하고 다녀요.",
+    "level": "advanced",
+    "tags": [
+      "office"
+    ]
+  },
+  {
+    "id": "b2017",
+    "word": "take ownership",
+    "meaning": "주인 의식을 갖고 책임지다",
+    "pos": "verb",
+    "example": "We want every team member to take ownership of their tasks.",
+    "exampleKo": "모든 팀원이 자기 업무에 주인 의식을 갖기를 바라요.",
+    "level": "advanced",
+    "tags": [
+      "work"
+    ]
+  },
+  {
+    "id": "b2018",
+    "word": "pick up the slack",
+    "meaning": "(남이 못한) 몫을 메우다",
+    "pos": "verb",
+    "example": "When Jun was sick, the rest of us had to pick up the slack.",
+    "exampleKo": "준이 아팠을 때 나머지가 그 몫을 메워야 했어요.",
+    "level": "advanced",
+    "tags": [
+      "work"
+    ]
+  },
+  {
+    "id": "b2019",
+    "word": "set the tone",
+    "meaning": "분위기를 잡다, 방향을 정하다",
+    "pos": "verb",
+    "example": "A warm welcome from the manager helped set the tone for the day.",
+    "exampleKo": "관리자의 따뜻한 환영 인사가 그날 분위기를 잡아 줬어요.",
+    "level": "advanced",
+    "tags": [
+      "meeting"
+    ]
+  },
+  {
+    "id": "b2020",
+    "word": "close the loop",
+    "meaning": "(일을) 끝까지 마무리해 알리다",
+    "pos": "verb",
+    "example": "Please close the loop with the client once the bug is fixed.",
+    "exampleKo": "버그가 고쳐지면 고객에게 마무리 결과를 알려 주세요.",
+    "level": "advanced",
+    "tags": [
+      "communication"
+    ]
+  },
+  {
+    "id": "b2021",
+    "word": "phase out",
+    "meaning": "단계적으로 없애다",
+    "pos": "verb",
+    "example": "We plan to phase out paper forms by the end of the year.",
+    "exampleKo": "연말까지 종이 양식을 단계적으로 없앨 계획이에요.",
+    "level": "advanced",
+    "tags": [
+      "planning"
+    ]
+  },
+  {
+    "id": "b2022",
+    "word": "iron out",
+    "meaning": "(문제를) 해결하다, 다듬다",
+    "pos": "verb",
+    "example": "We still need to iron out a few details in the contract.",
+    "exampleKo": "계약서의 세부 사항 몇 가지를 아직 다듬어야 해요.",
+    "level": "advanced",
+    "tags": [
+      "planning"
+    ]
+  },
+  {
+    "id": "b2023",
+    "word": "itinerary",
+    "meaning": "일정표, 여행 일정",
+    "pos": "noun",
+    "example": "I've emailed you the itinerary for next week's business trip.",
+    "exampleKo": "다음 주 출장 일정표를 이메일로 보내 드렸어요.",
+    "level": "advanced",
+    "tags": [
+      "schedule"
+    ]
+  },
+  {
+    "id": "b2024",
+    "word": "rubber-stamp",
+    "meaning": "(제대로 검토하지 않고) 승인 도장을 찍다",
+    "pos": "verb",
+    "example": "The board won't just rubber-stamp the plan without asking questions.",
+    "exampleKo": "이사회가 질문도 없이 그 계획을 그냥 승인해 주지는 않을 거예요.",
+    "level": "advanced",
+    "tags": [
+      "planning"
+    ]
+  },
+  {
+    "id": "b2025",
+    "word": "pecking order",
+    "meaning": "서열, 위계 질서",
+    "pos": "noun",
+    "example": "As the newest member, he's still learning the pecking order here.",
+    "exampleKo": "가장 최근에 들어온 그는 아직 이곳의 서열을 익히는 중이에요.",
+    "level": "advanced",
+    "tags": [
+      "work"
+    ]
+  },
+  {
+    "id": "b2026",
+    "word": "corner office",
+    "meaning": "(임원용) 모서리 사무실, 높은 자리",
+    "pos": "noun",
+    "example": "She worked hard for years to reach that corner office.",
+    "exampleKo": "그녀는 그 높은 자리에 오르려고 수년 동안 일했어요.",
+    "level": "advanced",
+    "tags": [
+      "office"
+    ]
+  },
+  {
+    "id": "b2027",
+    "word": "intranet",
+    "meaning": "(회사) 내부 전산망, 인트라넷",
+    "pos": "noun",
+    "example": "You can find the holiday calendar on the company intranet.",
+    "exampleKo": "회사 인트라넷에서 휴일 일정을 확인할 수 있어요.",
+    "level": "advanced",
+    "tags": [
+      "tech"
+    ]
+  },
+  {
+    "id": "b2028",
+    "word": "bulletin board",
+    "meaning": "게시판",
+    "pos": "noun",
+    "example": "The new safety rules are posted on the bulletin board.",
+    "exampleKo": "새 안전 규칙이 게시판에 붙어 있어요.",
+    "level": "advanced",
+    "tags": [
+      "office"
+    ]
+  },
+  {
+    "id": "b2029",
+    "word": "fireside chat",
+    "meaning": "(경영진과의) 격의 없는 대화 자리",
+    "pos": "noun",
+    "example": "The CEO held a fireside chat with new employees on Friday.",
+    "exampleKo": "대표가 금요일에 신입 직원들과 격의 없는 대화 자리를 가졌어요.",
+    "level": "advanced",
+    "tags": [
+      "meeting"
+    ]
+  },
+  {
+    "id": "b2030",
+    "word": "employee",
+    "meaning": "직원, 종업원",
+    "pos": "noun",
+    "example": "Every employee gets a laptop and a desk on the first day.",
+    "exampleKo": "모든 직원은 첫날 노트북과 책상을 받아요.",
+    "level": "basic",
+    "tags": [
+      "hr"
+    ]
+  },
+  {
+    "id": "b2031",
+    "word": "employer",
+    "meaning": "고용주, 회사",
+    "pos": "noun",
+    "example": "My employer lets us work from home on Fridays.",
+    "exampleKo": "우리 회사는 금요일에 재택근무를 하게 해 줘요.",
+    "level": "basic",
+    "tags": [
+      "hr"
+    ]
+  },
+  {
+    "id": "b2032",
+    "word": "staff",
+    "meaning": "(전체) 직원, 인원",
+    "pos": "noun",
+    "example": "The staff gathered in the cafeteria for the welcome lunch.",
+    "exampleKo": "직원들이 환영 점심을 위해 구내식당에 모였어요.",
+    "level": "basic",
+    "tags": [
+      "hr"
+    ]
+  },
+  {
+    "id": "b2033",
+    "word": "factory",
+    "meaning": "공장",
+    "pos": "noun",
+    "example": "Our factory in Ulsan runs twenty-four hours a day.",
+    "exampleKo": "울산에 있는 우리 공장은 하루 24시간 돌아가요.",
+    "level": "basic",
+    "tags": [
+      "work"
+    ]
+  },
+  {
+    "id": "b2034",
+    "word": "office supplies",
+    "meaning": "사무용품",
+    "pos": "noun",
+    "example": "We keep pens, paper and other office supplies in this cabinet.",
+    "exampleKo": "펜, 종이 같은 사무용품은 이 수납장에 둬요.",
+    "level": "basic",
+    "tags": [
+      "office"
+    ]
+  },
+  {
+    "id": "b2035",
+    "word": "cutthroat",
+    "meaning": "치열한, 무자비한 (경쟁)",
+    "pos": "adjective",
+    "example": "The phone market is cutthroat, so we must keep improving.",
+    "exampleKo": "휴대폰 시장은 경쟁이 치열해서 계속 발전해야 해요.",
+    "level": "advanced",
+    "tags": [
+      "business"
+    ]
   }
 ]
