@@ -16,6 +16,11 @@ export interface Question {
 
 export const CHOICES = 4;
 
+/** "take turns", "you look great": more than one word. */
+export function isPhrase(w: Pick<Word, 'word'>): boolean {
+  return w.word.trim().includes(' ');
+}
+
 function answerText(w: Word, direction: Direction): string {
   return direction === 'en-ko' ? w.meaning : w.word;
 }
@@ -31,6 +36,9 @@ export function senses(meaning: string): Set<string> {
   );
 }
 
+/** "교통 카드" and "교통카드", "~ 없이 지내다" and "없이 지내다" are the same answer. */
+const sameSense = (s: string) => s.replace(/[\s~]/g, '');
+
 /** Every sense a spelling has in any word book: "decline" is 거절하다 in 토익 and 감소하다 in 수능. */
 let sensesByText: Map<string, Set<string>> | undefined;
 const sensesCache = new WeakMap<Word, Set<string>>();
@@ -42,11 +50,11 @@ function allSenses(w: Word): Set<string> {
     for (const x of WORDS) {
       const key = x.word.toLowerCase();
       const set = sensesByText.get(key) ?? new Set<string>();
-      for (const s of senses(x.meaning)) set.add(s);
+      for (const s of senses(x.meaning)) set.add(sameSense(s));
       sensesByText.set(key, set);
     }
   }
-  const out = new Set([...senses(w.meaning), ...(sensesByText.get(w.word.toLowerCase()) ?? [])]);
+  const out = new Set([...[...senses(w.meaning)].map(sameSense), ...(sensesByText.get(w.word.toLowerCase()) ?? [])]);
   sensesCache.set(w, out);
   return out;
 }
@@ -64,10 +72,10 @@ export function overlaps(a: Word, b: Word): boolean {
 }
 
 /**
- * Three wrong choices: random words of the same part of speech. If there aren't enough of
- * those, other words fill the rest. Never two choices with the same text, and never a word
- * that shares a sense with the answer (postpone / delay both "미루다"), which would make two
- * choices right.
+ * Three wrong choices: random words of the same part of speech, phrases for a phrase and single
+ * words for a single word. If there aren't enough of those, other words fill the rest. Never
+ * two choices with the same text, and never a word that shares a sense with the answer
+ * (postpone / delay both "미루다"), which would make two choices right.
  */
 export function pickDistractors(word: Word, all: readonly Word[], direction: Direction, rng: Rng): string[] {
   const answer = answerText(word, direction);
@@ -84,7 +92,11 @@ export function pickDistractors(word: Word, all: readonly Word[], direction: Dir
       out.push(text);
     }
   };
-  take(all.filter((w) => w.pos === word.pos));
+  // A phrase among single words (or the other way round) gives the answer away, so look at
+  // choices of the same shape first.
+  const phrase = isPhrase(word);
+  take(all.filter((w) => w.pos === word.pos && isPhrase(w) === phrase));
+  take(all.filter((w) => w.pos === word.pos && isPhrase(w) !== phrase));
   take(all.filter((w) => w.pos !== word.pos));
   return out;
 }
