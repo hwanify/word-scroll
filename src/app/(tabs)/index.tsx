@@ -10,6 +10,7 @@ import { BatchSummary } from '@/features/feed/BatchSummary';
 import { TimePill } from '@/features/feed/TimePill';
 import { useFeed, type FeedItem } from '@/features/feed/useFeed';
 import { LockedCard } from '@/features/feed/LockedCard';
+import { MilestoneCard } from '@/features/feed/MilestoneCard';
 import { WordCard } from '@/features/feed/WordCard';
 import { useAppStore, useNow } from '@/store/app-store';
 import { colors, MAX_WIDTH } from '@/theme';
@@ -99,6 +100,8 @@ function Feed() {
                     <WordCard item={item} onChoose={(c) => feed.choose(index, c)} onNext={() => goTo(index + 1)} />
                   ) : item.kind === 'summary' ? (
                     <BatchSummary item={item} onNext={() => goTo(index + 1)} />
+                  ) : item.kind === 'milestone' ? (
+                    <MilestoneCard count={item.count} streak={streak} onNext={() => goTo(index + 1)} />
                   ) : (
                     <LockedCard />
                   )}

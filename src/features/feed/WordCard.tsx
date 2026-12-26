@@ -60,7 +60,7 @@ export function WordCard({
       <T style={styles.meta}>
         {tag ? `#${tag} · ` : ''}
         {LEVEL_LABEL[word.level]}
-        {q.review ? ' · 복습' : ''} · {item.pos + 1}/{item.size}
+        {q.review ? ' · 복습' : q.check ? ' · 한 번 더' : ''} · {item.pos + 1}/{item.size}
       </T>
 
       {!showBack ? (

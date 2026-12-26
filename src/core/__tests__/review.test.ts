@@ -37,15 +37,29 @@ describe('review intervals', () => {
     expect(s.review[w]).toMatchObject({ step: 0, misses: 2, due: NOW + 3 * DAY });
   });
 
-  it('a new word answered right is learned, no review', () => {
-    const s = recordAnswer(emptyStudy(), id('deliver'), true, NOW);
+  it('a new word answered right is asked once more 3 days later, then learned', () => {
+    const w = id('deliver');
+    let s = recordAnswer(emptyStudy(), w, true, NOW);
     expect(s.review).toEqual({});
-    expect(s.learned[id('deliver')]).toBe(NOW);
+    expect(s.check[w]).toBe(addDays(startOfDay(NOW), 3));
+    expect(s.learned[w]).toBeUndefined();
+    s = recordAnswer(s, w, true, NOW + 3 * DAY);
+    expect(s.check[w]).toBeUndefined();
+    expect(s.learned[w]).toBe(NOW + 3 * DAY);
+  });
+
+  it('a word missed at its check goes into review', () => {
+    const w = id('deliver');
+    let s = recordAnswer(emptyStudy(), w, true, NOW);
+    s = recordAnswer(s, w, false, NOW + 3 * DAY);
+    expect(s.check[w]).toBeUndefined();
+    expect(s.review[w]).toMatchObject({ step: 0, misses: 1 });
   });
 
   it('a learned word missed later goes into review', () => {
     let s = recordAnswer(emptyStudy(), id('deliver'), true, NOW);
-    s = recordAnswer(s, id('deliver'), false, NOW + DAY);
+    s = recordAnswer(s, id('deliver'), true, NOW + 3 * DAY);
+    s = recordAnswer(s, id('deliver'), false, NOW + 4 * DAY);
     expect(s.review[id('deliver')].step).toBe(0);
     expect(s.learned[id('deliver')]).toBeUndefined();
   });
@@ -69,6 +83,33 @@ describe('picking a session', () => {
       expect(p.review).toBe(false);
       expect(WORDS.find((w) => w.id === p.wordId)!.level).toBe('basic');
     }
+  });
+
+  it('shows new words in the word book order (common words first), specialist terms last', () => {
+    const suneung = WORDS.filter((w) => w.deck === 'suneung');
+    const picks = pickSession(emptyStudy(), suneung, 'basic', 5, NOW, seeded(7));
+    const firstBasic = suneung.filter((w) => w.level === 'basic' && !w.deep).slice(0, 5);
+    expect(picks.map((p) => p.wordId)).toEqual(firstBasic.map((w) => w.id));
+
+    // Everything but the specialist terms learned: only then do they come.
+    const s = { ...emptyStudy(), learned: Object.fromEntries(suneung.filter((w) => !w.deep).map((w) => [w.id, NOW])) };
+    const rest = pickSession(s, suneung, 'core', 5, NOW, seeded(8));
+    for (const p of rest) expect(suneung.find((w) => w.id === p.wordId)!.deep).toBe(true);
+  });
+
+  it('asks due checks after due reviews, leaving room for new words', () => {
+    const toeic = WORDS.filter((w) => w.deck === 'toeic');
+    const [a, b, c, d, e] = toeic.slice(100, 105).map((w) => w.id);
+    let s: StudyState = emptyStudy();
+    for (const x of [a, b, c, d]) s = recordAnswer(s, x, true, NOW);
+    s = recordAnswer(s, e, false, NOW);
+    const picks = pickSession(s, toeic, 'basic', 5, NOW + 3 * DAY, seeded(9));
+    expect(picks[0]).toEqual({ wordId: e, review: true });
+    expect(picks.slice(1, 3).every((p) => p.check)).toBe(true);
+    expect(picks.slice(3).every((p) => !p.check && !p.review)).toBe(true);
+    // Not due yet: not asked.
+    const early = pickSession(s, toeic, 'basic', 5, NOW + DAY, seeded(9));
+    expect(early.some((p) => p.check)).toBe(false);
   });
 
   it('does not bring back a review word before it is due', () => {
@@ -126,6 +167,7 @@ describe('review round helpers', () => {
         [b]: { step: 1, due: NOW + 3 * DAY, misses: 1 },
         [c]: { step: 0, due: NOW - 5000, misses: 2 },
       },
+      check: {},
       learned: {},
     };
     expect(dueIds(s, NOW)).toEqual([c, a]);
@@ -144,6 +186,7 @@ describe('review round helpers', () => {
         [d]: { step: 2, due: NOW + 7 * DAY, misses: 1 },
         [e]: { step: 1, due: NOW + 3 * DAY, misses: 2 },
       },
+      check: {},
       learned: {},
     };
     expect(reviewOrder(s, NOW)).toEqual([

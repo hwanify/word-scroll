@@ -12,8 +12,14 @@ import { LEVELS } from './words';
  *   right a third time -> done reviewing (counts as learned)
  *
  * Missing it again at any step starts over at step 0.
+ *
+ * A new word answered right could be a lucky guess (1 in 4), so it is asked once more
+ * CHECK_DAYS later ("check"). Right again -> learned; wrong -> review from step 0.
  */
 export const REVIEW_DAYS = [0, 3, 7] as const;
+export const CHECK_DAYS = 3;
+/** New words a session keeps room for when checks are due (checks never fill a whole session). */
+const NEW_PER_SESSION = 2;
 
 export interface ReviewItem {
   step: 0 | 1 | 2;
@@ -26,41 +32,52 @@ export interface ReviewItem {
 export interface StudyState {
   /** Words being reviewed, by word id. */
   review: Record<string, ReviewItem>;
-  /** Words answered right (first time, or after review), by word id -> when. */
+  /** New words answered right once, waiting to be asked again: word id -> due (ms). */
+  check: Record<string, number>;
+  /** Words learned (right again after the check, or out of review), by word id -> when. */
   learned: Record<string, number>;
 }
 
 export function emptyStudy(): StudyState {
-  return { review: {}, learned: {} };
+  return { review: {}, check: {}, learned: {} };
 }
 
 export function recordAnswer(state: StudyState, wordId: string, correct: boolean, now: number): StudyState {
   const item = state.review[wordId];
   const review = { ...state.review };
+  const check = { ...state.check };
   const learned = { ...state.learned };
   if (!correct) {
     review[wordId] = { step: 0, due: now, misses: (item?.misses ?? 0) + 1 };
+    delete check[wordId];
     delete learned[wordId];
-    return { review, learned };
+    return { review, check, learned };
   }
   if (!item) {
-    // New (or already learned) word, answered right: nothing to review.
-    learned[wordId] ??= now;
-    return { review, learned };
+    if (check[wordId] !== undefined) {
+      // Right twice: not a guess.
+      delete check[wordId];
+      learned[wordId] = now;
+    } else if (learned[wordId] === undefined) {
+      check[wordId] = addDays(startOfDay(now), CHECK_DAYS);
+    }
+    return { review, check, learned };
   }
   if (item.step >= 2) {
     delete review[wordId];
     learned[wordId] = now;
-    return { review, learned };
+    return { review, check, learned };
   }
   const step = (item.step + 1) as 1 | 2;
   review[wordId] = { ...item, step, due: addDays(startOfDay(now), REVIEW_DAYS[step]) };
-  return { review, learned };
+  return { review, check, learned };
 }
 
 export interface Pick {
   wordId: string;
   review: boolean;
+  /** Asked again to check a word answered right once (see CHECK_DAYS). */
+  check?: boolean;
 }
 
 /** Levels to fall back to when `level` runs out of new words: nearest first. */
@@ -72,8 +89,11 @@ function levelOrder(level: Level): Level[] {
 /**
  * Words for the next session:
  *  1. review words that are due (oldest first),
- *  2. new words of the chosen level, then of the nearest other levels,
- *  3. if the list is used up: learned words, then review words that aren't due yet.
+ *  2. checks that are due, leaving room for NEW_PER_SESSION new words,
+ *  3. new words of the chosen level, then of the nearest other levels, in the word book's
+ *     order (common words first, see scripts/wordbook.py); specialist terms (`deep`) last,
+ *  4. the rest of the due checks,
+ *  5. if the list is used up: learned words, then checks and review words that aren't due yet.
  */
 export function pickSession(
   state: StudyState,
@@ -88,10 +108,10 @@ export function pickSession(
   const known = new Set(words.map((w) => w.id));
   const out: Pick[] = [];
   const taken = new Set<string>(exclude);
-  const add = (id: string, review: boolean) => {
-    if (out.length >= count || taken.has(id) || !known.has(id)) return;
+  const add = (id: string, review: boolean, check = false, max = count) => {
+    if (out.length >= max || taken.has(id) || !known.has(id)) return;
     taken.add(id);
-    out.push({ wordId: id, review });
+    out.push(check ? { wordId: id, review, check } : { wordId: id, review });
   };
 
   const reviewIds = Object.entries(state.review)
@@ -99,16 +119,22 @@ export function pickSession(
     .sort(([, a], [, b]) => a.due - b.due || b.misses - a.misses);
   for (const [id, item] of reviewIds) if (item.step === 0 || item.due <= now) add(id, true);
 
-  const fresh = words.filter((w) => !state.review[w.id] && state.learned[w.id] === undefined);
-  for (const lv of levelOrder(level)) {
-    for (const w of shuffle(
-      fresh.filter((x) => x.level === lv),
-      rng,
-    ))
-      add(w.id, false);
+  const checkIds = Object.entries(state.check)
+    .filter(([id]) => known.has(id))
+    .sort(([, a], [, b]) => a - b);
+  const dueChecks = checkIds.filter(([, due]) => due <= now);
+  for (const [id] of dueChecks) add(id, false, true, count - NEW_PER_SESSION);
+
+  const fresh = words.filter((w) => !state.review[w.id] && state.check[w.id] === undefined && state.learned[w.id] === undefined);
+  for (const deep of [false, true]) {
+    for (const lv of levelOrder(level)) {
+      for (const w of fresh) if (!!w.deep === deep && w.level === lv) add(w.id, false);
+    }
   }
 
+  for (const [id] of dueChecks) add(id, false, true);
   for (const id of shuffle(Object.keys(state.learned), rng)) add(id, false);
+  for (const [id] of checkIds) add(id, false, true);
   for (const [id] of reviewIds) add(id, true);
   return out;
 }

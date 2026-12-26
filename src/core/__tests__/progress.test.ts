@@ -1,0 +1,27 @@
+import { describe, expect, it } from 'vitest';
+
+import { isMilestone, learnedIn, nextMilestone, progressOf } from '../progress';
+import { emptyStudy } from '../review';
+import { wordById, WORDS } from '../words';
+
+describe('progress', () => {
+  it('celebrates 10, 30, 50, 100, … then every 500', () => {
+    expect([10, 30, 50, 100, 1000, 1500, 2000].every(isMilestone)).toBe(true);
+    expect([1, 11, 150, 1200].some(isMilestone)).toBe(false);
+    expect(nextMilestone(0)).toBe(10);
+    expect(nextMilestone(10)).toBe(30);
+    expect(nextMilestone(1000)).toBe(1500);
+    expect(nextMilestone(1499)).toBe(1500);
+  });
+
+  it('counts one word book: learned, waiting for a check, and the chosen level', () => {
+    const travel = WORDS.filter((w) => w.deck === 'travel');
+    const [a, b, c] = travel.filter((w) => w.level === 'basic');
+    const other = WORDS.find((w) => w.deck === 'toeic')!;
+    const s = { ...emptyStudy(), learned: { [a.id]: 1, [b.id]: 1, [other.id]: 1 }, check: { [c.id]: 5 } };
+    const p = progressOf(s, travel, 'basic');
+    expect(p).toMatchObject({ learned: 2, checking: 1, levelLearned: 2 });
+    expect(p.levelTotal).toBe(travel.filter((w) => w.level === 'basic' && !w.deep).length);
+    expect(learnedIn(s, (id) => wordById(id)?.deck, 'travel')).toBe(2);
+  });
+});

@@ -14,14 +14,14 @@ describe('saved data migration', () => {
     const out = migrateSaved(v1, 1);
     expect(out.questionsPerSession).toBeUndefined();
     expect(out.onboarded).toBe(true);
-    expect(out.study).toEqual(v1.study);
+    expect(out.study).toEqual({ ...v1.study, check: {} });
     expect((out.time as { remainingSec: number }).remainingSec).toBe(420);
-    expect(STORE_VERSION).toBe(3);
+    expect(STORE_VERSION).toBe(4);
   });
 
   it('repairs missing or broken records instead of crashing', () => {
     const out = migrateSaved({ time: { remainingSec: Number.NaN } }, 1) as { study: object; time: { remainingSec: number; days: object } };
-    expect(out.study).toEqual({ review: {}, learned: {} });
+    expect(out.study).toEqual({ review: {}, check: {}, learned: {} });
     expect(out.time.remainingSec).toBe(0);
     expect(out.time.days).toEqual({});
     expect(migrateSaved(null, 0)).toMatchObject({ study: { review: {} } });
@@ -34,5 +34,10 @@ describe('saved data migration', () => {
     expect(out.level).toBe('core');
     expect(migrateSaved({ deck: 'travel' }, 3).deck).toBe('travel');
     expect(migrateSaved({ deck: 'nope' }, 3).deck).toBe('toeic');
+  });
+
+  it('3 -> 4: learned words stay learned, nothing waits for a check yet', () => {
+    const out = migrateSaved({ study: { review: {}, learned: { w0002: 3 } } }, 3);
+    expect(out.study).toEqual({ review: {}, check: {}, learned: { w0002: 3 } });
   });
 });

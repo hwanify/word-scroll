@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { applyAnswer, batchItems, nextBatchNumber, visibleFeed, type FeedItem } from '../feed';
+import { applyAnswer, batchItems, nextBatchNumber, visibleFeed, withMilestone, type FeedItem } from '../feed';
 import { buildSession } from '../quiz';
 import { seeded } from '../random';
 import { WORDS } from '../words';
@@ -65,5 +65,15 @@ describe('word feed', () => {
     const v = visibleFeed(items);
     expect(v.visible[v.visible.length - 1].kind).toBe('locked');
     expect(v.lastOpen).toBe(2);
+  });
+
+  it('puts a celebration card right after the answered card', () => {
+    const items = batch(0);
+    const r = applyAnswer(items, 0, right(items[0]), 60)!;
+    const next = withMilestone(r.items, 0, 100);
+    expect(next[1]).toMatchObject({ kind: 'milestone', count: 100, batch: 0 });
+    expect(next).toHaveLength(r.items.length + 1);
+    // Still has to answer the next word card before moving past it.
+    expect(visibleFeed(next).lastOpen).toBe(2);
   });
 });

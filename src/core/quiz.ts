@@ -12,6 +12,8 @@ export interface Question {
   answerIndex: number;
   /** True when the word came back for review (it was missed before). */
   review: boolean;
+  /** True when a word answered right once is asked again, to be sure it wasn't a guess. */
+  check?: boolean;
 }
 
 export const CHOICES = 4;
@@ -126,14 +128,14 @@ export function mixedDirections(n: number, rng: Rng): Direction[] {
 
 /** Questions for the picked words, in random order, directions mixed. */
 export function buildSession(
-  picks: readonly { wordId: string; review: boolean }[],
+  picks: readonly { wordId: string; review: boolean; check?: boolean }[],
   all: readonly Word[],
   rng: Rng,
 ): Question[] {
   const byId = new Map(all.map((w) => [w.id, w]));
   const words = picks.flatMap((p) => {
     const w = byId.get(p.wordId);
-    return w ? [{ w, review: p.review }] : [];
+    return w ? [{ w, review: p.review, check: !!p.check }] : [];
   });
   const order = shuffle(words, rng);
   const directions = mixedDirections(order.length, rng);
@@ -148,5 +150,8 @@ export function buildSession(
       );
     return pools.get(key)!;
   };
-  return order.map(({ w, review }, i) => buildQuestion(w, poolOf(w), directions[i], review, rng));
+  return order.map(({ w, review, check }, i) => {
+    const q = buildQuestion(w, poolOf(w), directions[i], review, rng);
+    return check ? { ...q, check } : q;
+  });
 }
