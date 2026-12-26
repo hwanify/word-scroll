@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildQuestion, buildSession, mixedDirections, overlaps, pickDistractors, senses } from '../quiz';
+import { buildQuestion, buildSession, isPhrase, mixedDirections, overlaps, pickDistractors, senses } from '../quiz';
 import { seeded } from '../random';
 import { thinPos, validateWords, WORDS, type Word } from '../words';
 
@@ -57,6 +57,17 @@ describe('distractors', () => {
       expect(new Set(d).size).toBe(3);
       expect(d).not.toContain(word.word);
       for (const text of d) expect(WORDS.some((w) => w.word === text && w.pos === word.pos), text).toBe(true);
+    }
+  });
+
+  it('are phrases for a phrase and single words for a single word', () => {
+    const phrases = WORDS.filter(isPhrase);
+    const singles = WORDS.filter((w) => !isPhrase(w));
+    for (let seed = 1; seed <= 50; seed++) {
+      for (const word of [phrases[(seed * 37) % phrases.length], singles[(seed * 37) % singles.length]]) {
+        const d = pickDistractors(word, WORDS, 'ko-en', seeded(seed));
+        for (const text of d) expect(text.includes(' '), `${word.word}: ${text}`).toBe(isPhrase(word));
+      }
     }
   });
 
@@ -120,6 +131,12 @@ describe('synonyms', () => {
   it('splits meanings into senses', () => {
     expect([...senses('연기하다, 미루다')]).toEqual(['연기하다', '미루다']);
     expect([...senses('품질 보증(서)')]).toEqual(['품질 보증']);
+  });
+
+  it('treats meanings that differ only in spacing as the same sense', () => {
+    const inDeck = (w: string, deck: string) => WORDS.find((x) => x.word === w && x.deck === deck)!;
+    // 교통카드 / 교통 카드: both would be right.
+    expect(overlaps(inDeck('transit card', 'travel'), inDeck('travel card', 'travel'))).toBe(true);
   });
 
   it('counts senses the same word has in other word books', () => {

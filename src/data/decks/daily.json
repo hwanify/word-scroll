@@ -18498,7 +18498,7 @@
     "pos": "noun",
     "example": "I wear a beanie to keep my ears warm in winter.",
     "exampleKo": "겨울에는 귀를 따뜻하게 하려고 비니를 써요.",
-    "level": "advanced",
+    "level": "core",
     "tags": [
       "daily"
     ]
@@ -19254,7 +19254,7 @@
     "pos": "noun",
     "example": "I cleaned the kitchen floor with a wet mop.",
     "exampleKo": "젖은 대걸레로 부엌 바닥을 닦았어요.",
-    "level": "advanced",
+    "level": "core",
     "tags": [
       "home"
     ]
@@ -22590,7 +22590,7 @@
     "pos": "verb",
     "example": "Can you help me unload the groceries from the car?",
     "exampleKo": "차에서 장 본 거 내리는 것 좀 도와줄래?",
-    "level": "advanced",
+    "level": "core",
     "tags": [
       "home"
     ]
@@ -25325,7 +25325,7 @@
     "meaning": "주전자, 물병",
     "pos": "noun",
     "example": "There's a jug of cold water in the fridge for everyone.",
-    "exampleKo": "냉장고에 다 같이 마실 찬물 한 통이 있어요.",
+    "exampleKo": "냉장고에 다 같이 마실 찬물 한 병이 있어요.",
     "level": "core",
     "tags": [
       "food"
@@ -34178,7 +34178,7 @@
   {
     "id": "d2860",
     "word": "fly on the wall",
-    "meaning": "몰래 엿보는 사람(그 자리에 몰래 있고 싶음)",
+    "meaning": "몰래 지켜보는 사람(그 자리를 엿보고 싶을 때)",
     "pos": "noun",
     "example": "I'd love to be a fly on the wall at their family dinner.",
     "exampleKo": "그 집 가족 식사 자리에 몰래 있어 보고 싶다.",
@@ -37901,7 +37901,7 @@
     "meaning": "창피를 당한, 굴욕감을 느낀",
     "pos": "adjective",
     "example": "I felt humiliated when I tripped on stage in front of everyone.",
-    "exampleKo": "모두 앞에서 무대 위에서 넘어졌을 때 창피해 죽는 줄 알았어.",
+    "exampleKo": "모두가 보는 앞에서 무대에서 넘어졌을 때 창피해 죽는 줄 알았어.",
     "level": "core",
     "tags": [
       "feeling"
@@ -53058,7 +53058,7 @@
     "pos": "noun",
     "example": "The kids sang a nursery rhyme while they cleaned up.",
     "exampleKo": "애들이 정리하면서 동요를 불렀어.",
-    "level": "advanced",
+    "level": "core",
     "tags": [
       "culture"
     ]
