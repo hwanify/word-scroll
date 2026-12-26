@@ -1,12 +1,15 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
+import { useMemo } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { DarkCard, DarkScreen, DMuted, DSection, DText, dark } from '@/components/dark';
 import { MAX_TIME_MIN } from '@/constants';
 import { dayLog, streakDays } from '@/core/charge';
+import { deckById } from '@/core/decks';
 import { formatMinutes } from '@/core/format';
-import { wordById } from '@/core/words';
+import { nextMilestone, progressOf } from '@/core/progress';
+import { LEVEL_LABEL, wordById, wordsOf } from '@/core/words';
 import { useLockPicker } from '@/features/lock/LockPicker';
 import { EmergencyUnlock } from '@/features/time/EmergencyUnlock';
 import { blocker } from '@/lock/blocker';
@@ -18,6 +21,10 @@ export default function Today() {
   const now = useNow(30_000);
   const time = useAppStore((s) => s.time);
   const study = useAppStore((s) => s.study);
+  const deck = useAppStore((s) => s.deck);
+  const level = useAppStore((s) => s.level);
+  const p = useMemo(() => progressOf(study, wordsOf(deck), level), [study, deck, level]);
+  const levelRatio = p.levelTotal ? p.levelLearned / p.levelTotal : 0;
   const picker = useLockPicker();
   const log = dayLog(time, now);
   const due = Object.entries(study.review)
@@ -45,6 +52,28 @@ export default function Today() {
         <Stat icon="checkmark-circle" label="맞힌 단어" value={`${log.correct}개`} />
         <Stat icon="flame" label="연속 기록" value={`${streakDays(time, now)}일`} />
       </View>
+
+      <DSection title="단어장 진행">
+        <DarkCard>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+            <DMuted style={{ fontWeight: '800' }}>
+              {deckById(deck).name} · {LEVEL_LABEL[level]} 단어
+            </DMuted>
+            <DMuted style={{ fontWeight: '800' }}>{Math.floor(levelRatio * 100)}%</DMuted>
+          </View>
+          <DText style={styles.progress}>
+            {p.levelLearned.toLocaleString('ko-KR')}
+            <DText style={styles.progressOf}> / {p.levelTotal.toLocaleString('ko-KR')}개</DText>
+          </DText>
+          <View style={styles.track}>
+            <View style={[styles.fill, styles.fillWords, { width: `${levelRatio * 100}%` }]} />
+          </View>
+          <DMuted style={{ marginTop: 10 }}>
+            외운 단어 {p.learned.toLocaleString('ko-KR')}개 · 한 번 더 확인할 단어 {p.checking.toLocaleString('ko-KR')}개
+          </DMuted>
+          <DMuted style={{ marginTop: 2 }}>다음 목표 {nextMilestone(p.learned).toLocaleString('ko-KR')}개</DMuted>
+        </DarkCard>
+      </DSection>
 
       <DSection title={`지금 복습할 단어 ${due.length}`}>
         {due.length === 0 ? (
@@ -97,6 +126,9 @@ const styles = StyleSheet.create({
   big: { fontSize: 44, fontWeight: '900', letterSpacing: -1, marginTop: 4 },
   track: { height: 8, borderRadius: 4, backgroundColor: 'rgba(255,255,255,0.12)', overflow: 'hidden', marginTop: 10 },
   fill: { height: 8, borderRadius: 4, backgroundColor: '#3BE08A' },
+  fillWords: { backgroundColor: colors.accent },
+  progress: { fontSize: 32, fontWeight: '900', letterSpacing: -0.5, marginTop: 6 },
+  progressOf: { fontSize: 16, fontWeight: '700', color: dark.mute },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   chip: { backgroundColor: dark.cardHi, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 7 },
   link: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: dark.card, borderRadius: 18, borderWidth: 1, borderColor: dark.line, padding: 16 },

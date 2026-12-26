@@ -2,10 +2,11 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState } from 'react-native';
 
 import { DEFAULT_QUESTIONS } from '@/constants';
-import { applyAnswer, batchItems, nextBatchNumber, visibleFeed, type FeedItem } from '@/core/feed';
+import { applyAnswer, batchItems, nextBatchNumber, visibleFeed, withMilestone, type FeedItem } from '@/core/feed';
+import { isMilestone, learnedIn } from '@/core/progress';
 import { buildSession } from '@/core/quiz';
 import { pickSession } from '@/core/review';
-import { wordsOf } from '@/core/words';
+import { wordById, wordsOf } from '@/core/words';
 import { planDailySummaries } from '@/features/summary/schedule';
 import { syncLock } from '@/lock/sync';
 import { answerFeedback } from '@/platform/feedback';
@@ -15,6 +16,14 @@ export type { FeedItem } from '@/core/feed';
 
 /** After a right answer, open the apps this long later (one restart for a burst of answers). */
 const SYNC_AFTER_MS = 15_000;
+
+const deckOf = (id: string) => wordById(id)?.deck;
+
+/** Learned words of the word book being studied. */
+function learnedNow(): number {
+  const { study, deck } = useAppStore.getState();
+  return learnedIn(study, deckOf, deck);
+}
 
 function nextBatch(batch: number, shown: ReadonlySet<string>): FeedItem[] {
   const { study, level, deck } = useAppStore.getState();
@@ -68,11 +77,14 @@ export function useFeed() {
       const list = itemsRef.current;
       const item = list[at];
       if (!item || item.kind !== 'word' || item.picked !== null) return;
+      const before = learnedNow();
       const added = answer(item.question.wordId, choice === item.question.answerIndex);
       const r = applyAnswer(list, at, choice, added);
       if (!r) return;
       answerFeedback(r.correct);
-      const next = r.batchDone ? [...r.items, ...nextBatch(nextBatchNumber(r.items), r.shown)] : r.items;
+      const after = learnedNow();
+      const items = after > before && isMilestone(after) ? withMilestone(r.items, at, after) : r.items;
+      const next = r.batchDone ? [...items, ...nextBatch(nextBatchNumber(items), r.shown)] : items;
       if (r.batchDone) syncSoon(1000);
       else if (added > 0) syncSoon(SYNC_AFTER_MS);
       itemsRef.current = next;

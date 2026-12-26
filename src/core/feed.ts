@@ -1,8 +1,12 @@
 import type { Question } from './quiz';
 
-/** One page of the word feed: a word card, the summary after a batch, or the "answer first" card. */
+/**
+ * One page of the word feed: a word card, the summary after a batch, a celebration when the
+ * learned-word count reaches a milestone, or the "answer first" card.
+ */
 export type FeedItem =
   | { kind: 'locked'; key: string }
+  | { kind: 'milestone'; key: string; batch: number; count: number }
   | { kind: 'word'; key: string; batch: number; pos: number; size: number; question: Question; picked: number | null; added: number }
   | { kind: 'summary'; key: string; batch: number; right: number; size: number; added: number };
 
@@ -55,6 +59,14 @@ export function applyAnswer(items: readonly FeedItem[], at: number, choice: numb
     });
   }
   return { items: next, correct, batchDone, shown };
+}
+
+/** Put a celebration card right after card `at` (`count` learned words). */
+export function withMilestone(items: readonly FeedItem[], at: number, count: number): FeedItem[] {
+  const item = items[at];
+  if (!item || item.kind !== 'word') return [...items];
+  const card: FeedItem = { kind: 'milestone', key: `goal-${count}-${item.key}`, batch: item.batch, count };
+  return [...items.slice(0, at + 1), card, ...items.slice(at + 1)];
 }
 
 /**

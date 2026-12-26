@@ -19,6 +19,8 @@ export interface Word {
   exampleKo?: string;
   level: Level;
   tags: string[];
+  /** Specialist term (xylem, load balancer): shown after every other word of the book. */
+  deep?: boolean;
   /** Word book it belongs to (set when the lists are loaded). */
   deck?: DeckId;
 }
@@ -86,6 +88,7 @@ export function validateWords(list: unknown[]): string[] {
     if (typeof w?.pos !== 'string' || !POS_SET.has(w.pos)) errors.push(`${at}: pos "${w?.pos}"는 쓸 수 없어요`);
     if (typeof w?.level !== 'string' || !LEVEL_SET.has(w.level)) errors.push(`${at}: level "${w?.level}"는 쓸 수 없어요`);
     if (!Array.isArray(w?.tags)) errors.push(`${at}: tags는 배열이어야 해요`);
+    if (w?.deep !== undefined && w.deep !== true) errors.push(`${at}: deep은 true만 쓸 수 있어요`);
     if (w?.id) {
       if (ids.has(w.id)) errors.push(`${at}: id ${w.id}가 겹쳐요`);
       ids.add(w.id);

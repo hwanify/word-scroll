@@ -5,6 +5,11 @@ Word book tools (dev only, not shipped in the app).
   python3 scripts/wordbook.py audit [deck]          numbers and problems per word book
   python3 scripts/wordbook.py add <deck> <draft>    append entries from a draft file
   python3 scripts/wordbook.py remove <deck> <w,...> drop words (their ids are never reused)
+  python3 scripts/wordbook.py order                 put every word book in study order
+
+Study order (kept on every save, needs wordfreq): basic, core, advanced; inside each level the
+more common words first, phrases spread evenly among single words. Words marked "deep": true
+(specialist terms like xylem or load balancer) come last. The app shows new words in this order.
 
 Draft lines: word|pos|level|tag|meaning|example|exampleKo
   pos: n v a adv p c    level: 1 basic, 2 core, 3 advanced    blank lines and # comments are skipped
@@ -48,7 +53,44 @@ def load(deck):
     return words
 
 
+LEVEL_RANK = {'basic': 0, 'core': 1, 'advanced': 2}
+
+
+def interleave(a, b):
+    """Merge two lists keeping each one's order, spread evenly by their sizes."""
+    out, i, j = [], 0, 0
+    while i < len(a) or j < len(b):
+        if j >= len(b) or (i < len(a) and i * len(b) <= j * len(a)):
+            out.append(a[i])
+            i += 1
+        else:
+            out.append(b[j])
+            j += 1
+    return out
+
+
+def study_order(words):
+    z = zipf()
+    if not z:
+        print('wordfreq가 없어서 단어 순서는 그대로 둬요 (pip install wordfreq)')
+        return words
+    groups = defaultdict(list)
+    for w in words:
+        groups[(bool(w.get('deep')), LEVEL_RANK[w['level']])].append(w)
+    out = []
+    for key in sorted(groups):
+        common_first = lambda w: (-z(w['word']), w['id'])
+        # wordfreq rates phrases and hyphenated words (half-life) on another scale, so they are
+        # ranked among themselves.
+        is_phrase = lambda w: ' ' in w['word'] or '-' in w['word']
+        single = sorted((w for w in groups[key] if not is_phrase(w)), key=common_first)
+        phrase = sorted((w for w in groups[key] if is_phrase(w)), key=common_first)
+        out += interleave(single, phrase)
+    return out
+
+
 def save(deck, words):
+    words = study_order(words)
     if deck == 'toeic':
         ko = {w['id']: w['exampleKo'] for w in words}
         plain = [{k: v for k, v in w.items() if k != 'exampleKo'} for w in words]
@@ -201,6 +243,10 @@ if __name__ == '__main__':
         add(args[1], args[2])
     elif args[:1] == ['remove'] and len(args) == 3 and args[1] in DECKS:
         remove(args[1], args[2])
+    elif args[:1] == ['order']:
+        for deck in DECKS:
+            save(deck, load(deck))
+        print('모든 단어장을 공부 순서로 정리했어요')
     else:
         print(__doc__)
         sys.exit(1)
