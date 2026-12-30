@@ -112,11 +112,13 @@ export function thinPos(list: Pick<Word, 'pos'>[]): Pos[] {
  * other word books: src/data/decks/<deck>.json with exampleKo inline (ids s…, t…, b…, d…).
  */
 const KO = exampleKo as Record<string, string>;
-const TOEIC: Word[] = (data as Word[]).map((w) => ({ ...w, deck: 'toeic', ...(KO[w.id] ? { exampleKo: KO[w.id] } : {}) }));
+/** "~ 내내, ~ 전체에": a line never ends with the ~. */
+const joined = (meaning: string) => meaning.replaceAll('~ ', '~\u00A0');
+const TOEIC: Word[] = (data as Word[]).map((w) => ({ ...w, meaning: joined(w.meaning), deck: 'toeic', ...(KO[w.id] ? { exampleKo: KO[w.id] } : {}) }));
 const OTHER: Record<Exclude<DeckId, 'toeic'>, unknown[]> = { suneung, travel, business, daily };
 export const WORDS: Word[] = [
   ...TOEIC,
-  ...Object.entries(OTHER).flatMap(([deck, list]) => (list as Word[]).map((w) => ({ ...w, deck: deck as DeckId }))),
+  ...Object.entries(OTHER).flatMap(([deck, list]) => (list as Word[]).map((w) => ({ ...w, meaning: joined(w.meaning), deck: deck as DeckId }))),
 ];
 
 const BY_DECK = new Map<DeckId, Word[]>();

@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
-import { AccessibilityInfo, Animated, Easing, Pressable, StyleSheet, View } from 'react-native';
+import { AccessibilityInfo, Animated, Easing, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { Overflow } from '@/components/Overflow';
 import { Button, T } from '@/components/ui';
 import { formatMinutes } from '@/core/format';
 import { PosBadge } from '@/components/PosBadge';
+import { splitNote } from '@/core/meaning';
 import { choiceWord, isPhrase } from '@/core/quiz';
 import { wordById, WORDS } from '@/core/words';
 import { useReduceMotion } from '@/platform/motion';
@@ -41,6 +42,8 @@ export function WordCard({
   const answered = item.picked !== null;
   const right = answered && item.picked === q.answerIndex;
   const reduce = useReduceMotion();
+  // iPhone SE: closer together, so a long sentence and the picked answer still fit.
+  const small = useWindowDimensions().height < 700;
   const [flip] = useState(() => new Animated.Value(answered ? 1 : 0));
   const [showBack, setShowBack] = useState(answered);
 
@@ -77,6 +80,9 @@ export function WordCard({
   const bg = !showBack ? colors.accent : right ? colors.cardRight : colors.cardWrong;
   const pickedWord = showBack && answered && !right ? choiceWord(q, item.picked!, WORDS) : undefined;
   const long = q.choices.some((c) => c.length > (enKo ? 18 : 26));
+  const prompt = enKo ? { text: q.prompt } : splitNote(q.prompt);
+  const longPrompt = prompt.text.length > 20;
+  const meaning = splitNote(word.meaning);
 
   return (
     <Animated.View style={[styles.card, { backgroundColor: bg }, turning]}>
@@ -89,16 +95,19 @@ export function WordCard({
         <>
           <View style={styles.prompt}>
             <View style={styles.promptRow}>
-              {!enKo && <PosBadge word={word} on="card" size={26} line={q.prompt.length > 20 ? 34 : 40} />}
-              <T
-                style={[{ flexShrink: 1 }, enKo ? [styles.word, { fontSize: wordSize(q.prompt) }] : [styles.meaning, q.prompt.length > 20 && styles.meaningLong]]}
-                maxFontSizeMultiplier={1.2}
-                adjustsFontSizeToFit
-                numberOfLines={enKo && !isPhrase(word) ? 1 : 4}
-                accessibilityLanguage={enKo ? 'en-US' : 'ko-KR'}
-              >
-                {q.prompt}
-              </T>
+              {!enKo && <PosBadge word={word} on="card" size={26} line={longPrompt ? 34 : 40} />}
+              <View style={{ flexShrink: 1 }}>
+                <T
+                  style={enKo ? [styles.word, { fontSize: wordSize(q.prompt) }] : [styles.meaning, longPrompt && styles.meaningLong]}
+                  maxFontSizeMultiplier={1.2}
+                  adjustsFontSizeToFit
+                  numberOfLines={enKo && !isPhrase(word) ? 1 : 4}
+                  accessibilityLanguage={enKo ? 'en-US' : 'ko-KR'}
+                >
+                  {prompt.text}
+                </T>
+                {prompt.note && <T style={[styles.note, { fontSize: 17, lineHeight: 25 }]} maxFontSizeMultiplier={1.2}>{prompt.note}</T>}
+              </View>
             </View>
           </View>
           <View style={{ gap: long ? 7 : 9 }}>
@@ -122,7 +131,7 @@ export function WordCard({
                     pressed && { transform: [{ scale: 0.98 }] },
                   ]}
                 >
-                  <T style={[styles.optText, !enKo && { fontSize: 18 }]} maxFontSizeMultiplier={long ? 1.15 : 1.4} numberOfLines={2}>
+                  <T style={[styles.optText, !enKo && { fontSize: 18 }]} maxFontSizeMultiplier={long ? 1.15 : 1.4} numberOfLines={2} adjustsFontSizeToFit>
                     {c}
                   </T>
                 </Pressable>
@@ -132,7 +141,7 @@ export function WordCard({
         </>
       ) : (
         <>
-          <Overflow color={bg} style={{ marginTop: 14 }}>
+          <Overflow color={bg} style={{ marginTop: small ? 8 : 14 }}>
             <T
               style={[styles.word, { fontSize: isPhrase(word) ? Math.min(word.word.length > 24 ? 28 : 34, wordSize(word.word)) : wordSize(word.word) }]}
               maxFontSizeMultiplier={1.2}
@@ -144,15 +153,18 @@ export function WordCard({
             </T>
             <View style={styles.backRow}>
               <PosBadge word={word} on="card" size={22} line={27} />
-              <T style={[styles.backMeaning, { flex: 1 }]}>{word.meaning}</T>
+              <View style={{ flex: 1 }}>
+                <T style={styles.backMeaning}>{meaning.text}</T>
+                {meaning.note && <T style={styles.note}>{meaning.note}</T>}
+              </View>
             </View>
-            <View style={styles.example}>
+            <View style={[styles.example, small && { marginTop: 14, paddingTop: 14 }]}>
               <Example sentence={word.example} word={word.word} size={19} color={colors.white} strong={colors.mark} />
               {word.exampleKo ? <T style={styles.exampleKo}>{word.exampleKo}</T> : null}
             </View>
             {!right && item.picked !== null && (
               // Word and meaning, whichever of the two was on the choice: that's the pair that got mixed up.
-              <View accessible style={styles.picked}>
+              <View accessible style={[styles.picked, small && { marginTop: 12, paddingTop: 10 }]}>
                 <T style={styles.pickedLabel}>
                   고른 답{'  '}<T style={styles.pickedWord}>{pickedWord ? pickedWord.word : q.choices[item.picked]}</T>
                 </T>
@@ -193,6 +205,7 @@ const styles = StyleSheet.create({
   opt: { backgroundColor: 'rgba(255,255,255,0.13)', borderRadius: radius.md, paddingVertical: 15, paddingHorizontal: 16 },
   optText: { color: colors.white, fontWeight: '700', fontSize: 17 },
   backMeaning: { color: colors.white, fontWeight: '700', fontSize: 20, lineHeight: 27 },
+  note: { color: colors.onCard, fontSize: 15, lineHeight: 22, marginTop: 2 },
   example: { marginTop: 20, paddingTop: 20, borderTopWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(255,255,255,0.35)' },
   exampleKo: { color: colors.onCard, fontSize: 16, lineHeight: 24, marginTop: 8 },
   picked: { marginTop: 18, paddingTop: 16, borderTopWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(255,255,255,0.35)' },

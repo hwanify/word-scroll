@@ -109,11 +109,13 @@ const FEED = { ...USED, review: 0 };
       const r = await b.boundingBox();
       if (r && r.y > 45 && r.y + r.height < viewport.height) opts.push({ t: (await b.getAttribute('aria-label')).slice(3), x: r.x + r.width / 2, y: r.y + r.height / 2 });
     }
-    const texts = (await seen(pg)).map((o) => o.t);
-    const has = (t) => opts.some((o) => o.t === t);
-    const w = words.find((x) => (has(x.meaning) && texts.includes(x.word)) || (has(x.word) && texts.includes(x.meaning)));
+    // Questions leave out some of the notes in () (src/core/meaning.ts).
+    const bare = (t) => t.replace(/\([^()]*\)|\s/g, '');
+    const texts = (await seen(pg)).map((o) => bare(o.t));
+    const has = (t) => opts.some((o) => bare(o.t) === bare(t));
+    const w = words.find((x) => (has(x.meaning) && texts.includes(bare(x.word))) || (has(x.word) && texts.includes(bare(x.meaning))));
     if (!w) return console.log('question not found', texts.slice(0, 6));
-    const o = opts.find((x) => (x.t === w.word || x.t === w.meaning) === right);
+    const o = opts.find((x) => [bare(w.word), bare(w.meaning)].includes(bare(x.t)) === right);
     await pg.mouse.click(o.x, o.y);
     await pg.waitForTimeout(1500);
   };

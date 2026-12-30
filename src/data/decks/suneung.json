@@ -24386,7 +24386,7 @@
   {
     "id": "s6091",
     "word": "refer",
-    "meaning": "언급하다, 가리키다 (to)",
+    "meaning": "언급하다, 가리키다 (refer to)",
     "pos": "verb",
     "example": "The word \"culture\" can refer to many different things.",
     "exampleKo": "'문화'라는 단어는 여러 다른 것을 가리킬 수 있어요.",
@@ -102098,7 +102098,7 @@
   {
     "id": "s6266",
     "word": "pertain",
-    "meaning": "관련되다 (to)",
+    "meaning": "관련되다 (pertain to)",
     "pos": "verb",
     "example": "The new rules pertain to all students in the school.",
     "exampleKo": "새 규칙은 학교의 모든 학생과 관련돼요.",

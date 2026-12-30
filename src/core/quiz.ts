@@ -1,3 +1,4 @@
+import { choiceMeaning, hideAnswer } from './meaning';
 import { shuffle, type Rng } from './random';
 import { WORDS, type Word } from './words';
 
@@ -24,7 +25,7 @@ export function isPhrase(w: Pick<Word, 'word'>): boolean {
 }
 
 function answerText(w: Word, direction: Direction): string {
-  return direction === 'en-ko' ? w.meaning : w.word;
+  return direction === 'en-ko' ? choiceMeaning(w) : w.word;
 }
 
 /** The separate senses of a meaning: "연기하다, 미루다" -> {연기하다, 미루다}. Notes in () are ignored. */
@@ -111,7 +112,7 @@ export function buildQuestion(word: Word, all: readonly Word[], direction: Direc
   return {
     wordId: word.id,
     direction,
-    prompt: direction === 'en-ko' ? word.word : word.meaning,
+    prompt: direction === 'en-ko' ? word.word : hideAnswer(word),
     choices,
     answerIndex: choices.indexOf(answer),
     review,

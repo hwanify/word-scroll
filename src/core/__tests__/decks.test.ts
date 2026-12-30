@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { DECKS, deckById, isDeckId } from '../decks';
+import { choiceMeaning } from '../meaning';
 import { buildSession } from '../quiz';
 import { seeded } from '../random';
 import { thinPos, wordsOf, WORDS } from '../words';
@@ -42,7 +43,7 @@ describe('word books', () => {
     for (const q of qs) {
       const deck = WORDS.find((w) => w.id === q.wordId)!.deck;
       const pool = wordsOf(deck!);
-      const texts = new Set(pool.flatMap((w) => [w.word, w.meaning]));
+      const texts = new Set(pool.flatMap((w) => [w.word, choiceMeaning(w)]));
       for (const c of q.choices) expect(texts.has(c), `${q.wordId}: ${c}`).toBe(true);
     }
   });
