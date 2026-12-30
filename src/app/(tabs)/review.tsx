@@ -1,8 +1,9 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { FlatList, StyleSheet, View } from 'react-native';
 
-import { DarkScreen, DMuted, DText, dark } from '@/components/dark';
+import { DarkScreen, DMuted, DText, dark, listBody } from '@/components/dark';
+import { StepBars } from '@/components/StepBars';
 import { Tap } from '@/components/Tap';
 import { WordLine } from '@/components/WordLine';
 import { Button } from '@/components/ui';
@@ -33,8 +34,8 @@ export default function Review() {
   const nextDue = later.reduce<number | undefined>((m, x) => (m === undefined || x.r.due < m ? x.r.due : m), undefined);
   const nextCount = nextDue === undefined ? 0 : later.filter((x) => startOfDay(x.r.due) === startOfDay(nextDue)).length;
 
-  return (
-    <DarkScreen title="복습">
+  const top = (
+    <>
       {due.length > 0 ? (
         <View style={styles.hero}>
           <DText style={styles.heroLabel}>지금 복습할 단어</DText>
@@ -52,14 +53,21 @@ export default function Review() {
         </View>
       )}
 
-      {rows.length > 0 && (
-        <View style={{ marginTop: 26 }}>
-          {due.length > 0 && <DMuted style={styles.rule}>세 번 맞히면 외운 단어가 돼요</DMuted>}
-          {rows.map((x) => (
-            <WordRow key={x.w.id} row={x} dim={due.length > 0 && !x.due} />
-          ))}
-        </View>
-      )}
+      {due.length > 0 && <DMuted style={styles.rule}>세 번 맞히면 외운 단어가 돼요</DMuted>}
+    </>
+  );
+
+  return (
+    <DarkScreen title="복습" list>
+      {/* A list, not a plain scroll: hundreds of words can be waiting. */}
+      <FlatList
+        data={rows}
+        keyExtractor={(x) => x.w.id}
+        renderItem={({ item }) => <WordRow row={item} dim={due.length > 0 && !item.due} />}
+        ListHeaderComponent={top}
+        contentContainerStyle={listBody}
+        showsVerticalScrollIndicator={false}
+      />
     </DarkScreen>
   );
 }
@@ -76,11 +84,7 @@ function WordRow({ row: { w, r, due }, dim }: { row: Row; dim: boolean }) {
     >
       <View style={[styles.rowTop, dim && !open && { opacity: 0.75 }]}>
         <WordLine word={w} full={open} />
-        <View style={styles.bars} accessibilityElementsHidden>
-          {[0, 1, 2].map((i) => (
-            <View key={i} style={[styles.bar, i < r.step && { backgroundColor: colors.accent }]} />
-          ))}
-        </View>
+        <StepBars step={r.step} />
       </View>
       {open && (
         <View style={styles.example}>
@@ -106,12 +110,10 @@ const styles = StyleSheet.create({
   hero: { backgroundColor: colors.accent, borderRadius: 24, padding: 20, marginTop: 6 },
   heroLabel: { fontSize: 14, fontWeight: '600', color: colors.onCard },
   heroBig: { fontSize: 60, fontWeight: '900', letterSpacing: -2 },
-  none: { marginTop: 14, marginHorizontal: 4 },
+  none: { marginTop: 14, marginHorizontal: 4, marginBottom: 26 },
   noneText: { fontSize: 16, lineHeight: 25, marginTop: 10 },
-  rule: { fontSize: 14, marginBottom: 12, marginHorizontal: 4 },
+  rule: { fontSize: 14, marginTop: 26, marginBottom: 12, marginHorizontal: 4 },
   row: { paddingVertical: 14, paddingHorizontal: 4, borderTopWidth: StyleSheet.hairlineWidth, borderColor: dark.line },
   rowTop: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  bars: { flexDirection: 'row', gap: 3 },
-  bar: { width: 14, height: 4, borderRadius: 2, backgroundColor: '#333845' },
   example: { marginTop: 12 },
 });

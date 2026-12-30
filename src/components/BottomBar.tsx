@@ -64,6 +64,6 @@ const styles = StyleSheet.create({
   bar: { flexDirection: 'row', borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.nightLine, paddingTop: 8, backgroundColor: colors.night },
   item: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 3, paddingVertical: 2 },
   text: { color: colors.nightMute, fontWeight: '700', fontSize: 11 },
-  badge: { position: 'absolute', top: -4, right: -10, minWidth: 18, height: 18, borderRadius: 9, paddingHorizontal: 4, backgroundColor: colors.wrong, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: colors.night },
+  badge: { position: 'absolute', top: -4, left: 15, minWidth: 18, height: 18, borderRadius: 9, paddingHorizontal: 4, backgroundColor: colors.wrong, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: colors.night },
   badgeText: { color: colors.white, fontSize: 10, fontWeight: '800' },
 });

@@ -219,6 +219,13 @@ const FEED = { ...USED, review: 0 };
       for (let i = 0; i < 6; i++) { await answer(pg, i !== 1); await tap(pg, '다음'); }
       await shot(pg, 'round-done');
     })(),
+    // More words waiting than one round asks.
+    (async () => {
+      if (!want('round-more')) return;
+      const pg = await open('/review-quiz', seed({ ...USED, review: 24 }));
+      for (let i = 0; i < 10; i++) { await answer(pg, i !== 1); await tap(pg, '다음'); }
+      await shot(pg, 'round-more');
+    })(),
     (async () => {
       if (!want('start1', 'start1-done', 'start2', 'start3', 'start4')) return;
       const pg = await open('/onboarding');
@@ -236,7 +243,7 @@ const FEED = { ...USED, review: 0 };
   ];
   await Promise.all(jobs);
 
-  const order = ['today', 'today-full', 'today-new', 'word-new', 'word-peek', 'right-new', 'word', 'word-ko', 'right', 'wrong', 'milestone', 'summary', 'summary-missed', 'review', 'review-open', 'review-later', 'review-empty', 'round', 'round-done', 'card', 'card-many', 'card-new', 'settings', 'settings-end', 'settings-apps', 'start1', 'start1-done', 'start2', 'start3', 'start4'];
+  const order = ['today', 'today-full', 'today-new', 'word-new', 'word-peek', 'right-new', 'word', 'word-ko', 'right', 'wrong', 'milestone', 'summary', 'summary-missed', 'review', 'review-open', 'review-later', 'review-empty', 'round', 'round-done', 'round-more', 'card', 'card-many', 'card-new', 'settings', 'settings-end', 'settings-apps', 'start1', 'start1-done', 'start2', 'start3', 'start4'];
   const names = [...order.filter((n) => taken.includes(n)), ...taken.filter((n) => n.startsWith('long-')).sort()];
   const html = names.map((n) => `<div><p>${n}</p><img src="data:image/png;base64,${fs.readFileSync(path.join(out, `${n}.png`)).toString('base64')}"></div>`).join('');
   const cols = Math.min(6, names.length);

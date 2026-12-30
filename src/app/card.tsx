@@ -47,11 +47,18 @@ export default function SummaryCard() {
         <DText style={styles.big} maxFontSizeMultiplier={1.2} adjustsFontSizeToFit numberOfLines={2}>
           {summaryLines(s)}
         </DText>
-        <Overflow color={colors.accent} style={styles.list}>{words.length > 0 && <DText style={styles.words}>{words.join(', ')}</DText>}</Overflow>
+        <Overflow color={colors.accent} style={styles.list}>
+          {words.length > 0 && <DText style={[styles.words, wordsSize(words.length)]} maxFontSizeMultiplier={words.length <= 24 ? 1.2 : 1.6}>{words.join(', ')}</DText>}
+        </Overflow>
         <DText style={styles.small}>{APP_NAME}</DText>
       </View>
     </DarkScreen>
   );
+}
+
+/** A few words fill the card; many still fit it. */
+function wordsSize(n: number) {
+  return n <= 12 ? { fontSize: 28, lineHeight: 42 } : n <= 24 ? { fontSize: 24, lineHeight: 37 } : { fontSize: 20, lineHeight: 32 };
 }
 
 const styles = StyleSheet.create({
@@ -60,5 +67,5 @@ const styles = StyleSheet.create({
   small: { color: colors.onCard, fontWeight: '600', fontSize: 14 },
   big: { fontWeight: '900', fontSize: 46, letterSpacing: -1.6, lineHeight: 58, marginTop: 28 },
   list: { marginTop: 24, marginBottom: 14 },
-  words: { fontSize: 20, lineHeight: 32, fontWeight: '600', color: colors.onCard, paddingTop: 24, borderTopWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(255,255,255,0.35)' },
+  words: { fontWeight: '600', color: colors.onCard, paddingTop: 24, borderTopWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(255,255,255,0.35)' },
 });
