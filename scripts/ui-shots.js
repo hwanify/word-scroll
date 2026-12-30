@@ -1,0 +1,147 @@
+// Screenshots of every screen of the web build, for looking at the UI while working on it.
+//   npx expo export --platform web --output-dir <build>
+//   NODE_PATH=$(npm root -g) node scripts/ui-shots.js <build> <out> [--small] [--only=today,right]
+// Writes <out>/<name>.png and <out>/sheet.png (all of them side by side).
+const fs = require('fs');
+const http = require('http');
+const path = require('path');
+const { chromium } = require('playwright');
+
+const [build, out, ...flags] = process.argv.slice(2);
+const small = flags.includes('--small');
+const only = (flags.find((f) => f.startsWith('--only=')) || '').slice(7).split(',').filter(Boolean);
+const viewport = small ? { width: 375, height: 667 } : { width: 390, height: 844 };
+fs.mkdirSync(out, { recursive: true });
+
+const TYPES = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.png': 'image/png', '.ttf': 'font/ttf', '.json': 'application/json' };
+const root = path.resolve(build);
+const server = http.createServer((q, r) => {
+  let f = path.join(root, decodeURIComponent(q.url.split('?')[0]));
+  if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) f = path.join(root, 'index.html');
+  r.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' });
+  fs.createReadStream(f).pipe(r);
+});
+
+const words = JSON.parse(fs.readFileSync(path.join(__dirname, '../src/data/decks/suneung.json'), 'utf8'));
+const core = words.filter((w) => w.level === 'core' && !w.deep);
+const now = Date.now();
+const DAY = 864e5;
+const dayKey = (t) => {
+  const d = new Date(t);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
+/** Saved state: `learned` words done, `review` words due, minutes left, days played in a row. */
+function seed({ learned = 0, check = 0, review = 0, min = 0, streak = 0, extra = {} } = {}) {
+  const study = { learned: {}, check: {}, review: {} };
+  core.slice(0, learned).forEach((w) => (study.learned[w.id] = now - 5 * DAY));
+  core.slice(learned, learned + check).forEach((w) => (study.check[w.id] = now - 36e5));
+  core.slice(300, 300 + review).forEach((w, i) => (study.review[w.id] = { step: i % 3, due: now - 36e5, wrong: 1 }));
+  const days = {};
+  for (let i = 0; i < streak; i++) days[dayKey(now - i * DAY)] = { answered: 14 + ((i * 7) % 20), correct: 9 + ((i * 5) % 17), chargedSec: (9 + ((i * 5) % 17)) * 60 };
+  const state = { onboarded: true, deck: 'suneung', level: 'core', reviewHelpHidden: true, lockSince: 0, lockCounted: 0, lockUntil: -1, study, time: { remainingSec: min * 60, days, usedByDay: {}, emergency: { day: '', used: 0 } }, ...extra };
+  return JSON.stringify({ state, version: 4 });
+}
+const USED = { learned: 99, check: 12, review: 6, min: 25, streak: 6 };
+const FEED = { ...USED, review: 0 };
+
+(async () => {
+  await new Promise((r) => server.listen(0, r));
+  const base = `http://localhost:${server.address().port}`;
+  const browser = await chromium.launch();
+  const taken = [];
+  const want = (...names) => !only.length || names.some((n) => only.includes(n));
+
+  const open = async (route, state) => {
+    const ctx = await browser.newContext({ viewport, deviceScaleFactor: 2 });
+    const pg = await ctx.newPage();
+    pg.on('pageerror', (e) => console.log('PAGE ERROR', route, e.message));
+    if (state) await pg.addInitScript((s) => { if (!sessionStorage.seeded) { localStorage.setItem('wordscroll-v1', s); sessionStorage.seeded = 1; } }, state);
+    await pg.goto(base + route);
+    await pg.waitForTimeout(2200);
+    return pg;
+  };
+  const shot = async (pg, name) => {
+    if (!want(name)) return;
+    await pg.screenshot({ path: path.join(out, `${name}.png`) });
+    taken.push(name);
+  };
+  // What is on screen right now (the feed keeps the neighbour cards mounted).
+  const seen = (pg) => pg.evaluate(() => [...document.querySelectorAll('div,span')].flatMap((e) => {
+    const r = e.getBoundingClientRect();
+    const own = [...e.childNodes].some((c) => c.nodeType === 3 && c.data.trim());
+    return own && r.top > 45 && r.bottom < innerHeight - 50 && r.height ? [{ t: e.innerText.trim(), x: r.x + r.width / 2, y: r.y + r.height / 2 }] : [];
+  }));
+  const tap = async (pg, label) => {
+    for (const b of await pg.getByRole('button', { name: label, exact: true }).all()) {
+      const r = await b.boundingBox();
+      if (r && r.y > 45 && r.y + r.height < viewport.height - 40) { await pg.mouse.click(r.x + r.width / 2, r.y + r.height / 2); await pg.waitForTimeout(900); return true; }
+    }
+    console.log('no button', label);
+    return false;
+  };
+  const answer = async (pg, right) => {
+    const opts = [];
+    for (const b of await pg.getByRole('button', { name: /^[1-4]번 / }).all()) {
+      const r = await b.boundingBox();
+      if (r && r.y > 45 && r.y + r.height < viewport.height) opts.push({ t: (await b.getAttribute('aria-label')).slice(3), x: r.x + r.width / 2, y: r.y + r.height / 2 });
+    }
+    const texts = (await seen(pg)).map((o) => o.t);
+    const has = (t) => opts.some((o) => o.t === t);
+    const w = words.find((x) => (has(x.meaning) && texts.includes(x.word)) || (has(x.word) && texts.includes(x.meaning)));
+    if (!w) return console.log('question not found', texts.slice(0, 6));
+    const o = opts.find((x) => (x.t === w.word || x.t === w.meaning) === right);
+    await pg.mouse.click(o.x, o.y);
+    await pg.waitForTimeout(1500);
+  };
+
+  const plain = async (name, route, state) => { if (want(name)) await shot(await open(route, state), name); };
+  const jobs = [
+    plain('today', '/today', seed(USED)),
+    plain('today-new', '/today', seed()),
+    plain('review', '/review', seed(USED)),
+    plain('review-empty', '/review', seed()),
+    plain('card', '/card', seed(USED)),
+    plain('settings', '/settings', seed(USED)),
+    (async () => {
+      if (!want('word', 'word-ko', 'right', 'milestone', 'wrong', 'summary')) return;
+      const pg = await open('/', seed(FEED));
+      const got = {};
+      const once = async (name) => { if (!got[name]) { got[name] = 1; await shot(pg, name); } };
+      for (let i = 0; i < 9; i++) {
+        const t = (await seen(pg)).map((o) => o.t);
+        if (t.some((x) => /맞혔어요/.test(x))) return void (await once('summary'));
+        if (t.some((x) => /외웠어요/.test(x))) { await once('milestone'); await tap(pg, '계속 풀기'); continue; }
+        const en = await pg.getByRole('button', { name: /^1번 [a-zA-Z]/ }).count();
+        await once(en ? 'word-ko' : 'word');
+        const right = !(got.milestone && !got.wrong);
+        await answer(pg, right);
+        await once(right ? 'right' : 'wrong');
+        await tap(pg, '다음 단어');
+      }
+    })(),
+    (async () => {
+      if (!want('round', 'round-done')) return;
+      const pg = await open('/review-quiz', seed(USED));
+      await shot(pg, 'round');
+      for (let i = 0; i < 6; i++) { await answer(pg, i !== 1); await tap(pg, '다음 단어'); }
+      await shot(pg, 'round-done');
+    })(),
+    (async () => {
+      if (!want('start1', 'start2', 'start3', 'start4')) return;
+      const pg = await open('/onboarding');
+      for (let i = 1; i <= 4; i++) { await shot(pg, `start${i}`); if (i < 4) { await pg.getByRole('button').last().click(); await pg.waitForTimeout(600); } }
+    })(),
+  ];
+  await Promise.all(jobs);
+
+  const order = ['today', 'today-new', 'word', 'word-ko', 'right', 'wrong', 'milestone', 'summary', 'review', 'review-empty', 'round', 'round-done', 'card', 'settings', 'start1', 'start2', 'start3', 'start4'];
+  const names = order.filter((n) => taken.includes(n));
+  const html = names.map((n) => `<div><p>${n}</p><img src="data:image/png;base64,${fs.readFileSync(path.join(out, `${n}.png`)).toString('base64')}"></div>`).join('');
+  const cols = Math.min(6, names.length);
+  const sheet = await browser.newPage({ viewport: { width: cols * 330, height: 500 } });
+  await sheet.setContent(`<style>body{margin:0;background:#444;color:#fff;font:14px sans-serif;display:grid;grid-template-columns:repeat(${cols},1fr)}div{padding:6px}p{margin:2px}img{width:100%;display:block}</style>${html}`);
+  await sheet.screenshot({ path: path.join(out, 'sheet.png'), fullPage: true });
+  await browser.close();
+  server.close();
+  console.log(names.length, 'shots:', names.join(' '));
+})().catch((e) => { console.error(e); process.exit(1); });

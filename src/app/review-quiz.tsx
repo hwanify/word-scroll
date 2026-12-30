@@ -1,6 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useState } from 'react';
 import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { DarkScreen, DMuted, DText, dark } from '@/components/dark';
 import { PosBadge } from '@/components/PosBadge';
@@ -34,6 +35,7 @@ function startRound(): WordItem[] {
 export default function ReviewQuiz() {
   const answer = useAppStore((s) => s.answer);
   const { height } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
   const [items, setItems] = useState<WordItem[]>(startRound);
   const [at, setAt] = useState(0);
   const [done, setDone] = useState<Done[]>([]);
@@ -98,10 +100,7 @@ export default function ReviewQuiz() {
   return (
     <View style={styles.screen}>
       <DarkScreen title="복습" right={close}>
-        <View style={styles.bar}>
-          <View style={[styles.barFill, { width: `${(done.length / items.length) * 100}%` }]} />
-        </View>
-        <View style={{ height: Math.min(620, Math.max(440, height - 200)) }}>
+        <View style={{ height: Math.max(440, height - insets.top - insets.bottom - 84) }}>
           <WordCard key={items[at].key} item={items[at]} onChoose={choose} onNext={() => setAt((i) => i + 1)} tapNext />
         </View>
       </DarkScreen>
@@ -111,8 +110,6 @@ export default function ReviewQuiz() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: dark.bg },
-  bar: { height: 6, borderRadius: 3, backgroundColor: dark.cardHi, overflow: 'hidden', marginBottom: 14 },
-  barFill: { height: 6, borderRadius: 3, backgroundColor: colors.accent },
   result: { alignItems: 'center', paddingVertical: 28 },
   big: { fontSize: 40, fontWeight: '900', letterSpacing: -1 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, borderBottomWidth: StyleSheet.hairlineWidth, borderColor: dark.line, paddingVertical: 14, paddingHorizontal: 4 },

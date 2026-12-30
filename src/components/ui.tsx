@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import {
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -52,7 +53,8 @@ export function Screen({
 type TProps = TextProps & { style?: StyleProp<TextStyle>; children: ReactNode };
 
 export function T({ style, ...rest }: TProps) {
-  return <Text {...rest} style={[styles.text, style]} />;
+  // Korean lines break between words, not in the middle of one.
+  return <Text lineBreakStrategyIOS="hangul-word" {...rest} style={[styles.text, style]} />;
 }
 export function H1(p: TProps) {
   return <T {...p} style={[styles.h1, p.style]} />;
@@ -249,7 +251,7 @@ const styles = StyleSheet.create({
   column: { flex: 1, width: '100%', maxWidth: MAX_WIDTH, alignSelf: 'center' },
   scrollContent: { paddingHorizontal: 24, paddingTop: 12, paddingBottom: 24, flexGrow: 1 },
   footer: { paddingHorizontal: 24, paddingBottom: 16, paddingTop: 8 },
-  text: { color: colors.ink, fontFamily: font.family, fontSize: 15 },
+  text: { color: colors.ink, fontFamily: font.family, fontSize: 15, ...Platform.select({ web: { wordBreak: 'keep-all' } as object, default: {} }) },
   h1: { fontSize: 28, fontWeight: '800', letterSpacing: -0.8, lineHeight: 36 },
   h2: { fontSize: 20, fontWeight: '800', letterSpacing: -0.4 },
   muted: { color: colors.mute, fontSize: 14, lineHeight: 21 },
