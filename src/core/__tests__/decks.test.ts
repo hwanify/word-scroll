@@ -25,6 +25,16 @@ describe('word books', () => {
     for (const w of WORDS) expect(w.id.startsWith(prefix[w.deck!]), w.id).toBe(true);
   });
 
+  it('the sample words of a level are words of that level', () => {
+    for (const d of DECKS)
+      for (const l of d.levels) {
+        const has = new Set(wordsOf(d.id).filter((w) => w.level === l.level && !w.deep).map((w) => w.word));
+        const words = l.words.split(', ');
+        expect(words.length).toBe(3);
+        for (const w of words) expect(has.has(w), `${d.id} ${l.level}: ${w}`).toBe(true);
+      }
+  });
+
   it('wrong choices come from the same word book', () => {
     const decks = DECKS.filter((d) => wordsOf(d.id).length > 0);
     const picks = decks.map((d) => ({ wordId: wordsOf(d.id)[0].id, review: true }));

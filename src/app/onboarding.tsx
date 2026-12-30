@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { DMuted, DText, dark } from '@/components/dark';
+import { DMuted, DRow, DText, dark } from '@/components/dark';
 import { Pager } from '@/components/Pager';
 import { Tap } from '@/components/Tap';
 import { Button, T } from '@/components/ui';
@@ -12,6 +12,7 @@ import { APP_NAME, SECONDS_PER_WORD } from '@/constants';
 import { DECKS, deckById, type DeckId } from '@/core/decks';
 import { wordsOf, type Level } from '@/core/words';
 import { WordCard } from '@/features/feed/WordCard';
+import { LockedAppList } from '@/features/lock/LockedAppList';
 import { useLockPicker } from '@/features/lock/LockPicker';
 import { planDailySummaries } from '@/features/summary/schedule';
 import { blocker } from '@/lock/blocker';
@@ -53,7 +54,7 @@ export default function Onboarding() {
 
   const pickApps = async () => {
     setNote('');
-    if (!(await picker.open())) setNote('스크린타임 권한이 없으면 앱을 잠글 수 없어요. 한 번만 허용해 주세요.');
+    if (!(await picker.open())) setNote('스크린타임 권한이 없으면 앱을 잠글 수 없어요. 나중에 설정 탭에서 고를 수 있어요.');
   };
 
   const finish = async () => {
@@ -133,7 +134,7 @@ export default function Onboarding() {
                         key={o.level}
                         active={level === o.level}
                         title={o.title}
-                        sub={o.note}
+                        sub={o.words}
                         onPress={() => {
                           setLevel(o.level);
                           setStep(3);
@@ -146,31 +147,34 @@ export default function Onboarding() {
 
               {page === 3 && (
                 <>
-                  <ScrollView showsVerticalScrollIndicator={false}>
+                  <ScrollView showsVerticalScrollIndicator={false} style={styles.wide} contentContainerStyle={styles.wideBody}>
                     <DText accessibilityRole="header" style={styles.title}>{picker.count > 0 ? `${picker.count}개를\n잠글게요` : '어떤 앱을\n잠글까요?'}</DText>
                     {!native ? (
                       <DMuted style={styles.text}>{blocker.description}</DMuted>
                     ) : picker.count > 0 ? (
-                      <>
-                        <DMuted style={styles.text}>다음에 뜨는 알림도 허용해 주세요. 잠금 화면에서 {APP_NAME}으로 넘어올 때 필요해요.</DMuted>
-                        <Tap onPress={pickApps} hitSlop={10} style={{ marginTop: 20, alignSelf: 'flex-start' }}>
-                          <DText style={{ fontWeight: '700', textDecorationLine: 'underline' }}>다시 고르기</DText>
-                        </Tap>
-                      </>
+                      <View style={styles.apps}>
+                        <LockedAppList />
+                        <DRow title="앱 바꾸기" onPress={pickApps} right={<Ionicons name="chevron-forward" size={18} color={dark.mute} />} />
+                      </View>
+                    ) : note ? (
+                      <T style={styles.note}>{note}</T>
                     ) : (
-                      <DMuted style={styles.text}>스크린타임 권한을 허용하면 고를 수 있어요. 어떤 앱을 골랐는지는 {APP_NAME}도 볼 수 없어요.</DMuted>
+                      <DMuted style={styles.text}>스크린타임 권한이 필요해요. 어떤 앱을 골랐는지는 {APP_NAME}도 볼 수 없어요.</DMuted>
                     )}
-                    {note ? <T style={styles.note}>{note}</T> : null}
                   </ScrollView>
                   <View style={{ gap: 6 }}>
                     {!native ? (
                       <Button label="시작하기" onPress={finish} />
                     ) : picker.count > 0 ? (
-                      <Button label="잠그고 시작하기" onPress={finish} disabled={picker.saving} />
+                      <>
+                        <DMuted style={styles.ask}>다음에 뜨는 알림도 허용해 주세요. 잠금 화면에서 {APP_NAME}으로 넘어올 때 필요해요.</DMuted>
+                        <Button label="잠그고 시작하기" onPress={finish} disabled={picker.saving} />
+                      </>
                     ) : (
                       <>
                         <Button label={picker.saving ? '저장하는 중…' : '잠글 앱 고르기'} onPress={pickApps} disabled={picker.saving} />
-                        {picker.closedOnce && <Button variant="ghost" label="나중에 고르기" onPress={finish} />}
+                        {/* Also after a refused permission, or the setup would end here. */}
+                        {(picker.closedOnce || note !== '') && <Button variant="ghost" label="나중에 고르기" onPress={finish} />}
                       </>
                     )}
                   </View>
@@ -194,7 +198,7 @@ function Choice({ active, onPress, title, sub }: { active: boolean; onPress: () 
     >
       <View style={{ flex: 1, gap: 3 }}>
         <DText style={{ fontSize: 20, fontWeight: '700' }}>{title}</DText>
-        <DMuted style={{ fontSize: 14 }}>{sub}</DMuted>
+        <DMuted style={{ fontSize: 15, lineHeight: 21 }}>{sub}</DMuted>
       </View>
       {active && <Ionicons name="checkmark" size={22} color={colors.white} />}
     </Tap>
@@ -214,5 +218,11 @@ const styles = StyleSheet.create({
   choice: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 18, borderBottomWidth: StyleSheet.hairlineWidth, borderColor: dark.line },
   foot: { fontSize: 14, marginTop: 16 },
   text: { fontSize: 16, lineHeight: 25, marginTop: 14 },
-  note: { marginTop: 16, color: colors.bad, fontWeight: '600', lineHeight: 22 },
+  // Rows and the app list are 4 wider than the text on each side, as in 설정. A scroll view cuts what
+  // sticks out, so the scroll view itself is wider.
+  wide: { marginHorizontal: -4 },
+  wideBody: { paddingHorizontal: 4, paddingBottom: 12 },
+  apps: { marginTop: 24, marginHorizontal: -4 },
+  ask: { fontSize: 14, lineHeight: 21, marginTop: 10, marginBottom: 8 },
+  note: { fontSize: 16, lineHeight: 25, marginTop: 14, color: colors.bad, fontWeight: '600' },
 });

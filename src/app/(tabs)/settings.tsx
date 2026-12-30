@@ -16,7 +16,7 @@ import { syncLock } from '@/lock/sync';
 import { ask } from '@/platform/ask';
 import { notificationsAllowed, notificationsBlocked, requestNotifications } from '@/platform/notifications';
 import { useAppStore } from '@/store/app-store';
-import { colors, radius } from '@/theme';
+import { colors } from '@/theme';
 
 export default function Settings() {
   const level = useAppStore((s) => s.level);
@@ -83,12 +83,7 @@ export default function Settings() {
           <DMuted style={styles.text}>{blocker.description}</DMuted>
         ) : (
           <View>
-            {picker.count > 0 && (
-              // iOS draws the app names in black (set in modules/locked-apps), so they sit on a lighter inset.
-              <View style={styles.apps}>
-                <LockedAppList />
-              </View>
-            )}
+            {picker.count > 0 && <LockedAppList />}
             <DRow title={picker.saving ? '저장하는 중…' : picker.count > 0 ? '앱 바꾸기' : '잠글 앱 고르기'} onPress={picker.saving ? undefined : pick} right={chevron} />
           </View>
         )}
@@ -101,7 +96,6 @@ export default function Settings() {
             <DRow
               key={d.id}
               title={d.name}
-              sub={d.desc}
               selected={d.id === deck}
               onPress={() => update({ deck: d.id })}
               right={d.id === deck ? <Ionicons name="checkmark" size={22} color={dark.text} /> : null}
@@ -139,6 +133,5 @@ const chevron = <Ionicons name="chevron-forward" size={18} color={dark.mute} />;
 
 const styles = StyleSheet.create({
   text: { fontSize: 14, lineHeight: 21, marginHorizontal: 4 },
-  apps: { backgroundColor: '#C3C8D2', borderRadius: radius.md, paddingHorizontal: 14, marginBottom: 8 },
   diagnose: { fontSize: 10, color: dark.mute, marginHorizontal: 4, fontWeight: '500' },
 });

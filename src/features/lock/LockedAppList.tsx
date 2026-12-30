@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { Tap } from '@/components/Tap';
 import { Row, T } from '@/components/ui';
+import { radius } from '@/theme';
 
 import { PickedItemLabel, type PickedItem } from '../../../modules/locked-apps';
 import { removePicked, usePickedItems } from './LockPicker';
@@ -15,7 +16,8 @@ const KIND_LABEL: Record<PickedItem['kind'], string> = { app: '앱', category: '
 
 /**
  * The apps picked in Apple's picker, each with its real icon and name (drawn by iOS),
- * and an ✕ to stop locking it. Shared state: home and settings always show the same list.
+ * and an ✕ to stop locking it. iOS draws the names in black (set in modules/locked-apps), so
+ * the list sits on a lighter inset. The first setup and 설정 show the same list.
  */
 export function LockedAppList() {
   const items = usePickedItems();
@@ -24,7 +26,7 @@ export function LockedAppList() {
   if (items.length === 0) return null;
 
   return (
-    <View>
+    <View style={styles.box}>
       {items.map((item, i) => {
         const asking = confirm === item.token;
         return (
@@ -73,6 +75,7 @@ export function LockedAppList() {
 }
 
 const styles = StyleSheet.create({
+  box: { backgroundColor: '#C3C8D2', borderRadius: radius.md, paddingHorizontal: 14, marginBottom: 8 },
   row: { gap: 12, paddingVertical: 6, minHeight: 54 },
   label: { height: 44, width: '100%' },
   remove: { width: 32, height: 32, alignItems: 'flex-end', justifyContent: 'center' },
