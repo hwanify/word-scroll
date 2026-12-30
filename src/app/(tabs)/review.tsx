@@ -49,7 +49,7 @@ export default function Review() {
           <Ionicons name={helpHidden ? 'help-circle-outline' : 'help-circle'} size={26} color={helpHidden ? dark.mute : dark.text} />
         </Pressable>
       }
-      footer={due.length > 0 ? <Button label={`복습 시작 · ${due.length}개`} onPress={start} /> : null}
+      footer={due.length > 0 ? <Button label="복습 시작" onPress={start} /> : null}
     >
       {due.length > 0 ? (
         <Pressable accessibilityRole="button" onPress={start} style={[styles.hero, { backgroundColor: colors.accent }]}>

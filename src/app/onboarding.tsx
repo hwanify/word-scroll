@@ -14,7 +14,7 @@ import { blocker } from '@/lock/blocker';
 import { syncLock } from '@/lock/sync';
 import { requestNotifications } from '@/platform/notifications';
 import { useAppStore } from '@/store/app-store';
-import { colors, radius } from '@/theme';
+import { colors } from '@/theme';
 
 const STEPS = 4;
 
@@ -78,20 +78,18 @@ export default function Onboarding() {
         <View style={{ marginTop: 40 }}>
           <T style={styles.brand}>{APP_NAME}</T>
           <H1 style={{ marginTop: 10 }}>단어 1개 맞히면{'\n'}릴스 1분이 열려요</H1>
-          <Muted style={{ marginTop: 10 }}>인스타·유튜브처럼 손이 먼저 가는 앱을 잠가 두고, 영어 단어를 맞힌 만큼만 열어요.</Muted>
+          <Muted style={{ marginTop: 10 }}>시간을 다 쓰면 다시 잠겨요.</Muted>
           <HowItWorks />
-          <View style={styles.rule} />
-          <Muted style={{ fontSize: 14 }}>시간을 다 쓰면 다시 잠겨요. 틀린 단어는 다음 묶음에 다시 나와요. 모든 기록은 이 폰에만 저장돼요.</Muted>
         </View>
       )}
 
       {step === 1 && (
         <View style={{ marginTop: 20 }}>
           <H1>어떤 단어를{'\n'}외울까요?</H1>
-          <Muted style={{ marginTop: 8 }}>설정에서 언제든 바꿀 수 있어요. 바꿔도 기록은 그대로예요.</Muted>
+          <Muted style={{ marginTop: 8 }}>나중에 바꿀 수 있어요.</Muted>
           <View style={styles.choices}>
             {DECKS.filter((d) => wordsOf(d.id).length > 0).map((d) => (
-              <Choice key={d.id} active={deck === d.id} onPress={() => setDeck(d.id)} title={d.name} sub={`${d.desc} · ${wordsOf(d.id).length}개`} />
+              <Choice key={d.id} active={deck === d.id} onPress={() => setDeck(d.id)} title={d.name} sub={`${d.desc} · ${wordsOf(d.id).length.toLocaleString('ko-KR')}개`} />
             ))}
           </View>
         </View>
@@ -100,7 +98,7 @@ export default function Onboarding() {
       {step === 2 && (
         <View style={{ marginTop: 20 }}>
           <H1>{deckById(deck).levelQuestion}</H1>
-          <Muted style={{ marginTop: 8 }}>여기에 맞춰 단어 레벨을 골라 드려요. 설정에서 언제든 바꿀 수 있어요.</Muted>
+          <Muted style={{ marginTop: 8 }}>나중에 바꿀 수 있어요.</Muted>
           <View style={styles.choices}>
             {deckById(deck).levels.map((o) => (
               <Choice
@@ -123,12 +121,6 @@ export default function Onboarding() {
               <Muted style={{ marginTop: 8 }}>
                 아이폰 스크린타임 권한을 허용한 뒤 잠글 앱을 골라 주세요. 어떤 앱을 골랐는지는 애플만 알고 {APP_NAME}은(는) 몰라요.
               </Muted>
-              <View style={styles.permCard}>
-                <T style={{ fontWeight: '700' }}>허용하면 이렇게 돼요</T>
-                <Muted>
-                  · 고른 앱을 열면 잠금 화면이 떠요{'\n'}· 단어를 맞힌 만큼 열려요{'\n'}· 시간을 다 쓰면 다시 잠겨요
-                </Muted>
-              </View>
               {picker.count > 0 && (
                 <Pressable accessibilityRole="button" onPress={pickApps} style={{ marginTop: 16 }}>
                   <T style={{ fontWeight: '700' }}>
@@ -164,7 +156,6 @@ function Choice({ active, onPress, title, sub }: { active: boolean; onPress: () 
 const styles = StyleSheet.create({
   progress: { flex: 1, height: 4, borderRadius: 2 },
   brand: { color: colors.accent, fontWeight: '800', fontSize: 15 },
-  rule: { height: StyleSheet.hairlineWidth, backgroundColor: colors.line, marginTop: 28, marginBottom: 16 },
   choices: { marginTop: 24, borderTopWidth: StyleSheet.hairlineWidth, borderColor: colors.line },
   choice: {
     flexDirection: 'row',
@@ -176,6 +167,5 @@ const styles = StyleSheet.create({
     borderColor: colors.line,
   },
   radio: { width: 22, height: 22, borderRadius: 11, borderWidth: 2, borderColor: colors.line, margin: 1 },
-  permCard: { marginTop: 20, borderRadius: radius.md, padding: 16, backgroundColor: colors.ground, gap: 6 },
   note: { marginTop: 14, color: colors.wrong, fontWeight: '600' },
 });

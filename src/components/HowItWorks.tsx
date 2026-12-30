@@ -12,7 +12,7 @@ import { colors } from '@/theme';
 export function HowItWorks() {
   return (
     <View style={styles.row} accessible accessibilityLabel={`잠근 앱을 열면 잠금 화면이 떠요. 단어를 맞히면 1분 열려요. 최대 ${MAX_TIME_MIN}분까지예요.`}>
-      <Step title="잠긴 앱" sub="열면 잠금 화면">
+      <Step title="잠긴 앱">
         <View style={[styles.fill, styles.center, { gap: 5 }]}>
           <T style={styles.tiny}>잠김</T>
           <T style={styles.zero}>0분</T>
@@ -20,7 +20,7 @@ export function HowItWorks() {
         </View>
       </Step>
       <Arrow />
-      <Step title="단어 맞히기" sub="4지선다">
+      <Step title="단어 맞히기">
         <View style={styles.card}>
           <T style={styles.cardWord}>capacity</T>
           <View style={{ gap: 3 }}>
@@ -31,7 +31,7 @@ export function HowItWorks() {
         </View>
       </Step>
       <Arrow />
-      <Step title="1분 열림" sub={`최대 ${MAX_TIME_MIN}분`}>
+      <Step title="1분 열림">
         <View style={[styles.fill, { backgroundColor: '#2A2E38' }]}>
           <View style={styles.plus}>
             <T style={styles.plusText}>+1분</T>
@@ -44,12 +44,11 @@ export function HowItWorks() {
   );
 }
 
-function Step({ title, sub, children }: { title: string; sub: string; children: React.ReactNode }) {
+function Step({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <View style={{ flex: 1, alignItems: 'center' }}>
       <View style={styles.phone}>{children}</View>
       <T style={styles.title}>{title}</T>
-      <T style={styles.sub}>{sub}</T>
     </View>
   );
 }
@@ -88,5 +87,4 @@ const styles = StyleSheet.create({
   plusText: { fontSize: 10, fontWeight: '900', color: colors.white },
   block: { position: 'absolute', left: 7, right: 7, borderRadius: 6, backgroundColor: 'rgba(255,255,255,0.12)' },
   title: { fontSize: 14, fontWeight: '800', marginTop: 10 },
-  sub: { fontSize: 12, color: colors.mute, marginTop: 2 },
 });

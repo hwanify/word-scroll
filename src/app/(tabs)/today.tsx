@@ -3,20 +3,20 @@ import { router } from 'expo-router';
 import { useMemo } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { DarkCard, DarkScreen, DMuted, DSection, DText, dark } from '@/components/dark';
+import { DarkCard, DarkScreen, DMuted, DText, dark } from '@/components/dark';
 import { MAX_TIME_MIN } from '@/constants';
 import { dayLog, streakDays } from '@/core/charge';
 import { deckById } from '@/core/decks';
 import { formatMinutes } from '@/core/format';
 import { progressOf } from '@/core/progress';
-import { LEVEL_LABEL, wordById, wordsOf } from '@/core/words';
+import { LEVEL_LABEL, wordsOf } from '@/core/words';
 import { useLockPicker } from '@/features/lock/LockPicker';
 import { EmergencyUnlock } from '@/features/time/EmergencyUnlock';
 import { blocker } from '@/lock/blocker';
 import { useAppStore, useNow } from '@/store/app-store';
 import { colors } from '@/theme';
 
-/** 오늘: remaining time, today's numbers, words to review, the summary card, locked apps. */
+/** 오늘: remaining time, today's numbers, the word book, the summary card, locked apps. */
 export default function Today() {
   const now = useNow(30_000);
   const time = useAppStore((s) => s.time);
@@ -27,10 +27,6 @@ export default function Today() {
   const levelRatio = p.levelTotal ? p.levelLearned / p.levelTotal : 0;
   const picker = useLockPicker();
   const log = dayLog(time, now);
-  const due = Object.entries(study.review)
-    .filter(([, r]) => r.step === 0 || r.due <= now)
-    .map(([id]) => wordById(id))
-    .filter((w) => !!w);
   const open = time.remainingSec >= 60;
   const ratio = Math.min(1, time.remainingSec / (MAX_TIME_MIN * 60));
 
@@ -49,42 +45,26 @@ export default function Today() {
         <Stat label="연속 기록" value={`${streakDays(time, now)}일`} />
       </View>
 
-      <DSection title="단어장 진행">
-        <DarkCard>
-          <DMuted style={{ fontWeight: '800' }}>
-            {deckById(deck).name} · {LEVEL_LABEL[level]} 단어
-          </DMuted>
-          <DText style={styles.progress}>
-            {p.levelLearned.toLocaleString('ko-KR')}
-            <DText style={styles.progressOf}> / {p.levelTotal.toLocaleString('ko-KR')}개</DText>
-          </DText>
-          <View style={styles.track}>
-            <View style={[styles.fill, styles.fillWords, { width: `${levelRatio * 100}%` }]} />
-          </View>
-        </DarkCard>
-      </DSection>
+      <DarkCard style={{ marginTop: 10 }}>
+        <DMuted style={{ fontWeight: '800' }}>
+          외운 단어 · {deckById(deck).name} {LEVEL_LABEL[level]}
+        </DMuted>
+        <DText style={styles.progress}>
+          {p.levelLearned.toLocaleString('ko-KR')}
+          <DText style={styles.progressOf}> / {p.levelTotal.toLocaleString('ko-KR')}개</DText>
+        </DText>
+        <View style={styles.track}>
+          <View style={[styles.fill, styles.fillWords, { width: `${levelRatio * 100}%` }]} />
+        </View>
+      </DarkCard>
 
-      <DSection title={`지금 복습할 단어 ${due.length}`}>
-        {due.length === 0 ? (
-          <DMuted style={{ marginLeft: 4 }}>지금은 없어요</DMuted>
-        ) : (
-          <View style={styles.chips}>
-            {due.slice(0, 12).map((w) => (
-              <View key={w.id} style={styles.chip}>
-                <DText style={{ fontWeight: '800', fontSize: 14 }}>{w.word}</DText>
-              </View>
-            ))}
-          </View>
-        )}
-      </DSection>
-
-      <DSection title="바로가기">
-        <Link label="오늘 결산 카드 보기" onPress={() => router.push('/card')} />
+      <View style={styles.links}>
+        <Link label="오늘의 결산" onPress={() => router.push('/card')} />
         <Link
-          label={blocker.kind === 'ios-screentime' ? `잠근 앱 ${picker.count}개 관리` : '잠근 앱 관리'}
+          label={blocker.kind === 'ios-screentime' ? `잠근 앱 ${picker.count}개` : '잠근 앱'}
           onPress={() => router.navigate('/settings')}
         />
-      </DSection>
+      </View>
       {!open && <EmergencyUnlock dark />}
     </DarkScreen>
   );
@@ -115,7 +95,6 @@ const styles = StyleSheet.create({
   fillWords: { backgroundColor: colors.accent },
   progress: { fontSize: 32, fontWeight: '900', letterSpacing: -0.5, marginTop: 6 },
   progressOf: { fontSize: 16, fontWeight: '700', color: dark.mute },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
-  chip: { backgroundColor: dark.cardHi, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 7 },
-  link: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: dark.card, borderRadius: 18, borderWidth: 1, borderColor: dark.line, padding: 16 },
+  links: { marginTop: 22, borderTopWidth: StyleSheet.hairlineWidth, borderColor: dark.line },
+  link: { flexDirection: 'row', alignItems: 'center', gap: 12, borderBottomWidth: StyleSheet.hairlineWidth, borderColor: dark.line, paddingVertical: 17, paddingHorizontal: 4 },
 });

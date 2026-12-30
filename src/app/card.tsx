@@ -2,7 +2,6 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { DarkScreen, DMuted, DText, dark } from '@/components/dark';
-import { Button } from '@/components/ui';
 import { APP_NAME } from '@/constants';
 import { daySummary } from '@/core/summary';
 import { closeScreen } from '@/navigation';
@@ -26,19 +25,15 @@ export default function SummaryCard() {
           <Ionicons name="close" size={26} color={dark.mute} />
         </Pressable>
       }
-      footer={<Button label="닫기" variant="dark" onPress={closeScreen} />}
     >
       <View style={styles.card} accessible accessibilityLabel={`${d.getMonth() + 1}월 ${d.getDate()}일 오늘 릴스 ${s.minutes}분, 영어 단어 ${s.words}개, 연속 ${s.streak}일`}>
         <View style={styles.top}>
           <DText style={styles.date} maxFontSizeMultiplier={1.3}>
             {d.getMonth() + 1}월 {d.getDate()}일 ({WEEKDAYS[d.getDay()]})
           </DText>
-          <View style={styles.streak}>
-            <Ionicons name="flame" size={15} color={colors.white} />
-            <DText style={styles.streakText} maxFontSizeMultiplier={1.3}>
-              연속 {s.streak}일
-            </DText>
-          </View>
+          <DText style={styles.date} maxFontSizeMultiplier={1.3}>
+            연속 {s.streak}일
+          </DText>
         </View>
         <View style={{ flex: 1, justifyContent: 'center' }}>
           <DText style={styles.label} maxFontSizeMultiplier={1.3}>
@@ -59,12 +54,9 @@ export default function SummaryCard() {
             {s.words}개
           </DText>
         </View>
-        <View style={styles.brandRow}>
-          <Ionicons name="lock-closed" size={14} color="rgba(255,255,255,0.8)" />
-          <DText style={styles.brand}>{APP_NAME}</DText>
-        </View>
+        <DText style={styles.brand}>{APP_NAME}</DText>
       </View>
-      {s.words === 0 && <DMuted style={{ textAlign: 'center', marginTop: 14 }}>오늘은 아직 맞힌 단어가 없어요. 단어 탭에서 풀어 보세요.</DMuted>}
+      {s.words === 0 && <DMuted style={{ textAlign: 'center', marginTop: 14 }}>오늘은 아직 맞힌 단어가 없어요</DMuted>}
     </DarkScreen>
   );
 }
@@ -73,13 +65,10 @@ const styles = StyleSheet.create({
   card: { width: '100%', maxWidth: 340, aspectRatio: 9 / 16, alignSelf: 'center', backgroundColor: colors.accent, borderRadius: 28, padding: 24, marginTop: 6 },
   top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   date: { color: 'rgba(255,255,255,0.85)', fontWeight: '800', fontSize: 14 },
-  streak: { flexDirection: 'row', alignItems: 'center', gap: 5, backgroundColor: 'rgba(0,0,0,0.2)', borderRadius: 999, paddingHorizontal: 10, paddingVertical: 5 },
-  streakText: { fontWeight: '900', fontSize: 13 },
   label: { color: 'rgba(255,255,255,0.85)', fontWeight: '800', fontSize: 17 },
   big: { fontWeight: '900', fontSize: 62, letterSpacing: -2, lineHeight: 70 },
   eq: { flexDirection: 'row', alignItems: 'center', gap: 10, marginVertical: 10 },
   eqLine: { flex: 1, height: 2, backgroundColor: 'rgba(255,255,255,0.25)' },
   eqText: { fontWeight: '900', fontSize: 22, color: 'rgba(255,255,255,0.7)' },
-  brandRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   brand: { fontWeight: '900', fontSize: 14, color: 'rgba(255,255,255,0.85)' },
 });

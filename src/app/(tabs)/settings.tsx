@@ -86,7 +86,7 @@ export default function Settings() {
                 <View style={{ flex: 1 }}>
                   <DText style={{ fontWeight: '800', color: active ? dark.text : dark.mute }}>{d.name}</DText>
                   <DMuted style={{ fontSize: 12 }}>
-                    {d.desc} · {wordsOf(d.id).length}개
+                    {d.desc} · {wordsOf(d.id).length.toLocaleString('ko-KR')}개
                   </DMuted>
                 </View>
                 {active ? <Ionicons name="checkmark-circle" size={22} color={colors.accent} /> : <View style={styles.radio} />}
@@ -94,19 +94,18 @@ export default function Settings() {
             );
           })}
         </DarkCard>
-        <DMuted style={{ marginHorizontal: 4 }}>바꾸면 새 단어장에서 다음 단어가 나와요. 복습할 단어와 기록은 그대로예요.</DMuted>
+        <DMuted style={{ marginHorizontal: 4 }}>바꿔도 기록은 그대로예요</DMuted>
       </DSection>
 
       <DSection title="단어 레벨">
         <DarkCard style={{ gap: 10 }}>
           <Segmented<Level> dark stretch options={LEVELS.map((id) => ({ id, label: LEVEL_LABEL[id] }))} value={level} onChange={(v) => update({ level: v })} />
-          <DMuted>새 단어를 이 레벨에서 먼저 내요. 다 풀면 가까운 레벨로 넘어가요. 정답 1개에 1분, 최대 {MAX_TIME_MIN}분까지 모여요.</DMuted>
+          <DMuted>정답 1개에 1분, 최대 {MAX_TIME_MIN}분까지 모여요</DMuted>
         </DarkCard>
       </DSection>
 
       <DSection title="긴급 해제">
         <DarkCard style={{ gap: 4 }}>
-          <DMuted>정말 급할 때만: 30초 기다리면 5분 열려요. 하루 1번.</DMuted>
           <EmergencyUnlock showUsed dark />
         </DarkCard>
       </DSection>
@@ -128,12 +127,12 @@ export default function Settings() {
 
       <DSection title="데이터">
         <DarkCard style={{ gap: 12 }}>
-          <DMuted>모든 기록은 이 폰에만 있어요. 지우면 단어 기록, 복습 단어, 남은 시간, 연속 기록이 사라지고 처음 화면으로 돌아가요.</DMuted>
+          <DMuted>모든 기록은 이 폰에만 있어요</DMuted>
           <Button
             label="모든 기록 지우기"
             variant="dark"
             onPress={() =>
-              ask('모든 기록을 지울까요?', '되돌릴 수 없어요.', [
+              ask('모든 기록을 지울까요?', '단어 기록, 복습 단어, 남은 시간, 연속 기록이 모두 사라져요. 되돌릴 수 없어요.', [
                 { text: '취소', style: 'cancel' },
                 {
                   text: '지우기',

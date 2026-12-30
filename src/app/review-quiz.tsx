@@ -71,15 +71,13 @@ export default function ReviewQuiz() {
           <DText style={styles.big} maxFontSizeMultiplier={1.2}>
             {done.length}개 중 {right}개
           </DText>
-          <DMuted style={{ marginTop: 6 }}>{minutes > 0 ? `맞힌 만큼 ${Math.round(minutes)}분 충전됐어요` : '지금은 복습할 단어가 없어요'}</DMuted>
+          <DMuted style={{ marginTop: 6 }}>{minutes > 0 ? `+${Math.round(minutes)}분 충전` : '지금은 복습할 단어가 없어요'}</DMuted>
         </View>
         {done.map((d) => {
           const w = wordById(d.wordId);
           if (!w) return null;
-          const good = d.outcome !== 'again';
           return (
             <View key={d.wordId} style={styles.row}>
-              <Ionicons name={good ? 'checkmark-circle' : 'close-circle'} size={22} color={good ? colors.charge : colors.wrong} />
               <View style={{ flex: 1 }}>
                 <DText style={styles.word}>{w.word}</DText>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 3 }}>
@@ -89,7 +87,7 @@ export default function ReviewQuiz() {
                   </DMuted>
                 </View>
               </View>
-              <DText style={[styles.outcome, d.outcome === 'done' && { color: '#3BE08A' }]}>{OUTCOME_LABEL[d.outcome]}</DText>
+              <DText style={[styles.outcome, d.outcome === 'done' && { color: '#3BE08A' }, d.outcome === 'again' && { color: colors.wrong }]}>{OUTCOME_LABEL[d.outcome]}</DText>
             </View>
           );
         })}
@@ -99,7 +97,7 @@ export default function ReviewQuiz() {
 
   return (
     <View style={styles.screen}>
-      <DarkScreen title={`복습 ${at + 1}/${items.length}`} right={close}>
+      <DarkScreen title="복습" right={close}>
         <View style={styles.bar}>
           <View style={[styles.barFill, { width: `${(done.length / items.length) * 100}%` }]} />
         </View>
@@ -117,7 +115,7 @@ const styles = StyleSheet.create({
   barFill: { height: 6, borderRadius: 3, backgroundColor: colors.accent },
   result: { alignItems: 'center', paddingVertical: 28 },
   big: { fontSize: 40, fontWeight: '900', letterSpacing: -1 },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: dark.card, borderRadius: 18, borderWidth: 1, borderColor: dark.line, paddingVertical: 14, paddingHorizontal: 16, marginBottom: 8 },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 12, borderBottomWidth: StyleSheet.hairlineWidth, borderColor: dark.line, paddingVertical: 14, paddingHorizontal: 4 },
   word: { fontSize: 17, fontWeight: '900' },
   outcome: { fontSize: 12, fontWeight: '800', color: dark.mute },
 });

@@ -4,7 +4,7 @@ import { Animated, Pressable, StyleSheet, View } from 'react-native';
 import { T } from '@/components/ui';
 import { formatMinutes } from '@/core/format';
 import { PosBadge } from '@/components/PosBadge';
-import { LEVEL_LABEL, topicOf, wordById } from '@/core/words';
+import { wordById } from '@/core/words';
 import { Example } from './Example';
 import { colors, radius } from '@/theme';
 
@@ -50,16 +50,13 @@ export function WordCard({
   const rotateY = flip.interpolate({ inputRange: [0, 0.5, 1], outputRange: ['0deg', '90deg', '0deg'] });
   const enKo = q.direction === 'en-ko';
   const bg = !showBack ? colors.accent : right ? colors.cardRight : colors.cardWrong;
-  const tag = topicOf(word);
   // Long words (announcement, specification) get a smaller size so they stay on one line.
   const wordSize = word.word.length > 13 ? 30 : word.word.length > 10 ? 36 : 44;
 
   return (
     <Animated.View style={[styles.card, { backgroundColor: bg, transform: [{ perspective: 900 }, { rotateY }] }]}>
       <T style={styles.meta}>
-        {tag ? `#${tag} · ` : ''}
-        {LEVEL_LABEL[word.level]}
-        {q.review ? ' · 복습' : q.check ? ' · 한 번 더' : ''} · {item.pos + 1}/{item.size}
+        {showBack ? (right ? '정답!' : '아쉬워요') : `${q.review && !tapNext ? '복습 · ' : q.check ? '한 번 더 · ' : ''}${item.pos + 1}/${item.size}`}
       </T>
 
       {!showBack ? (
@@ -67,10 +64,11 @@ export function WordCard({
           <T style={enKo ? [styles.word, { fontSize: wordSize }] : styles.meaning} maxFontSizeMultiplier={1.2} adjustsFontSizeToFit numberOfLines={enKo ? 1 : 3}>
             {q.prompt}
           </T>
-          <View style={styles.subRow}>
-            {!enKo && <PosBadge pos={word.pos} on="card" />}
-            <T style={styles.subText}>{enKo ? '뜻을 고르세요' : '영어 단어를 고르세요'}</T>
-          </View>
+          {!enKo && (
+            <View style={styles.subRow}>
+              <PosBadge pos={word.pos} on="card" />
+            </View>
+          )}
           <View style={{ flex: 1 }} />
           <View style={{ gap: 9 }}>
             {q.choices.map((c, i) => {
@@ -102,7 +100,6 @@ export function WordCard({
         </>
       ) : (
         <>
-          <T style={styles.result}>{right ? '정답!' : '아쉬워요'}</T>
           <T style={[styles.word, { fontSize: wordSize }]} maxFontSizeMultiplier={1.2} adjustsFontSizeToFit numberOfLines={1}>
             {word.word}
           </T>
@@ -114,7 +111,6 @@ export function WordCard({
             <Example sentence={word.example} word={word.word} color={colors.white} strong="#FFE27A" />
             {word.exampleKo ? <T style={styles.exampleKo}>{word.exampleKo}</T> : null}
           </View>
-          {!right && <T style={styles.note}>이 단어는 조금 뒤에 다시 나와요</T>}
           <View style={{ flex: 1 }} />
           {right && <T style={styles.plus} maxFontSizeMultiplier={1.2}>{item.added > 0 ? `+${formatMinutes(item.added)}` : '시간이 가득 찼어요'}</T>}
           <Pressable accessibilityRole="button" accessibilityLabel="다음 단어" onPress={onNext} style={[styles.next, tapNext && styles.nextButton]} hitSlop={8}>
@@ -132,15 +128,12 @@ const styles = StyleSheet.create({
   word: { color: colors.white, fontSize: 44, fontWeight: '900', letterSpacing: -1, marginTop: 24 },
   meaning: { color: colors.white, fontSize: 30, fontWeight: '900', letterSpacing: -0.6, marginTop: 24, lineHeight: 38 },
   subRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 8 },
-  subText: { color: 'rgba(255,255,255,0.8)', fontWeight: '700' },
   backRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 6 },
   opt: { backgroundColor: 'rgba(255,255,255,0.16)', borderRadius: radius.md, paddingVertical: 15, paddingHorizontal: 16 },
   optText: { color: colors.white, fontWeight: '700', fontSize: 16 },
-  result: { color: 'rgba(255,255,255,0.9)', fontWeight: '900', fontSize: 15 },
   backMeaning: { color: colors.white, fontWeight: '800', fontSize: 20, marginTop: 6 },
   example: { marginTop: 22, backgroundColor: 'rgba(0,0,0,0.18)', borderRadius: radius.md, padding: 14 },
   exampleKo: { color: 'rgba(255,255,255,0.75)', fontSize: 14, lineHeight: 20, marginTop: 8 },
-  note: { color: 'rgba(255,255,255,0.85)', fontWeight: '700', marginTop: 14, fontSize: 13 },
   plus: { color: colors.white, fontSize: 48, fontWeight: '900', textAlign: 'center' },
   next: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, marginTop: 14, paddingVertical: 8 },
   nextButton: { backgroundColor: 'rgba(255,255,255,0.2)', borderRadius: radius.md, paddingVertical: 14 },
