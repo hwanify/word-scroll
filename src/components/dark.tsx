@@ -1,9 +1,10 @@
 import type { ReactNode } from 'react';
-import { Pressable, ScrollView, StyleSheet, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+import { ScrollView, StyleSheet, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { colors, MAX_WIDTH } from '@/theme';
 
+import { Tap } from './Tap';
 import { T } from './ui';
 
 /**
@@ -30,7 +31,7 @@ export function DarkScreen({
   right?: ReactNode;
   children: ReactNode;
   footer?: ReactNode;
-  /** One card that takes the whole screen (it still scrolls when the text doesn't fit). */
+  /** One card that takes exactly the whole screen, no scrolling (see Overflow for long text). */
   fill?: boolean;
 }) {
   return (
@@ -40,9 +41,13 @@ export function DarkScreen({
           <T style={styles.title}>{title}</T>
           {right}
         </View>
-        <ScrollView contentContainerStyle={[styles.body, fill && styles.bodyFill]} showsVerticalScrollIndicator={false}>
-          {fill ? <View style={styles.fill}>{children}</View> : children}
-        </ScrollView>
+        {fill ? (
+          <View style={styles.fill}>{children}</View>
+        ) : (
+          <ScrollView contentContainerStyle={styles.body} showsVerticalScrollIndicator={false}>
+            {children}
+          </ScrollView>
+        )}
         {footer ? <View style={styles.footer}>{footer}</View> : null}
       </View>
     </SafeAreaView>
@@ -100,19 +105,19 @@ export function DRow({
   color?: string;
 }) {
   return (
-    <Pressable
+    <Tap
       accessibilityRole={selected === undefined ? 'button' : 'radio'}
       accessibilityState={{ selected, disabled: !onPress }}
       disabled={!onPress}
       onPress={onPress}
-      style={({ pressed }) => [styles.row, pressed && { opacity: 0.5 }]}
+      style={styles.row}
     >
       <View style={{ flex: 1, gap: 2 }}>
         <T style={{ color, fontSize: 17, fontWeight: '700' }}>{title}</T>
         {sub ? <T style={{ color: dark.mute, fontSize: 14, lineHeight: 20 }}>{sub}</T> : null}
       </View>
       {right}
-    </Pressable>
+    </Tap>
   );
 }
 
@@ -130,10 +135,9 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: dark.bg },
   column: { flex: 1, width: '100%', maxWidth: MAX_WIDTH, alignSelf: 'center' },
   head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20, paddingTop: 10, paddingBottom: 6 },
-  title: { color: dark.text, fontSize: 26, fontWeight: '900', letterSpacing: -0.6 },
+  title: { color: dark.text, fontSize: 26, fontWeight: '800', letterSpacing: -0.6 },
   body: { paddingHorizontal: 16, paddingBottom: 28 },
-  bodyFill: { flexGrow: 1, paddingBottom: 12 },
-  fill: { flexGrow: 1, flexShrink: 0, minHeight: 440 },
+  fill: { flex: 1, paddingHorizontal: 16, paddingBottom: 12 },
   footer: { paddingHorizontal: 16, paddingBottom: 12, paddingTop: 8 },
   card: { backgroundColor: dark.card, borderRadius: 22, borderWidth: 1, borderColor: dark.line, padding: 16 },
   section: { color: dark.mute, fontWeight: '600', fontSize: 14, marginLeft: 4 },

@@ -1,9 +1,8 @@
 import { StyleSheet, View } from 'react-native';
 
 import { T } from '@/components/ui';
-import { colors } from '@/theme';
 
-/** The card below an unanswered one: you can peek at it, then the feed springs back. */
+/** The card below an unanswered one: you can peek at its top, then the feed springs back. */
 export function LockedCard() {
   return (
     <View style={styles.card} accessibilityLabel="위 단어를 먼저 풀어 주세요">
@@ -13,6 +12,6 @@ export function LockedCard() {
 }
 
 const styles = StyleSheet.create({
-  card: { flex: 1, borderRadius: 28, backgroundColor: '#1A1D24', borderWidth: 1, borderColor: colors.nightLine, alignItems: 'center', justifyContent: 'center', opacity: 0.85 },
-  title: { color: colors.white, fontWeight: '800', fontSize: 18 },
+  card: { flex: 1, borderRadius: 28, backgroundColor: '#1A1D24', padding: 24 },
+  title: { color: 'rgba(255,255,255,0.8)', fontWeight: '700', fontSize: 18 },
 });

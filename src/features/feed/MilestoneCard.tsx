@@ -1,5 +1,6 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
+import { Tap } from '@/components/Tap';
 import { T } from '@/components/ui';
 import { colors } from '@/theme';
 
@@ -16,9 +17,9 @@ export function MilestoneCard({ count, onNext }: { count: number; onNext: () => 
         </T>
         <T style={styles.sub}>외웠어요</T>
       </View>
-      <Pressable accessibilityRole="button" accessibilityLabel="다음 단어" onPress={onNext} style={styles.next} hitSlop={8}>
+      <Tap accessibilityLabel="다음 단어" onPress={onNext} style={styles.next} hitSlop={8}>
         <T style={styles.nextText}>위로 넘겨서 다음 단어</T>
-      </Pressable>
+      </Tap>
     </View>
   );
 }

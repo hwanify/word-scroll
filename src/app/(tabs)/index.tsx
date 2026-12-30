@@ -75,9 +75,11 @@ function Feed() {
       <View style={styles.column}>
         <Row style={styles.top}>
           <TimePill />
-          <View style={styles.streak}>
-            <T style={styles.streakText}>연속 {streak}일</T>
-          </View>
+          {streak > 0 && (
+            <View style={styles.streak}>
+              <T style={styles.streakText}>연속 {streak}일</T>
+            </View>
+          )}
         </Row>
         <View style={{ flex: 1 }} onLayout={(e) => setPageH(e.nativeEvent.layout.height)}>
           {pageH > 0 && (
@@ -118,5 +120,5 @@ const styles = StyleSheet.create({
   column: { flex: 1, width: '100%', maxWidth: MAX_WIDTH, alignSelf: 'center' },
   top: { justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 8 },
   streak: { backgroundColor: 'rgba(255,255,255,0.1)', borderRadius: 999, paddingVertical: 7, paddingHorizontal: 12 },
-  streakText: { color: colors.white, fontWeight: '800', fontSize: 14 },
+  streakText: { color: colors.white, fontWeight: '700', fontSize: 14 },
 });

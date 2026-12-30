@@ -1,8 +1,9 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { DarkScreen, DMuted, DText, dark } from '@/components/dark';
+import { Tap } from '@/components/Tap';
 import { Button } from '@/components/ui';
 import { startOfDay } from '@/core/dates';
 import { reviewOrder, rightsToGo, type ReviewItem } from '@/core/review';
@@ -10,7 +11,7 @@ import { PosBadge } from '@/components/PosBadge';
 import { wordById, type Word } from '@/core/words';
 import { Example } from '@/features/feed/Example';
 import { useAppStore, useNow } from '@/store/app-store';
-import { colors } from '@/theme';
+import { colors, type } from '@/theme';
 
 const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
 
@@ -44,7 +45,7 @@ export default function Review() {
         </View>
       ) : (
         <View style={styles.none}>
-          <DText style={styles.noneTitle}>지금은 복습할{'\n'}단어가 없어요</DText>
+          <DText style={type.title}>지금은 복습할{'\n'}단어가 없어요</DText>
           <DMuted style={styles.noneText}>
             {nextDue !== undefined ? `${whenLabel(nextDue, now)} ${nextCount}개가 다시 나와요` : '틀린 단어가 생기면 여기에 모여요'}
           </DMuted>
@@ -67,8 +68,7 @@ function WordRow({ row: { w, r, due }, dim }: { row: Row; dim: boolean }) {
   const [open, setOpen] = useState(false);
   const left = rightsToGo(r);
   return (
-    <Pressable
-      accessibilityRole="button"
+    <Tap
       accessibilityLabel={`${w.word}, ${w.meaning}, 외우기까지 ${left}번${due ? '' : ', 나중에 복습'}`}
       onPress={() => setOpen((o) => !o)}
       style={styles.row}
@@ -77,7 +77,7 @@ function WordRow({ row: { w, r, due }, dim }: { row: Row; dim: boolean }) {
         <View style={{ flex: 1 }}>
           <DText style={styles.word}>{w.word}</DText>
           <View style={styles.meanRow}>
-            <PosBadge pos={w.pos} size={18} />
+            <PosBadge word={w} size={18} />
             <DMuted style={{ flex: 1 }} numberOfLines={open ? undefined : 1}>
               {w.meaning}
             </DMuted>
@@ -95,7 +95,7 @@ function WordRow({ row: { w, r, due }, dim }: { row: Row; dim: boolean }) {
           {w.exampleKo ? <DMuted style={{ marginTop: 4, fontSize: 14, lineHeight: 21 }}>{w.exampleKo}</DMuted> : null}
         </View>
       )}
-    </Pressable>
+    </Tap>
   );
 }
 
@@ -114,13 +114,12 @@ const styles = StyleSheet.create({
   heroLabel: { fontSize: 14, fontWeight: '600', color: 'rgba(255,255,255,0.85)' },
   heroBig: { fontSize: 60, fontWeight: '900', letterSpacing: -2 },
   none: { marginTop: 14, marginHorizontal: 4 },
-  noneTitle: { fontSize: 28, lineHeight: 37, fontWeight: '800', letterSpacing: -0.7 },
   noneText: { fontSize: 16, lineHeight: 25, marginTop: 10 },
   rule: { fontSize: 14, marginBottom: 12, marginHorizontal: 4 },
   row: { paddingVertical: 14, paddingHorizontal: 4, borderTopWidth: StyleSheet.hairlineWidth, borderColor: dark.line },
   rowTop: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   meanRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 4 },
-  word: { fontSize: 20, fontWeight: '800', letterSpacing: -0.4 },
+  word: { fontSize: 19, fontWeight: '800', letterSpacing: -0.4 },
   bars: { flexDirection: 'row', gap: 3 },
   bar: { width: 14, height: 4, borderRadius: 2, backgroundColor: '#333845' },
   example: { marginTop: 12 },

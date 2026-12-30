@@ -1,10 +1,11 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { DMuted, DText, dark } from '@/components/dark';
+import { Tap } from '@/components/Tap';
 import { Button, T } from '@/components/ui';
 import { APP_NAME, SECONDS_PER_WORD } from '@/constants';
 import { DECKS, deckById, type DeckId } from '@/core/decks';
@@ -16,7 +17,7 @@ import { blocker } from '@/lock/blocker';
 import { syncLock } from '@/lock/sync';
 import { requestNotifications } from '@/platform/notifications';
 import { useAppStore } from '@/store/app-store';
-import { colors, MAX_WIDTH } from '@/theme';
+import { colors, MAX_WIDTH, type } from '@/theme';
 
 import type { WordItem } from '@/core/feed';
 
@@ -73,9 +74,9 @@ export default function Onboarding() {
           ))}
         </View>
         {step > 0 && (
-          <Pressable accessibilityRole="button" onPress={() => setStep(step - 1)} hitSlop={12} style={styles.back}>
+          <Tap onPress={() => setStep(step - 1)} hitSlop={12} style={styles.back}>
             <DMuted style={{ fontSize: 15, fontWeight: '600' }}>이전</DMuted>
-          </Pressable>
+          </Tap>
         )}
 
         {step === 0 && (
@@ -146,9 +147,9 @@ export default function Onboarding() {
               ) : picker.count > 0 ? (
                 <>
                   <DMuted style={styles.text}>다음에 뜨는 알림도 허용해 주세요. 잠금 화면에서 {APP_NAME}으로 넘어올 때 필요해요.</DMuted>
-                  <Pressable accessibilityRole="button" onPress={pickApps} hitSlop={10} style={{ marginTop: 20, alignSelf: 'flex-start' }}>
+                  <Tap onPress={pickApps} hitSlop={10} style={{ marginTop: 20, alignSelf: 'flex-start' }}>
                     <DText style={{ fontWeight: '700', textDecorationLine: 'underline' }}>다시 고르기</DText>
-                  </Pressable>
+                  </Tap>
                 </>
               ) : (
                 <DMuted style={styles.text}>스크린타임 권한을 허용하면 고를 수 있어요. 어떤 앱을 골랐는지는 {APP_NAME}도 볼 수 없어요.</DMuted>
@@ -177,18 +178,17 @@ export default function Onboarding() {
 /** One row of a pick-one list. The check only shows on what was picked before (after "이전"). */
 function Choice({ active, onPress, title, sub }: { active: boolean; onPress: () => void; title: string; sub: string }) {
   return (
-    <Pressable
-      accessibilityRole="button"
+    <Tap
       accessibilityState={{ selected: active }}
       onPress={onPress}
-      style={({ pressed }) => [styles.choice, pressed && { opacity: 0.5 }]}
+      style={styles.choice}
     >
       <View style={{ flex: 1, gap: 3 }}>
         <DText style={{ fontSize: 20, fontWeight: '700' }}>{title}</DText>
         <DMuted style={{ fontSize: 14 }}>{sub}</DMuted>
       </View>
       {active && <Ionicons name="checkmark" size={22} color={colors.white} />}
-    </Pressable>
+    </Tap>
   );
 }
 
@@ -198,7 +198,7 @@ const styles = StyleSheet.create({
   steps: { flexDirection: 'row', gap: 4 },
   piece: { flex: 1, height: 3, borderRadius: 1.5, backgroundColor: 'rgba(255,255,255,0.25)' },
   back: { alignSelf: 'flex-start', paddingVertical: 14 },
-  title: { fontSize: 28, lineHeight: 37, fontWeight: '800', letterSpacing: -0.7, marginTop: 10 },
+  title: { ...type.title, marginTop: 10 },
   // As wide as the cards in the feed.
   card: { flex: 1, marginHorizontal: -6 },
   choices: { marginTop: 24, borderTopWidth: StyleSheet.hairlineWidth, borderColor: dark.line },

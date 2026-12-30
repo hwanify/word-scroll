@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { DMuted, DRow, DText } from '@/components/dark';
+import { Tap } from '@/components/Tap';
 import { T } from '@/components/ui';
 import { EMERGENCY_GRANT_SEC, EMERGENCY_WAIT_SEC } from '@/constants';
 import { emergencyLeft } from '@/core/charge';
@@ -75,17 +76,17 @@ export function EmergencyUnlock({ row = false }: { /** 설정: a list row that a
     return (
       <View style={styles.waitBox}>
         <T style={styles.waitText}>{wait}초 뒤에 {MINUTES}분 열려요</T>
-        <Pressable accessibilityRole="button" onPress={() => setEndsAt(null)} hitSlop={10}>
+        <Tap onPress={() => setEndsAt(null)} hitSlop={10}>
           <T style={styles.link}>취소</T>
-        </Pressable>
+        </Tap>
       </View>
     );
   }
 
   return (
-    <Pressable accessibilityRole="button" onPress={start} style={styles.btn}>
+    <Tap onPress={start} style={styles.btn}>
       <T style={styles.link}>긴급 해제 ({EMERGENCY_WAIT_SEC}초 기다리면 {MINUTES}분, 하루 1번)</T>
-    </Pressable>
+    </Tap>
   );
 }
 

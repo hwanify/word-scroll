@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Animated, Pressable, StyleSheet, View } from 'react-native';
 
+import { Overflow } from '@/components/Overflow';
+import { Tap } from '@/components/Tap';
 import { T } from '@/components/ui';
 import { formatMinutes } from '@/core/format';
 import { PosBadge } from '@/components/PosBadge';
+import { isPhrase } from '@/core/quiz';
 import { wordById } from '@/core/words';
 import { Example } from './Example';
 import { Steps } from './Steps';
@@ -54,8 +57,7 @@ export function WordCard({
   const rotateY = flip.interpolate({ inputRange: [0, 0.5, 1], outputRange: ['0deg', '90deg', '0deg'] });
   const enKo = q.direction === 'en-ko';
   const bg = !showBack ? colors.accent : right ? colors.cardRight : colors.cardWrong;
-  // Long words (announcement, specification) get a smaller size so they stay on one line.
-  const wordSize = word.word.length > 13 ? 30 : word.word.length > 10 ? 36 : 44;
+  const long = q.choices.some((c) => c.length > (enKo ? 18 : 26));
 
   return (
     <Animated.View style={[styles.card, { backgroundColor: bg, transform: [{ perspective: 900 }, { rotateY }] }]}>
@@ -67,16 +69,21 @@ export function WordCard({
       {!showBack ? (
         <>
           <View style={styles.prompt}>
-            <T style={enKo ? [styles.word, { fontSize: wordSize }] : styles.meaning} maxFontSizeMultiplier={1.2} adjustsFontSizeToFit numberOfLines={enKo ? 1 : 3}>
+            <T
+              style={[{ flexShrink: 1 }, enKo ? [styles.word, { fontSize: wordSize(q.prompt) }] : [styles.meaning, q.prompt.length > 20 && styles.meaningLong]]}
+              maxFontSizeMultiplier={1.2}
+              adjustsFontSizeToFit
+              numberOfLines={enKo && !isPhrase(word) ? 1 : 4}
+            >
               {q.prompt}
             </T>
             {!enKo && (
               <View style={styles.subRow}>
-                <PosBadge pos={word.pos} on="card" />
+                <PosBadge word={word} on="card" />
               </View>
             )}
           </View>
-          <View style={{ gap: 9 }}>
+          <View style={{ gap: long ? 7 : 9 }}>
             {q.choices.map((c, i) => {
               const isAnswer = i === q.answerIndex;
               const isPicked = i === item.picked;
@@ -90,13 +97,14 @@ export function WordCard({
                   onPress={() => onChoose(i)}
                   style={({ pressed }) => [
                     styles.opt,
+                    long && { paddingVertical: 11 },
                     answered && isAnswer && { backgroundColor: colors.cardRight },
                     answered && isPicked && !isAnswer && { backgroundColor: colors.cardWrong },
                     answered && !isAnswer && !isPicked && { opacity: 0.45 },
                     pressed && { transform: [{ scale: 0.98 }] },
                   ]}
                 >
-                  <T style={[styles.optText, !enKo && { fontSize: 18 }]} maxFontSizeMultiplier={1.4} numberOfLines={2}>
+                  <T style={[styles.optText, !enKo && { fontSize: 18 }]} maxFontSizeMultiplier={long ? 1.15 : 1.4} numberOfLines={2}>
                     {c}
                   </T>
                 </Pressable>
@@ -106,35 +114,50 @@ export function WordCard({
         </>
       ) : (
         <>
-          <T style={[styles.word, { fontSize: wordSize, marginTop: 14 }]} maxFontSizeMultiplier={1.2} adjustsFontSizeToFit numberOfLines={1}>
-            {word.word}
-          </T>
-          <View style={styles.backRow}>
-            <PosBadge pos={word.pos} on="card" size={22} />
-            <T style={[styles.backMeaning, { flex: 1 }]}>{word.meaning}</T>
-          </View>
-          <View style={styles.example}>
-            <Example sentence={word.example} word={word.word} size={19} color={colors.white} strong={colors.mark} />
-            {word.exampleKo ? <T style={styles.exampleKo}>{word.exampleKo}</T> : null}
-          </View>
-          {!right && item.picked !== null && (
-            <T style={styles.picked} numberOfLines={2}>
-              고른 답 <T style={styles.pickedText}>{q.choices[item.picked]}</T>
+          <Overflow color={bg} style={{ marginTop: 14 }}>
+            <T
+              style={[styles.word, { fontSize: isPhrase(word) ? Math.min(word.word.length > 24 ? 28 : 34, wordSize(word.word)) : wordSize(word.word) }]}
+              maxFontSizeMultiplier={1.2}
+              adjustsFontSizeToFit
+              numberOfLines={isPhrase(word) ? 4 : 1}
+            >
+              {word.word}
             </T>
-          )}
-          <View style={{ flex: 1 }} />
-          {right && (
-            <T style={item.added > 0 ? styles.plus : styles.full} maxFontSizeMultiplier={1.2}>
-              {item.added > 0 ? `+${formatMinutes(item.added)}` : '시간이 가득 찼어요'}
-            </T>
-          )}
-          <Pressable accessibilityRole="button" accessibilityLabel="다음 단어" onPress={onNext} style={[styles.next, tapNext && styles.nextButton]} hitSlop={8}>
+            <View style={styles.backRow}>
+              <PosBadge word={word} on="card" size={22} style={styles.backBadge} />
+              <T style={[styles.backMeaning, { flex: 1 }]}>{word.meaning}</T>
+            </View>
+            <View style={styles.example}>
+              <Example sentence={word.example} word={word.word} size={19} color={colors.white} strong={colors.mark} />
+              {word.exampleKo ? <T style={styles.exampleKo}>{word.exampleKo}</T> : null}
+            </View>
+            {!right && item.picked !== null && (
+              <T style={styles.picked} numberOfLines={2}>
+                고른 답 <T style={styles.pickedText}>{q.choices[item.picked]}</T>
+              </T>
+            )}
+            {right && (
+              // At the bottom of the card, or after the text when that is long.
+              <T style={[styles.added, item.added > 0 ? styles.plus : styles.full]} maxFontSizeMultiplier={1.2}>
+                {item.added > 0 ? `+${formatMinutes(item.added)}` : '시간이 가득 찼어요'}
+              </T>
+            )}
+          </Overflow>
+          <Tap accessibilityLabel="다음 단어" onPress={onNext} style={[styles.next, tapNext && styles.nextButton]} hitSlop={8}>
             <T style={styles.nextText}>{tapNext ? '다음' : '위로 넘겨서 다음 단어'}</T>
-          </Pressable>
+          </Tap>
         </>
       )}
     </Animated.View>
   );
+}
+
+/** 44 for most words. Smaller when a single word would not fit the line, or a phrase takes many lines. */
+function wordSize(text: string): number {
+  const longest = Math.max(...text.split(/[\s-]/).map((x) => x.length));
+  const byWord = longest > 13 ? 30 : longest > 10 ? 36 : 44;
+  const byLength = text.length > 24 ? 32 : text.length > 16 ? 38 : 44;
+  return Math.min(byWord, byLength);
 }
 
 const styles = StyleSheet.create({
@@ -143,16 +166,19 @@ const styles = StyleSheet.create({
   prompt: { flex: 1, justifyContent: 'center' },
   word: { color: colors.white, fontSize: 44, fontWeight: '900', letterSpacing: -1 },
   meaning: { color: colors.white, fontSize: 30, fontWeight: '800', letterSpacing: -0.6, lineHeight: 40 },
+  meaningLong: { fontSize: 25, lineHeight: 34 },
   subRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 8 },
-  backRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 6 },
+  backRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 8, marginTop: 6 },
+  backBadge: { marginTop: 3 },
   opt: { backgroundColor: 'rgba(255,255,255,0.16)', borderRadius: radius.md, paddingVertical: 15, paddingHorizontal: 16 },
   optText: { color: colors.white, fontWeight: '700', fontSize: 16 },
-  backMeaning: { color: colors.white, fontWeight: '700', fontSize: 20 },
-  example: { marginTop: 24, paddingTop: 24, borderTopWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(255,255,255,0.35)' },
+  backMeaning: { color: colors.white, fontWeight: '700', fontSize: 20, lineHeight: 27 },
+  example: { marginTop: 20, paddingTop: 20, borderTopWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(255,255,255,0.35)' },
   exampleKo: { color: 'rgba(255,255,255,0.8)', fontSize: 15, lineHeight: 23, marginTop: 8 },
   picked: { color: 'rgba(255,255,255,0.7)', fontSize: 14, lineHeight: 21, marginTop: 20 },
   pickedText: { color: colors.white, fontSize: 14, fontWeight: '700' },
-  plus: { color: colors.white, fontSize: 44, fontWeight: '900', letterSpacing: -1 },
+  added: { marginTop: 'auto', paddingTop: 10 },
+  plus: { color: colors.white, fontSize: 40, fontWeight: '900', letterSpacing: -1 },
   full: { color: colors.white, fontSize: 18, fontWeight: '700' },
   next: { marginTop: 10, paddingVertical: 8 },
   nextButton: { backgroundColor: 'rgba(255,255,255,0.2)', borderRadius: radius.md, paddingVertical: 15, alignItems: 'center' },

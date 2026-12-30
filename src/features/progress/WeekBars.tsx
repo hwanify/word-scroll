@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
+import { Tap } from '@/components/Tap';
 import { DMuted, DText, dark } from '@/components/dark';
 import { recentDays, streakDays } from '@/core/charge';
 import { useAppStore } from '@/store/app-store';
@@ -33,9 +34,8 @@ export function WeekBars({ now }: { now: number }) {
       {days.some((d) => d.correct > 0) && (
         <View style={styles.bars}>
           {days.map((d, i) => (
-            <Pressable
+            <Tap
               key={d.day}
-              accessibilityRole="button"
               accessibilityLabel={`${name(i)} ${d.correct}개`}
               accessibilityState={{ selected: i === at }}
               onPress={() => setPicked(i === today ? null : i)}
@@ -45,7 +45,7 @@ export function WeekBars({ now }: { now: number }) {
                 <View style={[styles.bar, { height: d.correct ? Math.max(6, (d.correct / most) * HEIGHT) : 2 }, i === at && styles.barOn]} />
               </View>
               <DMuted style={[styles.weekday, i === at && { color: dark.text }]}>{WEEKDAYS[new Date(d.day).getDay()]}</DMuted>
-            </Pressable>
+            </Tap>
           ))}
         </View>
       )}
@@ -63,5 +63,5 @@ const styles = StyleSheet.create({
   slot: { height: HEIGHT, justifyContent: 'flex-end' },
   bar: { width: 18, borderTopLeftRadius: 4, borderTopRightRadius: 4, backgroundColor: '#5E6675' },
   barOn: { backgroundColor: colors.accent },
-  weekday: { fontSize: 12, marginTop: 6 },
+  weekday: { fontSize: 13, marginTop: 6 },
 });

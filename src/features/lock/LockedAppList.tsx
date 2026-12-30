@@ -1,7 +1,8 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
+import { Tap } from '@/components/Tap';
 import { Divider, Muted, Row, T } from '@/components/ui';
 import { colors } from '@/theme';
 
@@ -37,11 +38,10 @@ export function LockedAppList() {
               </View>
               {asking ? (
                 <Row style={{ gap: 16 }}>
-                  <Pressable accessibilityRole="button" onPress={() => setConfirm(null)} hitSlop={10}>
+                  <Tap onPress={() => setConfirm(null)} hitSlop={10}>
                     <T style={{ color: colors.mute, fontWeight: '600' }}>취소</T>
-                  </Pressable>
-                  <Pressable
-                    accessibilityRole="button"
+                  </Tap>
+                  <Tap
                     onPress={() => {
                       setConfirm(null);
                       removePicked(item);
@@ -49,18 +49,17 @@ export function LockedAppList() {
                     hitSlop={10}
                   >
                     <T style={{ color: colors.wrong, fontWeight: '700' }}>빼기</T>
-                  </Pressable>
+                  </Tap>
                 </Row>
               ) : (
-                <Pressable
-                  accessibilityRole="button"
+                <Tap
                   accessibilityLabel="잠글 앱에서 빼기"
                   onPress={() => setConfirm(item.token)}
                   hitSlop={12}
                   style={styles.remove}
                 >
                   <Ionicons name="close" size={18} color={colors.mute} />
-                </Pressable>
+                </Tap>
               )}
             </Row>
           </View>

@@ -1,19 +1,33 @@
 import Svg, { Circle, Path } from 'react-native-svg';
-import { View } from 'react-native';
+import { View, type StyleProp, type ViewStyle } from 'react-native';
 
-import { POS_LABEL, type Pos } from '@/core/words';
+import { isPhrase } from '@/core/quiz';
+import { POS_LABEL, type Word } from '@/core/words';
 
 import { POS_GLYPH } from './posGlyphs';
 
 /**
  * Part of speech as one letter in a circle (명 동 형 부 전 접).
  * The letter is drawn as a shape (not text), so it is exactly centered on every phone.
+ * Not for phrases: "you're welcome" is no noun, and "back up 뒷받침하다" says it by itself.
  * `on="card"` for the colored word cards, `on="dark"` for the dark lists.
  */
-export function PosBadge({ pos, on = 'dark', size = 20 }: { pos: Pos; on?: 'card' | 'dark'; size?: number }) {
+export function PosBadge({
+  word,
+  on = 'dark',
+  size = 20,
+  style,
+}: {
+  word: Pick<Word, 'word' | 'pos'>;
+  on?: 'card' | 'dark';
+  size?: number;
+  style?: StyleProp<ViewStyle>;
+}) {
+  if (isPhrase(word)) return null;
+  const { pos } = word;
   const card = on === 'card';
   return (
-    <View accessible accessibilityRole="text" accessibilityLabel={POS_LABEL[pos]} style={{ width: size, height: size }}>
+    <View accessible accessibilityRole="text" accessibilityLabel={POS_LABEL[pos]} style={[{ width: size, height: size }, style]}>
       <Svg width={size} height={size} viewBox="0 0 100 100">
         {card ? (
           <Circle cx={50} cy={50} r={50} fill="#FFFFFF" fillOpacity={0.22} />

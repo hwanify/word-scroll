@@ -1,9 +1,10 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { DarkScreen, DMuted, DText, dark } from '@/components/dark';
 import { PosBadge } from '@/components/PosBadge';
+import { Tap } from '@/components/Tap';
 import { Button } from '@/components/ui';
 import { applyAnswer, batchItems, type WordItem } from '@/core/feed';
 import { buildSession } from '@/core/quiz';
@@ -16,7 +17,7 @@ import { syncLock } from '@/lock/sync';
 import { closeScreen } from '@/navigation';
 import { answerFeedback } from '@/platform/feedback';
 import { useAppStore } from '@/store/app-store';
-import { colors } from '@/theme';
+import { colors, type } from '@/theme';
 
 interface Done {
   wordId: string;
@@ -57,9 +58,9 @@ export default function ReviewQuiz() {
   };
 
   const close = (
-    <Pressable accessibilityRole="button" accessibilityLabel="닫기" onPress={closeScreen} hitSlop={12}>
+    <Tap accessibilityLabel="닫기" onPress={closeScreen} hitSlop={12}>
       <Ionicons name="close" size={26} color={dark.mute} />
-    </Pressable>
+    </Tap>
   );
 
   if (items.length === 0) {
@@ -84,7 +85,7 @@ export default function ReviewQuiz() {
               <View style={{ flex: 1 }}>
                 <DText style={styles.word}>{w.word}</DText>
                 <View style={styles.meaning}>
-                  <PosBadge pos={w.pos} size={18} />
+                  <PosBadge word={w} size={18} />
                   <DMuted style={{ flex: 1 }} numberOfLines={1}>
                     {w.meaning}
                   </DMuted>
@@ -108,7 +109,7 @@ export default function ReviewQuiz() {
 }
 
 const styles = StyleSheet.create({
-  none: { fontSize: 28, lineHeight: 37, fontWeight: '800', letterSpacing: -0.7, marginTop: 14, marginHorizontal: 4 },
+  none: { ...type.title, marginTop: 14, marginHorizontal: 4 },
   result: { paddingTop: 18, paddingBottom: 30, paddingHorizontal: 4 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, borderTopWidth: StyleSheet.hairlineWidth, borderColor: dark.line, paddingVertical: 14, paddingHorizontal: 4 },
   word: { fontSize: 18, fontWeight: '800', letterSpacing: -0.3 },

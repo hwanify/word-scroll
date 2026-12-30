@@ -99,7 +99,7 @@ export default function Settings() {
       </DSection>
 
       <DSection title="레벨">
-        <Segmented<Level> dark stretch options={LEVELS.map((id) => ({ id, label: LEVEL_LABEL[id] }))} value={level} onChange={(v) => update({ level: v })} />
+        <Segmented<Level> options={LEVELS.map((id) => ({ id, label: LEVEL_LABEL[id] }))} value={level} onChange={(v) => update({ level: v })} />
         {current && (
           <DMuted style={styles.text}>
             {current.title} · {current.note}

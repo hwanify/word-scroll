@@ -36,6 +36,15 @@ export const font = {
   }),
 };
 
+/**
+ * Text weights: 900 only for the big numbers and the quizzed word, 800 for titles and words in
+ * lists, 700 for rows and buttons, 600 for small labels, regular for sentences.
+ */
+export const type = {
+  /** A question or statement at the top of a screen (첫 설정, 복습이 없을 때). */
+  title: { fontSize: 28, lineHeight: 37, fontWeight: '800', letterSpacing: -0.7 },
+} as const;
+
 export const radius = { sm: 10, md: 16, lg: 22, pill: 999 } as const;
 
 /** Max content width so the app reads like a phone on wide browsers. */

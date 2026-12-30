@@ -1,6 +1,7 @@
 // Screenshots of every screen of the web build, for looking at the UI while working on it.
 //   npx expo export --platform web --output-dir <build>
 //   NODE_PATH=$(npm root -g) node scripts/ui-shots.js <build> <out> [--small] [--big] [--only=today,right]
+//   --only=long: the longest words, meanings and sentences
 // Writes <out>/<name>.png and <out>/sheet.png (all of them side by side).
 const fs = require('fs');
 const http = require('http');
@@ -45,6 +46,8 @@ function seed({ learned = 0, check = 0, today = 0, review = 0, later = 0, min = 
   const state = { onboarded: true, deck: 'suneung', level: 'core', lockSince: 0, lockCounted: 0, lockUntil: -1, study, time: { remainingSec: min * 60, days, usedByDay: {}, emergency: { day: '', used: 0 } }, ...extra };
   return JSON.stringify({ state, version: 4 });
 }
+// The longest words, meanings and sentences of the word books, asked one at a time in the review round.
+const LONG = ['d4208', 's8986', 's9838', 'b1485', 's8310', 's6466'];
 const USED = { learned: 99, check: 12, today: 9, review: 6, min: 25, streak: 6 };
 const FEED = { ...USED, review: 0 };
 
@@ -55,10 +58,12 @@ const FEED = { ...USED, review: 0 };
   const taken = [];
   const want = (...names) => !only.length || names.some((n) => only.includes(n));
 
-  const open = async (route, state) => {
+  const open = async (route, state, random) => {
     const ctx = await browser.newContext({ viewport, deviceScaleFactor: 2 });
     const pg = await ctx.newPage();
     pg.on('pageerror', (e) => console.log('PAGE ERROR', route, e.message));
+    // A fixed Math.random makes the question the same every time (below 0.5: English to Korean).
+    if (random) await pg.addInitScript((x) => { Math.random = () => x; }, random);
     if (state) await pg.addInitScript((s) => { if (!sessionStorage.seeded) { localStorage.setItem('wordscroll-v1', s); sessionStorage.seeded = 1; } }, state);
     await pg.goto(base + route);
     // Wait for the screen itself (its title or a button), then for icons and entry animations.
@@ -70,8 +75,8 @@ const FEED = { ...USED, review: 0 };
     await pg.waitForTimeout(1200);
     return pg;
   };
-  const shot = async (pg, name) => {
-    if (!want(name)) return;
+  const shot = async (pg, name, group = name) => {
+    if (!want(group)) return;
     // --big: roughly what a large iOS text size does (it ignores maxFontSizeMultiplier).
     const big = process.argv.includes('--big');
     if (big) await pg.evaluate(() => {
@@ -117,6 +122,16 @@ const FEED = { ...USED, review: 0 };
   const jobs = [
     plain('today', '/today', seed(USED)),
     plain('today-new', '/today', seed()),
+    // First day: no time, no streak; dragged up a little to see the card under it.
+    (async () => {
+      if (!want('word-new', 'word-peek')) return;
+      const pg = await open('/', seed());
+      await shot(pg, 'word-new');
+      await pg.mouse.move(200, 400);
+      await pg.mouse.wheel(0, 160);
+      await pg.waitForTimeout(60);
+      await shot(pg, 'word-peek');
+    })(),
     (async () => {
       if (!want('today-full')) return;
       const pg = await open('/today', seed({ ...USED, learned: 1234, min: 65, streak: 48 }));
@@ -133,6 +148,19 @@ const FEED = { ...USED, review: 0 };
     })(),
     plain('review-later', '/review', seed({ later: 3 })),
     plain('card', '/card', seed(USED)),
+    ...LONG.flatMap((id) => [0.3, 0.7].map(async (random) => {
+      const name = `long-${id}-${random < 0.5 ? 'en' : 'ko'}`;
+      if (!only.includes('long')) return; // 24 shots, only when asked for
+      const pg = await open('/review-quiz', seed({ min: 5, extra: { study: { learned: {}, check: {}, review: { [id]: { step: 0, due: 0, misses: 1 } } } } }), random);
+      // As short as a card in the feed, which has the tab bar under it.
+      await pg.setViewportSize({ width: viewport.width, height: viewport.height - 70 });
+      await pg.waitForTimeout(300);
+      await shot(pg, name, 'long');
+      // The first choice, right or wrong.
+      await pg.getByRole('button', { name: /^1번 / }).click();
+      await pg.waitForTimeout(1600);
+      await shot(pg, `${name}-back`, 'long');
+    })),
     plain('card-new', '/card', seed()),
     plain('card-many', '/card', seed({ ...USED, today: 60, extraDay: { answered: 130, correct: 120, chargedSec: 3600 } })),
     plain('settings', '/settings', seed(USED)),
@@ -187,8 +215,8 @@ const FEED = { ...USED, review: 0 };
   ];
   await Promise.all(jobs);
 
-  const order = ['today', 'today-full', 'today-new', 'word', 'word-ko', 'right', 'wrong', 'milestone', 'summary', 'review', 'review-open', 'review-later', 'review-empty', 'round', 'round-done', 'card', 'card-many', 'card-new', 'settings', 'settings-end', 'start1', 'start1-done', 'start2', 'start3', 'start4'];
-  const names = order.filter((n) => taken.includes(n));
+  const order = ['today', 'today-full', 'today-new', 'word-new', 'word-peek', 'word', 'word-ko', 'right', 'wrong', 'milestone', 'summary', 'review', 'review-open', 'review-later', 'review-empty', 'round', 'round-done', 'card', 'card-many', 'card-new', 'settings', 'settings-end', 'start1', 'start1-done', 'start2', 'start3', 'start4'];
+  const names = [...order.filter((n) => taken.includes(n)), ...taken.filter((n) => n.startsWith('long-')).sort()];
   const html = names.map((n) => `<div><p>${n}</p><img src="data:image/png;base64,${fs.readFileSync(path.join(out, `${n}.png`)).toString('base64')}"></div>`).join('');
   const cols = Math.min(6, names.length);
   const sheet = await browser.newPage({ viewport: { width: cols * 330, height: 500 } });

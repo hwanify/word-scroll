@@ -1,5 +1,6 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
+import { Tap } from '@/components/Tap';
 import { T } from '@/components/ui';
 import { colors } from '@/theme';
 
@@ -17,9 +18,9 @@ export function BatchSummary({ item, onNext }: { item: Extract<FeedItem, { kind:
       <View style={styles.body}>
         <Result size={item.size} right={item.right} added={item.added} />
       </View>
-      <Pressable accessibilityRole="button" accessibilityLabel="다음 단어" onPress={onNext} style={styles.next} hitSlop={8}>
+      <Tap accessibilityLabel="다음 단어" onPress={onNext} style={styles.next} hitSlop={8}>
         <T style={styles.nextText}>위로 넘겨서 다음 {item.size}개</T>
-      </Pressable>
+      </Tap>
     </View>
   );
 }

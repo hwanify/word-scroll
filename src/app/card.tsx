@@ -1,7 +1,9 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
+import { Tap } from '@/components/Tap';
 import { DarkScreen, DText, dark } from '@/components/dark';
+import { Overflow } from '@/components/Overflow';
 import { APP_NAME } from '@/constants';
 import { rightToday } from '@/core/review';
 import { daySummary } from '@/core/summary';
@@ -26,9 +28,9 @@ export default function SummaryCard() {
       title="오늘의 결산"
       fill
       right={
-        <Pressable accessibilityRole="button" accessibilityLabel="닫기" onPress={closeScreen} hitSlop={12}>
+        <Tap accessibilityLabel="닫기" onPress={closeScreen} hitSlop={12}>
           <Ionicons name="close" size={26} color={dark.mute} />
-        </Pressable>
+        </Tap>
       }
     >
       <View style={styles.card}>
@@ -45,12 +47,7 @@ export default function SummaryCard() {
         <DText style={styles.big} maxFontSizeMultiplier={1.2} adjustsFontSizeToFit numberOfLines={2}>
           {s.words > 0 ? `단어 ${s.words}개로\n릴스 ${s.minutes}분` : '아직 맞힌\n단어가 없어요'}
         </DText>
-        {words.length > 0 && (
-          <DText style={styles.words} numberOfLines={9}>
-            {words.join(', ')}
-          </DText>
-        )}
-        <View style={{ flex: 1, minHeight: 24 }} />
+        <Overflow color={colors.accent} style={styles.list}>{words.length > 0 && <DText style={styles.words}>{words.join(', ')}</DText>}</Overflow>
         <DText style={styles.small}>{APP_NAME}</DText>
       </View>
     </DarkScreen>
@@ -62,5 +59,6 @@ const styles = StyleSheet.create({
   top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   small: { color: 'rgba(255,255,255,0.85)', fontWeight: '600', fontSize: 14 },
   big: { fontWeight: '900', fontSize: 46, letterSpacing: -1.6, lineHeight: 58, marginTop: 28 },
-  words: { fontSize: 20, lineHeight: 32, fontWeight: '600', color: 'rgba(255,255,255,0.85)', marginTop: 24, paddingTop: 24, borderTopWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(255,255,255,0.35)' },
+  list: { marginTop: 24, marginBottom: 14 },
+  words: { fontSize: 20, lineHeight: 32, fontWeight: '600', color: 'rgba(255,255,255,0.85)', paddingTop: 24, borderTopWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(255,255,255,0.35)' },
 });
