@@ -1,8 +1,9 @@
 import { StyleSheet, View } from 'react-native';
 
-import { Tap } from '@/components/Tap';
 import { T } from '@/components/ui';
 import { colors } from '@/theme';
+
+import { NextHint } from './NextHint';
 
 /**
  * Shown in the feed when the learned-word count reaches 10, 30, 50, 100, … Just the number, on the
@@ -17,9 +18,7 @@ export function MilestoneCard({ count, onNext }: { count: number; onNext: () => 
         </T>
         <T style={styles.sub}>외웠어요</T>
       </View>
-      <Tap accessibilityLabel="다음 단어" onPress={onNext} style={styles.next} hitSlop={8}>
-        <T style={styles.nextText}>위로 넘겨서 다음 단어</T>
-      </Tap>
+      <NextHint onPress={onNext} color="rgba(20,22,27,0.7)" />
     </View>
   );
 }
@@ -29,6 +28,4 @@ const styles = StyleSheet.create({
   body: { flex: 1, justifyContent: 'center' },
   count: { color: colors.ink, fontSize: 84, fontWeight: '900', letterSpacing: -3 },
   sub: { color: colors.ink, fontSize: 24, fontWeight: '800', marginTop: 2 },
-  next: { paddingVertical: 8 },
-  nextText: { color: 'rgba(20,22,27,0.7)', fontWeight: '700' },
 });

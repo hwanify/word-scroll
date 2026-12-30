@@ -1,14 +1,10 @@
 import { useEffect, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
 
-import { DMuted, DRow, DText } from '@/components/dark';
-import { Tap } from '@/components/Tap';
-import { T } from '@/components/ui';
+import { DRow, DText } from '@/components/dark';
 import { EMERGENCY_GRANT_SEC, EMERGENCY_WAIT_SEC } from '@/constants';
 import { emergencyLeft } from '@/core/charge';
 import { syncLock } from '@/lock/sync';
 import { useAppStore, useNow } from '@/store/app-store';
-import { colors } from '@/theme';
 
 const MINUTES = Math.round(EMERGENCY_GRANT_SEC / 60);
 
@@ -16,7 +12,7 @@ const MINUTES = Math.round(EMERGENCY_GRANT_SEC / 60);
  * For when you really need the apps without a quiz (so the app doesn't get deleted in a
  * hurry): wait 30 seconds, then the apps open for 5 minutes. Once a day.
  */
-export function EmergencyUnlock({ row = false }: { /** 설정: a list row that also says when it's used up. */ row?: boolean }) {
+export function EmergencyUnlock() {
   const now = useNow(30_000);
   const time = useAppStore((s) => s.time);
   const unlock = useAppStore((s) => s.emergencyUnlock);
@@ -49,51 +45,21 @@ export function EmergencyUnlock({ row = false }: { /** 설정: a list row that a
   };
 
   const used = emergencyLeft(time, now) <= 0;
-  if (row) {
-    const waiting = endsAt !== null;
-    return (
-      <DRow
-        title="긴급 해제"
-        sub={
-          done
-            ? `${MINUTES}분 동안 열려요`
-            : used
-              ? '오늘은 이미 썼어요'
-              : waiting
-                ? `${wait}초 뒤에 ${MINUTES}분 열려요`
-                : `${EMERGENCY_WAIT_SEC}초 기다리면 ${MINUTES}분 열려요. 하루 1번`
-        }
-        onPress={done || used ? undefined : waiting ? () => setEndsAt(null) : start}
-        right={waiting ? <DText style={{ fontWeight: '600' }}>취소</DText> : null}
-      />
-    );
-  }
-
-  if (done) return <DMuted style={styles.note}>{MINUTES}분 동안 열려요.</DMuted>;
-  if (used) return null;
-
-  if (endsAt !== null) {
-    return (
-      <View style={styles.waitBox}>
-        <T style={styles.waitText}>{wait}초 뒤에 {MINUTES}분 열려요</T>
-        <Tap onPress={() => setEndsAt(null)} hitSlop={10}>
-          <T style={styles.link}>취소</T>
-        </Tap>
-      </View>
-    );
-  }
-
+  const waiting = endsAt !== null;
   return (
-    <Tap onPress={start} style={styles.btn}>
-      <T style={styles.link}>긴급 해제 ({EMERGENCY_WAIT_SEC}초 기다리면 {MINUTES}분, 하루 1번)</T>
-    </Tap>
+    <DRow
+      title="긴급 해제"
+      sub={
+        done
+          ? `${MINUTES}분 동안 열려요`
+          : used
+            ? '오늘은 이미 썼어요'
+            : waiting
+              ? `${wait}초 뒤에 ${MINUTES}분 열려요`
+              : `${EMERGENCY_WAIT_SEC}초 기다리면 ${MINUTES}분 열려요. 하루 1번`
+      }
+      onPress={done || used ? undefined : waiting ? () => setEndsAt(null) : start}
+      right={waiting ? <DText style={{ fontWeight: '600' }}>취소</DText> : null}
+    />
   );
 }
-
-const styles = StyleSheet.create({
-  btn: { paddingVertical: 14, alignItems: 'center' },
-  link: { color: colors.nightMute, fontWeight: '600', fontSize: 14, textDecorationLine: 'underline' },
-  note: { textAlign: 'center', paddingVertical: 12, fontSize: 13 },
-  waitBox: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 14, paddingVertical: 12 },
-  waitText: { color: colors.white, fontWeight: '700', fontSize: 14 },
-});

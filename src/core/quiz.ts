@@ -118,6 +118,14 @@ export function buildQuestion(word: Word, all: readonly Word[], direction: Direc
   };
 }
 
+/** The word behind a wrong choice, to show what the picked word or meaning really was. */
+export function choiceWord(q: Question, choice: number, all: readonly Word[]): Word | undefined {
+  const asked = all.find((w) => w.id === q.wordId);
+  if (!asked) return undefined;
+  const fits = all.filter((w) => (w.deck ?? '') === (asked.deck ?? '') && answerText(w, q.direction) === q.choices[choice]);
+  return fits.find((w) => w.pos === asked.pos && isPhrase(w) === isPhrase(asked)) ?? fits[0];
+}
+
 /**
  * Directions for a session: half each way (the odd one decided at random), in random order,
  * so a session always mixes both kinds when it has two or more questions.

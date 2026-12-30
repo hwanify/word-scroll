@@ -124,13 +124,16 @@ const FEED = { ...USED, review: 0 };
     plain('today-new', '/today', seed()),
     // First day: no time, no streak; dragged up a little to see the card under it.
     (async () => {
-      if (!want('word-new', 'word-peek')) return;
+      if (!want('word-new', 'word-peek', 'right-new')) return;
       const pg = await open('/', seed());
       await shot(pg, 'word-new');
       await pg.mouse.move(200, 400);
       await pg.mouse.wheel(0, 160);
       await pg.waitForTimeout(60);
       await shot(pg, 'word-peek');
+      await pg.waitForTimeout(900);
+      await answer(pg, true);
+      await shot(pg, 'right-new');
     })(),
     (async () => {
       if (!want('today-full')) return;
@@ -213,7 +216,7 @@ const FEED = { ...USED, review: 0 };
       if (!want('round', 'round-done')) return;
       const pg = await open('/review-quiz', seed(USED));
       await shot(pg, 'round');
-      for (let i = 0; i < 6; i++) { await answer(pg, i !== 1); await tap(pg, '다음 단어'); }
+      for (let i = 0; i < 6; i++) { await answer(pg, i !== 1); await tap(pg, '다음'); }
       await shot(pg, 'round-done');
     })(),
     (async () => {
@@ -223,7 +226,7 @@ const FEED = { ...USED, review: 0 };
       await shot(pg, 'start1');
       await go(/^2번 습관/);
       await shot(pg, 'start1-done');
-      await go('다음 단어');
+      await go('다음');
       await shot(pg, 'start2');
       await go(/^수능/);
       await shot(pg, 'start3');
@@ -233,7 +236,7 @@ const FEED = { ...USED, review: 0 };
   ];
   await Promise.all(jobs);
 
-  const order = ['today', 'today-full', 'today-new', 'word-new', 'word-peek', 'word', 'word-ko', 'right', 'wrong', 'milestone', 'summary', 'summary-missed', 'review', 'review-open', 'review-later', 'review-empty', 'round', 'round-done', 'card', 'card-many', 'card-new', 'settings', 'settings-end', 'settings-apps', 'start1', 'start1-done', 'start2', 'start3', 'start4'];
+  const order = ['today', 'today-full', 'today-new', 'word-new', 'word-peek', 'right-new', 'word', 'word-ko', 'right', 'wrong', 'milestone', 'summary', 'summary-missed', 'review', 'review-open', 'review-later', 'review-empty', 'round', 'round-done', 'card', 'card-many', 'card-new', 'settings', 'settings-end', 'settings-apps', 'start1', 'start1-done', 'start2', 'start3', 'start4'];
   const names = [...order.filter((n) => taken.includes(n)), ...taken.filter((n) => n.startsWith('long-')).sort()];
   const html = names.map((n) => `<div><p>${n}</p><img src="data:image/png;base64,${fs.readFileSync(path.join(out, `${n}.png`)).toString('base64')}"></div>`).join('');
   const cols = Math.min(6, names.length);

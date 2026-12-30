@@ -2,14 +2,14 @@ import { useEffect, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing, Pressable, StyleSheet, View } from 'react-native';
 
 import { Overflow } from '@/components/Overflow';
-import { Tap } from '@/components/Tap';
-import { T } from '@/components/ui';
+import { Button, T } from '@/components/ui';
 import { formatMinutes } from '@/core/format';
 import { PosBadge } from '@/components/PosBadge';
-import { isPhrase } from '@/core/quiz';
-import { wordById } from '@/core/words';
+import { choiceWord, isPhrase } from '@/core/quiz';
+import { wordById, WORDS } from '@/core/words';
 import { useReduceMotion } from '@/platform/motion';
 import { Example } from './Example';
+import { NextHint } from './NextHint';
 import { Steps } from './Steps';
 import { colors, radius } from '@/theme';
 
@@ -75,6 +75,7 @@ export function WordCard({
       };
   const enKo = q.direction === 'en-ko';
   const bg = !showBack ? colors.accent : right ? colors.cardRight : colors.cardWrong;
+  const pickedWord = showBack && answered && !right ? choiceWord(q, item.picked!, WORDS) : undefined;
   const long = q.choices.some((c) => c.length > (enKo ? 18 : 26));
 
   return (
@@ -87,20 +88,18 @@ export function WordCard({
       {!showBack ? (
         <>
           <View style={styles.prompt}>
-            <T
-              style={[{ flexShrink: 1 }, enKo ? [styles.word, { fontSize: wordSize(q.prompt) }] : [styles.meaning, q.prompt.length > 20 && styles.meaningLong]]}
-              maxFontSizeMultiplier={1.2}
-              adjustsFontSizeToFit
-              numberOfLines={enKo && !isPhrase(word) ? 1 : 4}
-              accessibilityLanguage={enKo ? 'en-US' : 'ko-KR'}
-            >
-              {q.prompt}
-            </T>
-            {!enKo && (
-              <View style={styles.subRow}>
-                <PosBadge word={word} on="card" />
-              </View>
-            )}
+            <View style={styles.promptRow}>
+              {!enKo && <PosBadge word={word} on="card" size={26} line={q.prompt.length > 20 ? 34 : 40} />}
+              <T
+                style={[{ flexShrink: 1 }, enKo ? [styles.word, { fontSize: wordSize(q.prompt) }] : [styles.meaning, q.prompt.length > 20 && styles.meaningLong]]}
+                maxFontSizeMultiplier={1.2}
+                adjustsFontSizeToFit
+                numberOfLines={enKo && !isPhrase(word) ? 1 : 4}
+                accessibilityLanguage={enKo ? 'en-US' : 'ko-KR'}
+              >
+                {q.prompt}
+              </T>
+            </View>
           </View>
           <View style={{ gap: long ? 7 : 9 }}>
             {q.choices.map((c, i) => {
@@ -152,9 +151,13 @@ export function WordCard({
               {word.exampleKo ? <T style={styles.exampleKo}>{word.exampleKo}</T> : null}
             </View>
             {!right && item.picked !== null && (
-              <T style={styles.picked} numberOfLines={2}>
-                고른 답 <T style={styles.pickedText}>{q.choices[item.picked]}</T>
-              </T>
+              // Word and meaning, whichever of the two was on the choice: that's the pair that got mixed up.
+              <View accessible style={styles.picked}>
+                <T style={styles.pickedLabel}>
+                  고른 답{'  '}<T style={styles.pickedWord}>{pickedWord ? pickedWord.word : q.choices[item.picked]}</T>
+                </T>
+                {pickedWord && <T style={styles.pickedMeaning}>{pickedWord.meaning}</T>}
+              </View>
             )}
             {right && (
               // At the bottom of the card, or after the text when that is long.
@@ -163,9 +166,7 @@ export function WordCard({
               </T>
             )}
           </Overflow>
-          <Tap accessibilityLabel="다음 단어" onPress={onNext} style={[styles.next, tapNext && styles.nextButton]} hitSlop={8}>
-            <T style={[styles.nextText, tapNext && styles.nextButtonText]}>{tapNext ? '다음' : '위로 넘겨서 다음 단어'}</T>
-          </Tap>
+          {tapNext ? <Button label="다음" variant="paper" onPress={onNext} style={{ marginTop: 10 }} /> : <NextHint onPress={onNext} />}
         </>
       )}
     </Animated.View>
@@ -184,23 +185,21 @@ const styles = StyleSheet.create({
   card: { flex: 1, borderRadius: 28, padding: 24 },
   meta: { color: colors.onCard, fontWeight: '700', fontSize: 14, marginTop: 14 },
   prompt: { flex: 1, justifyContent: 'center' },
+  promptRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 10 },
   word: { color: colors.white, fontSize: 44, fontWeight: '900', letterSpacing: -1 },
   meaning: { color: colors.white, fontSize: 30, fontWeight: '800', letterSpacing: -0.6, lineHeight: 40 },
   meaningLong: { fontSize: 25, lineHeight: 34 },
-  subRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 8 },
   backRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 8, marginTop: 6 },
   opt: { backgroundColor: 'rgba(255,255,255,0.13)', borderRadius: radius.md, paddingVertical: 15, paddingHorizontal: 16 },
   optText: { color: colors.white, fontWeight: '700', fontSize: 17 },
   backMeaning: { color: colors.white, fontWeight: '700', fontSize: 20, lineHeight: 27 },
   example: { marginTop: 20, paddingTop: 20, borderTopWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(255,255,255,0.35)' },
   exampleKo: { color: colors.onCard, fontSize: 16, lineHeight: 24, marginTop: 8 },
-  picked: { color: colors.onCard, fontSize: 14, lineHeight: 21, marginTop: 20 },
-  pickedText: { color: colors.white, fontSize: 14, fontWeight: '700' },
+  picked: { marginTop: 18, paddingTop: 16, borderTopWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(255,255,255,0.35)' },
+  pickedLabel: { color: colors.onCard, fontSize: 14, lineHeight: 24 },
+  pickedWord: { color: colors.white, fontSize: 18, fontWeight: '800', letterSpacing: -0.4 },
+  pickedMeaning: { color: colors.onCard, fontSize: 15, lineHeight: 21, marginTop: 1 },
   added: { marginTop: 'auto', paddingTop: 10 },
   plus: { color: colors.white, fontSize: 40, fontWeight: '900', letterSpacing: -1 },
   full: { color: colors.white, fontSize: 18, fontWeight: '700' },
-  next: { marginTop: 10, paddingVertical: 8 },
-  nextButton: { backgroundColor: colors.paper, borderRadius: radius.md, paddingVertical: 15, alignItems: 'center' },
-  nextText: { color: colors.onCard, fontWeight: '700' },
-  nextButtonText: { color: colors.ink, fontSize: 16 },
 });

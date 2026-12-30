@@ -2,12 +2,11 @@ import { StyleSheet, View } from 'react-native';
 
 import { dark, DMuted } from '@/components/dark';
 import { Overflow } from '@/components/Overflow';
-import { Tap } from '@/components/Tap';
-import { T } from '@/components/ui';
 import { WordLine } from '@/components/WordLine';
 import { wordById } from '@/core/words';
 import { colors } from '@/theme';
 
+import { NextHint } from './NextHint';
 import { Result } from './Result';
 import { Steps } from './Steps';
 
@@ -35,9 +34,7 @@ export function BatchSummary({ item, onNext }: { item: Extract<FeedItem, { kind:
           )}
         </View>
       </Overflow>
-      <Tap accessibilityLabel="다음 단어" onPress={onNext} style={styles.next} hitSlop={8}>
-        <T style={styles.nextText}>위로 넘겨서 다음 {item.size}개</T>
-      </Tap>
+      <NextHint what={`다음 ${item.size}개`} onPress={onNext} />
     </View>
   );
 }
@@ -48,6 +45,4 @@ const styles = StyleSheet.create({
   missed: { marginTop: 32 },
   label: { fontSize: 14, fontWeight: '600', marginBottom: 10 },
   row: { flexDirection: 'row', paddingVertical: 12, borderTopWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(255,255,255,0.14)' },
-  next: { paddingVertical: 8 },
-  nextText: { color: colors.onCard, fontWeight: '700' },
 });

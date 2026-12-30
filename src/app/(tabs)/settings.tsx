@@ -117,7 +117,7 @@ export default function Settings() {
 
       <DSection title="그 밖에">
         <View>
-          <EmergencyUnlock row />
+          <EmergencyUnlock />
           {native && (
             <DRow
               title="알림"

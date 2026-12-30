@@ -6,6 +6,7 @@ import { StyleSheet, View } from 'react-native';
 import { DarkCard, DarkScreen, DMuted, DRow, DText, dark } from '@/components/dark';
 import { Button } from '@/components/ui';
 import { MAX_TIME_MIN } from '@/constants';
+import { dayLog, recentDays } from '@/core/charge';
 import { deckById } from '@/core/decks';
 import { formatMinutes } from '@/core/format';
 import { progressOf } from '@/core/progress';
@@ -27,6 +28,10 @@ export default function Today() {
   const p = useMemo(() => progressOf(study, wordsOf(deck), level), [study, deck, level]);
   const picker = useLockPicker();
   const open = remaining >= 60;
+  // Nothing to count yet: leave those parts out instead of showing zeros.
+  const time = useAppStore((s) => s.time);
+  const today = dayLog(time, now).correct;
+  const before = recentDays(time, now).some((d) => d.correct > 0);
   /** A piece of the word book bar; the very first words show as a dot. */
   const part = (n: number) => ({ width: `${p.levelTotal ? (n / p.levelTotal) * 100 : 0}%`, minWidth: n > 0 ? 4 : 0 }) as const;
 
@@ -46,14 +51,16 @@ export default function Today() {
         )}
       </DarkCard>
 
-      <View style={styles.part}>
-        <WeekBars now={now} />
-      </View>
+      {(today > 0 || before) && (
+        <View style={styles.part}>
+          <WeekBars now={now} />
+        </View>
+      )}
 
       <View
         accessible
         accessibilityLabel={`${deckById(deck).name} ${LEVEL_LABEL[level]}, ${p.levelTotal}개 중 ${p.levelRight}개 맞혔어요. 외운 단어 ${p.levelLearned}개`}
-        style={[styles.part, styles.line]}
+        style={[styles.part, (today > 0 || before) && styles.line]}
       >
         <View style={styles.row}>
           <DText style={styles.name}>
@@ -72,7 +79,7 @@ export default function Today() {
         {p.levelLearned > 0 && <DMuted style={styles.note}>외운 단어 {p.levelLearned.toLocaleString('ko-KR')}개</DMuted>}
       </View>
 
-      <DRow title="오늘의 결산" onPress={() => router.push('/card')} right={chevron} />
+      {today > 0 && <DRow title="오늘의 결산" onPress={() => router.push('/card')} right={chevron} />}
       <DRow title={blocker.kind === 'ios-screentime' ? `잠근 앱 ${picker.count}개` : '잠근 앱'} onPress={() => router.navigate({ pathname: '/settings', params: { apps: String(Date.now()) } })} right={chevron} />
       {!open && <EmergencyUnlock />}
     </DarkScreen>
