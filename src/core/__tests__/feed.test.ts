@@ -39,7 +39,7 @@ describe('word feed', () => {
     }
     expect(last!.batchDone).toBe(true);
     const summary = items[items.length - 1];
-    expect(summary).toMatchObject({ kind: 'summary', right: 2, size: 3, added: 120 });
+    expect(summary).toMatchObject({ kind: 'summary', right: 2, size: 3, added: 120, results: plan });
     expect(last!.shown.size).toBe(3);
     expect(nextBatchNumber(items)).toBe(1);
   });

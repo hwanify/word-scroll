@@ -45,15 +45,17 @@ export function DText({
   style,
   numberOfLines,
   maxFontSizeMultiplier,
+  adjustsFontSizeToFit,
 }: {
   children: ReactNode;
   style?: StyleProp<TextStyle>;
   numberOfLines?: number;
   /** Cap on the phone's text-size setting for big display numbers so they don't overflow. */
   maxFontSizeMultiplier?: number;
+  adjustsFontSizeToFit?: boolean;
 }) {
   return (
-    <T style={[{ color: dark.text }, style]} numberOfLines={numberOfLines} maxFontSizeMultiplier={maxFontSizeMultiplier}>
+    <T style={[{ color: dark.text }, style]} numberOfLines={numberOfLines} maxFontSizeMultiplier={maxFontSizeMultiplier} adjustsFontSizeToFit={adjustsFontSizeToFit}>
       {children}
     </T>
   );

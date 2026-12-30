@@ -6,6 +6,7 @@ import { formatMinutes } from '@/core/format';
 import { PosBadge } from '@/components/PosBadge';
 import { wordById } from '@/core/words';
 import { Example } from './Example';
+import { Steps } from './Steps';
 import { colors, radius } from '@/theme';
 
 import type { FeedItem } from '@/core/feed';
@@ -55,11 +56,7 @@ export function WordCard({
 
   return (
     <Animated.View style={[styles.card, { backgroundColor: bg, transform: [{ perspective: 900 }, { rotateY }] }]}>
-      <View style={styles.steps} accessible accessibilityLabel={`${item.size}개 중 ${item.pos + 1}번째`}>
-        {Array.from({ length: item.size }, (_, i) => (
-          <View key={i} style={[styles.step, i <= item.pos && styles.stepOn]} />
-        ))}
-      </View>
+      <Steps on={Array.from({ length: item.size }, (_, i) => i <= item.pos)} label={`${item.size}개 중 ${item.pos + 1}번째`} />
       <T style={styles.meta}>{showBack ? (right ? '정답' : '오답') : q.review && !tapNext ? '복습' : q.check ? '한 번 더' : ' '}</T>
 
       {!showBack ? (
@@ -137,9 +134,6 @@ export function WordCard({
 
 const styles = StyleSheet.create({
   card: { flex: 1, borderRadius: 28, padding: 24, backfaceVisibility: 'hidden' },
-  steps: { flexDirection: 'row', gap: 4 },
-  step: { flex: 1, height: 3, borderRadius: 1.5, backgroundColor: 'rgba(255,255,255,0.25)' },
-  stepOn: { backgroundColor: colors.white },
   meta: { color: 'rgba(255,255,255,0.8)', fontWeight: '700', fontSize: 14, marginTop: 14 },
   prompt: { flex: 1, justifyContent: 'center' },
   word: { color: colors.white, fontSize: 44, fontWeight: '900', letterSpacing: -1 },

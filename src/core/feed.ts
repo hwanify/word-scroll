@@ -8,7 +8,7 @@ export type FeedItem =
   | { kind: 'locked'; key: string }
   | { kind: 'milestone'; key: string; batch: number; count: number }
   | { kind: 'word'; key: string; batch: number; pos: number; size: number; question: Question; picked: number | null; added: number }
-  | { kind: 'summary'; key: string; batch: number; right: number; size: number; added: number };
+  | { kind: 'summary'; key: string; batch: number; right: number; size: number; added: number; results: boolean[] };
 
 export type WordItem = Extract<FeedItem, { kind: 'word' }>;
 
@@ -49,13 +49,15 @@ export function applyAnswer(items: readonly FeedItem[], at: number, choice: numb
   const batchDone = batch.every((x) => x.picked !== null);
   const shown = new Set(batch.map((x) => x.question.wordId));
   if (batchDone) {
+    const results = batch.map((x) => x.picked === x.question.answerIndex);
     next.push({
       kind: 'summary',
       key: `sum-${item.batch}`,
       batch: item.batch,
-      right: batch.filter((x) => x.picked === x.question.answerIndex).length,
+      right: results.filter(Boolean).length,
       size: batch.length,
       added: batch.reduce((n, x) => n + x.added, 0),
+      results,
     });
   }
   return { items: next, correct, batchDone, shown };

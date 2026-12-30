@@ -109,6 +109,14 @@ export function streakDays(state: TimeState, now: number): number {
   return n;
 }
 
+/** Right answers per day for the last `n` days, oldest first, today last. */
+export function recentDays(state: TimeState, now: number, n = 7): { day: number; correct: number }[] {
+  return Array.from({ length: n }, (_, i) => {
+    const day = addDays(startOfDay(now), i - n + 1);
+    return { day, correct: state.days[dayKey(day)]?.correct ?? 0 };
+  });
+}
+
 /* ---------- OS-level usage (iOS Screen Time) ---------- */
 
 /**

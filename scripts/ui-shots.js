@@ -1,6 +1,6 @@
 // Screenshots of every screen of the web build, for looking at the UI while working on it.
 //   npx expo export --platform web --output-dir <build>
-//   NODE_PATH=$(npm root -g) node scripts/ui-shots.js <build> <out> [--small] [--only=today,right]
+//   NODE_PATH=$(npm root -g) node scripts/ui-shots.js <build> <out> [--small] [--big] [--only=today,right]
 // Writes <out>/<name>.png and <out>/sheet.png (all of them side by side).
 const fs = require('fs');
 const http = require('http');
@@ -62,7 +62,16 @@ const FEED = { ...USED, review: 0 };
   };
   const shot = async (pg, name) => {
     if (!want(name)) return;
+    // --big: roughly what a large iOS text size does (it ignores maxFontSizeMultiplier).
+    const big = process.argv.includes('--big');
+    if (big) await pg.evaluate(() => {
+      const all = [...document.querySelectorAll('#root *')].filter((e) => [...e.childNodes].some((c) => c.nodeType === 3 && c.data.trim()));
+      const sizes = all.map((e) => [parseFloat(getComputedStyle(e).fontSize), parseFloat(getComputedStyle(e).lineHeight)]);
+      all.forEach((e, i) => { e.style.fontSize = `${sizes[i][0] * 1.35}px`; if (sizes[i][1]) e.style.lineHeight = `${sizes[i][1] * 1.35}px`; });
+    });
     await pg.screenshot({ path: path.join(out, `${name}.png`) });
+    // Back to normal, so the next shot of this page isn't enlarged twice.
+    if (big) await pg.evaluate(() => document.querySelectorAll('#root *').forEach((e) => { e.style.fontSize = ''; e.style.lineHeight = ''; }));
     taken.push(name);
   };
   // What is on screen right now (the feed keeps the neighbour cards mounted).
@@ -98,6 +107,12 @@ const FEED = { ...USED, review: 0 };
   const jobs = [
     plain('today', '/today', seed(USED)),
     plain('today-new', '/today', seed()),
+    (async () => {
+      if (!want('today-full')) return;
+      const pg = await open('/today', seed({ ...USED, learned: 1234, min: 65, streak: 48 }));
+      await pg.getByRole('button', { name: /^일요일 / }).click();
+      await shot(pg, 'today-full');
+    })(),
     plain('review', '/review', seed(USED)),
     plain('review-empty', '/review', seed()),
     plain('card', '/card', seed(USED)),
@@ -110,7 +125,7 @@ const FEED = { ...USED, review: 0 };
       for (let i = 0; i < 9; i++) {
         const t = (await seen(pg)).map((o) => o.t);
         if (t.some((x) => /맞혔어요/.test(x))) return void (await once('summary'));
-        if (t.some((x) => /외웠어요/.test(x))) { await once('milestone'); await tap(pg, '계속 풀기'); continue; }
+        if (t.some((x) => /외웠어요/.test(x))) { await once('milestone'); await tap(pg, '다음 단어'); continue; }
         const en = await pg.getByRole('button', { name: /^1번 [a-zA-Z]/ }).count();
         await once(en ? 'word-ko' : 'word');
         const right = !(got.milestone && !got.wrong);
@@ -134,7 +149,7 @@ const FEED = { ...USED, review: 0 };
   ];
   await Promise.all(jobs);
 
-  const order = ['today', 'today-new', 'word', 'word-ko', 'right', 'wrong', 'milestone', 'summary', 'review', 'review-empty', 'round', 'round-done', 'card', 'settings', 'start1', 'start2', 'start3', 'start4'];
+  const order = ['today', 'today-full', 'today-new', 'word', 'word-ko', 'right', 'wrong', 'milestone', 'summary', 'review', 'review-empty', 'round', 'round-done', 'card', 'settings', 'start1', 'start2', 'start3', 'start4'];
   const names = order.filter((n) => taken.includes(n));
   const html = names.map((n) => `<div><p>${n}</p><img src="data:image/png;base64,${fs.readFileSync(path.join(out, `${n}.png`)).toString('base64')}"></div>`).join('');
   const cols = Math.min(6, names.length);
