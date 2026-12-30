@@ -4,10 +4,10 @@ import { StyleSheet, View } from 'react-native';
 
 import { DarkScreen, DMuted, DText, dark } from '@/components/dark';
 import { Tap } from '@/components/Tap';
+import { WordLine } from '@/components/WordLine';
 import { Button } from '@/components/ui';
 import { startOfDay } from '@/core/dates';
 import { reviewOrder, rightsToGo, type ReviewItem } from '@/core/review';
-import { PosBadge } from '@/components/PosBadge';
 import { wordById, type Word } from '@/core/words';
 import { Example } from '@/features/feed/Example';
 import { useAppStore, useNow } from '@/store/app-store';
@@ -74,15 +74,7 @@ function WordRow({ row: { w, r, due }, dim }: { row: Row; dim: boolean }) {
       style={styles.row}
     >
       <View style={[styles.rowTop, dim && !open && { opacity: 0.45 }]}>
-        <View style={{ flex: 1 }}>
-          <DText style={styles.word}>{w.word}</DText>
-          <View style={styles.meanRow}>
-            <PosBadge word={w} size={18} />
-            <DMuted style={{ flex: 1 }} numberOfLines={open ? undefined : 1}>
-              {w.meaning}
-            </DMuted>
-          </View>
-        </View>
+        <WordLine word={w} full={open} />
         <View style={styles.bars} accessibilityElementsHidden>
           {[0, 1, 2].map((i) => (
             <View key={i} style={[styles.bar, i < r.step && { backgroundColor: colors.accent }]} />
@@ -118,8 +110,6 @@ const styles = StyleSheet.create({
   rule: { fontSize: 14, marginBottom: 12, marginHorizontal: 4 },
   row: { paddingVertical: 14, paddingHorizontal: 4, borderTopWidth: StyleSheet.hairlineWidth, borderColor: dark.line },
   rowTop: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  meanRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 4 },
-  word: { fontSize: 19, fontWeight: '800', letterSpacing: -0.4 },
   bars: { flexDirection: 'row', gap: 3 },
   bar: { width: 14, height: 4, borderRadius: 2, backgroundColor: '#333845' },
   example: { marginTop: 12 },

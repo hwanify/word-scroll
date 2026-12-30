@@ -5,6 +5,7 @@ export type DeckId = 'toeic' | 'suneung' | 'travel' | 'business' | 'daily';
 
 export interface LevelOption {
   level: Level;
+  /** An answer to the level question of the first setup. */
   title: string;
   note: string;
 }
@@ -61,4 +62,12 @@ export function deckById(id: DeckId): Deck {
 
 export function isDeckId(v: unknown): v is DeckId {
   return typeof v === 'string' && (DECK_IDS as string[]).includes(v);
+}
+
+/** What a level holds, for 설정: with the score or grade if the book has one. */
+export function levelAbout(id: DeckId, level: Level): string {
+  const { levels } = deckById(id);
+  const o = levels.find((x) => x.level === level)!;
+  // "기본은 알아요" only makes sense as an answer in the first setup.
+  return levels === PLAIN_LEVELS ? o.note : `${o.title} · ${o.note}`;
 }

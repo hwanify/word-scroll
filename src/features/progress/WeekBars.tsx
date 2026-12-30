@@ -30,8 +30,8 @@ export function WeekBars({ now }: { now: number }) {
       <DText style={styles.count} maxFontSizeMultiplier={1.3}>
         {days[at].correct}개
       </DText>
-      {/* Nothing in 7 days (a new user): no empty chart. */}
-      {days.some((d) => d.correct > 0) && (
+      {/* Nothing before today (a new user): one bar says nothing the number doesn't. */}
+      {days.some((d, i) => i < today && d.correct > 0) && (
         <View style={styles.bars}>
           {days.map((d, i) => (
             <Tap

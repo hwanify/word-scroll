@@ -27,6 +27,8 @@ export default function Today() {
   const p = useMemo(() => progressOf(study, wordsOf(deck), level), [study, deck, level]);
   const picker = useLockPicker();
   const open = remaining >= 60;
+  /** A piece of the word book bar; the very first words show as a dot. */
+  const part = (n: number) => ({ width: `${p.levelTotal ? (n / p.levelTotal) * 100 : 0}%`, minWidth: n > 0 ? 4 : 0 }) as const;
 
   return (
     <DarkScreen title="오늘">
@@ -54,17 +56,20 @@ export default function Today() {
             {deckById(deck).name} {LEVEL_LABEL[level]}
           </DText>
           <DText style={styles.name}>
-            {p.levelLearned.toLocaleString('ko-KR')}
+            {p.levelRight.toLocaleString('ko-KR')}
             <DText style={styles.of}> / {p.levelTotal.toLocaleString('ko-KR')}개</DText>
           </DText>
         </View>
         <View style={[styles.track, { height: 4, marginTop: 12 }]}>
-          <View style={[styles.fill, styles.fillWords, { width: `${p.levelTotal ? (p.levelLearned / p.levelTotal) * 100 : 0}%` }]} />
+          {/* Right at least once, and learned for good on top of it. */}
+          <View style={[styles.fill, styles.right, part(p.levelRight)]} />
+          <View style={[styles.fill, styles.learned, part(p.levelLearned)]} />
         </View>
+        {p.levelLearned > 0 && <DMuted style={styles.note}>외운 단어 {p.levelLearned.toLocaleString('ko-KR')}개</DMuted>}
       </View>
 
       <DRow title="오늘의 결산" onPress={() => router.push('/card')} right={chevron} />
-      <DRow title={blocker.kind === 'ios-screentime' ? `잠근 앱 ${picker.count}개` : '잠근 앱'} onPress={() => router.navigate('/settings')} right={chevron} />
+      <DRow title={blocker.kind === 'ios-screentime' ? `잠근 앱 ${picker.count}개` : '잠근 앱'} onPress={() => router.navigate({ pathname: '/settings', params: { apps: String(Date.now()) } })} right={chevron} />
       {!open && <EmergencyUnlock />}
     </DarkScreen>
   );
@@ -78,7 +83,9 @@ const styles = StyleSheet.create({
   big: { fontSize: 60, fontWeight: '900', letterSpacing: -2 },
   track: { height: 6, borderRadius: 3, backgroundColor: 'rgba(255,255,255,0.12)', overflow: 'hidden', marginTop: 10 },
   fill: { height: '100%', borderRadius: 3, backgroundColor: colors.good },
-  fillWords: { backgroundColor: colors.accent },
+  right: { position: 'absolute', backgroundColor: 'rgba(47,91,255,0.45)' },
+  learned: { backgroundColor: colors.accent },
+  note: { fontSize: 14, marginTop: 10 },
   part: { paddingVertical: 22, paddingHorizontal: 4 },
   line: { borderTopWidth: StyleSheet.hairlineWidth, borderColor: dark.line },
   row: { flexDirection: 'row', justifyContent: 'space-between' },

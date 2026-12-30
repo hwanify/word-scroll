@@ -2,10 +2,10 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { DarkScreen, DMuted, DText, dark } from '@/components/dark';
-import { PosBadge } from '@/components/PosBadge';
+import { DarkScreen, DText, dark } from '@/components/dark';
 import { Tap } from '@/components/Tap';
 import { Button } from '@/components/ui';
+import { WordLine } from '@/components/WordLine';
 import { applyAnswer, batchItems, type WordItem } from '@/core/feed';
 import { buildSession } from '@/core/quiz';
 import { dueIds, OUTCOME_LABEL, REVIEW_ROUND_MAX, reviewOutcome, type ReviewOutcome } from '@/core/review';
@@ -82,15 +82,7 @@ export default function ReviewQuiz() {
           if (!w) return null;
           return (
             <View key={d.wordId} style={styles.row}>
-              <View style={{ flex: 1 }}>
-                <DText style={styles.word}>{w.word}</DText>
-                <View style={styles.meaning}>
-                  <PosBadge word={w} size={18} />
-                  <DMuted style={{ flex: 1 }} numberOfLines={1}>
-                    {w.meaning}
-                  </DMuted>
-                </View>
-              </View>
+              <WordLine word={w} />
               <DText style={[styles.outcome, d.outcome === 'done' && { color: colors.good }, d.outcome === 'again' && { color: colors.bad }]}>
                 {OUTCOME_LABEL[d.outcome]}
               </DText>
@@ -112,7 +104,5 @@ const styles = StyleSheet.create({
   none: { ...type.title, marginTop: 14, marginHorizontal: 4 },
   result: { paddingTop: 18, paddingBottom: 30, paddingHorizontal: 4 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, borderTopWidth: StyleSheet.hairlineWidth, borderColor: dark.line, paddingVertical: 14, paddingHorizontal: 4 },
-  word: { fontSize: 18, fontWeight: '800', letterSpacing: -0.3 },
-  meaning: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 4 },
   outcome: { fontSize: 14, fontWeight: '600', color: dark.mute },
 });

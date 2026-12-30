@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ComponentRef, ReactNode, Ref } from 'react';
 import { ScrollView, StyleSheet, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -26,6 +26,7 @@ export function DarkScreen({
   children,
   footer,
   fill = false,
+  scroll,
 }: {
   title: string;
   right?: ReactNode;
@@ -33,6 +34,7 @@ export function DarkScreen({
   footer?: ReactNode;
   /** One card that takes exactly the whole screen, no scrolling (see Overflow for long text). */
   fill?: boolean;
+  scroll?: Ref<ComponentRef<typeof ScrollView>>;
 }) {
   return (
     <SafeAreaView style={styles.screen} edges={fill ? ['top', 'bottom'] : ['top']}>
@@ -44,7 +46,7 @@ export function DarkScreen({
         {fill ? (
           <View style={styles.fill}>{children}</View>
         ) : (
-          <ScrollView contentContainerStyle={styles.body} showsVerticalScrollIndicator={false}>
+          <ScrollView ref={scroll} contentContainerStyle={styles.body} showsVerticalScrollIndicator={false}>
             {children}
           </ScrollView>
         )}

@@ -1,11 +1,11 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { router } from 'expo-router';
-import { useEffect, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { router, useLocalSearchParams } from 'expo-router';
+import { useEffect, useRef, useState, type ComponentRef } from 'react';
+import { StyleSheet, View, type ScrollView } from 'react-native';
 
 import { DarkScreen, DMuted, DRow, DSection, dark } from '@/components/dark';
 import { Mono, Segmented } from '@/components/ui';
-import { DECKS, deckById } from '@/core/decks';
+import { DECKS, levelAbout } from '@/core/decks';
 import { LEVEL_LABEL, LEVELS, wordsOf, type Level } from '@/core/words';
 import { LockedAppList } from '@/features/lock/LockedAppList';
 import { useLockPicker } from '@/features/lock/LockPicker';
@@ -29,6 +29,13 @@ export default function Settings() {
   const [notify, setNotify] = useState<boolean | null>(null);
   /** Technical details of the lock, only shown when asked for. */
   const [diagnose, setDiagnose] = useState(false);
+
+  // "잠근 앱" on 오늘 opens this screen at the top, where the apps are.
+  const { apps } = useLocalSearchParams<{ apps?: string }>();
+  const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
+  useEffect(() => {
+    if (apps) scroll.current?.scrollTo({ y: 0, animated: false });
+  }, [apps]);
 
   useEffect(() => {
     void notificationsAllowed().then(setNotify);
@@ -60,10 +67,8 @@ export default function Settings() {
       },
     ]);
 
-  const current = deckById(deck).levels.find((o) => o.level === level);
-
   return (
-    <DarkScreen title="설정">
+    <DarkScreen title="설정" scroll={scroll}>
       {picker.element}
 
       <DSection title="잠글 앱" style={{ marginTop: 14 }}>
@@ -100,11 +105,7 @@ export default function Settings() {
 
       <DSection title="레벨">
         <Segmented<Level> options={LEVELS.map((id) => ({ id, label: LEVEL_LABEL[id] }))} value={level} onChange={(v) => update({ level: v })} />
-        {current && (
-          <DMuted style={styles.text}>
-            {current.title} · {current.note}
-          </DMuted>
-        )}
+        <DMuted style={styles.text}>{levelAbout(deck, level)}</DMuted>
       </DSection>
 
       <DSection title="그 밖에">

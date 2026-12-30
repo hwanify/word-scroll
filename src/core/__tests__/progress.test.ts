@@ -16,11 +16,13 @@ describe('progress', () => {
 
   it('counts one word book: learned, waiting for a check, and the chosen level', () => {
     const travel = WORDS.filter((w) => w.deck === 'travel');
-    const [a, b, c] = travel.filter((w) => w.level === 'basic');
+    const [a, b, c, d, e] = travel.filter((w) => w.level === 'basic');
     const other = WORDS.find((w) => w.deck === 'toeic')!;
-    const s = { ...emptyStudy(), learned: { [a.id]: 1, [b.id]: 1, [other.id]: 1 }, check: { [c.id]: 5 } };
+    const s = { ...emptyStudy(), learned: { [a.id]: 1, [b.id]: 1, [other.id]: 1 }, check: { [c.id]: 5 }, review: { [d.id]: { step: 1 as const, due: 9, misses: 1 }, [e.id]: { step: 0 as const, due: 9, misses: 1 } } };
     const p = progressOf(s, travel, 'basic');
     expect(p).toMatchObject({ learned: 2, checking: 1, levelLearned: 2 });
+    // Right at least once: learned, waiting for a check, or right once in the review (not a missed one).
+    expect(p.levelRight).toBe(4);
     expect(p.levelTotal).toBe(travel.filter((w) => w.level === 'basic' && !w.deep).length);
     expect(learnedIn(s, (id) => wordById(id)?.deck, 'travel')).toBe(2);
   });
