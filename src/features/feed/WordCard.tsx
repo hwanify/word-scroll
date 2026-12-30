@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Animated, Pressable, StyleSheet, View } from 'react-native';
+import { Animated, Easing, Pressable, StyleSheet, View } from 'react-native';
 
 import { Overflow } from '@/components/Overflow';
 import { Tap } from '@/components/Tap';
@@ -8,6 +8,7 @@ import { formatMinutes } from '@/core/format';
 import { PosBadge } from '@/components/PosBadge';
 import { isPhrase } from '@/core/quiz';
 import { wordById } from '@/core/words';
+import { useReduceMotion } from '@/platform/motion';
 import { Example } from './Example';
 import { Steps } from './Steps';
 import { colors, radius } from '@/theme';
@@ -39,28 +40,43 @@ export function WordCard({
   const word = wordById(q.wordId)!;
   const answered = item.picked !== null;
   const right = answered && item.picked === q.answerIndex;
+  const reduce = useReduceMotion();
   const [flip] = useState(() => new Animated.Value(answered ? 1 : 0));
   const [showBack, setShowBack] = useState(answered);
 
   useEffect(() => {
     if (!answered || showBack) return;
     // Let the picked choice show for a moment, then turn the card over.
-    Animated.sequence([
+    const turn = Animated.sequence([
       Animated.delay(right ? 350 : 650),
-      Animated.timing(flip, { toValue: 0.5, duration: 160, useNativeDriver: true }),
-    ]).start(() => {
-      setShowBack(true);
-      Animated.timing(flip, { toValue: 1, duration: 180, useNativeDriver: true }).start();
-    });
+      Animated.timing(flip, { toValue: 0.5, duration: 150, easing: Easing.in(Easing.quad), useNativeDriver: true }),
+    ]);
+    turn.start(({ finished }) => finished && setShowBack(true));
+    return () => turn.stop();
   }, [answered, right, showBack, flip]);
 
-  const rotateY = flip.interpolate({ inputRange: [0, 0.5, 1], outputRange: ['0deg', '90deg', '0deg'] });
+  // The second half starts once the back is drawn, so the front never shows again.
+  useEffect(() => {
+    if (showBack) Animated.timing(flip, { toValue: 1, duration: 240, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start();
+  }, [showBack, flip]);
+
+  // Edge-on halfway, then on from the other side: one turn in one direction. A little smaller
+  // on the way, so the near edge doesn't cover the text above the card.
+  const turning = reduce
+    ? { opacity: flip.interpolate({ inputRange: [0, 0.5, 1], outputRange: [1, 0, 1] }) }
+    : {
+        transform: [
+          { perspective: 1200 },
+          { rotateY: flip.interpolate({ inputRange: [0, 0.5, 0.501, 1], outputRange: ['0deg', '90deg', '-90deg', '0deg'] }) },
+          { scale: flip.interpolate({ inputRange: [0, 0.5, 1], outputRange: [1, 0.88, 1] }) },
+        ],
+      };
   const enKo = q.direction === 'en-ko';
   const bg = !showBack ? colors.accent : right ? colors.cardRight : colors.cardWrong;
   const long = q.choices.some((c) => c.length > (enKo ? 18 : 26));
 
   return (
-    <Animated.View style={[styles.card, { backgroundColor: bg, transform: [{ perspective: 900 }, { rotateY }] }]}>
+    <Animated.View style={[styles.card, { backgroundColor: bg }, turning]}>
       {!practice && <Steps on={Array.from({ length: item.size }, (_, i) => i <= item.pos)} label={`${item.size}개 중 ${item.pos + 1}번째`} />}
       <T style={[styles.meta, practice && { marginTop: 0 }]}>
         {showBack ? (right ? '정답' : '오답') : practice ? '연습 문제' : q.review && !tapNext ? '복습' : q.check ? '한 번 더' : ' '}
@@ -161,7 +177,7 @@ function wordSize(text: string): number {
 }
 
 const styles = StyleSheet.create({
-  card: { flex: 1, borderRadius: 28, padding: 24, backfaceVisibility: 'hidden' },
+  card: { flex: 1, borderRadius: 28, padding: 24 },
   meta: { color: 'rgba(255,255,255,0.8)', fontWeight: '700', fontSize: 14, marginTop: 14 },
   prompt: { flex: 1, justifyContent: 'center' },
   word: { color: colors.white, fontSize: 44, fontWeight: '900', letterSpacing: -1 },

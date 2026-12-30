@@ -16,6 +16,8 @@ import { colors, MAX_WIDTH } from '@/theme';
 
 /** Gap between cards: the next card peeks in below the current one. */
 const PEEK = 14;
+/** How long the next card takes to come in after tapping the line at the bottom of a card. */
+const MOVE_MS = 500;
 
 export default function Index() {
   const onboarded = useAppStore((s) => s.onboarded);
@@ -33,14 +35,21 @@ function Feed() {
   const streak = useAppStore((s) => streakDays(s.time, now));
   const [pageH, setPageH] = useState(0);
   const list = useRef<FlatList<FeedItem>>(null);
+  const movingUntil = useRef(0);
 
   const goTo = useCallback(
     (i: number) => {
       feed.setIndex(i);
+      movingUntil.current = Date.now() + MOVE_MS;
       list.current?.scrollToOffset({ offset: i * pageH, animated: true });
     },
     [feed, pageH],
   );
+
+  // A double tap on that line would land on a choice of the card coming in.
+  const choose = (i: number, choice: number) => {
+    if (Date.now() >= movingUntil.current) feed.choose(i, choice);
+  };
 
   // Coming back from 복습 / 오늘 / 설정: stay on the card you were on (the web resets the scroll
   // position of hidden screens).
@@ -98,7 +107,7 @@ function Feed() {
               renderItem={({ item, index }) => (
                 <View style={{ height: pageH, paddingHorizontal: 14, paddingTop: 6, paddingBottom: PEEK }}>
                   {item.kind === 'word' ? (
-                    <WordCard item={item} onChoose={(c) => feed.choose(index, c)} onNext={() => goTo(index + 1)} />
+                    <WordCard item={item} onChoose={(c) => choose(index, c)} onNext={() => goTo(index + 1)} />
                   ) : item.kind === 'summary' ? (
                     <BatchSummary item={item} onNext={() => goTo(index + 1)} />
                   ) : item.kind === 'milestone' ? (

@@ -1,7 +1,7 @@
 import { Stack, type ErrorBoundaryProps } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
-import { ActivityIndicator, AppState, Platform, View } from 'react-native';
+import { AppState, Platform, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { Tap } from '@/components/Tap';
@@ -40,9 +40,8 @@ export default function RootLayout() {
 
   if (!hydrated) {
     return (
-      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.night }}>
-        <ActivityIndicator color={colors.nightMute} />
-      </View>
+      // For a blink, in the splash screen's colour.
+      <View style={{ flex: 1, backgroundColor: colors.night }} />
     );
   }
 

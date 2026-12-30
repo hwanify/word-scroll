@@ -1,8 +1,9 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { DarkScreen, DText, dark } from '@/components/dark';
+import { Pager } from '@/components/Pager';
 import { Tap } from '@/components/Tap';
 import { Button } from '@/components/ui';
 import { WordLine } from '@/components/WordLine';
@@ -38,7 +39,6 @@ export default function ReviewQuiz() {
   const [items, setItems] = useState<WordItem[]>(startRound);
   const [at, setAt] = useState(0);
   const [done, setDone] = useState<Done[]>([]);
-  const finished = at >= items.length;
 
   const choose = (choice: number) => {
     const item = items[at];
@@ -71,9 +71,9 @@ export default function ReviewQuiz() {
     );
   }
 
-  if (finished) {
-    return (
-      <DarkScreen title="복습 끝" right={close} footer={<Button label="완료" onPress={closeScreen} />}>
+  const result = () => (
+    <View style={{ flex: 1 }}>
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 20 }}>
         <View style={styles.result}>
           <Result size={done.length} right={done.filter((d) => d.outcome !== 'again').length} added={items.reduce((n, x) => n + x.added, 0)} />
         </View>
@@ -89,13 +89,16 @@ export default function ReviewQuiz() {
             </View>
           );
         })}
-      </DarkScreen>
-    );
-  }
+      </ScrollView>
+      <Button label="완료" onPress={closeScreen} style={{ marginTop: 8 }} />
+    </View>
+  );
 
   return (
-    <DarkScreen title="복습" right={close} fill>
-      <WordCard key={items[at].key} item={items[at]} onChoose={choose} onNext={() => setAt((i) => i + 1)} tapNext />
+    <DarkScreen title={at < items.length ? '복습' : '복습 끝'} right={close} fill>
+      <Pager at={at} axis="y" gap={28}>
+        {(i) => (i < items.length ? <WordCard item={items[i]} onChoose={choose} onNext={() => setAt(i + 1)} tapNext /> : result())}
+      </Pager>
     </DarkScreen>
   );
 }
