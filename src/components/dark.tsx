@@ -19,16 +19,29 @@ export const dark = {
   mute: colors.nightMute,
 } as const;
 
-export function DarkScreen({ title, right, children, footer }: { title: string; right?: ReactNode; children: ReactNode; footer?: ReactNode }) {
+export function DarkScreen({
+  title,
+  right,
+  children,
+  footer,
+  fill = false,
+}: {
+  title: string;
+  right?: ReactNode;
+  children: ReactNode;
+  footer?: ReactNode;
+  /** One card that takes the whole screen (it still scrolls when the text doesn't fit). */
+  fill?: boolean;
+}) {
   return (
-    <SafeAreaView style={styles.screen} edges={['top']}>
+    <SafeAreaView style={styles.screen} edges={fill ? ['top', 'bottom'] : ['top']}>
       <View style={styles.column}>
         <View style={styles.head}>
           <T style={styles.title}>{title}</T>
           {right}
         </View>
-        <ScrollView contentContainerStyle={styles.body} showsVerticalScrollIndicator={false}>
-          {children}
+        <ScrollView contentContainerStyle={[styles.body, fill && styles.bodyFill]} showsVerticalScrollIndicator={false}>
+          {fill ? <View style={styles.fill}>{children}</View> : children}
         </ScrollView>
         {footer ? <View style={styles.footer}>{footer}</View> : null}
       </View>
@@ -119,6 +132,8 @@ const styles = StyleSheet.create({
   head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20, paddingTop: 10, paddingBottom: 6 },
   title: { color: dark.text, fontSize: 26, fontWeight: '900', letterSpacing: -0.6 },
   body: { paddingHorizontal: 16, paddingBottom: 28 },
+  bodyFill: { flexGrow: 1, paddingBottom: 12 },
+  fill: { flexGrow: 1, flexShrink: 0, minHeight: 440 },
   footer: { paddingHorizontal: 16, paddingBottom: 12, paddingTop: 8 },
   card: { backgroundColor: dark.card, borderRadius: 22, borderWidth: 1, borderColor: dark.line, padding: 16 },
   section: { color: dark.mute, fontWeight: '600', fontSize: 14, marginLeft: 4 },

@@ -31,17 +31,21 @@ const dayKey = (t) => {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 };
 /** Saved state: `learned` words done, `review` words due, minutes left, days played in a row. */
-function seed({ learned = 0, check = 0, review = 0, min = 0, streak = 0, extra = {} } = {}) {
+function seed({ learned = 0, check = 0, today = 0, review = 0, later = 0, min = 0, streak = 0, extraDay, extra = {} } = {}) {
   const study = { learned: {}, check: {}, review: {} };
   core.slice(0, learned).forEach((w) => (study.learned[w.id] = now - 5 * DAY));
   core.slice(learned, learned + check).forEach((w) => (study.check[w.id] = now - 36e5));
-  core.slice(300, 300 + review).forEach((w, i) => (study.review[w.id] = { step: i % 3, due: now - 36e5, wrong: 1 }));
+  // Right for the first time today: asked again 3 days from the start of today.
+  core.slice(200, 200 + today).forEach((w) => (study.check[w.id] = new Date(new Date(now).setHours(0, 0, 0, 0)).setDate(new Date(now).getDate() + 3)));
+  core.slice(400, 400 + later).forEach((w) => (study.review[w.id] = { step: 1, due: now + 2 * DAY, misses: 1 }));
+  core.slice(300, 300 + review).forEach((w, i) => (study.review[w.id] = { step: i % 3, due: now - 36e5, misses: 1 }));
   const days = {};
   for (let i = 0; i < streak; i++) days[dayKey(now - i * DAY)] = { answered: 14 + ((i * 7) % 20), correct: 9 + ((i * 5) % 17), chargedSec: (9 + ((i * 5) % 17)) * 60 };
-  const state = { onboarded: true, deck: 'suneung', level: 'core', reviewHelpHidden: true, lockSince: 0, lockCounted: 0, lockUntil: -1, study, time: { remainingSec: min * 60, days, usedByDay: {}, emergency: { day: '', used: 0 } }, ...extra };
+  if (extraDay) days[dayKey(now)] = extraDay;
+  const state = { onboarded: true, deck: 'suneung', level: 'core', lockSince: 0, lockCounted: 0, lockUntil: -1, study, time: { remainingSec: min * 60, days, usedByDay: {}, emergency: { day: '', used: 0 } }, ...extra };
   return JSON.stringify({ state, version: 4 });
 }
-const USED = { learned: 99, check: 12, review: 6, min: 25, streak: 6 };
+const USED = { learned: 99, check: 12, today: 9, review: 6, min: 25, streak: 6 };
 const FEED = { ...USED, review: 0 };
 
 (async () => {
@@ -89,7 +93,7 @@ const FEED = { ...USED, review: 0 };
   const tap = async (pg, label) => {
     for (const b of await pg.getByRole('button', { name: label, exact: true }).all()) {
       const r = await b.boundingBox();
-      if (r && r.y > 45 && r.y + r.height < viewport.height - 40) { await pg.mouse.click(r.x + r.width / 2, r.y + r.height / 2); await pg.waitForTimeout(900); return true; }
+      if (r && r.y > 45 && r.y + r.height < viewport.height - 20) { await pg.mouse.click(r.x + r.width / 2, r.y + r.height / 2); await pg.waitForTimeout(900); return true; }
     }
     console.log('no button', label);
     return false;
@@ -121,7 +125,16 @@ const FEED = { ...USED, review: 0 };
     })(),
     plain('review', '/review', seed(USED)),
     plain('review-empty', '/review', seed()),
+    (async () => {
+      if (!want('review-open')) return;
+      const pg = await open('/review', seed({ ...USED, later: 3 }));
+      await pg.getByRole('button', { name: /외우기까지/ }).nth(1).click();
+      await shot(pg, 'review-open');
+    })(),
+    plain('review-later', '/review', seed({ later: 3 })),
     plain('card', '/card', seed(USED)),
+    plain('card-new', '/card', seed()),
+    plain('card-many', '/card', seed({ ...USED, today: 60, extraDay: { answered: 130, correct: 120, chargedSec: 3600 } })),
     plain('settings', '/settings', seed(USED)),
     (async () => {
       if (!want('settings-end')) return;
@@ -174,7 +187,7 @@ const FEED = { ...USED, review: 0 };
   ];
   await Promise.all(jobs);
 
-  const order = ['today', 'today-full', 'today-new', 'word', 'word-ko', 'right', 'wrong', 'milestone', 'summary', 'review', 'review-empty', 'round', 'round-done', 'card', 'settings', 'settings-end', 'start1', 'start1-done', 'start2', 'start3', 'start4'];
+  const order = ['today', 'today-full', 'today-new', 'word', 'word-ko', 'right', 'wrong', 'milestone', 'summary', 'review', 'review-open', 'review-later', 'review-empty', 'round', 'round-done', 'card', 'card-many', 'card-new', 'settings', 'settings-end', 'start1', 'start1-done', 'start2', 'start3', 'start4'];
   const names = order.filter((n) => taken.includes(n));
   const html = names.map((n) => `<div><p>${n}</p><img src="data:image/png;base64,${fs.readFileSync(path.join(out, `${n}.png`)).toString('base64')}"></div>`).join('');
   const cols = Math.min(6, names.length);

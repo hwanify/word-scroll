@@ -1,7 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useState } from 'react';
-import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { DarkScreen, DMuted, DText, dark } from '@/components/dark';
 import { PosBadge } from '@/components/PosBadge';
@@ -10,6 +9,7 @@ import { applyAnswer, batchItems, type WordItem } from '@/core/feed';
 import { buildSession } from '@/core/quiz';
 import { dueIds, OUTCOME_LABEL, REVIEW_ROUND_MAX, reviewOutcome, type ReviewOutcome } from '@/core/review';
 import { wordById, WORDS } from '@/core/words';
+import { Result } from '@/features/feed/Result';
 import { WordCard } from '@/features/feed/WordCard';
 import { planDailySummaries } from '@/features/summary/schedule';
 import { syncLock } from '@/lock/sync';
@@ -34,12 +34,10 @@ function startRound(): WordItem[] {
  */
 export default function ReviewQuiz() {
   const answer = useAppStore((s) => s.answer);
-  const { height } = useWindowDimensions();
-  const insets = useSafeAreaInsets();
   const [items, setItems] = useState<WordItem[]>(startRound);
   const [at, setAt] = useState(0);
   const [done, setDone] = useState<Done[]>([]);
-  const finished = items.length === 0 || at >= items.length;
+  const finished = at >= items.length;
 
   const choose = (choice: number) => {
     const item = items[at];
@@ -64,16 +62,19 @@ export default function ReviewQuiz() {
     </Pressable>
   );
 
+  if (items.length === 0) {
+    return (
+      <DarkScreen title="복습" right={close}>
+        <DText style={styles.none}>지금은 복습할{'\n'}단어가 없어요</DText>
+      </DarkScreen>
+    );
+  }
+
   if (finished) {
-    const right = done.filter((d) => d.outcome !== 'again').length;
-    const minutes = items.filter((x) => x.added > 0).reduce((n, x) => n + x.added, 0) / 60;
     return (
       <DarkScreen title="복습 끝" right={close} footer={<Button label="완료" onPress={closeScreen} />}>
         <View style={styles.result}>
-          <DText style={styles.big} maxFontSizeMultiplier={1.2}>
-            {done.length}개 중 {right}개
-          </DText>
-          <DMuted style={{ marginTop: 6 }}>{minutes > 0 ? `+${Math.round(minutes)}분 충전` : '지금은 복습할 단어가 없어요'}</DMuted>
+          <Result size={done.length} right={done.filter((d) => d.outcome !== 'again').length} added={items.reduce((n, x) => n + x.added, 0)} />
         </View>
         {done.map((d) => {
           const w = wordById(d.wordId);
@@ -82,14 +83,16 @@ export default function ReviewQuiz() {
             <View key={d.wordId} style={styles.row}>
               <View style={{ flex: 1 }}>
                 <DText style={styles.word}>{w.word}</DText>
-                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 3 }}>
+                <View style={styles.meaning}>
                   <PosBadge pos={w.pos} size={18} />
                   <DMuted style={{ flex: 1 }} numberOfLines={1}>
                     {w.meaning}
                   </DMuted>
                 </View>
               </View>
-              <DText style={[styles.outcome, d.outcome === 'done' && { color: '#3BE08A' }, d.outcome === 'again' && { color: colors.wrong }]}>{OUTCOME_LABEL[d.outcome]}</DText>
+              <DText style={[styles.outcome, d.outcome === 'done' && { color: colors.good }, d.outcome === 'again' && { color: colors.bad }]}>
+                {OUTCOME_LABEL[d.outcome]}
+              </DText>
             </View>
           );
         })}
@@ -98,21 +101,17 @@ export default function ReviewQuiz() {
   }
 
   return (
-    <View style={styles.screen}>
-      <DarkScreen title="복습" right={close}>
-        <View style={{ height: Math.max(440, height - insets.top - insets.bottom - 84) }}>
-          <WordCard key={items[at].key} item={items[at]} onChoose={choose} onNext={() => setAt((i) => i + 1)} tapNext />
-        </View>
-      </DarkScreen>
-    </View>
+    <DarkScreen title="복습" right={close} fill>
+      <WordCard key={items[at].key} item={items[at]} onChoose={choose} onNext={() => setAt((i) => i + 1)} tapNext />
+    </DarkScreen>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: dark.bg },
-  result: { alignItems: 'center', paddingVertical: 28 },
-  big: { fontSize: 40, fontWeight: '900', letterSpacing: -1 },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 12, borderBottomWidth: StyleSheet.hairlineWidth, borderColor: dark.line, paddingVertical: 14, paddingHorizontal: 4 },
-  word: { fontSize: 17, fontWeight: '900' },
-  outcome: { fontSize: 12, fontWeight: '800', color: dark.mute },
+  none: { fontSize: 28, lineHeight: 37, fontWeight: '800', letterSpacing: -0.7, marginTop: 14, marginHorizontal: 4 },
+  result: { paddingTop: 18, paddingBottom: 30, paddingHorizontal: 4 },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 12, borderTopWidth: StyleSheet.hairlineWidth, borderColor: dark.line, paddingVertical: 14, paddingHorizontal: 4 },
+  word: { fontSize: 18, fontWeight: '800', letterSpacing: -0.3 },
+  meaning: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 4 },
+  outcome: { fontSize: 14, fontWeight: '600', color: dark.mute },
 });

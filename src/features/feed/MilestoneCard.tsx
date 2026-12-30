@@ -24,7 +24,7 @@ export function MilestoneCard({ count, onNext }: { count: number; onNext: () => 
 }
 
 const styles = StyleSheet.create({
-  card: { flex: 1, borderRadius: 28, padding: 24, backgroundColor: '#FFE27A' },
+  card: { flex: 1, borderRadius: 28, padding: 24, backgroundColor: colors.mark },
   body: { flex: 1, justifyContent: 'center' },
   count: { color: colors.ink, fontSize: 84, fontWeight: '900', letterSpacing: -3 },
   sub: { color: colors.ink, fontSize: 24, fontWeight: '800', marginTop: 2 },

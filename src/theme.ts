@@ -15,6 +15,11 @@ export const colors = {
   night: '#14161B',
   nightLine: '#262A33',
   nightMute: '#8A8F99',
+  /** Text and thin marks on the dark background. */
+  good: '#3BE08A',
+  bad: '#FF7A7E',
+  /** Marks the word in its example sentence; also the celebration card. */
+  mark: '#FFE27A',
   cardRight: '#0E9A57',
   cardWrong: '#B8344A',
 } as const;

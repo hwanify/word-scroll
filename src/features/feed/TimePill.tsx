@@ -30,7 +30,7 @@ export function TimePill() {
       <View style={styles.track}>
         <View style={[styles.fill, { width: `${Math.min(100, (min / MAX_TIME_MIN) * 100)}%` }]} />
       </View>
-      <T style={[styles.text, up && { color: '#3BE08A' }]}>
+      <T style={[styles.text, up && { color: colors.good }]}>
         {min}분{up ? ' ▲' : ''}
       </T>
     </View>
@@ -40,6 +40,6 @@ export function TimePill() {
 const styles = StyleSheet.create({
   pill: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: 'rgba(255,255,255,0.1)', borderRadius: 999, paddingVertical: 7, paddingHorizontal: 12 },
   track: { width: 56, height: 6, borderRadius: 3, backgroundColor: 'rgba(255,255,255,0.18)', overflow: 'hidden' },
-  fill: { height: 6, backgroundColor: '#3BE08A', borderRadius: 3 },
+  fill: { height: 6, backgroundColor: colors.good, borderRadius: 3 },
   text: { color: colors.white, fontWeight: '800', fontSize: 14 },
 });

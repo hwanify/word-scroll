@@ -205,5 +205,5 @@ const styles = StyleSheet.create({
   choice: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 18, borderBottomWidth: StyleSheet.hairlineWidth, borderColor: dark.line },
   foot: { fontSize: 14, marginTop: 16 },
   text: { fontSize: 16, lineHeight: 25, marginTop: 14 },
-  note: { marginTop: 16, color: '#FF7A7E', fontWeight: '600', lineHeight: 22 },
+  note: { marginTop: 16, color: colors.bad, fontWeight: '600', lineHeight: 22 },
 });

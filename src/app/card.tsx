@@ -1,74 +1,66 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { DarkScreen, DMuted, DText, dark } from '@/components/dark';
+import { DarkScreen, DText, dark } from '@/components/dark';
 import { APP_NAME } from '@/constants';
+import { rightToday } from '@/core/review';
 import { daySummary } from '@/core/summary';
+import { wordById } from '@/core/words';
 import { closeScreen } from '@/navigation';
 import { useAppStore, useNow } from '@/store/app-store';
 import { colors } from '@/theme';
 
 const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
 
-/** Today's summary card, 9:16 like a story, in the word feed's look. (Sharing is on hold.) */
+/** Today's summary as one big card: words and the minutes they opened, then the words themselves. */
 export default function SummaryCard() {
   const now = useNow(60_000);
   const time = useAppStore((s) => s.time);
+  const study = useAppStore((s) => s.study);
   const s = daySummary(time, now);
   const d = new Date(s.day);
+  const words = rightToday(study, now).flatMap((id) => wordById(id)?.word ?? []);
 
   return (
     <DarkScreen
       title="오늘의 결산"
+      fill
       right={
         <Pressable accessibilityRole="button" accessibilityLabel="닫기" onPress={closeScreen} hitSlop={12}>
           <Ionicons name="close" size={26} color={dark.mute} />
         </Pressable>
       }
     >
-      <View style={styles.card} accessible accessibilityLabel={`${d.getMonth() + 1}월 ${d.getDate()}일 오늘 릴스 ${s.minutes}분, 영어 단어 ${s.words}개, 연속 ${s.streak}일`}>
+      <View style={styles.card}>
         <View style={styles.top}>
-          <DText style={styles.date} maxFontSizeMultiplier={1.3}>
+          <DText style={styles.small} maxFontSizeMultiplier={1.3}>
             {d.getMonth() + 1}월 {d.getDate()}일 ({WEEKDAYS[d.getDay()]})
           </DText>
-          <DText style={styles.date} maxFontSizeMultiplier={1.3}>
-            연속 {s.streak}일
-          </DText>
+          {s.streak > 0 && (
+            <DText style={styles.small} maxFontSizeMultiplier={1.3}>
+              연속 {s.streak}일
+            </DText>
+          )}
         </View>
-        <View style={{ flex: 1, justifyContent: 'center' }}>
-          <DText style={styles.label} maxFontSizeMultiplier={1.3}>
-            오늘 릴스
+        <DText style={styles.big} maxFontSizeMultiplier={1.2} adjustsFontSizeToFit numberOfLines={2}>
+          {s.words > 0 ? `단어 ${s.words}개로\n릴스 ${s.minutes}분` : '아직 맞힌\n단어가 없어요'}
+        </DText>
+        {words.length > 0 && (
+          <DText style={styles.words} numberOfLines={9}>
+            {words.join(', ')}
           </DText>
-          <DText style={styles.big} maxFontSizeMultiplier={1.2}>
-            {s.minutes}분
-          </DText>
-          <View style={styles.eq}>
-            <View style={styles.eqLine} />
-            <DText style={styles.eqText}>=</DText>
-            <View style={styles.eqLine} />
-          </View>
-          <DText style={styles.label} maxFontSizeMultiplier={1.3}>
-            영어 단어
-          </DText>
-          <DText style={styles.big} maxFontSizeMultiplier={1.2}>
-            {s.words}개
-          </DText>
-        </View>
-        <DText style={styles.brand}>{APP_NAME}</DText>
+        )}
+        <View style={{ flex: 1, minHeight: 24 }} />
+        <DText style={styles.small}>{APP_NAME}</DText>
       </View>
-      {s.words === 0 && <DMuted style={{ textAlign: 'center', marginTop: 14 }}>오늘은 아직 맞힌 단어가 없어요</DMuted>}
     </DarkScreen>
   );
 }
 
 const styles = StyleSheet.create({
-  card: { width: '100%', maxWidth: 340, aspectRatio: 9 / 16, alignSelf: 'center', backgroundColor: colors.accent, borderRadius: 28, padding: 24, marginTop: 6 },
+  card: { flex: 1, backgroundColor: colors.accent, borderRadius: 28, padding: 24 },
   top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  date: { color: 'rgba(255,255,255,0.85)', fontWeight: '800', fontSize: 14 },
-  label: { color: 'rgba(255,255,255,0.85)', fontWeight: '800', fontSize: 17 },
-  big: { fontWeight: '900', fontSize: 62, letterSpacing: -2, lineHeight: 70 },
-  eq: { flexDirection: 'row', alignItems: 'center', gap: 10, marginVertical: 10 },
-  eqLine: { flex: 1, height: 2, backgroundColor: 'rgba(255,255,255,0.25)' },
-  eqText: { fontWeight: '900', fontSize: 22, color: 'rgba(255,255,255,0.7)' },
-  brand: { fontWeight: '900', fontSize: 14, color: 'rgba(255,255,255,0.85)' },
+  small: { color: 'rgba(255,255,255,0.85)', fontWeight: '600', fontSize: 14 },
+  big: { fontWeight: '900', fontSize: 46, letterSpacing: -1.6, lineHeight: 58, marginTop: 28 },
+  words: { fontSize: 20, lineHeight: 32, fontWeight: '600', color: 'rgba(255,255,255,0.85)', marginTop: 24, paddingTop: 24, borderTopWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(255,255,255,0.35)' },
 });

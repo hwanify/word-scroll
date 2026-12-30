@@ -80,7 +80,7 @@ export default function Settings() {
             <DRow title={picker.saving ? '저장하는 중…' : picker.count > 0 ? '앱 바꾸기' : '잠글 앱 고르기'} onPress={picker.saving ? undefined : pick} right={chevron} />
           </View>
         )}
-        {note ? <DMuted style={[styles.text, { color: '#FF7A7E' }]}>{note}</DMuted> : null}
+        {note ? <DMuted style={[styles.text, { color: colors.bad }]}>{note}</DMuted> : null}
       </DSection>
 
       <DSection title="단어장">
@@ -118,7 +118,7 @@ export default function Settings() {
               right={notify === null ? null : <DMuted style={{ fontSize: 15, color: notify ? dark.mute : dark.text }}>{notify ? '켜짐' : '켜기'}</DMuted>}
             />
           )}
-          <DRow title="모든 기록 지우기" sub="기록은 이 폰에만 있어요" color="#FF7A7E" onPress={erase} />
+          <DRow title="모든 기록 지우기" sub="기록은 이 폰에만 있어요" color={colors.bad} onPress={erase} />
           {native && <DRow title="잠금 진단" onPress={() => setDiagnose((x) => !x)} right={chevron} />}
           {native && diagnose && <Mono style={styles.diagnose}>{blocker.diagnose()}</Mono>}
         </View>

@@ -114,7 +114,7 @@ export function WordCard({
             <T style={[styles.backMeaning, { flex: 1 }]}>{word.meaning}</T>
           </View>
           <View style={styles.example}>
-            <Example sentence={word.example} word={word.word} size={19} color={colors.white} strong="#FFE27A" />
+            <Example sentence={word.example} word={word.word} size={19} color={colors.white} strong={colors.mark} />
             {word.exampleKo ? <T style={styles.exampleKo}>{word.exampleKo}</T> : null}
           </View>
           {!right && item.picked !== null && (
