@@ -1,9 +1,9 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
 import { useMemo } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
-import { DarkCard, DarkScreen, DMuted, DText, dark } from '@/components/dark';
+import { DarkCard, DarkScreen, DMuted, DRow, DText, dark } from '@/components/dark';
 import { Button } from '@/components/ui';
 import { MAX_TIME_MIN } from '@/constants';
 import { deckById } from '@/core/decks';
@@ -63,24 +63,14 @@ export default function Today() {
         </View>
       </View>
 
-      <Link label="오늘의 결산" onPress={() => router.push('/card')} />
-      <Link
-        label={blocker.kind === 'ios-screentime' ? `잠근 앱 ${picker.count}개` : '잠근 앱'}
-        onPress={() => router.navigate('/settings')}
-      />
-      {!open && <EmergencyUnlock dark />}
+      <DRow title="오늘의 결산" onPress={() => router.push('/card')} right={chevron} />
+      <DRow title={blocker.kind === 'ios-screentime' ? `잠근 앱 ${picker.count}개` : '잠근 앱'} onPress={() => router.navigate('/settings')} right={chevron} />
+      {!open && <EmergencyUnlock />}
     </DarkScreen>
   );
 }
 
-function Link({ label, onPress }: { label: string; onPress: () => void }) {
-  return (
-    <Pressable accessibilityRole="button" onPress={onPress} style={({ pressed }) => [styles.link, styles.line, pressed && { opacity: 0.6 }]}>
-      <DText style={styles.name}>{label}</DText>
-      <Ionicons name="chevron-forward" size={18} color={dark.mute} />
-    </Pressable>
-  );
-}
+const chevron = <Ionicons name="chevron-forward" size={18} color={dark.mute} />;
 
 const styles = StyleSheet.create({
   time: { marginTop: 6, padding: 20, borderRadius: 24 },
@@ -92,7 +82,6 @@ const styles = StyleSheet.create({
   part: { paddingVertical: 22, paddingHorizontal: 4 },
   line: { borderTopWidth: StyleSheet.hairlineWidth, borderColor: dark.line },
   row: { flexDirection: 'row', justifyContent: 'space-between' },
-  name: { fontSize: 16, fontWeight: '700' },
+  name: { fontSize: 17, fontWeight: '700' },
   of: { fontSize: 16, fontWeight: '500', color: dark.mute },
-  link: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 18, paddingHorizontal: 4 },
 });

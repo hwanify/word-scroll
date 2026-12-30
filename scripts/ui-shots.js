@@ -57,7 +57,13 @@ const FEED = { ...USED, review: 0 };
     pg.on('pageerror', (e) => console.log('PAGE ERROR', route, e.message));
     if (state) await pg.addInitScript((s) => { if (!sessionStorage.seeded) { localStorage.setItem('wordscroll-v1', s); sessionStorage.seeded = 1; } }, state);
     await pg.goto(base + route);
-    await pg.waitForTimeout(2200);
+    // Wait for the screen itself (its title or a button), then for icons and entry animations.
+    await pg.waitForFunction(() => {
+      const root = document.querySelector('#root');
+      return root && [...root.querySelectorAll('div')].some((e) => e.childElementCount === 0 && e.innerText.trim() && e.getBoundingClientRect().top < innerHeight / 2);
+    }, null, { timeout: 30000 });
+    await pg.evaluate(() => document.fonts.ready);
+    await pg.waitForTimeout(1200);
     return pg;
   };
   const shot = async (pg, name) => {
@@ -118,6 +124,16 @@ const FEED = { ...USED, review: 0 };
     plain('card', '/card', seed(USED)),
     plain('settings', '/settings', seed(USED)),
     (async () => {
+      if (!want('settings-end')) return;
+      const pg = await open('/settings', seed(USED));
+      await pg.getByRole('button', { name: /^긴급 해제/ }).scrollIntoViewIfNeeded();
+      await pg.getByRole('button', { name: /^긴급 해제/ }).click();
+      await pg.mouse.move(200, 400);
+      await pg.mouse.wheel(0, 3000);
+      await pg.waitForTimeout(1200);
+      await shot(pg, 'settings-end');
+    })(),
+    (async () => {
       if (!want('word', 'word-ko', 'right', 'milestone', 'wrong', 'summary')) return;
       const pg = await open('/', seed(FEED));
       const got = {};
@@ -142,14 +158,23 @@ const FEED = { ...USED, review: 0 };
       await shot(pg, 'round-done');
     })(),
     (async () => {
-      if (!want('start1', 'start2', 'start3', 'start4')) return;
+      if (!want('start1', 'start1-done', 'start2', 'start3', 'start4')) return;
       const pg = await open('/onboarding');
-      for (let i = 1; i <= 4; i++) { await shot(pg, `start${i}`); if (i < 4) { await pg.getByRole('button').last().click(); await pg.waitForTimeout(600); } }
+      const go = async (name) => { await pg.getByRole('button', { name }).click(); await pg.waitForTimeout(1500); };
+      await shot(pg, 'start1');
+      await go(/^2번 습관/);
+      await shot(pg, 'start1-done');
+      await go('다음 단어');
+      await shot(pg, 'start2');
+      await go(/^수능/);
+      await shot(pg, 'start3');
+      await go(/^2등급/);
+      await shot(pg, 'start4');
     })(),
   ];
   await Promise.all(jobs);
 
-  const order = ['today', 'today-full', 'today-new', 'word', 'word-ko', 'right', 'wrong', 'milestone', 'summary', 'review', 'review-empty', 'round', 'round-done', 'card', 'settings', 'start1', 'start2', 'start3', 'start4'];
+  const order = ['today', 'today-full', 'today-new', 'word', 'word-ko', 'right', 'wrong', 'milestone', 'summary', 'review', 'review-empty', 'round', 'round-done', 'card', 'settings', 'settings-end', 'start1', 'start1-done', 'start2', 'start3', 'start4'];
   const names = order.filter((n) => taken.includes(n));
   const html = names.map((n) => `<div><p>${n}</p><img src="data:image/png;base64,${fs.readFileSync(path.join(out, `${n}.png`)).toString('base64')}"></div>`).join('');
   const cols = Math.min(6, names.length);

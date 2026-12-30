@@ -22,12 +22,15 @@ export function WordCard({
   onChoose,
   onNext,
   tapNext = false,
+  practice = false,
 }: {
   item: WordItem;
   onChoose: (choice: number) => void;
   onNext: () => void;
   /** Not in a swipe feed (review round): show a plain "next" button instead of the swipe hint. */
   tapNext?: boolean;
+  /** The try-it card of the first setup: one question, no progress line, marked as practice. */
+  practice?: boolean;
 }) {
   const q = item.question;
   const word = wordById(q.wordId)!;
@@ -56,8 +59,10 @@ export function WordCard({
 
   return (
     <Animated.View style={[styles.card, { backgroundColor: bg, transform: [{ perspective: 900 }, { rotateY }] }]}>
-      <Steps on={Array.from({ length: item.size }, (_, i) => i <= item.pos)} label={`${item.size}개 중 ${item.pos + 1}번째`} />
-      <T style={styles.meta}>{showBack ? (right ? '정답' : '오답') : q.review && !tapNext ? '복습' : q.check ? '한 번 더' : ' '}</T>
+      {!practice && <Steps on={Array.from({ length: item.size }, (_, i) => i <= item.pos)} label={`${item.size}개 중 ${item.pos + 1}번째`} />}
+      <T style={[styles.meta, practice && { marginTop: 0 }]}>
+        {showBack ? (right ? '정답' : '오답') : practice ? '연습 문제' : q.review && !tapNext ? '복습' : q.check ? '한 번 더' : ' '}
+      </T>
 
       {!showBack ? (
         <>

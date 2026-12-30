@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { ScrollView, StyleSheet, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { colors, MAX_WIDTH } from '@/theme';
@@ -69,10 +69,44 @@ export function DMuted({ children, style, numberOfLines }: { children: ReactNode
   );
 }
 
+/** One line of a list: title, a quiet note under it, something on the right. Lines above, no box. */
+export function DRow({
+  title,
+  sub,
+  right,
+  onPress,
+  selected,
+  color = dark.text,
+}: {
+  title: string;
+  sub?: string;
+  right?: ReactNode;
+  onPress?: () => void;
+  /** Set for pick-one lists. */
+  selected?: boolean;
+  color?: string;
+}) {
+  return (
+    <Pressable
+      accessibilityRole={selected === undefined ? 'button' : 'radio'}
+      accessibilityState={{ selected, disabled: !onPress }}
+      disabled={!onPress}
+      onPress={onPress}
+      style={({ pressed }) => [styles.row, pressed && { opacity: 0.5 }]}
+    >
+      <View style={{ flex: 1, gap: 2 }}>
+        <T style={{ color, fontSize: 17, fontWeight: '700' }}>{title}</T>
+        {sub ? <T style={{ color: dark.mute, fontSize: 14, lineHeight: 20 }}>{sub}</T> : null}
+      </View>
+      {right}
+    </Pressable>
+  );
+}
+
 /** Small section heading inside a dark screen. */
 export function DSection({ title, children, style }: { title: string; children: ReactNode; style?: StyleProp<ViewStyle> }) {
   return (
-    <View style={[{ marginTop: 22, gap: 8 }, style]}>
+    <View style={[{ marginTop: 34, gap: 10 }, style]}>
       <T style={styles.section}>{title}</T>
       {children}
     </View>
@@ -87,5 +121,6 @@ const styles = StyleSheet.create({
   body: { paddingHorizontal: 16, paddingBottom: 28 },
   footer: { paddingHorizontal: 16, paddingBottom: 12, paddingTop: 8 },
   card: { backgroundColor: dark.card, borderRadius: 22, borderWidth: 1, borderColor: dark.line, padding: 16 },
-  section: { color: dark.mute, fontWeight: '800', fontSize: 13, letterSpacing: 0.3, marginLeft: 4 },
+  section: { color: dark.mute, fontWeight: '600', fontSize: 14, marginLeft: 4 },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 14, paddingHorizontal: 4, borderTopWidth: StyleSheet.hairlineWidth, borderColor: dark.line },
 });

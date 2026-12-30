@@ -2,7 +2,6 @@ import type { ReactNode } from 'react';
 import {
   Platform,
   Pressable,
-  ScrollView,
   StyleSheet,
   Text,
   View,
@@ -11,42 +10,9 @@ import {
   type TextStyle,
   type ViewStyle,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import Svg, { Circle } from 'react-native-svg';
 
-import { colors, font, MAX_WIDTH, radius } from '@/theme';
-
-/* ---------- layout ---------- */
-
-export function Screen({
-  children,
-  scroll = true,
-  bg = colors.paper,
-  edges = ['top', 'bottom'],
-  footer,
-}: {
-  children: ReactNode;
-  scroll?: boolean;
-  bg?: string;
-  edges?: ('top' | 'bottom')[];
-  footer?: ReactNode;
-}) {
-  const inner = scroll ? (
-    <ScrollView contentContainerStyle={styles.scrollContent} keyboardShouldPersistTaps="handled">
-      {children}
-    </ScrollView>
-  ) : (
-    <View style={[styles.scrollContent, { flex: 1 }]}>{children}</View>
-  );
-  return (
-    <SafeAreaView style={[styles.screen, { backgroundColor: bg }]} edges={edges}>
-      <View style={styles.column}>
-        <View style={{ flex: 1 }}>{inner}</View>
-        {footer ? <View style={styles.footer}>{footer}</View> : null}
-      </View>
-    </SafeAreaView>
-  );
-}
+import { colors, font, radius } from '@/theme';
 
 /* ---------- text ---------- */
 
@@ -55,9 +21,6 @@ type TProps = TextProps & { style?: StyleProp<TextStyle>; children: ReactNode };
 export function T({ style, ...rest }: TProps) {
   // Korean lines break between words, not in the middle of one.
   return <Text lineBreakStrategyIOS="hangul-word" {...rest} style={[styles.text, style]} />;
-}
-export function H1(p: TProps) {
-  return <T {...p} style={[styles.h1, p.style]} />;
 }
 export function H2(p: TProps) {
   return <T {...p} style={[styles.h2, p.style]} />;
@@ -247,12 +210,7 @@ export function Divider() {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1 },
-  column: { flex: 1, width: '100%', maxWidth: MAX_WIDTH, alignSelf: 'center' },
-  scrollContent: { paddingHorizontal: 24, paddingTop: 12, paddingBottom: 24, flexGrow: 1 },
-  footer: { paddingHorizontal: 24, paddingBottom: 16, paddingTop: 8 },
   text: { color: colors.ink, fontFamily: font.family, fontSize: 15, ...Platform.select({ web: { wordBreak: 'keep-all' } as object, default: {} }) },
-  h1: { fontSize: 28, fontWeight: '800', letterSpacing: -0.8, lineHeight: 36 },
   h2: { fontSize: 20, fontWeight: '800', letterSpacing: -0.4 },
   muted: { color: colors.mute, fontSize: 14, lineHeight: 21 },
   mono: { fontFamily: font.mono, fontWeight: '700' },

@@ -1,32 +1,53 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { HowItWorks } from '@/components/HowItWorks';
-import { Button, H1, Muted, Row, Screen, T } from '@/components/ui';
-import { APP_NAME } from '@/constants';
+import { DMuted, DText, dark } from '@/components/dark';
+import { Button, T } from '@/components/ui';
+import { APP_NAME, SECONDS_PER_WORD } from '@/constants';
 import { DECKS, deckById, type DeckId } from '@/core/decks';
-import { LEVEL_LABEL, wordsOf, type Level } from '@/core/words';
+import { wordsOf, type Level } from '@/core/words';
+import { WordCard } from '@/features/feed/WordCard';
 import { useLockPicker } from '@/features/lock/LockPicker';
 import { planDailySummaries } from '@/features/summary/schedule';
 import { blocker } from '@/lock/blocker';
 import { syncLock } from '@/lock/sync';
 import { requestNotifications } from '@/platform/notifications';
 import { useAppStore } from '@/store/app-store';
-import { colors } from '@/theme';
+import { colors, MAX_WIDTH } from '@/theme';
+
+import type { WordItem } from '@/core/feed';
 
 const STEPS = 4;
 
-/** 1. what it is  2. word book  3. starting level  4. apps to lock + Screen Time permission */
+/** The question to try on the first page: "habit" from the 수능 book. It doesn't count for anything. */
+const TRY: WordItem = {
+  kind: 'word',
+  key: 'try',
+  batch: 0,
+  pos: 0,
+  size: 1,
+  question: { wordId: 's0023', direction: 'en-ko', prompt: 'habit', choices: ['날씨', '습관', '선물', '실수'], answerIndex: 1, review: false },
+  picked: null,
+  added: SECONDS_PER_WORD,
+};
+
+/**
+ * 1. try one word card  2. word book  3. starting level  4. apps to lock + Screen Time permission.
+ * Picking a word book or a level goes straight to the next page.
+ */
 export default function Onboarding() {
   const complete = useAppStore((s) => s.completeOnboarding);
   const [step, setStep] = useState(0);
-  const [deck, setDeck] = useState<DeckId>('toeic');
-  const [level, setLevel] = useState<Level>('core');
+  const [tried, setTried] = useState(TRY);
+  const [deck, setDeck] = useState<DeckId | null>(null);
+  const [level, setLevel] = useState<Level | null>(null);
   const [note, setNote] = useState('');
   const native = blocker.kind === 'ios-screentime';
   const picker = useLockPicker();
+  const book = deckById(deck ?? 'toeic');
 
   const pickApps = async () => {
     setNote('');
@@ -34,7 +55,7 @@ export default function Onboarding() {
   };
 
   const finish = async () => {
-    complete({ deck, level });
+    complete({ deck: book.id, level: level ?? 'core' });
     // Lock right away: the picked apps start with 0 minutes.
     void syncLock();
     if (native) await requestNotifications();
@@ -42,130 +63,147 @@ export default function Onboarding() {
     router.replace('/');
   };
 
-  const footer =
-    step === 0 ? (
-      <Button label="다음" onPress={() => setStep(1)} />
-    ) : step === 1 ? (
-      <Button label="다음" onPress={() => setStep(2)} />
-    ) : step === 2 ? (
-      <Button label="다음" onPress={() => setStep(3)} />
-    ) : !native ? (
-      <Button label="시작하기" onPress={finish} />
-    ) : picker.count > 0 ? (
-      <Button label={`${picker.count}개 잠그고 시작하기`} onPress={finish} disabled={picker.saving} />
-    ) : (
-      <View style={{ gap: 6 }}>
-        <Button label={picker.saving ? '저장하는 중…' : '허용하고 잠글 앱 고르기'} onPress={pickApps} disabled={picker.saving} />
-        {picker.closedOnce && <Button variant="ghost" label="일단 넘어가기 (설정에서 다시 고를 수 있어요)" onPress={finish} />}
-      </View>
-    );
-
   return (
-    <Screen footer={footer}>
+    <SafeAreaView style={styles.screen} edges={['top', 'bottom']}>
       {picker.element}
-      <Row style={{ gap: 6, marginTop: 4 }}>
-        {Array.from({ length: STEPS }, (_, i) => (
-          <View key={i} style={[styles.progress, { backgroundColor: i <= step ? colors.accent : colors.line }]} />
-        ))}
-      </Row>
-      {step > 0 && (
-        <Pressable accessibilityRole="button" onPress={() => setStep(step - 1)} style={{ marginTop: 16 }}>
-          <T style={{ color: colors.mute, fontWeight: '600' }}>이전</T>
-        </Pressable>
-      )}
-
-      {step === 0 && (
-        <View style={{ marginTop: 40 }}>
-          <T style={styles.brand}>{APP_NAME}</T>
-          <H1 style={{ marginTop: 10 }}>단어 1개 맞히면{'\n'}릴스 1분이 열려요</H1>
-          <Muted style={{ marginTop: 10 }}>시간을 다 쓰면 다시 잠겨요.</Muted>
-          <HowItWorks />
+      <View style={styles.column}>
+        <View style={styles.steps} accessible accessibilityLabel={`${STEPS}단계 중 ${step + 1}단계`}>
+          {Array.from({ length: STEPS }, (_, i) => (
+            <View key={i} style={[styles.piece, i <= step && { backgroundColor: colors.white }]} />
+          ))}
         </View>
-      )}
+        {step > 0 && (
+          <Pressable accessibilityRole="button" onPress={() => setStep(step - 1)} hitSlop={12} style={styles.back}>
+            <DMuted style={{ fontSize: 15, fontWeight: '600' }}>이전</DMuted>
+          </Pressable>
+        )}
 
-      {step === 1 && (
-        <View style={{ marginTop: 20 }}>
-          <H1>어떤 단어를{'\n'}외울까요?</H1>
-          <Muted style={{ marginTop: 8 }}>나중에 바꿀 수 있어요.</Muted>
-          <View style={styles.choices}>
-            {DECKS.filter((d) => wordsOf(d.id).length > 0).map((d) => (
-              <Choice key={d.id} active={deck === d.id} onPress={() => setDeck(d.id)} title={d.name} sub={`${d.desc} · ${wordsOf(d.id).length.toLocaleString('ko-KR')}개`} />
-            ))}
-          </View>
-        </View>
-      )}
+        {step === 0 && (
+          <>
+            <DText style={[styles.title, { marginTop: 24, marginBottom: 20 }]} maxFontSizeMultiplier={1.2}>
+              {/* Says the rest of the rule once the card is answered. */}
+              {tried.picked === null
+                ? '단어 1개 맞히면\n릴스 1분이 열려요'
+                : tried.picked === TRY.question.answerIndex
+                  ? '1분을 다 쓰면\n다시 잠겨요'
+                  : '틀려도 괜찮아요\n나중에 또 나와요'}
+            </DText>
+            <View style={styles.card}>
+              <WordCard item={tried} onChoose={(picked) => setTried({ ...TRY, picked })} onNext={() => setStep(1)} tapNext practice />
+            </View>
+          </>
+        )}
 
-      {step === 2 && (
-        <View style={{ marginTop: 20 }}>
-          <H1>{deckById(deck).levelQuestion}</H1>
-          <Muted style={{ marginTop: 8 }}>나중에 바꿀 수 있어요.</Muted>
-          <View style={styles.choices}>
-            {deckById(deck).levels.map((o) => (
-              <Choice
-                key={o.level}
-                active={level === o.level}
-                onPress={() => setLevel(o.level)}
-                title={o.title}
-                sub={`${o.note} · ${LEVEL_LABEL[o.level]} 단어`}
-              />
-            ))}
-          </View>
-        </View>
-      )}
+        {step === 1 && (
+          <ScrollView showsVerticalScrollIndicator={false}>
+            <DText style={styles.title}>어떤 단어를{'\n'}외울까요?</DText>
+            <View style={styles.choices}>
+              {DECKS.filter((d) => wordsOf(d.id).length > 0).map((d) => (
+                <Choice
+                  key={d.id}
+                  active={deck === d.id}
+                  title={d.name}
+                  sub={d.desc}
+                  onPress={() => {
+                    // Another book asks a different level question, so a level picked before no longer fits.
+                    if (deck !== d.id) setLevel(null);
+                    setDeck(d.id);
+                    setStep(2);
+                  }}
+                />
+              ))}
+            </View>
+            <DMuted style={styles.foot}>나중에 바꿀 수 있어요.</DMuted>
+          </ScrollView>
+        )}
 
-      {step === 3 && (
-        <View style={{ marginTop: 20 }}>
-          <H1>무엇을 잠글까요?</H1>
-          {native ? (
-            <>
-              <Muted style={{ marginTop: 8 }}>
-                아이폰 스크린타임 권한을 허용한 뒤 잠글 앱을 골라 주세요. 어떤 앱을 골랐는지는 애플만 알고 {APP_NAME}은(는) 몰라요.
-              </Muted>
-              {picker.count > 0 && (
-                <Pressable accessibilityRole="button" onPress={pickApps} style={{ marginTop: 16 }}>
-                  <T style={{ fontWeight: '700' }}>
-                    {picker.count}개 골랐어요 <T style={{ color: colors.mute, fontWeight: '600' }}>· 다시 고르기</T>
-                  </T>
-                </Pressable>
+        {step === 2 && (
+          <ScrollView showsVerticalScrollIndicator={false}>
+            <DText style={styles.title}>{book.levelQuestion}</DText>
+            <View style={styles.choices}>
+              {book.levels.map((o) => (
+                <Choice
+                  key={o.level}
+                  active={level === o.level}
+                  title={o.title}
+                  sub={o.note}
+                  onPress={() => {
+                    setLevel(o.level);
+                    setStep(3);
+                  }}
+                />
+              ))}
+            </View>
+          </ScrollView>
+        )}
+
+        {step === 3 && (
+          <>
+            <ScrollView showsVerticalScrollIndicator={false}>
+              <DText style={styles.title}>{picker.count > 0 ? `${picker.count}개를\n잠글게요` : '어떤 앱을\n잠글까요?'}</DText>
+              {!native ? (
+                <DMuted style={styles.text}>{blocker.description}</DMuted>
+              ) : picker.count > 0 ? (
+                <>
+                  <DMuted style={styles.text}>다음에 뜨는 알림도 허용해 주세요. 잠금 화면에서 {APP_NAME}으로 넘어올 때 필요해요.</DMuted>
+                  <Pressable accessibilityRole="button" onPress={pickApps} hitSlop={10} style={{ marginTop: 20, alignSelf: 'flex-start' }}>
+                    <DText style={{ fontWeight: '700', textDecorationLine: 'underline' }}>다시 고르기</DText>
+                  </Pressable>
+                </>
+              ) : (
+                <DMuted style={styles.text}>스크린타임 권한을 허용하면 고를 수 있어요. 어떤 앱을 골랐는지는 {APP_NAME}도 볼 수 없어요.</DMuted>
               )}
-              <Muted style={{ marginTop: 16, fontSize: 13 }}>시작하면 알림 허용도 물어봐요. 잠금 화면 버튼과 밤 10시 결산에 써요.</Muted>
-            </>
-          ) : (
-            <Muted style={{ marginTop: 8 }}>{blocker.description}</Muted>
-          )}
-          {note ? <T style={styles.note}>{note}</T> : null}
-        </View>
-      )}
-    </Screen>
+              {note ? <T style={styles.note}>{note}</T> : null}
+            </ScrollView>
+            <View style={{ gap: 6 }}>
+              {!native ? (
+                <Button label="시작하기" onPress={finish} />
+              ) : picker.count > 0 ? (
+                <Button label="잠그고 시작하기" onPress={finish} disabled={picker.saving} />
+              ) : (
+                <>
+                  <Button label={picker.saving ? '저장하는 중…' : '잠글 앱 고르기'} onPress={pickApps} disabled={picker.saving} />
+                  {picker.closedOnce && <Button variant="ghost" label="나중에 고르기" onPress={finish} />}
+                </>
+              )}
+            </View>
+          </>
+        )}
+      </View>
+    </SafeAreaView>
   );
 }
 
-/** One row of a pick-one list: plain line, title + note, radio on the right. */
+/** One row of a pick-one list. The check only shows on what was picked before (after "이전"). */
 function Choice({ active, onPress, title, sub }: { active: boolean; onPress: () => void; title: string; sub: string }) {
   return (
-    <Pressable accessibilityRole="radio" accessibilityState={{ selected: active }} onPress={onPress} style={styles.choice}>
-      <View style={{ flex: 1, gap: 2 }}>
-        <T style={{ fontSize: 17, fontWeight: '800', color: active ? colors.accent : colors.ink }}>{title}</T>
-        <Muted style={{ fontSize: 13 }}>{sub}</Muted>
+    <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ selected: active }}
+      onPress={onPress}
+      style={({ pressed }) => [styles.choice, pressed && { opacity: 0.5 }]}
+    >
+      <View style={{ flex: 1, gap: 3 }}>
+        <DText style={{ fontSize: 20, fontWeight: '700' }}>{title}</DText>
+        <DMuted style={{ fontSize: 14 }}>{sub}</DMuted>
       </View>
-      {active ? <Ionicons name="checkmark-circle" size={24} color={colors.accent} /> : <View style={styles.radio} />}
+      {active && <Ionicons name="checkmark" size={22} color={colors.white} />}
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  progress: { flex: 1, height: 4, borderRadius: 2 },
-  brand: { color: colors.accent, fontWeight: '800', fontSize: 15 },
-  choices: { marginTop: 24, borderTopWidth: StyleSheet.hairlineWidth, borderColor: colors.line },
-  choice: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 14,
-    paddingVertical: 15,
-    paddingHorizontal: 2,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderColor: colors.line,
-  },
-  radio: { width: 22, height: 22, borderRadius: 11, borderWidth: 2, borderColor: colors.line, margin: 1 },
-  note: { marginTop: 14, color: colors.wrong, fontWeight: '600' },
+  screen: { flex: 1, backgroundColor: dark.bg },
+  column: { flex: 1, width: '100%', maxWidth: MAX_WIDTH, alignSelf: 'center', paddingHorizontal: 20, paddingTop: 10, paddingBottom: 14 },
+  steps: { flexDirection: 'row', gap: 4 },
+  piece: { flex: 1, height: 3, borderRadius: 1.5, backgroundColor: 'rgba(255,255,255,0.25)' },
+  back: { alignSelf: 'flex-start', paddingVertical: 14 },
+  title: { fontSize: 28, lineHeight: 37, fontWeight: '800', letterSpacing: -0.7, marginTop: 10 },
+  // As wide as the cards in the feed.
+  card: { flex: 1, marginHorizontal: -6 },
+  choices: { marginTop: 24, borderTopWidth: StyleSheet.hairlineWidth, borderColor: dark.line },
+  choice: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 18, borderBottomWidth: StyleSheet.hairlineWidth, borderColor: dark.line },
+  foot: { fontSize: 14, marginTop: 16 },
+  text: { fontSize: 16, lineHeight: 25, marginTop: 14 },
+  note: { marginTop: 16, color: '#FF7A7E', fontWeight: '600', lineHeight: 22 },
 });
