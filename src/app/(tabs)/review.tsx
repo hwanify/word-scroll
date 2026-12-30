@@ -57,13 +57,9 @@ export default function Review() {
           <DText style={styles.heroBig} maxFontSizeMultiplier={1.2}>
             {due.length}개
           </DText>
-          <DText style={styles.heroSub}>틀린 단어만 모아 풀어요 · 맞히면 +1분</DText>
         </Pressable>
       ) : (
         <View style={styles.empty}>
-          <View style={styles.emptyIcon}>
-            <Ionicons name="checkmark" size={24} color="#0B2A1B" />
-          </View>
           <View style={{ flex: 1 }}>
             <DText style={styles.emptyTitle}>지금은 복습할 단어가 없어요</DText>
             <DMuted style={{ marginTop: 3 }}>
@@ -170,7 +166,6 @@ const styles = StyleSheet.create({
     padding: 18,
     marginTop: 6,
   },
-  emptyIcon: { width: 44, height: 44, borderRadius: 22, backgroundColor: '#3BE08A', alignItems: 'center', justifyContent: 'center' },
   emptyTitle: { fontSize: 17, fontWeight: '900' },
   hero: { borderRadius: 24, padding: 22, marginTop: 6 },
   heroLabel: {
@@ -179,12 +174,6 @@ const styles = StyleSheet.create({
     color: 'rgba(255,255,255,0.85)',
   },
   heroBig: { fontSize: 44, fontWeight: '900', letterSpacing: -1, marginTop: 4 },
-  heroSub: {
-    fontSize: 14,
-    fontWeight: '700',
-    color: 'rgba(255,255,255,0.85)',
-    marginTop: 6,
-  },
   how: { marginTop: 12 },
   howHead: {
     flexDirection: 'row',

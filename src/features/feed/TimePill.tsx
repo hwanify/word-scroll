@@ -1,4 +1,3 @@
-import Ionicons from '@expo/vector-icons/Ionicons';
 import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
@@ -26,10 +25,8 @@ export function TimePill() {
     };
   }, [min]);
 
-  const open = min >= 1;
   return (
     <View style={styles.pill} accessibilityLabel={`남은 시간 ${min}분`}>
-      <Ionicons name={open ? 'lock-open' : 'lock-closed'} size={14} color={open ? colors.charge : colors.nightMute} />
       <View style={styles.track}>
         <View style={[styles.fill, { width: `${Math.min(100, (min / MAX_TIME_MIN) * 100)}%` }]} />
       </View>

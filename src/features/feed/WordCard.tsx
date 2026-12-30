@@ -1,4 +1,3 @@
-import Ionicons from '@expo/vector-icons/Ionicons';
 import { useEffect, useState } from 'react';
 import { Animated, Pressable, StyleSheet, View } from 'react-native';
 
@@ -119,9 +118,7 @@ export function WordCard({
           <View style={{ flex: 1 }} />
           {right && <T style={styles.plus} maxFontSizeMultiplier={1.2}>{item.added > 0 ? `+${formatMinutes(item.added)}` : '시간이 가득 찼어요'}</T>}
           <Pressable accessibilityRole="button" accessibilityLabel="다음 단어" onPress={onNext} style={[styles.next, tapNext && styles.nextButton]} hitSlop={8}>
-            {!tapNext && <Ionicons name="arrow-up" size={18} color={colors.white} />}
             <T style={styles.nextText}>{tapNext ? '다음' : '위로 넘겨서 다음 단어'}</T>
-            {tapNext && <Ionicons name="arrow-forward" size={18} color={colors.white} />}
           </Pressable>
         </>
       )}
