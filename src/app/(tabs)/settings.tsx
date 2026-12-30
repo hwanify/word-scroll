@@ -1,7 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState, type ComponentRef } from 'react';
-import { StyleSheet, View, type ScrollView } from 'react-native';
+import { AppState, Linking, StyleSheet, View, type ScrollView } from 'react-native';
 
 import { DarkScreen, DMuted, DRow, DSection, dark } from '@/components/dark';
 import { Mono, Segmented } from '@/components/ui';
@@ -14,7 +14,7 @@ import { EmergencyUnlock } from '@/features/time/EmergencyUnlock';
 import { blocker } from '@/lock/blocker';
 import { syncLock } from '@/lock/sync';
 import { ask } from '@/platform/ask';
-import { notificationsAllowed, requestNotifications } from '@/platform/notifications';
+import { notificationsAllowed, notificationsBlocked, requestNotifications } from '@/platform/notifications';
 import { useAppStore } from '@/store/app-store';
 import { colors, radius } from '@/theme';
 
@@ -38,7 +38,11 @@ export default function Settings() {
   }, [apps]);
 
   useEffect(() => {
-    void notificationsAllowed().then(setNotify);
+    const check = () => void notificationsAllowed().then(setNotify);
+    check();
+    // Coming back from the 설정 app.
+    const sub = AppState.addEventListener('change', (st) => st === 'active' && check());
+    return () => sub.remove();
   }, []);
 
   const pick = async () => {
@@ -47,9 +51,12 @@ export default function Settings() {
   };
 
   const allowNotify = async () => {
+    if (await notificationsBlocked()) return void Linking.openSettings();
     const ok = await requestNotifications();
     setNotify(ok);
-    if (ok) void planDailySummaries();
+    if (!ok) return;
+    void planDailySummaries();
+    void blocker.refreshShield();
   };
 
   const erase = () =>
@@ -77,7 +84,7 @@ export default function Settings() {
         ) : (
           <View>
             {picker.count > 0 && (
-              // App names and icons are drawn by iOS in dark text, so they sit on a light inset.
+              // iOS draws the app names in black (set in modules/locked-apps), so they sit on a lighter inset.
               <View style={styles.apps}>
                 <LockedAppList />
               </View>
@@ -114,9 +121,9 @@ export default function Settings() {
           {native && (
             <DRow
               title="알림"
-              sub="밤 10시 결산, 잠금 화면에서 바로 단어로 오기"
+              sub={notify === false ? '켜야 잠금 화면에서 단어로 바로 올 수 있어요' : '밤 10시 결산, 잠금 화면에서 단어로 오기'}
               onPress={notify === false ? allowNotify : undefined}
-              right={notify === null ? null : <DMuted style={{ fontSize: 15, color: notify ? dark.mute : dark.text }}>{notify ? '켜짐' : '켜기'}</DMuted>}
+              right={notify === null ? null : <DMuted style={{ fontSize: 15, fontWeight: '600', color: notify ? dark.mute : dark.text }}>{notify ? '켜짐' : '켜기'}</DMuted>}
             />
           )}
           <DRow title="모든 기록 지우기" sub="기록은 이 폰에만 있어요" color={colors.bad} onPress={erase} />
@@ -132,6 +139,6 @@ const chevron = <Ionicons name="chevron-forward" size={18} color={dark.mute} />;
 
 const styles = StyleSheet.create({
   text: { fontSize: 14, lineHeight: 21, marginHorizontal: 4 },
-  apps: { backgroundColor: colors.paper, borderRadius: radius.md, paddingHorizontal: 12, marginBottom: 6 },
+  apps: { backgroundColor: '#C3C8D2', borderRadius: radius.md, paddingHorizontal: 14, marginBottom: 8 },
   diagnose: { fontSize: 10, color: dark.mute, marginHorizontal: 4, fontWeight: '500' },
 });

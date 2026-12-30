@@ -3,11 +3,13 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { Tap } from '@/components/Tap';
-import { Divider, Muted, Row, T } from '@/components/ui';
-import { colors } from '@/theme';
+import { Row, T } from '@/components/ui';
 
 import { PickedItemLabel, type PickedItem } from '../../../modules/locked-apps';
 import { removePicked, usePickedItems } from './LockPicker';
+
+/** Second text colour on the grey inset the list sits on. */
+const INK_SOFT = '#3E434D';
 
 const KIND_LABEL: Record<PickedItem['kind'], string> = { app: '앱', category: '카테고리', web: '웹사이트' };
 
@@ -27,7 +29,7 @@ export function LockedAppList() {
         const asking = confirm === item.token;
         return (
           <View key={item.token}>
-            {i > 0 && <Divider />}
+            {i > 0 && <View style={styles.line} />}
             <Row style={styles.row}>
               <View style={{ flex: 1, opacity: asking ? 0.45 : 1 }}>
                 {PickedItemLabel ? (
@@ -39,7 +41,7 @@ export function LockedAppList() {
               {asking ? (
                 <Row style={{ gap: 16 }}>
                   <Tap onPress={() => setConfirm(null)} hitSlop={10}>
-                    <T style={{ color: colors.mute, fontWeight: '600' }}>취소</T>
+                    <T style={{ color: INK_SOFT, fontWeight: '600' }}>취소</T>
                   </Tap>
                   <Tap
                     onPress={() => {
@@ -48,7 +50,7 @@ export function LockedAppList() {
                     }}
                     hitSlop={10}
                   >
-                    <T style={{ color: colors.wrong, fontWeight: '700' }}>빼기</T>
+                    <T style={{ color: '#A3121F', fontWeight: '700' }}>빼기</T>
                   </Tap>
                 </Row>
               ) : (
@@ -58,14 +60,14 @@ export function LockedAppList() {
                   hitSlop={12}
                   style={styles.remove}
                 >
-                  <Ionicons name="close" size={18} color={colors.mute} />
+                  <Ionicons name="close" size={18} color={INK_SOFT} />
                 </Tap>
               )}
             </Row>
           </View>
         );
       })}
-      {confirm && <Muted style={{ fontSize: 12, marginTop: 4 }}>빼면 이 앱은 단어를 풀지 않아도 열려요.</Muted>}
+      {confirm && <T style={styles.note}>빼면 이 앱은 단어를 풀지 않아도 열려요</T>}
     </View>
   );
 }
@@ -73,5 +75,7 @@ export function LockedAppList() {
 const styles = StyleSheet.create({
   row: { gap: 12, paddingVertical: 6, minHeight: 54 },
   label: { height: 44, width: '100%' },
-  remove: { width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.ground },
+  remove: { width: 32, height: 32, alignItems: 'flex-end', justifyContent: 'center' },
+  line: { height: StyleSheet.hairlineWidth, backgroundColor: 'rgba(20,22,27,0.25)' },
+  note: { color: INK_SOFT, fontSize: 13, paddingBottom: 12 },
 });

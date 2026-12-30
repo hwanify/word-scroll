@@ -60,6 +60,8 @@ export default function Onboarding() {
     // Lock right away: the picked apps start with 0 minutes.
     void syncLock();
     if (native) await requestNotifications();
+    // The lock screen's button works through a notification.
+    void blocker.refreshShield();
     void planDailySummaries();
     router.replace('/');
   };

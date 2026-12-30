@@ -6,7 +6,7 @@ import { DarkScreen, DText, dark } from '@/components/dark';
 import { Overflow } from '@/components/Overflow';
 import { APP_NAME } from '@/constants';
 import { rightToday } from '@/core/review';
-import { daySummary } from '@/core/summary';
+import { daySummary, summaryLines } from '@/core/summary';
 import { wordById } from '@/core/words';
 import { closeScreen } from '@/navigation';
 import { useAppStore, useNow } from '@/store/app-store';
@@ -45,7 +45,7 @@ export default function SummaryCard() {
           )}
         </View>
         <DText style={styles.big} maxFontSizeMultiplier={1.2} adjustsFontSizeToFit numberOfLines={2}>
-          {s.words > 0 ? `단어 ${s.words}개로\n릴스 ${s.minutes}분` : '아직 맞힌\n단어가 없어요'}
+          {summaryLines(s)}
         </DText>
         <Overflow color={colors.accent} style={styles.list}>{words.length > 0 && <DText style={styles.words}>{words.join(', ')}</DText>}</Overflow>
         <DText style={styles.small}>{APP_NAME}</DText>

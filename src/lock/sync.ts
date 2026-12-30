@@ -45,9 +45,12 @@ async function syncOnce({ restart = true }: { restart?: boolean } = {}): Promise
 export function useLockSync(enabled: boolean): void {
   useEffect(() => {
     if (!enabled || blocker.kind === 'simulated') return;
+    void blocker.refreshShield();
     void syncLock({ restart: false });
     const sub = AppState.addEventListener('change', (st) => {
-      if (st === 'active') void syncLock({ restart: false });
+      if (st !== 'active') return;
+      void blocker.refreshShield();
+      void syncLock({ restart: false });
     });
     return () => sub.remove();
   }, [enabled]);

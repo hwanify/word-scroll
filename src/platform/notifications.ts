@@ -6,7 +6,7 @@ import { Platform } from 'react-native';
 /**
  * Local notifications only (no push, no server):
  *  - the lock screen's button sends one (from the Screen Time extension) that opens the word feed,
- *  - the daily summary at 22:00 opens the summary card.
+ *  - the one at 22:00 opens the summary card, or the word feed if there is nothing to sum up yet.
  * Both carry the screen to open in their data: { route: '/' | '/card' }.
  */
 const ROUTES = ['/', '/card'] as const;
@@ -38,6 +38,17 @@ export async function requestNotifications(): Promise<boolean> {
     if (now.granted) return true;
     if (!now.canAskAgain) return false;
     return (await Notifications.requestPermissionsAsync({ ios: { allowAlert: true, allowSound: true, allowBadge: false } })).granted;
+  } catch {
+    return false;
+  }
+}
+
+/** Turned down before: iOS shows its dialog only once, after that only the 설정 app can turn it on. */
+export async function notificationsBlocked(): Promise<boolean> {
+  if (!supported) return false;
+  try {
+    const now = await Notifications.getPermissionsAsync();
+    return !now.granted && !now.canAskAgain;
   } catch {
     return false;
   }
