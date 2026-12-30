@@ -26,7 +26,7 @@ export function BottomBar({ state, navigateToTab }: BottomTabBarProps) {
   const due = dueCount(study, now);
 
   return (
-    <View style={[styles.bar, { paddingBottom: Math.max(insets.bottom, 10) }]}>
+    <View accessibilityRole="tablist" style={[styles.bar, { paddingBottom: Math.max(insets.bottom, 10) }]}>
       {state.routes.map((route, i) => {
         const tab = TABS[route.name];
         if (!tab) return null;

@@ -87,7 +87,7 @@ export default function Onboarding() {
 
               {page === 0 && (
                 <>
-                  <DText style={[styles.title, { marginTop: 24, marginBottom: 20 }]} maxFontSizeMultiplier={1.2}>
+                  <DText accessibilityRole="header" style={[styles.title, { marginTop: 24, marginBottom: 20 }]} maxFontSizeMultiplier={1.2}>
                     {/* Says the rest of the rule once the card is answered. */}
                     {tried.picked === null
                       ? '단어 1개 맞히면\n릴스 1분이 열려요'
@@ -103,7 +103,7 @@ export default function Onboarding() {
 
               {page === 1 && (
                 <ScrollView showsVerticalScrollIndicator={false}>
-                  <DText style={styles.title}>어떤 단어를{'\n'}외울까요?</DText>
+                  <DText accessibilityRole="header" style={styles.title}>어떤 단어를{'\n'}외울까요?</DText>
                   <View style={styles.choices}>
                     {DECKS.filter((d) => wordsOf(d.id).length > 0).map((d) => (
                       <Choice
@@ -126,7 +126,7 @@ export default function Onboarding() {
 
               {page === 2 && (
                 <ScrollView showsVerticalScrollIndicator={false}>
-                  <DText style={styles.title}>{book.levelQuestion}</DText>
+                  <DText accessibilityRole="header" style={styles.title}>{book.levelQuestion}</DText>
                   <View style={styles.choices}>
                     {book.levels.map((o) => (
                       <Choice
@@ -147,7 +147,7 @@ export default function Onboarding() {
               {page === 3 && (
                 <>
                   <ScrollView showsVerticalScrollIndicator={false}>
-                    <DText style={styles.title}>{picker.count > 0 ? `${picker.count}개를\n잠글게요` : '어떤 앱을\n잠글까요?'}</DText>
+                    <DText accessibilityRole="header" style={styles.title}>{picker.count > 0 ? `${picker.count}개를\n잠글게요` : '어떤 앱을\n잠글까요?'}</DText>
                     {!native ? (
                       <DMuted style={styles.text}>{blocker.description}</DMuted>
                     ) : picker.count > 0 ? (

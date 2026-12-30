@@ -27,8 +27,8 @@ export function BatchSummary({ item, onNext }: { item: Extract<FeedItem, { kind:
             <View style={styles.missed}>
               <DMuted style={styles.label}>다시 볼 단어</DMuted>
               {missed.map((w) => (
-                <View key={w.id} style={[styles.row, missed.length > 3 && { paddingVertical: 8 }]}>
-                  <WordLine word={w} />
+                <View key={w.id} accessible style={[styles.row, missed.length > 3 && { paddingVertical: 8 }]}>
+                  <WordLine word={w} full />
                 </View>
               ))}
             </View>
@@ -49,5 +49,5 @@ const styles = StyleSheet.create({
   label: { fontSize: 14, fontWeight: '600', marginBottom: 10 },
   row: { flexDirection: 'row', paddingVertical: 12, borderTopWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(255,255,255,0.14)' },
   next: { paddingVertical: 8 },
-  nextText: { color: 'rgba(255,255,255,0.85)', fontWeight: '700' },
+  nextText: { color: colors.onCard, fontWeight: '700' },
 });

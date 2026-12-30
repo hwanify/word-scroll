@@ -57,8 +57,8 @@ export default function SummaryCard() {
 const styles = StyleSheet.create({
   card: { flex: 1, backgroundColor: colors.accent, borderRadius: 28, padding: 24 },
   top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  small: { color: 'rgba(255,255,255,0.85)', fontWeight: '600', fontSize: 14 },
+  small: { color: colors.onCard, fontWeight: '600', fontSize: 14 },
   big: { fontWeight: '900', fontSize: 46, letterSpacing: -1.6, lineHeight: 58, marginTop: 28 },
   list: { marginTop: 24, marginBottom: 14 },
-  words: { fontSize: 20, lineHeight: 32, fontWeight: '600', color: 'rgba(255,255,255,0.85)', paddingTop: 24, borderTopWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(255,255,255,0.35)' },
+  words: { fontSize: 20, lineHeight: 32, fontWeight: '600', color: colors.onCard, paddingTop: 24, borderTopWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(255,255,255,0.35)' },
 });

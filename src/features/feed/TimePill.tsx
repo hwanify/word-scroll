@@ -33,7 +33,7 @@ export function TimePill() {
   }, [min]);
 
   return (
-    <View style={styles.pill} accessibilityLabel={`남은 시간 ${min}분`}>
+    <View style={styles.pill} accessible accessibilityLabel={`남은 시간 ${min}분`}>
       <View style={styles.track}>
         <Animated.View style={[styles.fill, { width: fill.interpolate({ inputRange: [0, 1], outputRange: ['0%', '100%'] }) }]} />
       </View>

@@ -50,7 +50,11 @@ export default function Today() {
         <WeekBars now={now} />
       </View>
 
-      <View style={[styles.part, styles.line]}>
+      <View
+        accessible
+        accessibilityLabel={`${deckById(deck).name} ${LEVEL_LABEL[level]}, ${p.levelTotal}개 중 ${p.levelRight}개 맞혔어요. 외운 단어 ${p.levelLearned}개`}
+        style={[styles.part, styles.line]}
+      >
         <View style={styles.row}>
           <DText style={styles.name}>
             {deckById(deck).name} {LEVEL_LABEL[level]}

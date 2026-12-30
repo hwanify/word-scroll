@@ -22,5 +22,5 @@ export function Result({ size, right, added }: { size: number; right: number; ad
 const styles = StyleSheet.create({
   big: { color: colors.white, fontSize: 64, fontWeight: '900', letterSpacing: -2 },
   none: { ...type.title, color: colors.white },
-  sub: { color: 'rgba(255,255,255,0.8)', fontSize: 20, fontWeight: '700', marginTop: 4 },
+  sub: { color: colors.onCard, fontSize: 20, fontWeight: '700', marginTop: 4 },
 });

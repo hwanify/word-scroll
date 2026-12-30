@@ -45,7 +45,7 @@ export default function Review() {
         </View>
       ) : (
         <View style={styles.none}>
-          <DText style={type.title}>지금은 복습할{'\n'}단어가 없어요</DText>
+          <DText accessibilityRole="header" style={type.title}>지금은 복습할{'\n'}단어가 없어요</DText>
           <DMuted style={styles.noneText}>
             {nextDue !== undefined ? `${whenLabel(nextDue, now)} ${nextCount}개가 다시 나와요` : '틀린 단어가 생기면 여기에 모여요'}
           </DMuted>
@@ -69,11 +69,12 @@ function WordRow({ row: { w, r, due }, dim }: { row: Row; dim: boolean }) {
   const left = rightsToGo(r);
   return (
     <Tap
-      accessibilityLabel={`${w.word}, ${w.meaning}, 외우기까지 ${left}번${due ? '' : ', 나중에 복습'}`}
+      accessibilityLabel={`${w.word}, ${w.meaning}, 외우기까지 ${left}번${due ? '' : ', 나중에 복습'}${open ? `. ${w.example} ${w.exampleKo ?? ''}` : ''}`}
+      accessibilityState={{ expanded: open }}
       onPress={() => setOpen((o) => !o)}
       style={styles.row}
     >
-      <View style={[styles.rowTop, dim && !open && { opacity: 0.45 }]}>
+      <View style={[styles.rowTop, dim && !open && { opacity: 0.75 }]}>
         <WordLine word={w} full={open} />
         <View style={styles.bars} accessibilityElementsHidden>
           {[0, 1, 2].map((i) => (
@@ -103,7 +104,7 @@ function whenLabel(ms: number, now: number): string {
 
 const styles = StyleSheet.create({
   hero: { backgroundColor: colors.accent, borderRadius: 24, padding: 20, marginTop: 6 },
-  heroLabel: { fontSize: 14, fontWeight: '600', color: 'rgba(255,255,255,0.85)' },
+  heroLabel: { fontSize: 14, fontWeight: '600', color: colors.onCard },
   heroBig: { fontSize: 60, fontWeight: '900', letterSpacing: -2 },
   none: { marginTop: 14, marginHorizontal: 4 },
   noneText: { fontSize: 16, lineHeight: 25, marginTop: 10 },

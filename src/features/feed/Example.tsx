@@ -19,7 +19,7 @@ export function Example({
   const escaped = stem.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const parts = sentence.split(new RegExp(`(\\b${escaped}\\w*)`, 'i'));
   return (
-    <T style={{ fontSize: size, lineHeight: size * 1.5, color }}>
+    <T accessibilityLanguage="en-US" style={{ fontSize: size, lineHeight: size * 1.5, color }}>
       {parts.map((p, i) =>
         i % 2 === 1 ? (
           <T key={i} style={{ fontSize: size, fontWeight: '800', color: strong, textDecorationLine: 'underline' }}>

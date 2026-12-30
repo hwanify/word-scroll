@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Animated, Easing, Pressable, StyleSheet, View } from 'react-native';
+import { AccessibilityInfo, Animated, Easing, Pressable, StyleSheet, View } from 'react-native';
 
 import { Overflow } from '@/components/Overflow';
 import { Tap } from '@/components/Tap';
@@ -46,6 +46,8 @@ export function WordCard({
 
   useEffect(() => {
     if (!answered || showBack) return;
+    // For VoiceOver: the choices are gone in a moment.
+    AccessibilityInfo.announceForAccessibility(right ? '정답' : `오답. 정답은 ${q.choices[q.answerIndex]}`);
     // Let the picked choice show for a moment, then turn the card over.
     const turn = Animated.sequence([
       Animated.delay(right ? 350 : 650),
@@ -53,7 +55,7 @@ export function WordCard({
     ]);
     turn.start(({ finished }) => finished && setShowBack(true));
     return () => turn.stop();
-  }, [answered, right, showBack, flip]);
+  }, [answered, right, showBack, flip, q]);
 
   // The second half starts once the back is drawn, so the front never shows again.
   useEffect(() => {
@@ -90,6 +92,7 @@ export function WordCard({
               maxFontSizeMultiplier={1.2}
               adjustsFontSizeToFit
               numberOfLines={enKo && !isPhrase(word) ? 1 : 4}
+              accessibilityLanguage={enKo ? 'en-US' : 'ko-KR'}
             >
               {q.prompt}
             </T>
@@ -114,7 +117,7 @@ export function WordCard({
                   style={({ pressed }) => [
                     styles.opt,
                     long && { paddingVertical: 11 },
-                    answered && isAnswer && { backgroundColor: colors.cardRight },
+                    answered && isAnswer && { backgroundColor: colors.pickRight },
                     answered && isPicked && !isAnswer && { backgroundColor: colors.cardWrong },
                     answered && !isAnswer && !isPicked && { opacity: 0.45 },
                     pressed && { transform: [{ scale: 0.98 }] },
@@ -136,11 +139,12 @@ export function WordCard({
               maxFontSizeMultiplier={1.2}
               adjustsFontSizeToFit
               numberOfLines={isPhrase(word) ? 4 : 1}
+              accessibilityLanguage="en-US"
             >
               {word.word}
             </T>
             <View style={styles.backRow}>
-              <PosBadge word={word} on="card" size={22} style={styles.backBadge} />
+              <PosBadge word={word} on="card" size={22} line={27} />
               <T style={[styles.backMeaning, { flex: 1 }]}>{word.meaning}</T>
             </View>
             <View style={styles.example}>
@@ -160,7 +164,7 @@ export function WordCard({
             )}
           </Overflow>
           <Tap accessibilityLabel="다음 단어" onPress={onNext} style={[styles.next, tapNext && styles.nextButton]} hitSlop={8}>
-            <T style={styles.nextText}>{tapNext ? '다음' : '위로 넘겨서 다음 단어'}</T>
+            <T style={[styles.nextText, tapNext && styles.nextButtonText]}>{tapNext ? '다음' : '위로 넘겨서 다음 단어'}</T>
           </Tap>
         </>
       )}
@@ -178,25 +182,25 @@ function wordSize(text: string): number {
 
 const styles = StyleSheet.create({
   card: { flex: 1, borderRadius: 28, padding: 24 },
-  meta: { color: 'rgba(255,255,255,0.8)', fontWeight: '700', fontSize: 14, marginTop: 14 },
+  meta: { color: colors.onCard, fontWeight: '700', fontSize: 14, marginTop: 14 },
   prompt: { flex: 1, justifyContent: 'center' },
   word: { color: colors.white, fontSize: 44, fontWeight: '900', letterSpacing: -1 },
   meaning: { color: colors.white, fontSize: 30, fontWeight: '800', letterSpacing: -0.6, lineHeight: 40 },
   meaningLong: { fontSize: 25, lineHeight: 34 },
   subRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 8 },
   backRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 8, marginTop: 6 },
-  backBadge: { marginTop: 3 },
-  opt: { backgroundColor: 'rgba(255,255,255,0.16)', borderRadius: radius.md, paddingVertical: 15, paddingHorizontal: 16 },
-  optText: { color: colors.white, fontWeight: '700', fontSize: 16 },
+  opt: { backgroundColor: 'rgba(255,255,255,0.13)', borderRadius: radius.md, paddingVertical: 15, paddingHorizontal: 16 },
+  optText: { color: colors.white, fontWeight: '700', fontSize: 17 },
   backMeaning: { color: colors.white, fontWeight: '700', fontSize: 20, lineHeight: 27 },
   example: { marginTop: 20, paddingTop: 20, borderTopWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(255,255,255,0.35)' },
-  exampleKo: { color: 'rgba(255,255,255,0.8)', fontSize: 15, lineHeight: 23, marginTop: 8 },
-  picked: { color: 'rgba(255,255,255,0.7)', fontSize: 14, lineHeight: 21, marginTop: 20 },
+  exampleKo: { color: colors.onCard, fontSize: 16, lineHeight: 24, marginTop: 8 },
+  picked: { color: colors.onCard, fontSize: 14, lineHeight: 21, marginTop: 20 },
   pickedText: { color: colors.white, fontSize: 14, fontWeight: '700' },
   added: { marginTop: 'auto', paddingTop: 10 },
   plus: { color: colors.white, fontSize: 40, fontWeight: '900', letterSpacing: -1 },
   full: { color: colors.white, fontSize: 18, fontWeight: '700' },
   next: { marginTop: 10, paddingVertical: 8 },
-  nextButton: { backgroundColor: 'rgba(255,255,255,0.2)', borderRadius: radius.md, paddingVertical: 15, alignItems: 'center' },
-  nextText: { color: 'rgba(255,255,255,0.85)', fontWeight: '700' },
+  nextButton: { backgroundColor: colors.paper, borderRadius: radius.md, paddingVertical: 15, alignItems: 'center' },
+  nextText: { color: colors.onCard, fontWeight: '700' },
+  nextButtonText: { color: colors.ink, fontSize: 16 },
 });

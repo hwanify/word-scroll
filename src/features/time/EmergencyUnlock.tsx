@@ -91,7 +91,7 @@ export function EmergencyUnlock({ row = false }: { /** 설정: a list row that a
 }
 
 const styles = StyleSheet.create({
-  btn: { paddingVertical: 12, alignItems: 'center' },
+  btn: { paddingVertical: 14, alignItems: 'center' },
   link: { color: colors.nightMute, fontWeight: '600', fontSize: 14, textDecorationLine: 'underline' },
   note: { textAlign: 'center', paddingVertical: 12, fontSize: 13 },
   waitBox: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 14, paddingVertical: 12 },

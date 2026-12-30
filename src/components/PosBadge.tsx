@@ -1,5 +1,5 @@
 import Svg, { Circle, Path } from 'react-native-svg';
-import { View, type StyleProp, type ViewStyle } from 'react-native';
+import { useWindowDimensions, View } from 'react-native';
 
 import { isPhrase } from '@/core/quiz';
 import { POS_LABEL, type Word } from '@/core/words';
@@ -16,19 +16,23 @@ export function PosBadge({
   word,
   on = 'dark',
   size = 20,
-  style,
+  line = size,
 }: {
   word: Pick<Word, 'word' | 'pos'>;
   on?: 'card' | 'dark';
   size?: number;
-  style?: StyleProp<ViewStyle>;
+  /** Line height of the text next to it: the badge sits in the middle of that text's first line. */
+  line?: number;
 }) {
+  // Grows with the phone's text size, like the text next to it.
+  const { fontScale } = useWindowDimensions();
   if (isPhrase(word)) return null;
+  const px = size * fontScale;
   const { pos } = word;
   const card = on === 'card';
   return (
-    <View accessible accessibilityRole="text" accessibilityLabel={POS_LABEL[pos]} style={[{ width: size, height: size }, style]}>
-      <Svg width={size} height={size} viewBox="0 0 100 100">
+    <View accessible accessibilityRole="text" accessibilityLabel={POS_LABEL[pos]} style={{ width: px, height: line * fontScale, justifyContent: 'center' }}>
+      <Svg width={px} height={px} viewBox="0 0 100 100">
         {card ? (
           <Circle cx={50} cy={50} r={50} fill="#FFFFFF" fillOpacity={0.22} />
         ) : (

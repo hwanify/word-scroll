@@ -66,7 +66,7 @@ export default function ReviewQuiz() {
   if (items.length === 0) {
     return (
       <DarkScreen title="복습" right={close}>
-        <DText style={styles.none}>지금은 복습할{'\n'}단어가 없어요</DText>
+        <DText accessibilityRole="header" style={styles.none}>지금은 복습할{'\n'}단어가 없어요</DText>
       </DarkScreen>
     );
   }
@@ -81,8 +81,8 @@ export default function ReviewQuiz() {
           const w = wordById(d.wordId);
           if (!w) return null;
           return (
-            <View key={d.wordId} style={styles.row}>
-              <WordLine word={w} />
+            <View key={d.wordId} accessible style={styles.row}>
+              <WordLine word={w} full />
               <DText style={[styles.outcome, d.outcome === 'done' && { color: colors.good }, d.outcome === 'again' && { color: colors.bad }]}>
                 {OUTCOME_LABEL[d.outcome]}
               </DText>

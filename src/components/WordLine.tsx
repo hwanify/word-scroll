@@ -9,10 +9,10 @@ import { PosBadge } from './PosBadge';
 export function WordLine({ word, full = false }: { word: Word; /** The whole meaning, not cut to one line. */ full?: boolean }) {
   return (
     <View style={{ flex: 1 }}>
-      <DText style={styles.word}>{word.word}</DText>
+      <DText accessibilityLanguage="en-US" style={styles.word}>{word.word}</DText>
       <View style={styles.meaning}>
-        <PosBadge word={word} size={18} />
-        <DMuted style={{ flex: 1 }} numberOfLines={full ? undefined : 1}>
+        <PosBadge word={word} size={18} line={21} />
+        <DMuted style={styles.text} numberOfLines={full ? undefined : 1}>
           {word.meaning}
         </DMuted>
       </View>
@@ -22,5 +22,6 @@ export function WordLine({ word, full = false }: { word: Word; /** The whole mea
 
 const styles = StyleSheet.create({
   word: { fontSize: 19, fontWeight: '800', letterSpacing: -0.4 },
-  meaning: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 4 },
+  meaning: { flexDirection: 'row', alignItems: 'flex-start', gap: 6, marginTop: 3 },
+  text: { flex: 1, fontSize: 15, lineHeight: 21 },
 });

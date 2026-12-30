@@ -5,7 +5,7 @@ import { T } from '@/components/ui';
 /** The card below an unanswered one: you can peek at its top, then the feed springs back. */
 export function LockedCard() {
   return (
-    <View style={styles.card} accessibilityLabel="위 단어를 먼저 풀어 주세요">
+    <View style={styles.card}>
       <T style={styles.title}>위 단어를 먼저 풀어 주세요</T>
     </View>
   );

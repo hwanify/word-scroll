@@ -1,5 +1,5 @@
-import type { ComponentRef, ReactNode, Ref } from 'react';
-import { ScrollView, StyleSheet, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+import type { ComponentProps, ComponentRef, ReactNode, Ref } from 'react';
+import { ScrollView, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { colors, MAX_WIDTH } from '@/theme';
@@ -40,7 +40,9 @@ export function DarkScreen({
     <SafeAreaView style={styles.screen} edges={fill ? ['top', 'bottom'] : ['top']}>
       <View style={styles.column}>
         <View style={styles.head}>
-          <T style={styles.title}>{title}</T>
+          <T accessibilityRole="header" style={styles.title}>
+            {title}
+          </T>
           {right}
         </View>
         {fill ? (
@@ -60,33 +62,12 @@ export function DarkCard({ children, style }: { children: ReactNode; style?: Sty
   return <View style={[styles.card, style]}>{children}</View>;
 }
 
-export function DText({
-  children,
-  style,
-  numberOfLines,
-  maxFontSizeMultiplier,
-  adjustsFontSizeToFit,
-}: {
-  children: ReactNode;
-  style?: StyleProp<TextStyle>;
-  numberOfLines?: number;
-  /** Cap on the phone's text-size setting for big display numbers so they don't overflow. */
-  maxFontSizeMultiplier?: number;
-  adjustsFontSizeToFit?: boolean;
-}) {
-  return (
-    <T style={[{ color: dark.text }, style]} numberOfLines={numberOfLines} maxFontSizeMultiplier={maxFontSizeMultiplier} adjustsFontSizeToFit={adjustsFontSizeToFit}>
-      {children}
-    </T>
-  );
+export function DText({ style, ...rest }: ComponentProps<typeof T>) {
+  return <T {...rest} style={[{ color: dark.text }, style]} />;
 }
 
-export function DMuted({ children, style, numberOfLines }: { children: ReactNode; style?: StyleProp<TextStyle>; numberOfLines?: number }) {
-  return (
-    <T style={[{ color: dark.mute, fontSize: 13, lineHeight: 19 }, style]} numberOfLines={numberOfLines}>
-      {children}
-    </T>
-  );
+export function DMuted({ style, ...rest }: ComponentProps<typeof T>) {
+  return <T {...rest} style={[{ color: dark.mute, fontSize: 13, lineHeight: 19 }, style]} />;
 }
 
 /** One line of a list: title, a quiet note under it, something on the right. Lines above, no box. */
@@ -127,7 +108,9 @@ export function DRow({
 export function DSection({ title, children, style }: { title: string; children: ReactNode; style?: StyleProp<ViewStyle> }) {
   return (
     <View style={[{ marginTop: 34, gap: 10 }, style]}>
-      <T style={styles.section}>{title}</T>
+      <T accessibilityRole="header" style={styles.section}>
+        {title}
+      </T>
       {children}
     </View>
   );

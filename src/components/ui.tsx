@@ -23,9 +23,6 @@ export function T({ style, ...rest }: TProps) {
   // Korean lines break between words, not in the middle of one.
   return <Text lineBreakStrategyIOS="hangul-word" {...rest} style={[styles.text, style]} />;
 }
-export function Muted(p: TProps) {
-  return <T {...p} style={[styles.muted, p.style]} />;
-}
 export function Mono(p: TProps) {
   return <T {...p} style={[styles.mono, p.style]} />;
 }
@@ -42,7 +39,7 @@ export function Button({
 }: {
   label: string;
   onPress: () => void;
-  variant?: 'primary' | 'quiet' | 'ink' | 'paper' | 'ghost' | 'dark';
+  variant?: 'primary' | 'paper' | 'ghost';
   disabled?: boolean;
   icon?: ReactNode;
   style?: StyleProp<ViewStyle>;
@@ -71,11 +68,8 @@ export function Button({
 
 const BUTTON = {
   primary: { bg: colors.accent, fg: colors.white },
-  quiet: { bg: colors.ground, fg: colors.ink },
-  ink: { bg: colors.ink, fg: colors.white },
   paper: { bg: colors.paper, fg: colors.ink },
-  ghost: { bg: 'transparent', fg: colors.mute },
-  dark: { bg: '#262A33', fg: colors.white },
+  ghost: { bg: 'transparent', fg: colors.nightMute },
 } as const;
 
 /** Pick one of a few short options on a dark screen: dark track, white active option. */
@@ -85,7 +79,7 @@ export function Segmented<K extends string>({ options, value, onChange }: { opti
       {options.map((o) => {
         const active = o.id === value;
         return (
-          <Tap key={o.id} accessibilityState={{ selected: active }} onPress={() => onChange(o.id)} style={[styles.segmentItem, active && { backgroundColor: colors.white }]}>
+          <Tap key={o.id} accessibilityRole="radio" accessibilityState={{ selected: active }} onPress={() => onChange(o.id)} style={[styles.segmentItem, active && { backgroundColor: colors.white }]}>
             <T style={[styles.segmentText, { color: active ? colors.night : colors.nightMute }]}>{o.label}</T>
           </Tap>
         );
@@ -100,13 +94,8 @@ export function Row({ children, style }: { children: ReactNode; style?: StylePro
   return <View style={[{ flexDirection: 'row', alignItems: 'center' }, style]}>{children}</View>;
 }
 
-export function Divider() {
-  return <View style={{ height: StyleSheet.hairlineWidth, backgroundColor: colors.line }} />;
-}
-
 const styles = StyleSheet.create({
   text: { color: colors.ink, fontFamily: font.family, fontSize: 15, ...Platform.select({ web: { wordBreak: 'keep-all' } as object, default: {} }) },
-  muted: { color: colors.mute, fontSize: 14, lineHeight: 21 },
   mono: { fontFamily: font.mono, fontWeight: '700' },
   button: {
     flexDirection: 'row',
@@ -120,5 +109,5 @@ const styles = StyleSheet.create({
   buttonText: { fontSize: 16, fontWeight: '700' },
   segmentText: { fontSize: 14, fontWeight: '700' },
   segment: { flexDirection: 'row', backgroundColor: '#262A33', borderRadius: radius.pill, padding: 4 },
-  segmentItem: { flex: 1, alignItems: 'center', paddingVertical: 10, borderRadius: radius.pill },
+  segmentItem: { flex: 1, alignItems: 'center', paddingVertical: 13, borderRadius: radius.pill },
 });
