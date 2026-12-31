@@ -1,5 +1,5 @@
 import type { StudyState } from './review';
-import type { Level, Word } from './words';
+import { LEVELS, type Level, type Word } from './words';
 
 /** Learned-word counts worth a celebration card; after the last one, every 500. */
 export const MILESTONES = [10, 30, 50, 100, 200, 300, 500, 700, 1000];
@@ -10,11 +10,44 @@ export function isMilestone(n: number): boolean {
   return MILESTONES.includes(n) || (n > last && n % MILESTONE_STEP === 0);
 }
 
+/** The highest milestone passed on the way from `before` to `after` learned words, if any. */
+export function milestonePassed(before: number, after: number): number | null {
+  for (let n = after; n > before; n--) if (isMilestone(n)) return n;
+  return null;
+}
+
 /** The next count to aim for after `n` learned words. */
 export function nextMilestone(n: number): number {
   const next = MILESTONES.find((m) => m > n);
   if (next !== undefined) return next;
   return (Math.floor(n / MILESTONE_STEP) + 1) * MILESTONE_STEP;
+}
+
+/** Enough words of a level answered to tell whether it fits, and too many to still ask. */
+const HINT_FROM = 30;
+const HINT_TO = 80;
+
+export interface LevelHint {
+  to: Level;
+  /** Words of the level answered so far, and those known (not missed). */
+  size: number;
+  known: number;
+}
+
+/** Another level to offer: almost nothing was missed in the first words of this one, or half of them were. */
+export function levelHint(state: StudyState, words: readonly Word[], level: Level): LevelHint | null {
+  let known = 0;
+  let missed = 0;
+  for (const w of words) {
+    if (w.level !== level || w.deep) continue;
+    if (state.review[w.id]) missed++;
+    else if (state.learned[w.id] !== undefined || state.check[w.id] !== undefined) known++;
+  }
+  const size = known + missed;
+  if (size < HINT_FROM || size > HINT_TO) return null;
+  const step = missed <= size * 0.05 ? 1 : missed >= size * 0.5 ? -1 : 0;
+  const to = LEVELS[LEVELS.indexOf(level) + step];
+  return step !== 0 && to ? { to, size, known } : null;
 }
 
 export interface Progress {

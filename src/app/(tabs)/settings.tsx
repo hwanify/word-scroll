@@ -4,20 +4,23 @@ import { useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
 import { AppState, Linking, StyleSheet, View, type ScrollView } from 'react-native';
 
 import { DarkScreen, DMuted, DRow, DSection, dark } from '@/components/dark';
-import { Mono, Row, Segmented } from '@/components/ui';
+import { Mono, Segmented } from '@/components/ui';
 import { DECKS, levelAbout } from '@/core/decks';
 import { countsByBook } from '@/core/progress';
+import { formatMinutes } from '@/core/format';
+import { ruleAt, waitingNote, type TimeRules } from '@/core/timeRules';
 import { LEVEL_LABEL, LEVELS, wordById, wordsOf, type Level } from '@/core/words';
 import { NewVersion, VersionRow } from '@/features/about/Version';
 import { LockedAppList } from '@/features/lock/LockedAppList';
 import { useLockPicker } from '@/features/lock/LockPicker';
 import { planDailySummaries } from '@/features/summary/schedule';
 import { EmergencyUnlock } from '@/features/time/EmergencyUnlock';
+import { RULE_TITLE, TimeSheet } from '@/features/time/TimeSheet';
 import { blocker } from '@/lock/blocker';
 import { syncLock } from '@/lock/sync';
 import { ask } from '@/platform/ask';
 import { notificationsAllowed, notificationsBlocked, requestNotifications } from '@/platform/notifications';
-import { useAppStore } from '@/store/app-store';
+import { useAppStore, useNow } from '@/store/app-store';
 import { colors } from '@/theme';
 
 /** "외운 단어 99개" of a book, or "맞힌 단어 12개" in the first days. */
@@ -31,6 +34,12 @@ export default function Settings() {
   const deck = useAppStore((s) => s.deck);
   const update = useAppStore((s) => s.updateSettings);
   const resetAll = useAppStore((s) => s.resetAll);
+  const perWord = useAppStore((s) => s.perWord);
+  const maxTime = useAppStore((s) => s.maxTime);
+  const rules = { perWord, maxTime };
+  /** The time rule being changed. */
+  const [sheet, setSheet] = useState<keyof TimeRules | null>(null);
+  const now = useNow(60_000);
   const study = useAppStore((s) => s.study);
   // Words of the other books are kept: their numbers stay in the list after switching.
   const books = useMemo(() => countsByBook(study, (id) => wordById(id)?.deck), [study]);
@@ -89,6 +98,7 @@ export default function Settings() {
   return (
     <DarkScreen title="설정" scroll={scroll}>
       {picker.element}
+      {sheet && <TimeSheet rule={sheet} onClose={() => setSheet(null)} />}
       <NewVersion />
 
       <DSection title="잠글 앱" style={{ marginTop: 14 }}>
@@ -111,12 +121,8 @@ export default function Settings() {
               title={d.name}
               selected={d.id === deck}
               onPress={() => update({ deck: d.id })}
-              right={
-                <Row style={{ gap: 10 }}>
-                  <DMuted style={{ fontSize: 14 }}>{bookNote(books[d.id])}</DMuted>
-                  <View style={{ width: 22 }}>{d.id === deck && <Ionicons name="checkmark" size={22} color={dark.text} />}</View>
-                </Row>
-              }
+              left={d.id === deck && <Ionicons name="checkmark" size={22} color={dark.text} style={{ marginRight: -6 }} />}
+              right={<DMuted style={{ fontSize: 14 }}>{bookNote(books[d.id])}</DMuted>}
             />
           ))}
         </View>
@@ -125,6 +131,25 @@ export default function Settings() {
       <DSection title="레벨">
         <Segmented<Level> options={LEVELS.map((id) => ({ id, label: LEVEL_LABEL[id] }))} value={level} onChange={(v) => update({ level: v })} />
         <DMuted style={styles.text}>{levelAbout(deck, level)}</DMuted>
+      </DSection>
+
+      <DSection title="시간">
+        <View>
+          {(['perWord', 'maxTime'] as const).map((id) => (
+            <DRow
+              key={id}
+              title={RULE_TITLE[id]}
+              sub={waitingNote(rules[id], now)}
+              onPress={() => setSheet(id)}
+              right={
+                <View style={styles.value}>
+                  <DMuted style={{ fontSize: 16 }}>{formatMinutes(ruleAt(rules[id], now) * 60)}</DMuted>
+                  {chevron}
+                </View>
+              }
+            />
+          ))}
+        </View>
       </DSection>
 
       <DSection title="그 밖에">
@@ -154,5 +179,6 @@ const chevron = <Ionicons name="chevron-forward" size={18} color={dark.mute} />;
 
 const styles = StyleSheet.create({
   text: { fontSize: 14, lineHeight: 21, marginHorizontal: 4 },
+  value: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   diagnose: { fontSize: 10, color: dark.mute, marginHorizontal: 4, fontWeight: '500' },
 });

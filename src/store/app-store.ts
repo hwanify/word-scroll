@@ -5,14 +5,15 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 
 import { applyEmergency, chargeAnswer, emptyTime, type TimeState } from '@/core/charge';
 import type { LockBook } from '@/core/lockPlan';
+import { changeRule, DEFAULT_RULES, ruleAt, type TimeRules } from '@/core/timeRules';
 
 import { migrateSaved, STORE_VERSION } from './migrate';
-import { emptyStudy, recordAnswer, type StudyState } from '@/core/review';
+import { emptyStudy, markKnown, recordAnswer, type StudyState } from '@/core/review';
 import type { DeckId } from '@/core/decks';
 import type { Level } from '@/core/words';
 
 /** Everything stays on this phone (AsyncStorage). Nothing is sent anywhere. */
-export interface Settings {
+export interface Settings extends TimeRules {
   onboarded: boolean;
   /** Word book being studied (토익, 수능, 여행 영어, …). */
   deck: DeckId;
@@ -22,16 +23,24 @@ export interface Settings {
 interface Data {
   study: StudyState;
   time: TimeState;
+  /** Levels ("suneung-core") another level was already offered for. */
+  levelAsked: string[];
 }
 
 /** Screen Time bookkeeping (see src/core/lockPlan.ts and src/lock/sync.ts). */
 export type LockSync = LockBook;
 
 interface Actions {
-  completeOnboarding(input: { deck: DeckId; level: Level }): void;
-  updateSettings(patch: Partial<Settings>): void;
+  completeOnboarding(input: { deck: DeckId; level: Level; wordMin: number }): void;
+  updateSettings(patch: Partial<Omit<Settings, keyof TimeRules>>): void;
+  /** Minutes per word, or most minutes stored. More of either starts tomorrow. */
+  setRule(rule: keyof TimeRules, min: number): void;
   /** Save one quiz answer. Returns the seconds of time it added (0 when wrong or full). */
   answer(wordId: string, correct: boolean): number;
+  /** "이미 알아요" on a new word: learned at once, or back to being checked later. */
+  setKnown(wordId: string, known: boolean): void;
+  /** Another level was offered for the current one: don't offer again. */
+  askedLevel(): void;
   /** Once a day: 5 more minutes. False when already used today. */
   emergencyUnlock(): boolean;
   resetAll(): void;
@@ -46,8 +55,10 @@ const defaults: Settings & Data & LockSync = {
   onboarded: false,
   deck: 'toeic',
   level: 'core',
+  ...DEFAULT_RULES,
   study: emptyStudy(),
   time: emptyTime(),
+  levelAsked: [],
 };
 
 export const useAppStore = create<AppState>()(
@@ -55,16 +66,22 @@ export const useAppStore = create<AppState>()(
     (set, get) => ({
       ...defaults,
 
-      completeOnboarding: ({ deck, level }) => set({ onboarded: true, deck, level }),
+      completeOnboarding: ({ deck, level, wordMin }) => set({ onboarded: true, deck, level, perWord: { min: wordMin } }),
 
       updateSettings: (patch) => set(patch),
 
+      setRule: (rule, min) => set({ [rule]: changeRule(get()[rule], min, Date.now()) } as Partial<TimeRules>),
+
       answer: (wordId, correct) => {
         const now = Date.now();
-        const charged = chargeAnswer(get().time, correct, now);
+        const charged = chargeAnswer(get().time, correct, now, { wordMin: ruleAt(get().perWord, now), maxMin: ruleAt(get().maxTime, now) });
         set({ study: recordAnswer(get().study, wordId, correct, now), time: charged.state });
         return charged.addedSec;
       },
+
+      setKnown: (wordId, known) => set({ study: markKnown(get().study, wordId, known, Date.now()) }),
+
+      askedLevel: () => set({ levelAsked: [...get().levelAsked, `${get().deck}-${get().level}`] }),
 
       emergencyUnlock: () => {
         try {
@@ -82,15 +99,18 @@ export const useAppStore = create<AppState>()(
       version: STORE_VERSION,
       migrate: (saved, version) => migrateSaved(saved, version) as unknown as AppState,
       storage: createJSONStorage(() => AsyncStorage),
-      partialize: ({ onboarded, deck, level, study, time, lockSince, lockCounted, lockUntil }) => ({
+      partialize: ({ onboarded, deck, level, perWord, maxTime, study, time, levelAsked, lockSince, lockCounted, lockUntil }) => ({
         lockSince,
         lockCounted,
         lockUntil,
         onboarded,
         deck,
         level,
+        perWord,
+        maxTime,
         study,
         time,
+        levelAsked,
       }),
     },
   ),
@@ -112,4 +132,10 @@ export function useNow(ms = 1000): number {
     return () => clearInterval(id);
   }, [ms]);
   return now;
+}
+
+/** Most seconds that can be stored right now (a higher number picked today starts tomorrow). */
+export function useMaxSec(): number {
+  const now = useNow(60_000);
+  return useAppStore((s) => ruleAt(s.maxTime, now)) * 60;
 }

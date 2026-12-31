@@ -2,8 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, StyleSheet, View } from 'react-native';
 
 import { T } from '@/components/ui';
-import { MAX_TIME_MIN } from '@/constants';
-import { useAppStore } from '@/store/app-store';
+import { useAppStore, useMaxSec } from '@/store/app-store';
 import { colors } from '@/theme';
 
 /** Remaining time as a small bar at the top of the feed. It grows, and the number turns green for a moment, when time is added. */
@@ -12,7 +11,7 @@ export function TimePill() {
   const min = Math.floor(sec / 60);
   const prev = useRef(min);
   const [up, setUp] = useState(false);
-  const part = Math.min(1, min / MAX_TIME_MIN);
+  const part = Math.min(1, (min * 60) / useMaxSec());
   const [fill] = useState(() => new Animated.Value(part));
 
   useEffect(() => {

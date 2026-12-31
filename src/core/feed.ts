@@ -1,11 +1,13 @@
+import type { LevelHint } from './progress';
 import type { Question } from './quiz';
 
 /**
- * One page of the word feed: a word card, the summary after a batch, or a celebration when the
- * learned-word count reaches a milestone.
+ * One page of the word feed: a word card, the summary after a batch, a celebration when the
+ * learned-word count reaches a milestone, or the offer of another level.
  */
 export type FeedItem =
   | { kind: 'milestone'; key: string; batch: number; count: number }
+  | { kind: 'level'; key: string; batch: number; hint: LevelHint }
   | { kind: 'word'; key: string; batch: number; pos: number; size: number; question: Question; picked: number | null; added: number }
   | { kind: 'summary'; key: string; batch: number; right: number; size: number; added: number; results: boolean[]; missed: string[] };
 

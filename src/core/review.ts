@@ -18,6 +18,8 @@ import { LEVELS } from './words';
  */
 export const REVIEW_DAYS = [0, 3, 7] as const;
 export const CHECK_DAYS = 3;
+/** A learned word is asked once more after this long, one per session. */
+export const RECALL_DAYS = 30;
 /** New words a session keeps room for when checks are due (checks never fill a whole session). */
 const NEW_PER_SESSION = 2;
 
@@ -60,6 +62,9 @@ export function recordAnswer(state: StudyState, wordId: string, correct: boolean
       learned[wordId] = now;
     } else if (learned[wordId] === undefined) {
       check[wordId] = addDays(startOfDay(now), CHECK_DAYS);
+    } else if (learned[wordId] <= recallBefore(now)) {
+      // Still known after a month: the month starts again.
+      learned[wordId] = now;
     }
     return { review, check, learned };
   }
@@ -73,11 +78,32 @@ export function recordAnswer(state: StudyState, wordId: string, correct: boolean
   return { review, check, learned };
 }
 
+/** Words learned up to this time are asked again. */
+function recallBefore(now: number): number {
+  return addDays(startOfDay(now), 1 - RECALL_DAYS) - 1;
+}
+
+/** "이미 알아요" on a new word just answered right: learned at once, no check in 3 days. `known` false takes it back. */
+export function markKnown(state: StudyState, wordId: string, known: boolean, now: number): StudyState {
+  const check = { ...state.check };
+  const learned = { ...state.learned };
+  if (known) {
+    delete check[wordId];
+    learned[wordId] = now;
+  } else {
+    delete learned[wordId];
+    check[wordId] = addDays(startOfDay(now), CHECK_DAYS);
+  }
+  return { ...state, check, learned };
+}
+
 export interface Pick {
   wordId: string;
   review: boolean;
   /** Asked again to check a word answered right once (see CHECK_DAYS). */
   check?: boolean;
+  /** Learned a month ago or more, asked again. */
+  recall?: boolean;
 }
 
 /** Levels to fall back to when `level` runs out of new words: nearest first. */
@@ -90,10 +116,11 @@ function levelOrder(level: Level): Level[] {
  * Words for the next session:
  *  1. review words that are due (oldest first),
  *  2. checks that are due, leaving room for NEW_PER_SESSION new words,
- *  3. new words of the chosen level, then of the nearest other levels, in the word book's
+ *  3. one word learned more than RECALL_DAYS ago, the oldest,
+ *  4. new words of the chosen level, then of the nearest other levels, in the word book's
  *     order (common words first, see scripts/wordbook.py); specialist terms (`deep`) last,
- *  4. the rest of the due checks,
- *  5. if the list is used up: learned words, then checks and review words that aren't due yet.
+ *  5. the rest of the due checks,
+ *  6. if the list is used up: words known from another book, learned words, then checks and review words that aren't due yet.
  */
 export function pickSession(
   state: StudyState,
@@ -104,14 +131,17 @@ export function pickSession(
   rng: Rng,
   /** Words to leave out (e.g. the batch just shown in the feed). */
   exclude: ReadonlySet<string> = new Set(),
+  /** Words of this book learned in another one: not asked as new words (see known.ts). */
+  knownElsewhere: ReadonlySet<string> = new Set(),
 ): Pick[] {
   const known = new Set(words.map((w) => w.id));
   const out: Pick[] = [];
   const taken = new Set<string>(exclude);
-  const add = (id: string, review: boolean, check = false, max = count) => {
-    if (out.length >= max || taken.has(id) || !known.has(id)) return;
+  const add = (id: string, review: boolean, check = false, max = count): boolean => {
+    if (out.length >= max || taken.has(id) || !known.has(id)) return false;
     taken.add(id);
     out.push(check ? { wordId: id, review, check } : { wordId: id, review });
+    return true;
   };
 
   const reviewIds = Object.entries(state.review)
@@ -125,7 +155,12 @@ export function pickSession(
   const dueChecks = checkIds.filter(([, due]) => due <= now);
   for (const [id] of dueChecks) add(id, false, true, count - NEW_PER_SESSION);
 
-  const fresh = words.filter((w) => !state.review[w.id] && state.check[w.id] === undefined && state.learned[w.id] === undefined);
+  const old = Object.entries(state.learned)
+    .filter(([id, at]) => at <= recallBefore(now) && known.has(id))
+    .sort(([, a], [, b]) => a - b);
+  if (old.some(([id]) => add(id, false, false, count - NEW_PER_SESSION))) out[out.length - 1].recall = true;
+
+  const fresh = words.filter((w) => !knownElsewhere.has(w.id) && !state.review[w.id] && state.check[w.id] === undefined && state.learned[w.id] === undefined);
   for (const deep of [false, true]) {
     for (const lv of levelOrder(level)) {
       for (const w of fresh) if (!!w.deep === deep && w.level === lv) add(w.id, false);
@@ -133,6 +168,7 @@ export function pickSession(
   }
 
   for (const [id] of dueChecks) add(id, false, true);
+  for (const w of words) if (knownElsewhere.has(w.id) && !state.review[w.id] && state.check[w.id] === undefined) add(w.id, false);
   for (const id of shuffle(Object.keys(state.learned), rng)) add(id, false);
   for (const [id] of checkIds) add(id, false, true);
   for (const [id] of reviewIds) add(id, true);
@@ -142,6 +178,13 @@ export function pickSession(
 /** Review words due now (shown on the home screen). Missed words (step 0) are always due. */
 export function dueCount(state: StudyState, now: number): number {
   return Object.values(state.review).filter((r) => r.step === 0 || r.due <= now).length;
+}
+
+/** Words of one book that will be asked again by the time `at`: missed ones and checks that are due. */
+export function waitingCount(state: StudyState, at: number, inBook: (id: string) => boolean): number {
+  const review = Object.entries(state.review).filter(([id, r]) => (r.step === 0 || r.due <= at) && inBook(id));
+  const check = Object.entries(state.check).filter(([id, due]) => due <= at && inBook(id));
+  return review.length + check.length;
 }
 
 /** Most words one review round asks. */
@@ -191,7 +234,7 @@ export function roundIds(
 
 /**
  * Words answered right on the day of `at`, read back from when they come up next (a right answer
- * always sets that from the start of the day). Words learned before and asked again aren't in it.
+ * always sets that from the start of the day). A learned word asked again within a month isn't in it.
  */
 export function rightOn(state: StudyState, at: number): string[] {
   const day = startOfDay(at);

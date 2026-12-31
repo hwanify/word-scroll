@@ -5,7 +5,6 @@ import { StyleSheet, View, type ScrollView } from 'react-native';
 
 import { DarkCard, DarkScreen, DMuted, DRow, DText, dark } from '@/components/dark';
 import { Button } from '@/components/ui';
-import { MAX_TIME_MIN } from '@/constants';
 import { dayLog, recentDays } from '@/core/charge';
 import { formatMinutes } from '@/core/format';
 import { learnedIn } from '@/core/progress';
@@ -16,7 +15,7 @@ import { WeekBars } from '@/features/progress/WeekBars';
 import { EmergencyUnlock } from '@/features/time/EmergencyUnlock';
 import { blocker } from '@/lock/blocker';
 import { openWords } from '@/navigation';
-import { useAppStore, useNow } from '@/store/app-store';
+import { useAppStore, useMaxSec, useNow } from '@/store/app-store';
 import { colors } from '@/theme';
 
 /** 오늘: the remaining time first, then the last 7 days, the word book, and a few links, split by lines. */
@@ -25,6 +24,7 @@ export default function Today() {
   useScrollToTop(scroll);
   const now = useNow(30_000);
   const remaining = useAppStore((s) => s.time.remainingSec);
+  const maxSec = useMaxSec();
   const picker = useLockPicker();
   const native = blocker.kind === 'ios-screentime';
   // "나중에 고르기" in the first setup: nothing is locked yet, whatever the time says.
@@ -50,7 +50,7 @@ export default function Today() {
         </DText>
         {open ? (
           <View style={styles.track}>
-            <View style={[styles.fill, { width: `${Math.min(1, remaining / (MAX_TIME_MIN * 60)) * 100}%` }]} />
+            <View style={[styles.fill, { width: `${Math.min(1, remaining / maxSec) * 100}%` }]} />
           </View>
         ) : (
           <Button label={noApps ? '잠글 앱 고르기' : '단어 풀고 열기'} onPress={noApps ? toApps : openWords} style={{ marginTop: 14 }} />

@@ -5,7 +5,9 @@ import { Platform } from 'react-native';
 import * as ScreenTime from 'react-native-device-activity';
 
 import { usageCheckpoints } from '@/core/charge';
+import { ruleAt } from '@/core/timeRules';
 import { notificationsAllowed } from '@/platform/notifications';
+import { useAppStore } from '@/store/app-store';
 
 import { shieldText } from './shieldText';
 
@@ -126,7 +128,7 @@ async function prepareShieldIcon(): Promise<boolean> {
   }
 }
 
-/** The button of the shield set last, to set it again only when its text changes. */
+/** The texts of the shield set last, to set it again only when its text changes. */
 let shieldSet: string | null = null;
 
 /**
@@ -134,9 +136,10 @@ let shieldSet: string | null = null;
  * doesn't allow that from a shield), so it sends a notification; tapping it opens the word feed.
  */
 async function ensureShield() {
-  const text = shieldText(await notificationsAllowed());
-  if (shieldSet === text.button) return;
-  shieldSet = text.button;
+  const text = shieldText(await notificationsAllowed(), ruleAt(useAppStore.getState().perWord, Date.now()));
+  const key = `${text.button} ${text.subtitle}`;
+  if (shieldSet === key) return;
+  shieldSet = key;
   const hasIcon = await prepareShieldIcon();
   ScreenTime.updateShield(
     {

@@ -8,3 +8,11 @@ export function answerFeedback(correct: boolean): void {
     // no haptics on this device
   });
 }
+
+/** The small tick of a wheel passing a number. */
+export function tickFeedback(): void {
+  if (Platform.OS === 'web') return;
+  Haptics.selectionAsync().catch(() => {
+    // no haptics on this device
+  });
+}

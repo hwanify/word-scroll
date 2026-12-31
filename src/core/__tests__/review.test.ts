@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 
 import { addDays, startOfDay } from '../dates';
 import { seeded } from '../random';
-import { dueCount, emptyStudy, pickSession, recordAnswer, rightOn, type StudyState } from '../review';
+import { knownElsewhere } from '../known';
+import { dueCount, emptyStudy, markKnown, pickSession, recordAnswer, RECALL_DAYS, rightOn, waitingCount, type StudyState } from '../review';
 import { WORDS } from '../words';
 
 const NOW = new Date(2026, 10, 29, 14, 0).getTime();
@@ -242,5 +243,65 @@ describe('review round helpers', () => {
     expect(reviewOutcome({ step: 2, due: NOW, misses: 1 }, false)).toBe('again');
     expect(rightsToGo({ step: 0, due: NOW, misses: 1 })).toBe(3);
     expect(rightsToGo({ step: 2, due: NOW, misses: 1 })).toBe(1);
+  });
+});
+
+describe('words known already', () => {
+  it('"이미 알아요" learns a new word at once, and can be taken back', () => {
+    const w = id('postpone');
+    const right = recordAnswer(emptyStudy(), w, true, NOW);
+    const known = markKnown(right, w, true, NOW);
+    expect(known).toEqual({ review: {}, check: {}, learned: { [w]: NOW } });
+    expect(rightOn(known, NOW)).toEqual([w]);
+    expect(markKnown(known, w, false, NOW)).toEqual(right);
+  });
+
+  it('does not ask a word learned in another book as new, unless nothing else is left', () => {
+    const toeic = WORDS.filter((x) => x.deck === 'toeic');
+    const there = WORDS.find((x) => x.deck === 'suneung' && x.word === 'maintain')!;
+    const here = toeic.find((x) => x.word === 'maintain')!;
+    const s: StudyState = { ...emptyStudy(), learned: { [there.id]: NOW } };
+    const known = knownElsewhere(s, 'toeic');
+    expect([...known]).toEqual([here.id]);
+    expect(knownElsewhere(s, 'suneung').size).toBe(0);
+    const two = [here, toeic.find((x) => x.id !== here.id)!];
+    const ids = (n: number) => pickSession(s, two, 'core', n, NOW, seeded(1), undefined, known).map((p) => p.wordId);
+    expect(ids(1)).toEqual([two[1].id]);
+    expect(ids(2)).toEqual([two[1].id, here.id]);
+  });
+});
+
+describe('learned words after a month', () => {
+  const book = WORDS.filter((x) => x.deck === 'toeic').slice(0, 20);
+  const [a, b] = book.map((x) => x.id);
+  const late = addDays(NOW, RECALL_DAYS);
+
+  it('come back one per session, the oldest first', () => {
+    const s: StudyState = { ...emptyStudy(), learned: { [a]: NOW + 1000, [b]: NOW } };
+    const picks = (now: number) => pickSession(s, book, 'core', 5, now, seeded(1)).filter((p) => p.recall);
+    expect(picks(addDays(late, -1))).toEqual([]);
+    expect(picks(late)).toEqual([{ wordId: b, review: false, recall: true }]);
+  });
+
+  it('right: known for another month; wrong: back to review', () => {
+    const s: StudyState = { ...emptyStudy(), learned: { [a]: NOW } };
+    expect(recordAnswer(s, a, true, addDays(late, -1)).learned[a]).toBe(NOW);
+    expect(recordAnswer(s, a, true, late).learned[a]).toBe(late);
+    const wrong = recordAnswer(s, a, false, late);
+    expect(wrong.learned[a]).toBeUndefined();
+    expect(wrong.review[a].step).toBe(0);
+  });
+});
+
+describe('words waiting', () => {
+  it('counts missed words and checks due by then, in one book', () => {
+    const [a, b, c, d] = WORDS.map((x) => x.id);
+    let s = recordAnswer(emptyStudy(), a, false, NOW);
+    s = recordAnswer(s, b, true, NOW);
+    s = recordAnswer(s, c, false, NOW);
+    s = { ...s, learned: { [d]: NOW } };
+    expect(waitingCount(s, NOW, () => true)).toBe(2);
+    expect(waitingCount(s, addDays(NOW, 3), () => true)).toBe(3);
+    expect(waitingCount(s, addDays(NOW, 3), (x) => x !== a)).toBe(2);
   });
 });
