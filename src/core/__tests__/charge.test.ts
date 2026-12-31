@@ -11,6 +11,7 @@ import {
   recentDays,
   streak,
   streakDays,
+  checkpointTime,
   usageCheckpoints,
   type TimeState,
 } from '../charge';
@@ -141,16 +142,28 @@ describe('recent days', () => {
 });
 
 describe('usage checkpoints', () => {
-  it('every minute for an hour, then every 5, always the exact end', () => {
+  it('every minute for an hour, then further apart, always the exact end', () => {
     expect(usageCheckpoints(0)).toEqual([]);
     expect(usageCheckpoints(59)).toEqual([]);
     expect(usageCheckpoints(3 * 60)).toEqual([1, 2, 3]);
     expect(usageCheckpoints(60 * 60)).toEqual(Array.from({ length: 60 }, (_, i) => i + 1));
-    expect(usageCheckpoints(67 * 60).slice(-3)).toEqual([64, 66, 67]);
-    for (let m = 1; m <= 240; m++) {
+    for (let m = 1; m <= 24 * 60; m++) {
       const marks = usageCheckpoints(m * 60);
       expect(marks.at(-1)).toBe(m);
       expect(marks.length).toBeLessThanOrEqual(60);
+      expect(new Set(marks).size).toBe(marks.length);
     }
+  });
+
+  it('with a whole day stored it still counts the first minutes one by one', () => {
+    const marks = usageCheckpoints(24 * 3600);
+    expect(marks.slice(0, 12)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+    marks.slice(1).forEach((m, i) => expect(m - marks[i]).toBeLessThanOrEqual(Math.max(1, Math.ceil(m * 0.12))));
+  });
+
+  it('asks iOS for hours under 24', () => {
+    expect(checkpointTime(65)).toEqual({ hour: 1, minute: 5 });
+    expect(checkpointTime(23 * 60 + 59)).toEqual({ hour: 23, minute: 59 });
+    expect(checkpointTime(24 * 60)).toEqual({ hour: 23, minute: 59, second: 59 });
   });
 });

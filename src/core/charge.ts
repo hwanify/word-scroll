@@ -135,16 +135,25 @@ export function recentDays(state: TimeState, now: number, n = 7): { day: number;
 
 /* ---------- OS-level usage (iOS Screen Time) ---------- */
 
+/** iOS is asked for at most this many checkpoints, as many as an hour always had. */
+const MAX_CHECKPOINTS = 60;
+
 /**
  * Usage checkpoints (in minutes) to report while the apps are open for `remainingSec`.
- * Every minute up to an hour, every 2 minutes up to two hours and so on, and always the
- * exact end: never more than 60 of them, as many as an hour always had.
+ * Every minute up to an hour. For more time they start every minute and get further apart the
+ * longer the apps are used (up to about a tenth of the time used), always with the exact end.
  */
 export function usageCheckpoints(remainingSec: number): number[] {
   const total = Math.floor(remainingSec / 60);
-  const out: number[] = [];
-  const step = Math.max(1, Math.ceil(total / 60));
-  for (let m = step; m <= total; m += step) out.push(m);
-  if (total > 0 && out[out.length - 1] !== total) out.push(total);
-  return out;
+  if (total <= 0) return [];
+  for (let grow = 0; ; grow += 0.005) {
+    const out: number[] = [];
+    for (let m = 1; m < total && out.length < MAX_CHECKPOINTS; m += Math.max(1, Math.round(m * grow))) out.push(m);
+    if (out.length < MAX_CHECKPOINTS) return [...out, total];
+  }
+}
+
+/** A checkpoint as iOS takes it. A whole day is a second short, so its hours stay under 24. */
+export function checkpointTime(min: number): { hour: number; minute: number; second?: number } {
+  return min < 24 * 60 ? { hour: Math.floor(min / 60), minute: min % 60 } : { hour: 23, minute: 59, second: 59 };
 }

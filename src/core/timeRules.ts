@@ -6,10 +6,11 @@ const range = (from: number, to: number, step: number) => Array.from({ length: (
 
 /** Minutes one right answer may open the apps for: 1 to 10. */
 export const WORD_MINUTES = range(1, 10, 1);
-/** The most that may be stored, picked as hours and minutes: 10 minutes to 3 hours 55 minutes. */
-export const MAX_HOURS = range(0, 3, 1);
+/** The most that may be stored, picked as hours and minutes: 10 minutes to 24 hours. */
+export const MAX_HOURS = range(0, 24, 1);
 export const MAX_MINUTES = range(0, 55, 5);
 export const LOWEST_MAX_MIN = 10;
+export const HIGHEST_MAX_MIN = 24 * 60;
 
 /**
  * One time rule the user picks (minutes). A lower number holds at once. A higher one makes the
@@ -71,5 +72,5 @@ export function waitingNote(rule: TimeRule, now: number): string | undefined {
 
 /** What a number means in words, under the wheel. */
 export function ruleHint(rule: keyof TimeRules, min: number, wordMin: number): string {
-  return rule === 'perWord' ? `단어 10개에 ${formatMinutes(min * 600)}` : `단어 ${Math.ceil(min / wordMin)}개면 가득 차요`;
+  return rule === 'perWord' ? `단어 10개에 ${formatMinutes(min * 600)}` : `단어 ${Math.ceil(min / wordMin).toLocaleString('ko-KR')}개면 가득 차요`;
 }

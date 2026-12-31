@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, StyleSheet, View } from 'react-native';
 
 import { T } from '@/components/ui';
+import { formatMinutes } from '@/core/format';
 import { useAppStore, useMaxSec } from '@/store/app-store';
 import { colors } from '@/theme';
 
@@ -32,12 +33,12 @@ export function TimePill() {
   }, [min]);
 
   return (
-    <View style={styles.pill} accessible accessibilityLabel={`남은 시간 ${min}분`}>
+    <View style={styles.pill} accessible accessibilityLabel={`남은 시간 ${formatMinutes(sec)}`}>
       <View style={styles.track}>
         <Animated.View style={[styles.fill, { width: fill.interpolate({ inputRange: [0, 1], outputRange: ['0%', '100%'] }) }]} />
       </View>
       <T style={[styles.text, up && { color: colors.good }]}>
-        {min}분
+        {formatMinutes(sec)}
       </T>
     </View>
   );

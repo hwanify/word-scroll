@@ -18,13 +18,15 @@ export function Wheel({
   values,
   start,
   lowest = values[0],
+  highest = values[values.length - 1],
   onPick,
 }: {
   unit: string;
   values: readonly number[];
   start: number;
-  /** Numbers under this one can't be picked: the wheel spins back up to it. */
+  /** Numbers outside these can't be picked: the wheel spins back to the nearest one. */
   lowest?: number;
+  highest?: number;
   onPick: (value: number) => void;
 }) {
   const [first] = useState(() => Math.max(0, values.indexOf(start)));
@@ -43,12 +45,12 @@ export function Wheel({
   const last = values.length - 1;
   const goTo = useCallback((i: number) => list.current?.scrollTo({ y: Math.max(0, Math.min(i, last)) * ROW, animated: true }), [last]);
 
-  const floor = values.indexOf(lowest);
+  const nearest = Math.max(values.indexOf(lowest), Math.min(at, values.indexOf(highest)));
   useEffect(() => {
-    if (at >= floor) return;
-    const id = setTimeout(() => goTo(floor), 350);
+    if (at === nearest) return;
+    const id = setTimeout(() => goTo(nearest), 350);
     return () => clearTimeout(id);
-  }, [at, floor, goTo]);
+  }, [at, nearest, goTo]);
 
   return (
     <View

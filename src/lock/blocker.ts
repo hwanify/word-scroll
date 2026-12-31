@@ -4,7 +4,7 @@ import * as Updates from 'expo-updates';
 import { Platform } from 'react-native';
 import * as ScreenTime from 'react-native-device-activity';
 
-import { usageCheckpoints } from '@/core/charge';
+import { checkpointTime, usageCheckpoints } from '@/core/charge';
 import { ruleAt } from '@/core/timeRules';
 import { notificationsAllowed } from '@/platform/notifications';
 import { useAppStore } from '@/store/app-store';
@@ -247,7 +247,7 @@ const screenTime: AppBlocker = {
     const events = marks.map((m) => ({
       eventName: `${EVENT_PREFIX}${m}`,
       familyActivitySelection: token,
-      threshold: { hour: Math.floor(m / 60), minute: m % 60 },
+      threshold: checkpointTime(m),
       includesPastActivity: false,
     }));
     // When the window really ends, shield again (stopMonitoring above also reports
