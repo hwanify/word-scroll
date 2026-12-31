@@ -1,21 +1,21 @@
 // Writes the app icons from icon.js: node scripts/icon/build.js
 const path = require('path');
 const { chromium } = require('playwright');
-const { logo } = require('./icon');
+const { tile, head } = require('./icon');
 
 const OUT = path.join(__dirname, '..', '..', 'assets', 'images');
 const SITE = path.join(__dirname, '..', '..', 'site');
 
 const files = [
   // App icon: full square, no transparency (iOS rounds the corners itself).
-  { file: path.join(OUT, 'icon.png'), size: 1024, svg: logo(), transparent: false },
-  // Splash and shield (lock screen): the logo alone, on their own dark background.
-  { file: path.join(OUT, 'splash-icon.png'), size: 512, svg: logo({ bg: false, crop: 100 }), transparent: true },
-  { file: path.join(OUT, 'shield-icon.png'), size: 180, svg: logo({ bg: false, crop: 100 }), transparent: true },
-  { file: path.join(OUT, 'favicon.png'), size: 48, svg: logo({ round: 230 }), transparent: true },
-  { file: path.join(SITE, 'favicon.png'), size: 48, svg: logo({ round: 230 }), transparent: true },
+  { file: path.join(OUT, 'icon.png'), size: 1024, svg: tile(), transparent: false },
+  // Splash and shield (lock screen): the frog's head alone, on their own dark background.
+  { file: path.join(OUT, 'splash-icon.png'), size: 512, svg: head(), transparent: true },
+  { file: path.join(OUT, 'shield-icon.png'), size: 180, svg: head(), transparent: true },
+  { file: path.join(OUT, 'favicon.png'), size: 48, svg: tile({ round: 230 }), transparent: true },
+  { file: path.join(SITE, 'favicon.png'), size: 48, svg: tile({ round: 230 }), transparent: true },
   // Web trial added to the iPhone home screen.
-  { file: path.join(SITE, 'apple-touch-icon.png'), size: 180, svg: logo(), transparent: false },
+  { file: path.join(SITE, 'apple-touch-icon.png'), size: 180, svg: tile(), transparent: false },
 ];
 
 (async () => {
