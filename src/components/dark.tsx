@@ -77,6 +77,7 @@ export function DRow({
   title,
   sub,
   right,
+  action,
   onPress,
   selected,
   color = dark.text,
@@ -84,11 +85,29 @@ export function DRow({
   title: string;
   sub?: string;
   right?: ReactNode;
+  /** A small button at the end; then only the button can be tapped, not the whole row. */
+  action?: { label: string; onPress: () => void };
   onPress?: () => void;
   /** Set for pick-one lists. */
   selected?: boolean;
   color?: string;
 }) {
+  const text = (
+    <View style={{ flex: 1, gap: 2 }}>
+      <T style={{ color, fontSize: 17, fontWeight: '700' }}>{title}</T>
+      {sub ? <T style={{ color: dark.mute, fontSize: 14, lineHeight: 20 }}>{sub}</T> : null}
+    </View>
+  );
+  if (action) {
+    return (
+      <View style={styles.row}>
+        {text}
+        <Tap accessibilityLabel={`${title}, ${action.label}`} onPress={action.onPress} hitSlop={8} style={styles.action}>
+          <T style={{ color: dark.text, fontSize: 15, fontWeight: '700' }}>{action.label}</T>
+        </Tap>
+      </View>
+    );
+  }
   return (
     <Tap
       accessibilityRole={selected === undefined ? 'button' : 'radio'}
@@ -97,10 +116,7 @@ export function DRow({
       onPress={onPress}
       style={styles.row}
     >
-      <View style={{ flex: 1, gap: 2 }}>
-        <T style={{ color, fontSize: 17, fontWeight: '700' }}>{title}</T>
-        {sub ? <T style={{ color: dark.mute, fontSize: 14, lineHeight: 20 }}>{sub}</T> : null}
-      </View>
+      {text}
       {right}
     </Tap>
   );
@@ -132,4 +148,5 @@ const styles = StyleSheet.create({
   card: { backgroundColor: dark.card, borderRadius: 22, borderWidth: 1, borderColor: dark.line, padding: 16 },
   section: { color: dark.mute, fontWeight: '600', fontSize: 14, marginLeft: 4 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 14, paddingHorizontal: 4, borderTopWidth: StyleSheet.hairlineWidth, borderColor: dark.line },
+  action: { backgroundColor: 'rgba(255,255,255,0.12)', borderRadius: 999, paddingVertical: 10, paddingHorizontal: 16 },
 });

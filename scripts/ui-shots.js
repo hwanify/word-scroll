@@ -124,7 +124,7 @@ const FEED = { ...USED, review: 0 };
   const jobs = [
     plain('today', '/today', seed(USED)),
     plain('today-new', '/today', seed()),
-    // First day: no time, no streak; dragged up a little to see the card under it.
+    // First day: no time, no streak; then a swipe up without answering (it must stay on the card).
     (async () => {
       if (!want('word-new', 'word-peek', 'right-new')) return;
       const pg = await open('/', seed());
@@ -171,9 +171,7 @@ const FEED = { ...USED, review: 0 };
     plain('settings', '/settings', seed(USED)),
     (async () => {
       if (!want('settings-end')) return;
-      const pg = await open('/settings', seed(USED));
-      await pg.getByRole('button', { name: /^긴급 해제/ }).scrollIntoViewIfNeeded();
-      await pg.getByRole('button', { name: /^긴급 해제/ }).click();
+      const pg = await open('/settings', seed({ ...USED, min: 0 }));
       await pg.mouse.move(200, 400);
       await pg.mouse.wheel(0, 3000);
       await pg.waitForTimeout(1200);

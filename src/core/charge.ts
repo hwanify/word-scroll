@@ -79,7 +79,7 @@ export function emergencyLeft(state: TimeState, now: number): number {
   return Math.max(0, EMERGENCY_PER_DAY - used);
 }
 
-/** Emergency unlock: 5 more minutes, once a day (the 30-second wait happens on screen first). */
+/** Emergency unlock: 5 more minutes at once, once a day. */
 export function applyEmergency(state: TimeState, now: number): TimeState {
   if (emergencyLeft(state, now) <= 0) throw new TimeError('EMERGENCY_USED', '오늘 긴급 해제를 이미 썼어요.');
   const day = dayKey(now);

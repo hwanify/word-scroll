@@ -13,11 +13,9 @@ const right = (item: FeedItem) => (item.kind === 'word' ? item.question.answerIn
 const wrong = (item: FeedItem) => (item.kind === 'word' ? (item.question.answerIndex + 1) % 4 : -1);
 
 describe('word feed', () => {
-  it('shows cards up to the first unanswered one, then the "answer first" card', () => {
+  it('ends at the first unanswered card, so there is nothing to swipe to', () => {
     const items = batch(0);
-    const v = visibleFeed(items);
-    expect(v.visible.map((x) => x.kind)).toEqual(['word', 'locked']);
-    expect(v.lastOpen).toBe(0);
+    expect(visibleFeed(items)).toEqual([items[0]]);
   });
 
   it('records an answer once; a second tap is ignored', () => {
@@ -26,7 +24,7 @@ describe('word feed', () => {
     expect(r.correct).toBe(true);
     expect(r.batchDone).toBe(false);
     expect(applyAnswer(r.items, 0, wrong(items[0]), 0)).toBeNull();
-    expect(visibleFeed(r.items).lastOpen).toBe(1);
+    expect(visibleFeed(r.items)).toHaveLength(2);
   });
 
   it('adds a summary card with the right count and minutes when the batch ends', () => {
@@ -52,20 +50,18 @@ describe('word feed', () => {
     expect(r.items[r.items.length - 1]).toMatchObject({ kind: 'summary', right: 2, added: 60 });
   });
 
-  it('cannot answer a summary or locked card', () => {
-    const items: FeedItem[] = [{ kind: 'locked', key: 'l' }];
+  it('cannot answer a card that has no question', () => {
+    const items: FeedItem[] = [{ kind: 'milestone', key: 'm', batch: 0, count: 10 }];
     expect(applyAnswer(items, 0, 0, 60)).toBeNull();
     expect(applyAnswer(items, 5, 0, 60)).toBeNull();
   });
 
-  it('after a full batch, nothing is locked until the next batch is appended', () => {
+  it('after a full batch, shows the summary and the first card of the next batch', () => {
     let items: FeedItem[] = batch(0, 1);
     items = applyAnswer(items, 0, right(items[0]), 60)!.items;
-    expect(visibleFeed(items).visible.some((x) => x.kind === 'locked')).toBe(false);
-    items = [...items, ...batch(1, 1, 2)];
-    const v = visibleFeed(items);
-    expect(v.visible[v.visible.length - 1].kind).toBe('locked');
-    expect(v.lastOpen).toBe(2);
+    expect(visibleFeed(items).map((x) => x.kind)).toEqual(['word', 'summary']);
+    items = [...items, ...batch(1, 2, 2)];
+    expect(visibleFeed(items).map((x) => x.kind)).toEqual(['word', 'summary', 'word']);
   });
 
   it('puts a celebration card right after the answered card', () => {
@@ -75,6 +71,6 @@ describe('word feed', () => {
     expect(next[1]).toMatchObject({ kind: 'milestone', count: 100, batch: 0 });
     expect(next).toHaveLength(r.items.length + 1);
     // Still has to answer the next word card before moving past it.
-    expect(visibleFeed(next).lastOpen).toBe(2);
+    expect(visibleFeed(next).map((x) => x.kind)).toEqual(['word', 'milestone', 'word']);
   });
 });

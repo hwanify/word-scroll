@@ -46,7 +46,7 @@
 · 설정에서 언제든 단어장을 바꿀 수 있고, 기록은 그대로
 
 ■ 정말 급할 때는
-· 하루 1번, 30초 기다리면 5분 열리는 긴급 해제
+· 한 번 누르면 바로 5분 열리는 긴급 해제 (쓰면 다음 날 다시 생겨요)
 
 광고 없는 무료 앱이에요. 계정이 필요 없고, 모든 기록은 내 폰에만 저장돼요.
 
@@ -85,7 +85,7 @@
 > - Family Controls is requested with AuthorizationCenter.requestAuthorization(for: .individual), for the user's own
 >   device only. The user picks the apps in Apple's FamilyActivityPicker; the app only stores opaque tokens.
 > - The shield's button sends a local notification that opens the word feed.
-> - An emergency unlock (wait 30 seconds, 5 minutes, once a day) is in the Settings tab so the user is never stuck.
+> - An emergency unlock (one tap, 5 minutes, once a day) is in the 오늘 (Today) and 설정 (Settings) tabs while the apps are locked, so the user is never stuck.
 > - No account, no server, no analytics, no ads, no in-app purchases. All data stays on the device.
 >
 > To review: open the app, complete the 3 onboarding pages (allow Screen Time and pick any app), then answer

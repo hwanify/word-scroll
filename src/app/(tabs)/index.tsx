@@ -8,13 +8,12 @@ import { dayLog, streakDays } from '@/core/charge';
 import { BatchSummary } from '@/features/feed/BatchSummary';
 import { TimePill } from '@/features/feed/TimePill';
 import { useFeed, type FeedItem } from '@/features/feed/useFeed';
-import { LockedCard } from '@/features/feed/LockedCard';
 import { MilestoneCard } from '@/features/feed/MilestoneCard';
 import { WordCard } from '@/features/feed/WordCard';
 import { useAppStore, useNow } from '@/store/app-store';
 import { colors, MAX_WIDTH } from '@/theme';
 
-/** Gap between cards: the next card peeks in below the current one. */
+/** Gap between cards. */
 const PEEK = 14;
 /** How long the next card takes to come in after tapping the line at the bottom of a card. */
 const MOVE_MS = 500;
@@ -63,21 +62,16 @@ function Feed() {
     }, [index, pageH]),
   );
 
-  // Where the list comes to rest. Resting on the locked card (or past it) springs back to the
-  // card that still needs an answer. Debounced so it works for touch, momentum and mouse wheel.
+  // Which card the list came to rest on. Debounced so it works for touch, momentum and mouse wheel.
   const settle = useRef<ReturnType<typeof setTimeout> | null>(null);
   const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
     if (!pageH) return;
     const y = e.nativeEvent.contentOffset.y;
     if (settle.current) clearTimeout(settle.current);
     settle.current = setTimeout(() => {
-      const i = Math.round(y / pageH);
-      if (i > feed.lastOpen) {
-        list.current?.scrollToOffset({ offset: feed.lastOpen * pageH, animated: true });
-        if (feed.index !== feed.lastOpen) feed.setIndex(feed.lastOpen);
-      } else if (i !== feed.index) {
-        feed.setIndex(i);
-      }
+      // Held in the bounce past the first or last card, it still belongs to that card.
+      const i = Math.max(0, Math.min(Math.round(y / pageH), feed.items.length - 1));
+      if (i !== feed.index) feed.setIndex(i);
     }, 140);
   };
 
@@ -102,6 +96,9 @@ function Feed() {
               pagingEnabled
               snapToInterval={pageH}
               decelerationRate="fast"
+              // The list ends at the card that still needs an answer: a swipe up pulls and bounces back.
+              bounces
+              alwaysBounceVertical
               showsVerticalScrollIndicator={false}
               onScroll={onScroll}
               scrollEventThrottle={32}
@@ -112,10 +109,8 @@ function Feed() {
                     <WordCard item={item} onChoose={(c) => choose(index, c)} onNext={() => goTo(index + 1)} />
                   ) : item.kind === 'summary' ? (
                     <BatchSummary item={item} onNext={() => goTo(index + 1)} />
-                  ) : item.kind === 'milestone' ? (
-                    <MilestoneCard count={item.count} onNext={() => goTo(index + 1)} />
                   ) : (
-                    <LockedCard />
+                    <MilestoneCard count={item.count} onNext={() => goTo(index + 1)} />
                   )}
                 </View>
               )}

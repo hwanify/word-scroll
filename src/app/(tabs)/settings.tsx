@@ -111,7 +111,7 @@ export default function Settings() {
 
       <DSection title="그 밖에">
         <View>
-          <EmergencyUnlock />
+          {!(native && picker.count === 0) && <EmergencyUnlock />}
           {native && (
             <DRow
               title="알림"
