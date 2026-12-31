@@ -27,15 +27,15 @@ export function WordCard({
   item,
   onChoose,
   onNext,
-  tapNext = false,
+  reviewing = false,
   practice = false,
 }: {
   item: WordItem;
   onChoose: (choice: number) => void;
   onNext: () => void;
-  /** Not in a swipe feed (review round): show a plain "next" button instead of the swipe hint. */
-  tapNext?: boolean;
-  /** The try-it card of the first setup: one question, no progress line, marked as practice. */
+  /** In the review round: its title says 복습 already. */
+  reviewing?: boolean;
+  /** The try-it card of the first setup: one question, no progress line, marked as practice, and a button instead of a swipe. */
   practice?: boolean;
 }) {
   const q = item.question;
@@ -93,7 +93,7 @@ export function WordCard({
     <Animated.View style={[styles.card, { backgroundColor: bg }, turning]}>
       {steps && <Steps on={Array.from({ length: item.size }, (_, i) => i <= item.pos)} label={`${item.size}개 중 ${item.pos + 1}번째`} />}
       <T style={[styles.meta, !steps && { marginTop: 0 }]}>
-        {showBack ? (learned ? '정답, 이제 외운 단어예요' : right ? '정답' : '오답') : practice ? '연습 문제' : q.review && !tapNext ? '복습' : q.check ? '한 번 더' : ' '}
+        {showBack ? (learned ? '정답, 이제 외운 단어예요' : right ? '정답' : '오답') : practice ? '연습 문제' : q.review && !reviewing ? '복습' : q.check ? '한 번 더' : ' '}
       </T>
 
       {!showBack ? (
@@ -184,7 +184,7 @@ export function WordCard({
               </T>
             )}
           </Overflow>
-          {tapNext ? <Button label="다음" variant="paper" onPress={onNext} style={{ marginTop: 10 }} /> : <NextHint onPress={onNext} />}
+          {practice ? <Button label="다음" variant="paper" onPress={onNext} style={{ marginTop: 10 }} /> : <NextHint onPress={onNext} />}
         </>
       )}
     </Animated.View>

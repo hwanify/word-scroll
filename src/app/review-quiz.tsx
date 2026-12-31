@@ -1,17 +1,19 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { DarkScreen, DMuted, DText, dark } from '@/components/dark';
-import { Pager } from '@/components/Pager';
+import { Overflow } from '@/components/Overflow';
 import { StepBars } from '@/components/StepBars';
 import { Tap } from '@/components/Tap';
-import { Button } from '@/components/ui';
+import { Button, T } from '@/components/ui';
 import { WordLine } from '@/components/WordLine';
-import { applyAnswer, batchItems, nextBatchNumber, type FeedItem } from '@/core/feed';
+import { applyAnswer, batchItems, nextBatchNumber, visibleFeed, type FeedItem } from '@/core/feed';
 import { buildSession } from '@/core/quiz';
-import { OUTCOME_LABEL, reviewOutcome, roundIds, type ReviewOutcome, type StudyState } from '@/core/review';
+import { OUTCOME_LABEL, reviewOutcome, roundIds, type ReviewOutcome } from '@/core/review';
 import { wordById, WORDS } from '@/core/words';
+import { CardFeed } from '@/features/feed/CardFeed';
+import { NextHint } from '@/features/feed/NextHint';
 import { Result } from '@/features/feed/Result';
 import { WordCard } from '@/features/feed/WordCard';
 import { planDailySummaries } from '@/features/summary/schedule';
@@ -23,41 +25,36 @@ import { type } from '@/theme';
 
 const wordOf = (x: FeedItem | undefined) => (x?.kind === 'word' ? x.question.wordId : '');
 
-/** The words the next round would ask after these pages. */
-function upNext(study: StudyState, pages: readonly FeedItem[]) {
-  return roundIds(study, new Set(pages.map(wordOf)), Date.now(), (id) => !!wordById(id));
-}
-
+/** The cards of the round after these pages. None when nothing is left to review. */
 function nextRound(pages: readonly FeedItem[]): FeedItem[] {
-  const { ids } = upNext(useAppStore.getState().study, pages);
+  const { ids } = roundIds(useAppStore.getState().study, new Set(pages.map(wordOf)), Date.now(), (id) => !!wordById(id));
   return batchItems(nextBatchNumber(pages), buildSession(ids.map((wordId) => ({ wordId, review: true })), WORDS, Math.random));
 }
 
 /**
- * Review: only the words due now, one card at a time, up to 10 in a round. After a round come
- * the missed words and how far the others got. If more are waiting, another round follows on;
- * then the missed ones can be asked again.
+ * Review: only the words due now, swiped like the word feed, up to 10 in a round. After a round
+ * come the missed words and how far the others got. A swipe up from there goes on to the next
+ * round if more are waiting, and then to the missed ones once more.
  * Right answers charge time as usual.
  */
 export default function ReviewQuiz() {
   const answer = useAppStore((s) => s.answer);
-  const study = useAppStore((s) => s.study);
   /** The cards of a round, its result, then the next round. */
   const [pages, setPages] = useState<FeedItem[]>(() => nextRound([]));
   const [at, setAt] = useState(0);
   const [outcomes, setOutcomes] = useState<Record<string, ReviewOutcome>>({});
 
-  const choose = (choice: number) => {
-    const item = pages[at];
+  const choose = (i: number, choice: number) => {
+    const item = pages[i];
     if (item?.kind !== 'word' || item.picked !== null) return;
     const { wordId, answerIndex } = item.question;
     const correct = choice === answerIndex;
     const outcome = reviewOutcome(useAppStore.getState().study.review[wordId], correct);
     const added = answer(wordId, correct);
-    const r = applyAnswer(pages, at, choice, added);
+    const r = applyAnswer(pages, i, choice, added);
     if (!r) return;
     answerFeedback(correct);
-    setPages(r.items);
+    setPages(r.batchDone ? [...r.items, ...nextRound(r.items)] : r.items);
     setOutcomes((o) => ({ ...o, [wordId]: outcome }));
     if (added > 0 || r.batchDone) {
       void syncLock();
@@ -79,21 +76,16 @@ export default function ReviewQuiz() {
     );
   }
 
-  const coming = upNext(study, pages);
-  const again = () => {
-    setPages([...pages, ...nextRound(pages)]);
-    setAt(at + 1);
-  };
+  /** The words asked after page `i` were asked before: only the missed ones are left. */
+  const retryAfter = (i: number) => pages.slice(0, i).some((x) => wordOf(x) !== '' && wordOf(x) === wordOf(pages[i + 1]));
 
-  const result = (round: Extract<FeedItem, { kind: 'summary' }>, i: number) => {
-    // Keeps its button while the next round moves in.
+  const result = (round: Extract<FeedItem, { kind: 'summary' }>, i: number, onNext: () => void) => {
     const next = pages[i + 1];
-    const count = next?.kind === 'word' ? next.size : coming.ids.length;
-    const retry = next ? pages.slice(0, i).some((x) => wordOf(x) === wordOf(next)) : coming.retry;
+    const count = next?.kind === 'word' ? next.size : 0;
     const right = pages.flatMap((x) => (x.kind === 'word' && x.batch === round.batch && !round.missed.includes(x.question.wordId) ? x.question.wordId : []));
     return (
       <View style={{ flex: 1 }}>
-        <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 20 }}>
+        <Overflow color={dark.bg}>
           <View style={styles.result}>
             <Result size={round.size} right={round.right} added={round.added} />
           </View>
@@ -105,22 +97,33 @@ export default function ReviewQuiz() {
           {right.map((id) => (
             <ResultRow key={id} id={id} outcome={outcomes[id]} />
           ))}
-        </ScrollView>
-        {count > 0 && <Button label={retry ? `틀린 단어 ${count}개 다시 풀기` : `${count}개 더 복습`} onPress={again} style={{ marginTop: 8 }} />}
-        <Button label="완료" variant={count > 0 ? 'ghost' : 'primary'} onPress={closeScreen} style={{ marginTop: count > 0 ? 0 : 8 }} />
+        </Overflow>
+        {count > 0 ? (
+          <View style={styles.foot}>
+            <NextHint what={retryAfter(i) ? `틀린 단어 ${count}개 다시 풀기` : `${count}개 더 복습`} onPress={onNext} />
+            <Tap onPress={closeScreen} hitSlop={12} style={styles.done}>
+              <T style={styles.doneText}>완료</T>
+            </Tap>
+          </View>
+        ) : (
+          <Button label="완료" onPress={closeScreen} style={{ marginTop: 10 }} />
+        )}
       </View>
     );
   };
 
+  const over = pages[at].kind === 'summary' && (at === pages.length - 1 || retryAfter(at));
   return (
-    <DarkScreen title={pages[at].kind === 'summary' && (coming.retry || coming.ids.length === 0) ? '복습 끝' : '복습'} right={close} fill>
-      <Pager at={at} axis="y" gap={28}>
-        {(i) => {
-          const page = pages[i];
-          if (page.kind === 'word') return <WordCard item={page} onChoose={choose} onNext={() => setAt(i + 1)} tapNext />;
-          return page.kind === 'summary' ? result(page, i) : null;
-        }}
-      </Pager>
+    <DarkScreen title={over ? '복습 끝' : '복습'} right={close} fill>
+      <CardFeed items={visibleFeed(pages)} index={at} onIndex={setAt} pageStyle={styles.page}>
+        {(item, i, { next, still }) =>
+          item.kind === 'word' ? (
+            <WordCard item={item} onChoose={(c) => still() && choose(i, c)} onNext={next} reviewing />
+          ) : item.kind === 'summary' ? (
+            result(item, i, next)
+          ) : null
+        }
+      </CardFeed>
     </DarkScreen>
   );
 }
@@ -140,6 +143,10 @@ function ResultRow({ id, outcome }: { id: string; outcome: ReviewOutcome }) {
 }
 
 const styles = StyleSheet.create({
+  page: { paddingBottom: 14 },
+  foot: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 4 },
+  done: { marginTop: 10, paddingVertical: 8 },
+  doneText: { color: dark.mute, fontWeight: '700' },
   none: { ...type.title, marginTop: 14, marginHorizontal: 4 },
   result: { paddingTop: 18, paddingBottom: 30, paddingHorizontal: 4 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, borderTopWidth: StyleSheet.hairlineWidth, borderColor: dark.line, paddingVertical: 14, paddingHorizontal: 4 },

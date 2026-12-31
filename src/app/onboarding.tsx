@@ -77,7 +77,7 @@ export default function Onboarding() {
             <View key={i} style={[styles.piece, i <= step && { backgroundColor: colors.white }]} />
           ))}
         </View>
-        <Pager at={step} axis="x" gap={40}>
+        <Pager at={step} gap={40}>
           {(page) => (
             <>
               {page > 0 && (
@@ -97,7 +97,7 @@ export default function Onboarding() {
                         : '틀려도 괜찮아요\n나중에 또 나와요'}
                   </DText>
                   <View style={styles.card}>
-                    <WordCard item={tried} onChoose={(picked) => setTried({ ...TRY, picked })} onNext={() => setStep(1)} tapNext practice />
+                    <WordCard item={tried} onChoose={(picked) => setTried({ ...TRY, picked })} onNext={() => setStep(1)} practice />
                   </View>
                 </>
               )}
