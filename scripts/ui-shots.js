@@ -216,14 +216,14 @@ const FEED = { ...USED, review: 0 };
       if (!want('round', 'round-done')) return;
       const pg = await open('/review-quiz', seed(USED));
       await shot(pg, 'round');
-      for (let i = 0; i < 6; i++) { await answer(pg, i !== 1); await tap(pg, '다음'); }
+      for (let i = 0; i < 6; i++) { await answer(pg, i !== 1); await tap(pg, '다음 단어'); }
       await shot(pg, 'round-done');
     })(),
     // More words waiting than one round asks.
     (async () => {
       if (!want('round-more')) return;
       const pg = await open('/review-quiz', seed({ ...USED, review: 24 }));
-      for (let i = 0; i < 10; i++) { await answer(pg, i !== 1); await tap(pg, '다음'); }
+      for (let i = 0; i < 10; i++) { await answer(pg, i !== 1); await tap(pg, '다음 단어'); }
       await shot(pg, 'round-more');
     })(),
     (async () => {
