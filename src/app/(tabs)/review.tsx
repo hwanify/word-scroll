@@ -1,5 +1,5 @@
-import { router } from 'expo-router';
-import { useState } from 'react';
+import { router, useScrollToTop } from 'expo-router';
+import { useRef, useState } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
 
 import { DarkScreen, DMuted, DText, dark, listBody } from '@/components/dark';
@@ -24,6 +24,8 @@ type Row = { w: Word; r: ReviewItem; due: boolean };
  * Tap a word to see its example.
  */
 export default function Review() {
+  const list = useRef<FlatList<Row>>(null);
+  useScrollToTop(list);
   const now = useNow(60_000);
   const study = useAppStore((s) => s.study);
   const rows: Row[] = reviewOrder(study, now)
@@ -61,6 +63,7 @@ export default function Review() {
     <DarkScreen title="복습" list>
       {/* A list, not a plain scroll: hundreds of words can be waiting. */}
       <FlatList
+        ref={list}
         data={rows}
         keyExtractor={(x) => x.w.id}
         renderItem={({ item }) => <WordRow row={item} dim={due.length > 0 && !item.due} />}

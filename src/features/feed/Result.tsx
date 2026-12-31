@@ -9,12 +9,14 @@ export function Result({ size, right, added }: { size: number; right: number; ad
   // No big number to say that nothing was right.
   if (right === 0) return <T style={styles.none}>이번엔 못 맞혔어요</T>;
   const all = right === size;
+  // Less than a whole minute fits only when the 60 minutes are full.
+  const full = added < 60;
   return (
     <>
       <T style={styles.big} maxFontSizeMultiplier={1.2} adjustsFontSizeToFit numberOfLines={1}>
-        {added > 0 ? `+${formatMinutes(added)}` : all ? `${size}개 정답` : `${size}개 중 ${right}개`}
+        {!full ? `+${formatMinutes(added)}` : all ? `${size}개 정답` : `${size}개 중 ${right}개`}
       </T>
-      <T style={styles.sub}>{added === 0 ? '시간이 가득 찼어요' : size === 1 ? '1개 맞혔어요' : all ? `${size}개 모두 맞혔어요` : `${size}개 중 ${right}개 맞혔어요`}</T>
+      <T style={styles.sub}>{full ? '시간이 가득 찼어요' : size === 1 ? '1개 맞혔어요' : all ? `${size}개 모두 맞혔어요` : `${size}개 중 ${right}개 맞혔어요`}</T>
     </>
   );
 }

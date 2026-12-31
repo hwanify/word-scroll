@@ -177,9 +177,10 @@ export function WordCard({
               </View>
             )}
             {right && (
-              // At the bottom of the card, or after the text when that is long.
-              <T style={[styles.added, item.added > 0 ? styles.plus : styles.full]} maxFontSizeMultiplier={1.2}>
-                {item.added > 0 ? `+${formatMinutes(item.added)}` : '시간이 가득 찼어요'}
+              // At the bottom of the card, or after the text when that is long. Less than a minute: only
+              // the last seconds up to the full 60 minutes were missing.
+              <T style={[styles.added, item.added >= 60 ? styles.plus : styles.full]} maxFontSizeMultiplier={1.2}>
+                {item.added >= 60 ? `+${formatMinutes(item.added)}` : '시간이 가득 찼어요'}
               </T>
             )}
           </Overflow>

@@ -1,6 +1,6 @@
 import { Redirect, useFocusEffect } from 'expo-router';
-import { useCallback, useRef, useState } from 'react';
-import { FlatList, StyleSheet, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { AppState, FlatList, StyleSheet, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Row, T } from '@/components/ui';
@@ -10,6 +10,7 @@ import { TimePill } from '@/features/feed/TimePill';
 import { useFeed, type FeedItem } from '@/features/feed/useFeed';
 import { MilestoneCard } from '@/features/feed/MilestoneCard';
 import { WordCard } from '@/features/feed/WordCard';
+import { onOpenWords } from '@/navigation';
 import { useAppStore, useNow } from '@/store/app-store';
 import { colors, MAX_WIDTH } from '@/theme';
 
@@ -17,6 +18,8 @@ import { colors, MAX_WIDTH } from '@/theme';
 const PEEK = 14;
 /** How long the next card takes to come in after tapping the line at the bottom of a card. */
 const MOVE_MS = 500;
+/** Away this long, the answered card you left on is old news: come back to the open question. */
+const AWAY_MS = 30_000;
 
 export default function Index() {
   const onboarded = useAppStore((s) => s.onboarded);
@@ -30,6 +33,7 @@ export default function Index() {
 /** The main screen: word cards like a vertical reel. Answer, then swipe up for the next one. */
 function Feed() {
   const feed = useFeed();
+  const { setIndex } = feed;
   const now = useNow(60_000);
   const streak = useAppStore((s) => streakDays(s.time, now));
   const today = useAppStore((s) => dayLog(s.time, now).correct);
@@ -38,12 +42,12 @@ function Feed() {
   const movingUntil = useRef(0);
 
   const goTo = useCallback(
-    (i: number) => {
-      feed.setIndex(i);
-      movingUntil.current = Date.now() + MOVE_MS;
-      list.current?.scrollToOffset({ offset: i * pageH, animated: true });
+    (i: number, animated = true) => {
+      setIndex(i);
+      if (animated) movingUntil.current = Date.now() + MOVE_MS;
+      list.current?.scrollToOffset({ offset: i * pageH, animated });
     },
-    [feed, pageH],
+    [setIndex, pageH],
   );
 
   // A double tap on that line would land on a choice of the card coming in.
@@ -52,15 +56,35 @@ function Feed() {
   };
 
   // Coming back from 복습 / 오늘 / 설정: stay on the card you were on (the web resets the scroll
-  // position of hidden screens).
+  // position of hidden screens). Only then: on every new card it would cut the move short.
   const { index } = feed;
+  const at = useRef(index);
+  useEffect(() => {
+    at.current = index;
+  }, [index]);
   useFocusEffect(
     useCallback(() => {
       if (!pageH) return;
-      const id = setTimeout(() => list.current?.scrollToOffset({ offset: index * pageH, animated: false }), 0);
+      const id = setTimeout(() => list.current?.scrollToOffset({ offset: at.current * pageH, animated: false }), 0);
       return () => clearTimeout(id);
-    }, [index, pageH]),
+    }, [pageH]),
   );
+
+  // The open question is always the last card. Go there from the lock screen, from "단어 풀고 열기"
+  // and with a tap on 단어 while already here…
+  const last = feed.items.length - 1;
+  useEffect(() => onOpenWords(() => goTo(last)), [goTo, last]);
+  // …and after being away, usually in the apps that were just opened.
+  const leftAt = useRef<number | null>(null);
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (st) => {
+      if (st === 'background') leftAt.current = Date.now();
+      if (st !== 'active' || leftAt.current === null) return;
+      if (Date.now() - leftAt.current >= AWAY_MS) goTo(last, false);
+      leftAt.current = null;
+    });
+    return () => sub.remove();
+  }, [goTo, last]);
 
   // Which card the list came to rest on. Debounced so it works for touch, momentum and mouse wheel.
   const settle = useRef<ReturnType<typeof setTimeout> | null>(null);

@@ -1,5 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { router, useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams, useScrollToTop } from 'expo-router';
 import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import { AppState, Linking, StyleSheet, View, type ScrollView } from 'react-native';
 
@@ -34,6 +34,7 @@ export default function Settings() {
   // "잠근 앱" on 오늘 opens this screen at the top, where the apps are.
   const { apps } = useLocalSearchParams<{ apps?: string }>();
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
+  useScrollToTop(scroll);
   useEffect(() => {
     if (apps) scroll.current?.scrollTo({ y: 0, animated: false });
   }, [apps]);

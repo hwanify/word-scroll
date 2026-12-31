@@ -3,6 +3,8 @@ import { router } from 'expo-router';
 import { useEffect } from 'react';
 import { Platform } from 'react-native';
 
+import { openWords } from '@/navigation';
+
 /**
  * Local notifications only (no push, no server):
  *  - the lock screen's button sends one (from the Screen Time extension) that opens the word feed,
@@ -67,7 +69,7 @@ export function useNotificationRoutes(enabled: boolean): void {
       const route = routeOf(response);
       if (!route) return;
       Notifications.clearLastNotificationResponse();
-      if (route === '/') router.dismissTo('/');
+      if (route === '/') openWords();
       else router.push(route);
     };
     open(Notifications.getLastNotificationResponse());
