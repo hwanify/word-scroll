@@ -2,12 +2,27 @@ import { describe, expect, it } from 'vitest';
 
 import { addDays, startOfDay } from '../dates';
 import { seeded } from '../random';
-import { dueCount, emptyStudy, pickSession, recordAnswer, type StudyState } from '../review';
+import { dueCount, emptyStudy, pickSession, recordAnswer, rightToday, type StudyState } from '../review';
 import { WORDS } from '../words';
 
 const NOW = new Date(2026, 10, 29, 14, 0).getTime();
 const DAY = 24 * 3600_000;
 const id = (w: string) => WORDS.find((x) => x.word === w)!.id;
+
+describe('right today', () => {
+  it('lists new, review and learned words answered right today, not yesterday or missed ones', () => {
+    const [fresh, missed, again, learned, old] = WORDS.slice(0, 5).map((w) => w.id);
+    let s = recordAnswer(emptyStudy(), old, true, NOW - DAY);
+    s = recordAnswer(s, learned, true, NOW - 3 * DAY);
+    s = recordAnswer(s, learned, true, NOW);
+    s = recordAnswer(s, again, false, NOW - DAY);
+    s = recordAnswer(s, again, true, NOW);
+    s = recordAnswer(s, fresh, true, NOW);
+    s = recordAnswer(s, missed, false, NOW);
+    expect(rightToday(s, NOW)).toEqual([learned, again, fresh]);
+    expect(rightToday(s, NOW + DAY)).toEqual([]);
+  });
+});
 
 describe('review intervals', () => {
   it('missed -> next session -> 3 days -> 7 days -> done', () => {

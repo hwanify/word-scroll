@@ -17,8 +17,6 @@ export interface Settings {
   /** Word book being studied (토익, 수능, 여행 영어, …). */
   deck: DeckId;
   level: Level;
-  /** The "how review works" card on the review tab was closed (the ? button shows it again). */
-  reviewHelpHidden: boolean;
 }
 
 interface Data {
@@ -48,7 +46,6 @@ const defaults: Settings & Data & LockSync = {
   onboarded: false,
   deck: 'toeic',
   level: 'core',
-  reviewHelpHidden: false,
   study: emptyStudy(),
   time: emptyTime(),
 };
@@ -85,14 +82,13 @@ export const useAppStore = create<AppState>()(
       version: STORE_VERSION,
       migrate: (saved, version) => migrateSaved(saved, version) as unknown as AppState,
       storage: createJSONStorage(() => AsyncStorage),
-      partialize: ({ onboarded, deck, level, reviewHelpHidden, study, time, lockSince, lockCounted, lockUntil }) => ({
+      partialize: ({ onboarded, deck, level, study, time, lockSince, lockCounted, lockUntil }) => ({
         lockSince,
         lockCounted,
         lockUntil,
         onboarded,
         deck,
         level,
-        reviewHelpHidden,
         study,
         time,
       }),

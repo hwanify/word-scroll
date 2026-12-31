@@ -1,11 +1,10 @@
-import Ionicons from '@expo/vector-icons/Ionicons';
 import { Redirect, useFocusEffect } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 import { FlatList, StyleSheet, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Row, T } from '@/components/ui';
-import { streakDays } from '@/core/charge';
+import { dayLog, streakDays } from '@/core/charge';
 import { BatchSummary } from '@/features/feed/BatchSummary';
 import { TimePill } from '@/features/feed/TimePill';
 import { useFeed, type FeedItem } from '@/features/feed/useFeed';
@@ -17,13 +16,16 @@ import { colors, MAX_WIDTH } from '@/theme';
 
 /** Gap between cards: the next card peeks in below the current one. */
 const PEEK = 14;
+/** How long the next card takes to come in after tapping the line at the bottom of a card. */
+const MOVE_MS = 500;
 
 export default function Index() {
   const onboarded = useAppStore((s) => s.onboarded);
-  // A new word book starts a fresh feed.
+  // A new word book or level starts a fresh feed.
   const deck = useAppStore((s) => s.deck);
+  const level = useAppStore((s) => s.level);
   if (!onboarded) return <Redirect href="/onboarding" />;
-  return <Feed key={deck} />;
+  return <Feed key={`${deck}-${level}`} />;
 }
 
 /** The main screen: word cards like a vertical reel. Answer, then swipe up for the next one. */
@@ -31,16 +33,24 @@ function Feed() {
   const feed = useFeed();
   const now = useNow(60_000);
   const streak = useAppStore((s) => streakDays(s.time, now));
+  const today = useAppStore((s) => dayLog(s.time, now).correct);
   const [pageH, setPageH] = useState(0);
   const list = useRef<FlatList<FeedItem>>(null);
+  const movingUntil = useRef(0);
 
   const goTo = useCallback(
     (i: number) => {
       feed.setIndex(i);
+      movingUntil.current = Date.now() + MOVE_MS;
       list.current?.scrollToOffset({ offset: i * pageH, animated: true });
     },
     [feed, pageH],
   );
+
+  // A double tap on that line would land on a choice of the card coming in.
+  const choose = (i: number, choice: number) => {
+    if (Date.now() >= movingUntil.current) feed.choose(i, choice);
+  };
 
   // Coming back from 복습 / 오늘 / 설정: stay on the card you were on (the web resets the scroll
   // position of hidden screens).
@@ -76,10 +86,12 @@ function Feed() {
       <View style={styles.column}>
         <Row style={styles.top}>
           <TimePill />
-          <View style={styles.streak}>
-            <Ionicons name="flame" size={16} color={colors.accent} />
-            <T style={styles.streakText}>{streak}일</T>
-          </View>
+          {/* Dim until today counts too. */}
+          {streak > 1 && (
+            <View style={styles.streak}>
+              <T style={[styles.streakText, today === 0 && { color: colors.nightMute }]}>연속 {streak}일</T>
+            </View>
+          )}
         </Row>
         <View style={{ flex: 1 }} onLayout={(e) => setPageH(e.nativeEvent.layout.height)}>
           {pageH > 0 && (
@@ -97,11 +109,11 @@ function Feed() {
               renderItem={({ item, index }) => (
                 <View style={{ height: pageH, paddingHorizontal: 14, paddingTop: 6, paddingBottom: PEEK }}>
                   {item.kind === 'word' ? (
-                    <WordCard item={item} onChoose={(c) => feed.choose(index, c)} onNext={() => goTo(index + 1)} />
+                    <WordCard item={item} onChoose={(c) => choose(index, c)} onNext={() => goTo(index + 1)} />
                   ) : item.kind === 'summary' ? (
                     <BatchSummary item={item} onNext={() => goTo(index + 1)} />
                   ) : item.kind === 'milestone' ? (
-                    <MilestoneCard count={item.count} streak={streak} onNext={() => goTo(index + 1)} />
+                    <MilestoneCard count={item.count} onNext={() => goTo(index + 1)} />
                   ) : (
                     <LockedCard />
                   )}
@@ -119,6 +131,6 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.night },
   column: { flex: 1, width: '100%', maxWidth: MAX_WIDTH, alignSelf: 'center' },
   top: { justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 8 },
-  streak: { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: 'rgba(255,255,255,0.1)', borderRadius: 999, paddingVertical: 7, paddingHorizontal: 12 },
-  streakText: { color: colors.white, fontWeight: '800', fontSize: 14 },
+  streak: { backgroundColor: 'rgba(255,255,255,0.1)', borderRadius: 999, paddingVertical: 7, paddingHorizontal: 12 },
+  streakText: { color: colors.white, fontWeight: '700', fontSize: 14 },
 });

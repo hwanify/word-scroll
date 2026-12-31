@@ -9,6 +9,7 @@ import {
   emptyTime,
   MAX_TIME_SEC,
   spendUsage,
+  recentDays,
   streakDays,
   usageCheckpoints,
   type TimeState,
@@ -99,6 +100,15 @@ describe('streak', () => {
     s = answers(s, 0, 3, addDays(NOW, -1));
     s = answers(s, 1, 0, NOW);
     expect(streakDays(s, NOW)).toBe(1);
+  });
+});
+
+describe('recent days', () => {
+  it('gives 7 days with today last, and 0 for days without answers', () => {
+    let s = answers(emptyTime(), 3, 1, addDays(NOW, -6));
+    s = answers(s, 9, 0, addDays(NOW, -7));
+    s = answers(s, 2, 0, NOW);
+    expect(recentDays(s, NOW).map((d) => d.correct)).toEqual([3, 0, 0, 0, 0, 0, 2]);
   });
 });
 

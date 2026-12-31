@@ -4,8 +4,10 @@ import * as Updates from 'expo-updates';
 import { Platform } from 'react-native';
 import * as ScreenTime from 'react-native-device-activity';
 
-import { APP_NAME, SECONDS_PER_WORD } from '@/constants';
 import { usageCheckpoints } from '@/core/charge';
+import { notificationsAllowed } from '@/platform/notifications';
+
+import { shieldText } from './shieldText';
 
 /**
  * The OS-level app lock (ported from 하고봐's Screen Time engine).
@@ -35,6 +37,8 @@ export interface AppBlocker {
   usedSecondsSince(since: number): number;
   /** Shield or unshield to match the remaining time. Returns when the usage window ends (0 = none). */
   apply(remainingSec: number): Promise<number>;
+  /** Set the text of the lock screen again if it changed (after a notification permission change). */
+  refreshShield(): Promise<void>;
   /** One-line status for bug reports (empty when simulated). */
   diagnose(): string;
 }
@@ -97,15 +101,15 @@ const simulated: AppBlocker = {
   async apply() {
     return 0;
   },
+  async refreshShield() {},
   diagnose: () => '',
 };
 
-// Shield colours (src/theme): light paper background, ink text, blue button.
-const PAPER = { red: 247, green: 248, blue: 250 };
-const INK = { red: 20, green: 22, blue: 27 };
-const MUTE = { red: 91, green: 96, blue: 107 };
-const ACCENT = { red: 47, green: 91, blue: 255 };
+// Shield colours, as in the app (src/theme): near-black background, white text, blue button.
+const NIGHT = { red: 21, green: 22, blue: 27 };
 const WHITE = { red: 255, green: 255, blue: 255 };
+const SOFT = { red: 178, green: 184, blue: 196 };
+const ACCENT = { red: 47, green: 91, blue: 255 };
 const ICON_FILE = 'wordscroll-shield.png';
 
 /** Copy the shield icon into the shared App Group folder so the shield extension can show it. */
@@ -122,46 +126,42 @@ async function prepareShieldIcon(): Promise<boolean> {
   }
 }
 
-let shieldReady = false;
+/** The button of the shield set last, to set it again only when its text changes. */
+let shieldSet: string | null = null;
 
 /**
  * The lock screen iOS shows over a locked app. Its button can't open this app directly (iOS
  * doesn't allow that from a shield), so it sends a notification; tapping it opens the word feed.
  */
 async function ensureShield() {
-  if (shieldReady) return;
-  shieldReady = true;
+  const text = shieldText(await notificationsAllowed());
+  if (shieldSet === text.button) return;
+  shieldSet = text.button;
   const hasIcon = await prepareShieldIcon();
-  const perWord = Math.round(SECONDS_PER_WORD / 60);
   ScreenTime.updateShield(
     {
-      backgroundColor: PAPER,
-      backgroundBlurStyle: ScreenTime.UIBlurEffectStyle.extraLight,
-      title: '남은 시간이 없어요',
-      titleColor: INK,
-      // iOS fills in the app name at display time, so keep it away from Korean particles.
-      subtitle: `{applicationOrDomainDisplayName} · 단어 1개 맞히면 ${perWord}분 열려요.\n단어 5개 맞히면 ${perWord * 5}분 충전돼요.`,
-      subtitleColor: MUTE,
-      ...(hasIcon ? { iconAppGroupRelativePath: ICON_FILE } : { iconSystemName: 'bolt.fill', iconTint: ACCENT }),
-      primaryButtonLabel: '단어 풀고 충전하기',
+      backgroundColor: NIGHT,
+      backgroundBlurStyle: ScreenTime.UIBlurEffectStyle.dark,
+      title: text.title,
+      titleColor: WHITE,
+      subtitle: text.subtitle,
+      subtitleColor: SOFT,
+      ...(hasIcon ? { iconAppGroupRelativePath: ICON_FILE } : { iconSystemName: 'lock.fill', iconTint: ACCENT }),
+      primaryButtonLabel: text.button,
       primaryButtonLabelColor: WHITE,
       primaryButtonBackgroundColor: ACCENT,
     } as ScreenTime.ShieldConfiguration,
     {
       primary: {
         behavior: 'close',
-        actions: [
-          {
-            type: 'sendNotification',
-            payload: {
-              identifier: SHIELD_NOTIFICATION_ID,
-              title: APP_NAME,
-              body: '여기를 눌러 단어를 풀고 시간을 충전하세요.',
-              sound: 'default',
-              userInfo: { route: '/' },
-            },
-          },
-        ],
+        actions: text.notice
+          ? [
+              {
+                type: 'sendNotification',
+                payload: { identifier: SHIELD_NOTIFICATION_ID, title: text.notice.title, body: text.notice.body, sound: 'default', userInfo: { route: '/' } },
+              },
+            ]
+          : [],
       },
     },
   );
@@ -179,6 +179,14 @@ const screenTime: AppBlocker = {
       return ScreenTime.getAuthorizationStatus() === ScreenTime.AuthorizationStatus.approved;
     } catch {
       return false;
+    }
+  },
+
+  async refreshShield() {
+    try {
+      await ensureShield();
+    } catch {
+      shieldSet = null; // try again next time
     }
   },
 
@@ -204,7 +212,7 @@ const screenTime: AppBlocker = {
   async apply(remainingSec) {
     if (ScreenTime.getAuthorizationStatus() !== ScreenTime.AuthorizationStatus.approved) return 0;
     const token = ScreenTime.getFamilyActivitySelectionId(SELECTION_ID);
-    if (token) await ensureShield();
+    if (token) await this.refreshShield();
     ScreenTime.stopMonitoring([ACTIVITY]);
     ScreenTime.cleanUpAfterActivity(ACTIVITY);
     // Start from a clean slate so apps removed from the selection don't stay shielded.

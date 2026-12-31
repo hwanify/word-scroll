@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildQuestion, buildSession, isPhrase, mixedDirections, overlaps, pickDistractors, senses } from '../quiz';
+import { choiceMeaning, hideAnswer } from '../meaning';
+import { buildQuestion, buildSession, choiceWord, isPhrase, mixedDirections, overlaps, pickDistractors, senses } from '../quiz';
 import { seeded } from '../random';
 import { thinPos, validateWords, WORDS, type Word } from '../words';
 
@@ -91,7 +92,7 @@ describe('whole word list', () => {
     for (const x of WORDS) {
       let m = byText.get(x.deck);
       if (!m) byText.set(x.deck, (m = { 'en-ko': new Map(), 'ko-en': new Map() }));
-      if (!m['en-ko'].has(x.meaning)) m['en-ko'].set(x.meaning, x);
+      if (!m['en-ko'].has(choiceMeaning(x))) m['en-ko'].set(choiceMeaning(x), x);
       if (!m['ko-en'].has(x.word)) m['ko-en'].set(x.word, x);
     }
     for (const w of WORDS) {
@@ -153,15 +154,22 @@ describe('questions', () => {
     const q = buildQuestion(w, WORDS, 'en-ko', false, seeded(7));
     expect(q.prompt).toBe('agenda');
     expect(q.choices).toHaveLength(4);
-    expect(q.choices[q.answerIndex]).toBe(w.meaning);
+    expect(q.choices[q.answerIndex]).toBe(choiceMeaning(w));
   });
 
   it('ko-en shows the meaning and asks for the word', () => {
     const w = byWord('agenda');
     const q = buildQuestion(w, WORDS, 'ko-en', true, seeded(7));
-    expect(q.prompt).toBe(w.meaning);
+    expect(q.prompt).toBe(hideAnswer(w));
     expect(q.choices[q.answerIndex]).toBe('agenda');
     expect(q.review).toBe(true);
+  });
+
+  it('the answer is not written in the question', () => {
+    const w = byWord('regardless');
+    expect(buildQuestion(w, WORDS, 'ko-en', false, seeded(7)).prompt).toBe('상관없이');
+    const q = buildQuestion(byWord('hustle culture'), WORDS, 'en-ko', false, seeded(7));
+    expect(q.choices[q.answerIndex]).toBe('허슬 문화');
   });
 
   it('a session mixes both directions', () => {
@@ -177,5 +185,26 @@ describe('questions', () => {
     const qs = buildSession([...picks, { wordId: 'gone', review: true }], WORDS, seeded(11));
     expect(qs).toHaveLength(5);
     expect(new Set(qs.map((q) => q.wordId))).toEqual(new Set(picks.map((p) => p.wordId)));
+  });
+});
+
+describe('choiceWord', () => {
+  it('finds the word behind every choice, both ways', () => {
+    const rng = seeded(7);
+    const word = byWord('beyond');
+    const pool = WORDS.filter((w) => w.deck === word.deck);
+    for (const direction of ['en-ko', 'ko-en'] as const) {
+      const q = buildQuestion(word, pool, direction, false, rng);
+      q.choices.forEach((text, i) => {
+        const w = choiceWord(q, i, WORDS);
+        expect(w && (direction === 'en-ko' ? choiceMeaning(w) : w.word)).toBe(text);
+        expect(w?.deck).toBe(word.deck);
+      });
+    }
+  });
+
+  it('finds nothing for a made-up choice', () => {
+    const q = buildQuestion(byWord('beyond'), WORDS, 'en-ko', false, seeded(1));
+    expect(choiceWord({ ...q, choices: ['없는 뜻'] }, 0, WORDS)).toBeUndefined();
   });
 });

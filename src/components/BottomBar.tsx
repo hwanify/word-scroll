@@ -1,8 +1,9 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import type { BottomTabBarProps } from 'expo-router/js-tabs';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { Tap } from './Tap';
 import { T } from '@/components/ui';
 import { dueCount } from '@/core/review';
 import { useAppStore, useNow } from '@/store/app-store';
@@ -25,7 +26,7 @@ export function BottomBar({ state, navigateToTab }: BottomTabBarProps) {
   const due = dueCount(study, now);
 
   return (
-    <View style={[styles.bar, { paddingBottom: Math.max(insets.bottom, 10) }]}>
+    <View accessibilityRole="tablist" style={[styles.bar, { paddingBottom: Math.max(insets.bottom, 10) }]}>
       {state.routes.map((route, i) => {
         const tab = TABS[route.name];
         if (!tab) return null;
@@ -34,7 +35,7 @@ export function BottomBar({ state, navigateToTab }: BottomTabBarProps) {
           if (!on) navigateToTab(route.key);
         };
         return (
-          <Pressable
+          <Tap
             key={route.key}
             accessibilityRole="tab"
             accessibilityLabel={route.name === 'review' && due > 0 ? `${tab.label}, ${due}개` : tab.label}
@@ -52,7 +53,7 @@ export function BottomBar({ state, navigateToTab }: BottomTabBarProps) {
               )}
             </View>
             <T style={[styles.text, on && { color: colors.white }]}>{tab.label}</T>
-          </Pressable>
+          </Tap>
         );
       })}
     </View>
@@ -63,6 +64,6 @@ const styles = StyleSheet.create({
   bar: { flexDirection: 'row', borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.nightLine, paddingTop: 8, backgroundColor: colors.night },
   item: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 3, paddingVertical: 2 },
   text: { color: colors.nightMute, fontWeight: '700', fontSize: 11 },
-  badge: { position: 'absolute', top: -4, right: -10, minWidth: 18, height: 18, borderRadius: 9, paddingHorizontal: 4, backgroundColor: colors.wrong, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: colors.night },
-  badgeText: { color: colors.white, fontSize: 10, fontWeight: '900' },
+  badge: { position: 'absolute', top: -4, left: 15, minWidth: 18, height: 18, borderRadius: 9, paddingHorizontal: 4, backgroundColor: colors.wrong, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: colors.night },
+  badgeText: { color: colors.white, fontSize: 10, fontWeight: '800' },
 });

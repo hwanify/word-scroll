@@ -1,9 +1,10 @@
 import { Stack, type ErrorBoundaryProps } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
-import { ActivityIndicator, AppState, Platform, Pressable, View } from 'react-native';
+import { AppState, Platform, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { Tap } from '@/components/Tap';
 import { T } from '@/components/ui';
 import { APP_NAME } from '@/constants';
 import { planDailySummaries } from '@/features/summary/schedule';
@@ -39,20 +40,20 @@ export default function RootLayout() {
 
   if (!hydrated) {
     return (
-      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.paper }}>
-        <ActivityIndicator color={colors.accent} />
-      </View>
+      // For a blink, in the splash screen's colour.
+      <View style={{ flex: 1, backgroundColor: colors.night }} />
     );
   }
 
   return (
     <SafeAreaProvider>
-      <StatusBar style="dark" />
-      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.paper } }}>
+      {/* Every screen is dark, so the clock and battery are white. */}
+      <StatusBar style="light" />
+      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.night } }}>
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="onboarding" options={{ gestureEnabled: false }} />
         <Stack.Screen name="card" options={{ presentation: 'modal' }} />
-        <Stack.Screen name="review-quiz" options={{ presentation: 'fullScreenModal', gestureEnabled: false, contentStyle: { backgroundColor: colors.night } }} />
+        <Stack.Screen name="review-quiz" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} />
       </Stack>
     </SafeAreaProvider>
   );
@@ -77,11 +78,11 @@ function usePlanSummaries(enabled: boolean): void {
 export function ErrorBoundary({ retry }: ErrorBoundaryProps) {
   return (
     <View style={{ flex: 1, backgroundColor: colors.night, alignItems: 'center', justifyContent: 'center', padding: 32, gap: 14 }}>
-      <T style={{ color: colors.white, fontSize: 20, fontWeight: '900', textAlign: 'center' }}>잠깐 문제가 생겼어요</T>
+      <T style={{ color: colors.white, fontSize: 20, fontWeight: '800', textAlign: 'center' }}>잠깐 문제가 생겼어요</T>
       <T style={{ color: colors.nightMute, textAlign: 'center', lineHeight: 21 }}>기록은 그대로 있어요. 다시 시도해도 안 되면 앱을 껐다 켜 주세요.</T>
-      <Pressable accessibilityRole="button" onPress={() => void retry()} style={{ marginTop: 8, backgroundColor: colors.accent, borderRadius: 16, paddingVertical: 14, paddingHorizontal: 28 }}>
-        <T style={{ color: colors.white, fontWeight: '800' }}>다시 시도</T>
-      </Pressable>
+      <Tap onPress={() => void retry()} style={{ marginTop: 8, backgroundColor: colors.accent, borderRadius: 16, paddingVertical: 14, paddingHorizontal: 28 }}>
+        <T style={{ color: colors.white, fontWeight: '700' }}>다시 시도</T>
+      </Tap>
     </View>
   );
 }

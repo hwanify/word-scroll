@@ -1,20 +1,38 @@
 import Svg, { Circle, Path } from 'react-native-svg';
-import { View } from 'react-native';
+import { useWindowDimensions, View } from 'react-native';
 
-import { POS_LABEL, type Pos } from '@/core/words';
+import { isPhrase } from '@/core/quiz';
+import { POS_LABEL, type Word } from '@/core/words';
 
 import { POS_GLYPH } from './posGlyphs';
 
 /**
  * Part of speech as one letter in a circle (명 동 형 부 전 접).
  * The letter is drawn as a shape (not text), so it is exactly centered on every phone.
+ * Not for phrases: "you're welcome" is no noun, and "back up 뒷받침하다" says it by itself.
  * `on="card"` for the colored word cards, `on="dark"` for the dark lists.
  */
-export function PosBadge({ pos, on = 'dark', size = 20 }: { pos: Pos; on?: 'card' | 'dark'; size?: number }) {
+export function PosBadge({
+  word,
+  on = 'dark',
+  size = 20,
+  line = size,
+}: {
+  word: Pick<Word, 'word' | 'pos'>;
+  on?: 'card' | 'dark';
+  size?: number;
+  /** Line height of the text next to it: the badge sits in the middle of that text's first line. */
+  line?: number;
+}) {
+  // Grows with the phone's text size, like the text next to it.
+  const { fontScale } = useWindowDimensions();
+  if (isPhrase(word)) return null;
+  const px = size * fontScale;
+  const { pos } = word;
   const card = on === 'card';
   return (
-    <View accessible accessibilityRole="text" accessibilityLabel={POS_LABEL[pos]} style={{ width: size, height: size }}>
-      <Svg width={size} height={size} viewBox="0 0 100 100">
+    <View accessible accessibilityRole="text" accessibilityLabel={POS_LABEL[pos]} style={{ width: px, height: line * fontScale, justifyContent: 'center' }}>
+      <Svg width={px} height={px} viewBox="0 0 100 100">
         {card ? (
           <Circle cx={50} cy={50} r={50} fill="#FFFFFF" fillOpacity={0.22} />
         ) : (

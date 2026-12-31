@@ -1,4 +1,4 @@
-import { SUMMARY_HOUR } from '../constants';
+import { DEFAULT_QUESTIONS, SECONDS_PER_WORD, SUMMARY_HOUR } from '../constants';
 import { dayLog, streakDays, type TimeState } from './charge';
 import { addDays, startOfDay } from './dates';
 
@@ -17,46 +17,51 @@ export function daySummary(state: TimeState, now: number): DaySummary {
   return { day: startOfDay(now), minutes: Math.floor(log.chargedSec / 60), words: log.correct, streak: streakDays(state, now) };
 }
 
-/** "오늘 릴스 47분 = 영어 단어 47개 · 연속 5일" */
-export function summaryLine(s: DaySummary): string {
-  return `오늘 릴스 ${s.minutes}분 = 영어 단어 ${s.words}개 · 연속 ${s.streak}일`;
+/** The day in two short lines: "단어 47개로 / 릴스 47분". */
+export function summaryLines(s: DaySummary): string {
+  if (s.words === 0) return '아직 맞힌\n단어가 없어요';
+  // Nothing added: the stored time was full the whole day.
+  return s.minutes > 0 ? `단어 ${s.words}개로\n릴스 ${s.minutes}분` : `단어 ${s.words}개\n맞혔어요`;
 }
 
-export interface PlannedNotice {
-  id: string;
-  at: number;
+export interface Notice {
   title: string;
   body: string;
+  /** Where a tap goes: the summary card, or the word feed when there is nothing to sum up. */
+  route: '/' | '/card';
+}
+
+export interface PlannedNotice extends Notice {
+  id: string;
+  at: number;
 }
 
 /**
- * Text of today's 22:00 notice:
- *  - words answered today: the summary line ("오늘 릴스 47분 = 영어 단어 47개 · 연속 5일"),
- *  - none yet but a streak running (through yesterday): a nudge before it breaks at midnight,
- *  - none and no streak: a gentle invite.
+ * Text of a day's 22:00 notice:
+ *  - words answered that day: the summary ("단어 47개로 릴스 47분 · 연속 5일"),
+ *  - none yet but a streak running (through the day before): one word keeps it going,
+ *  - none and no streak: what a few words bring.
  */
-export function todayNotice(s: DaySummary): string {
-  if (s.words > 0) return summaryLine(s);
-  if (s.streak > 0) return `오늘은 아직 맞힌 단어가 없어요. 1개만 맞혀도 연속 ${s.streak}일이 이어져요.`;
-  return '오늘의 단어 5개로 릴스 5분을 충전해 보세요.';
+export function dayNotice(s: DaySummary): Notice {
+  if (s.words > 0) {
+    const streak = s.streak > 1 ? ` · 연속 ${s.streak}일` : '';
+    return { title: '오늘의 결산', body: summaryLines(s).replace('\n', ' ') + streak, route: '/card' };
+  }
+  const title =
+    s.streak > 0 ? `1개만 맞히면 연속 ${s.streak + 1}일` : `단어 ${DEFAULT_QUESTIONS}개면 릴스 ${(DEFAULT_QUESTIONS * SECONDS_PER_WORD) / 60}분`;
+  return { title, body: '오늘은 아직 맞힌 단어가 없어요', route: '/' };
 }
 
 /**
- * The 22:00 summary notices for the next `days` days. Today's carries today's numbers (it is
- * planned again after every answer batch and whenever the app opens); later days get a general
- * line until they have numbers.
+ * The 22:00 notices for the next `days` days. They are planned again after every answer batch
+ * and whenever the app opens, so a later day's notice only shows if the app wasn't opened that
+ * day: it speaks as if nothing was answered.
  */
 export function planSummaries(state: TimeState, now: number, days = 7): PlannedNotice[] {
   const out: PlannedNotice[] = [];
   for (let i = 0; i < days; i++) {
     const at = addDays(startOfDay(now), i) + SUMMARY_HOUR * 3600_000;
-    if (at <= now) continue;
-    out.push({
-      id: `summary-${i}`,
-      at,
-      title: '오늘의 결산',
-      body: i === 0 ? todayNotice(daySummary(state, at)) : '오늘 단어로 충전한 시간을 결산 카드로 확인해 보세요.',
-    });
+    if (at > now) out.push({ id: `summary-${i}`, at, ...dayNotice(daySummary(state, at)) });
   }
   return out;
 }

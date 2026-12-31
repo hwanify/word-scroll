@@ -1,18 +1,23 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
-import { Divider, Muted, Row, T } from '@/components/ui';
-import { colors } from '@/theme';
+import { Tap } from '@/components/Tap';
+import { Row, T } from '@/components/ui';
+import { radius } from '@/theme';
 
 import { PickedItemLabel, type PickedItem } from '../../../modules/locked-apps';
 import { removePicked, usePickedItems } from './LockPicker';
+
+/** Second text colour on the grey inset the list sits on. */
+const INK_SOFT = '#3E434D';
 
 const KIND_LABEL: Record<PickedItem['kind'], string> = { app: '앱', category: '카테고리', web: '웹사이트' };
 
 /**
  * The apps picked in Apple's picker, each with its real icon and name (drawn by iOS),
- * and an ✕ to stop locking it. Shared state: home and settings always show the same list.
+ * and an ✕ to stop locking it. iOS draws the names in black (set in modules/locked-apps), so
+ * the list sits on a lighter inset. The first setup and 설정 show the same list.
  */
 export function LockedAppList() {
   const items = usePickedItems();
@@ -21,12 +26,12 @@ export function LockedAppList() {
   if (items.length === 0) return null;
 
   return (
-    <View>
+    <View style={styles.box}>
       {items.map((item, i) => {
         const asking = confirm === item.token;
         return (
           <View key={item.token}>
-            {i > 0 && <Divider />}
+            {i > 0 && <View style={styles.line} />}
             <Row style={styles.row}>
               <View style={{ flex: 1, opacity: asking ? 0.45 : 1 }}>
                 {PickedItemLabel ? (
@@ -37,42 +42,43 @@ export function LockedAppList() {
               </View>
               {asking ? (
                 <Row style={{ gap: 16 }}>
-                  <Pressable accessibilityRole="button" onPress={() => setConfirm(null)} hitSlop={10}>
-                    <T style={{ color: colors.mute, fontWeight: '600' }}>취소</T>
-                  </Pressable>
-                  <Pressable
-                    accessibilityRole="button"
+                  <Tap onPress={() => setConfirm(null)} hitSlop={10}>
+                    <T style={{ color: INK_SOFT, fontWeight: '600' }}>취소</T>
+                  </Tap>
+                  <Tap
                     onPress={() => {
                       setConfirm(null);
                       removePicked(item);
                     }}
                     hitSlop={10}
                   >
-                    <T style={{ color: colors.wrong, fontWeight: '700' }}>빼기</T>
-                  </Pressable>
+                    <T style={{ color: '#A3121F', fontWeight: '700' }}>빼기</T>
+                  </Tap>
                 </Row>
               ) : (
-                <Pressable
-                  accessibilityRole="button"
+                <Tap
                   accessibilityLabel="잠글 앱에서 빼기"
                   onPress={() => setConfirm(item.token)}
                   hitSlop={12}
                   style={styles.remove}
                 >
-                  <Ionicons name="close" size={18} color={colors.mute} />
-                </Pressable>
+                  <Ionicons name="close" size={18} color={INK_SOFT} />
+                </Tap>
               )}
             </Row>
           </View>
         );
       })}
-      {confirm && <Muted style={{ fontSize: 12, marginTop: 4 }}>빼면 이 앱은 단어를 풀지 않아도 열려요.</Muted>}
+      {confirm && <T style={styles.note}>빼면 이 앱은 단어를 풀지 않아도 열려요</T>}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
+  box: { backgroundColor: '#C3C8D2', borderRadius: radius.md, paddingHorizontal: 14, marginBottom: 8 },
   row: { gap: 12, paddingVertical: 6, minHeight: 54 },
   label: { height: 44, width: '100%' },
-  remove: { width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.ground },
+  remove: { width: 32, height: 32, alignItems: 'flex-end', justifyContent: 'center' },
+  line: { height: StyleSheet.hairlineWidth, backgroundColor: 'rgba(20,22,27,0.25)' },
+  note: { color: INK_SOFT, fontSize: 13, paddingBottom: 12 },
 });

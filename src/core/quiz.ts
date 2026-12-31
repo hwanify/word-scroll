@@ -1,3 +1,4 @@
+import { choiceMeaning, hideAnswer } from './meaning';
 import { shuffle, type Rng } from './random';
 import { WORDS, type Word } from './words';
 
@@ -24,7 +25,7 @@ export function isPhrase(w: Pick<Word, 'word'>): boolean {
 }
 
 function answerText(w: Word, direction: Direction): string {
-  return direction === 'en-ko' ? w.meaning : w.word;
+  return direction === 'en-ko' ? choiceMeaning(w) : w.word;
 }
 
 /** The separate senses of a meaning: "연기하다, 미루다" -> {연기하다, 미루다}. Notes in () are ignored. */
@@ -84,8 +85,10 @@ export function pickDistractors(word: Word, all: readonly Word[], direction: Dir
   const used = new Set([answer]);
   const picked: Word[] = [];
   const out: string[] = [];
-  const take = (pool: readonly Word[]) => {
-    for (const w of shuffle(pool, rng)) {
+  const take = (fits: (w: Word) => boolean) => {
+    // Enough already: don't sort through thousands of words for nothing.
+    if (out.length >= CHOICES - 1) return;
+    for (const w of shuffle(all.filter(fits), rng)) {
       if (out.length >= CHOICES - 1) return;
       const text = answerText(w, direction);
       if (w.id === word.id || used.has(text) || overlaps(w, word) || picked.some((p) => overlaps(p, w))) continue;
@@ -97,9 +100,9 @@ export function pickDistractors(word: Word, all: readonly Word[], direction: Dir
   // A phrase among single words (or the other way round) gives the answer away, so look at
   // choices of the same shape first.
   const phrase = isPhrase(word);
-  take(all.filter((w) => w.pos === word.pos && isPhrase(w) === phrase));
-  take(all.filter((w) => w.pos === word.pos && isPhrase(w) !== phrase));
-  take(all.filter((w) => w.pos !== word.pos));
+  take((w) => w.pos === word.pos && isPhrase(w) === phrase);
+  take((w) => w.pos === word.pos && isPhrase(w) !== phrase);
+  take((w) => w.pos !== word.pos);
   return out;
 }
 
@@ -109,11 +112,19 @@ export function buildQuestion(word: Word, all: readonly Word[], direction: Direc
   return {
     wordId: word.id,
     direction,
-    prompt: direction === 'en-ko' ? word.word : word.meaning,
+    prompt: direction === 'en-ko' ? word.word : hideAnswer(word),
     choices,
     answerIndex: choices.indexOf(answer),
     review,
   };
+}
+
+/** The word behind a wrong choice, to show what the picked word or meaning really was. */
+export function choiceWord(q: Question, choice: number, all: readonly Word[]): Word | undefined {
+  const asked = all.find((w) => w.id === q.wordId);
+  if (!asked) return undefined;
+  const fits = all.filter((w) => (w.deck ?? '') === (asked.deck ?? '') && answerText(w, q.direction) === q.choices[choice]);
+  return fits.find((w) => w.pos === asked.pos && isPhrase(w) === isPhrase(asked)) ?? fits[0];
 }
 
 /**

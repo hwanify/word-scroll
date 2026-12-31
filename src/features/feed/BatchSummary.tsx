@@ -1,40 +1,48 @@
-import Ionicons from '@expo/vector-icons/Ionicons';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
-import { T } from '@/components/ui';
-import { formatMinutes } from '@/core/format';
+import { dark, DMuted } from '@/components/dark';
+import { Overflow } from '@/components/Overflow';
+import { WordLine } from '@/components/WordLine';
+import { wordById } from '@/core/words';
 import { colors } from '@/theme';
+
+import { NextHint } from './NextHint';
+import { Result } from './Result';
+import { Steps } from './Steps';
 
 import type { FeedItem } from '@/core/feed';
 
-/** Shown after each batch: how it went, then the next batch follows below. */
+/** Shown after each batch, laid out like a word card: which ones were right, the time they added, and the missed words. */
 export function BatchSummary({ item, onNext }: { item: Extract<FeedItem, { kind: 'summary' }>; onNext: () => void }) {
+  const missed = item.missed.map((id) => wordById(id)).filter((w) => w !== undefined);
+  const score = `${item.size}개 중 ${item.right}개`;
   return (
     <View style={styles.card}>
-      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-        <View style={styles.badge}>
-          <Ionicons name="flash" size={34} color={colors.night} />
+      <Steps on={item.results} label={`${score} 정답`} color={colors.good} />
+      <Overflow color={dark.card}>
+        <View style={styles.body}>
+          <Result size={item.size} right={item.right} added={item.added} />
+          {missed.length > 0 && (
+            <View style={styles.missed}>
+              <DMuted style={styles.label}>다시 볼 단어</DMuted>
+              {missed.map((w) => (
+                <View key={w.id} accessible style={[styles.row, missed.length > 3 && { paddingVertical: 8 }]}>
+                  <WordLine word={w} full />
+                </View>
+              ))}
+            </View>
+          )}
         </View>
-        <T style={styles.title}>
-          {item.size}개 중 {item.right}개 맞혔어요
-        </T>
-        <T style={styles.plus}>{item.added > 0 ? `+${formatMinutes(item.added)} 충전` : item.right > 0 ? '시간이 가득 차 있어요' : '이번엔 충전이 없어요'}</T>
-        <T style={styles.sub}>잠긴 앱이 충전한 시간만큼 열려요.{'\n'}더 모으려면 계속 넘기세요.</T>
-      </View>
-      <Pressable accessibilityRole="button" accessibilityLabel="다음 단어" onPress={onNext} style={styles.next}>
-        <Ionicons name="arrow-up" size={18} color={colors.white} />
-        <T style={styles.nextText}>다음 {item.size}개 풀기</T>
-      </Pressable>
+      </Overflow>
+      <NextHint what={`다음 ${item.size}개`} onPress={onNext} />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  card: { flex: 1, borderRadius: 28, padding: 24, backgroundColor: '#1E222B', borderWidth: 1, borderColor: colors.nightLine },
-  badge: { width: 76, height: 76, borderRadius: 24, backgroundColor: '#3BE08A', alignItems: 'center', justifyContent: 'center' },
-  title: { color: colors.white, fontSize: 26, fontWeight: '900', marginTop: 20 },
-  plus: { color: '#3BE08A', fontSize: 22, fontWeight: '900', marginTop: 8 },
-  sub: { color: colors.nightMute, textAlign: 'center', marginTop: 16, lineHeight: 22 },
-  next: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingVertical: 10 },
-  nextText: { color: colors.white, fontWeight: '800' },
+  card: { flex: 1, borderRadius: 28, padding: 24, backgroundColor: dark.card },
+  body: { flexGrow: 1, justifyContent: 'center', paddingTop: 20 },
+  missed: { marginTop: 32 },
+  label: { fontSize: 14, fontWeight: '600', marginBottom: 10 },
+  row: { flexDirection: 'row', paddingVertical: 12, borderTopWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(255,255,255,0.14)' },
 });

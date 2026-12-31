@@ -173,6 +173,23 @@ export function dueIds(state: StudyState, now: number, max = Infinity): string[]
     .map((x) => x.id);
 }
 
+/**
+ * Words answered right on the day of `now`, read back from when they come up next (a right answer
+ * always sets that from the start of the day). Words learned before and asked again aren't in it.
+ */
+export function rightToday(state: StudyState, now: number): string[] {
+  const today = startOfDay(now);
+  const has = (map: Record<string, number>, hit: (t: number) => boolean) => Object.keys(map).filter((id) => hit(map[id]));
+  return [
+    ...has(state.learned, (t) => t >= today),
+    ...Object.keys(state.review).filter((id) => {
+      const { step, due } = state.review[id];
+      return step > 0 && due === addDays(today, REVIEW_DAYS[step]);
+    }),
+    ...has(state.check, (t) => t === addDays(today, CHECK_DAYS)),
+  ];
+}
+
 /** How many more right answers until the word leaves review (3, 2 or 1). */
 export function rightsToGo(item: ReviewItem): number {
   return 3 - item.step;
@@ -188,8 +205,8 @@ export function reviewOutcome(item: ReviewItem | undefined, correct: boolean): R
 }
 
 export const OUTCOME_LABEL: Record<ReviewOutcome, string> = {
-  again: '다음 복습에 또 나와요',
-  in3: '3일 뒤에 한 번 더',
-  in7: '7일 뒤에 한 번 더',
-  done: '외웠어요!',
+  again: '또 나와요',
+  in3: '3일 뒤',
+  in7: '7일 뒤',
+  done: '외웠어요',
 };

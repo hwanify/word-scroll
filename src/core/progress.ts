@@ -22,8 +22,10 @@ export interface Progress {
   learned: number;
   /** Answered right once, waiting to be asked again. */
   checking: number;
-  /** Words of the chosen level (specialist terms not counted) and how many of them are learned. */
+  /** Words of the chosen level (specialist terms not counted). */
   levelTotal: number;
+  /** Of those, answered right at least once (moves from the first day on), and learned for good. */
+  levelRight: number;
   levelLearned: number;
   /** Specialist terms of the book (they come after everything else). */
   deep: number;
@@ -31,7 +33,7 @@ export interface Progress {
 
 /** How far the user is in one word book (`words`: that book's words). */
 export function progressOf(state: StudyState, words: readonly Word[], level: Level): Progress {
-  const p: Progress = { learned: 0, checking: 0, levelTotal: 0, levelLearned: 0, deep: 0 };
+  const p: Progress = { learned: 0, checking: 0, levelTotal: 0, levelRight: 0, levelLearned: 0, deep: 0 };
   for (const w of words) {
     const learned = state.learned[w.id] !== undefined;
     if (learned) p.learned++;
@@ -40,6 +42,7 @@ export function progressOf(state: StudyState, words: readonly Word[], level: Lev
     else if (w.level === level) {
       p.levelTotal++;
       if (learned) p.levelLearned++;
+      if (learned || state.check[w.id] !== undefined || (state.review[w.id]?.step ?? 0) > 0) p.levelRight++;
     }
   }
   return p;
