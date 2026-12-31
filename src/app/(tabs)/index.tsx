@@ -4,7 +4,7 @@ import { FlatList, StyleSheet, View, type NativeScrollEvent, type NativeSyntheti
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Row, T } from '@/components/ui';
-import { streakDays } from '@/core/charge';
+import { dayLog, streakDays } from '@/core/charge';
 import { BatchSummary } from '@/features/feed/BatchSummary';
 import { TimePill } from '@/features/feed/TimePill';
 import { useFeed, type FeedItem } from '@/features/feed/useFeed';
@@ -33,6 +33,7 @@ function Feed() {
   const feed = useFeed();
   const now = useNow(60_000);
   const streak = useAppStore((s) => streakDays(s.time, now));
+  const today = useAppStore((s) => dayLog(s.time, now).correct);
   const [pageH, setPageH] = useState(0);
   const list = useRef<FlatList<FeedItem>>(null);
   const movingUntil = useRef(0);
@@ -85,9 +86,10 @@ function Feed() {
       <View style={styles.column}>
         <Row style={styles.top}>
           <TimePill />
-          {streak > 0 && (
+          {/* Dim until today counts too. */}
+          {streak > 1 && (
             <View style={styles.streak}>
-              <T style={styles.streakText}>연속 {streak}일</T>
+              <T style={[styles.streakText, today === 0 && { color: colors.nightMute }]}>연속 {streak}일</T>
             </View>
           )}
         </Row>

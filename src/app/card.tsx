@@ -38,7 +38,7 @@ export default function SummaryCard() {
           <DText style={styles.small} maxFontSizeMultiplier={1.3}>
             {d.getMonth() + 1}월 {d.getDate()}일 ({WEEKDAYS[d.getDay()]})
           </DText>
-          {s.streak > 0 && (
+          {s.streak > 1 && (
             <DText style={styles.small} maxFontSizeMultiplier={1.3}>
               연속 {s.streak}일
             </DText>
