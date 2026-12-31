@@ -50,6 +50,9 @@ describe('summary', () => {
     const plan = planSummaries(s, NOON);
     expect(plan[0]).toMatchObject({ title: '1개만 맞히면 연속 2일', body: '오늘은 아직 맞힌 단어가 없어요', route: '/' });
     expect(planSummaries(emptyTime(), NOON)[0].title).toBe('단어 5개면 릴스 5분');
+    // Minutes per word raised today: tomorrow's notice says so.
+    const raised = planSummaries(emptyTime(), NOON, 2, undefined, (at) => (at > addDays(NOON, 1) ? 2 : 1));
+    expect(raised.map((n) => n.title)).toEqual(['단어 5개면 릴스 5분', '단어 5개면 릴스 10분']);
     // Words waiting by that evening are the reason to come back.
     const waiting = planSummaries(emptyTime(), NOON, 2, (at) => (at > addDays(NOON, 1) ? 6 : 0));
     expect(waiting.map((n) => n.body)).toEqual(['오늘은 아직 맞힌 단어가 없어요', '다시 볼 단어 6개가 기다려요']);

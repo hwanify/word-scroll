@@ -7,6 +7,8 @@ import { DarkScreen, DMuted, DRow, DSection, dark } from '@/components/dark';
 import { Mono, Segmented } from '@/components/ui';
 import { DECKS, levelAbout } from '@/core/decks';
 import { countsByBook } from '@/core/progress';
+import { formatMinutes } from '@/core/format';
+import { MAX_MINUTES, rulePicked, rulesNote, WORD_MINUTES, type TimeRules } from '@/core/timeRules';
 import { LEVEL_LABEL, LEVELS, wordById, wordsOf, type Level } from '@/core/words';
 import { NewVersion, VersionRow } from '@/features/about/Version';
 import { LockedAppList } from '@/features/lock/LockedAppList';
@@ -17,7 +19,7 @@ import { blocker } from '@/lock/blocker';
 import { syncLock } from '@/lock/sync';
 import { ask } from '@/platform/ask';
 import { notificationsAllowed, notificationsBlocked, requestNotifications } from '@/platform/notifications';
-import { useAppStore } from '@/store/app-store';
+import { useAppStore, useNow } from '@/store/app-store';
 import { colors } from '@/theme';
 
 /** "외운 단어 99개" of a book, or "맞힌 단어 12개" in the first days. */
@@ -31,6 +33,10 @@ export default function Settings() {
   const deck = useAppStore((s) => s.deck);
   const update = useAppStore((s) => s.updateSettings);
   const resetAll = useAppStore((s) => s.resetAll);
+  const perWord = useAppStore((s) => s.perWord);
+  const maxTime = useAppStore((s) => s.maxTime);
+  const setRule = useAppStore((s) => s.setRule);
+  const now = useNow(60_000);
   const study = useAppStore((s) => s.study);
   // Words of the other books are kept: their numbers stay in the list after switching.
   const books = useMemo(() => countsByBook(study, (id) => wordById(id)?.deck), [study]);
@@ -67,6 +73,13 @@ export default function Settings() {
     const ok = await requestNotifications();
     setNotify(ok);
     if (!ok) return;
+    void planDailySummaries();
+    void blocker.refreshShield();
+  };
+
+  const pickRule = (rule: keyof TimeRules, min: string) => {
+    setRule(rule, Number(min));
+    // Both say how many minutes a word brings.
     void planDailySummaries();
     void blocker.refreshShield();
   };
@@ -121,6 +134,15 @@ export default function Settings() {
       <DSection title="레벨">
         <Segmented<Level> options={LEVELS.map((id) => ({ id, label: LEVEL_LABEL[id] }))} value={level} onChange={(v) => update({ level: v })} />
         <DMuted style={styles.text}>{levelAbout(deck, level)}</DMuted>
+      </DSection>
+
+      <DSection title="단어 1개 맞히면">
+        <Segmented options={WORD_MINUTES.map((m) => ({ id: String(m), label: `${m}분` }))} value={String(rulePicked(perWord))} onChange={(m) => pickRule('perWord', m)} />
+      </DSection>
+
+      <DSection title="최대로 모으는 시간">
+        <Segmented options={MAX_MINUTES.map((m) => ({ id: String(m), label: formatMinutes(m * 60) }))} value={String(rulePicked(maxTime))} onChange={(m) => pickRule('maxTime', m)} />
+        <DMuted style={styles.text}>{rulesNote({ perWord, maxTime }, now)}</DMuted>
       </DSection>
 
       <DSection title="그 밖에">

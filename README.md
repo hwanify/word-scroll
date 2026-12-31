@@ -1,6 +1,6 @@
 # 워드락 (wordscroll)
 
-영어 단어(토익·수능·여행·비즈니스·일상 회화)를 맞혀야 인스타·유튜브 같은 앱이 열리는 iOS 앱. 단어 1개를 맞히면 1분이 충전되고,
+영어 단어(토익·수능·여행·비즈니스·일상 회화)를 맞혀야 인스타·유튜브 같은 앱이 열리는 iOS 앱. 단어 1개를 맞히면 1분(설정에서 3분까지)이 충전되고,
 남은 시간을 다 쓰면 앱이 다시 잠겨요. 서버·로그인·광고 없이 기기 안에서만 동작해요.
 
 Expo SDK 58 + Expo Router + TypeScript. 잠금 엔진은 하고봐(hwanify/hagobwa)의 Screen Time 코드를 가져왔어요.
@@ -22,7 +22,7 @@ npm run export:web   # dist/ 에 정적 웹 빌드
 ```
 brand.json              앱 이름, 번들 ID, App Group (이름 바꿀 때 여기만)
 src/
-  constants.ts          1단어 = 60초, 최대 60분, 세션 문제 수, 긴급 해제, 결산 시각
+  constants.ts          1단어 = 1분, 최대 60분 (기본값, 고르는 규칙은 core/timeRules.ts), 세션 문제 수, 긴급 해제, 결산 시각
   data/words.json       토익 단어 목록 { id, word, meaning, pos, example, level, tags }
   data/decks/*.json     다른 단어장 (수능·여행·비즈니스·일상 회화, exampleKo 포함)
   core/                 화면과 무관한 순수 로직 (테스트 대상)

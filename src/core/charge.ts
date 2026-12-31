@@ -1,4 +1,4 @@
-import { EMERGENCY_GRANT_SEC, EMERGENCY_PER_DAY, MAX_TIME_MIN, SECONDS_PER_WORD } from '../constants';
+import { DEFAULT_MAX_MIN, DEFAULT_WORD_MIN, EMERGENCY_GRANT_SEC, EMERGENCY_PER_DAY } from '../constants';
 import { addDays, dayKey, startOfDay } from './dates';
 
 /** Keep this many days of daily logs. */
@@ -9,7 +9,7 @@ export interface DayLog {
   answered: number;
   /** Right answers that day. */
   correct: number;
-  /** Seconds of time charged by right answers (less than correct * 60 when the time was full). */
+  /** Seconds of time charged by right answers (less than the full minutes when the time was full). */
   chargedSec: number;
 }
 
@@ -30,8 +30,6 @@ export function emptyTime(): TimeState {
   return { remainingSec: 0, days: {}, usedByDay: {}, emergency: { day: '', used: 0 } };
 }
 
-export const MAX_TIME_SEC = MAX_TIME_MIN * 60;
-
 export class TimeError extends Error {
   constructor(
     public code: 'EMERGENCY_USED',
@@ -46,11 +44,16 @@ function prune<T>(byDay: Record<string, T>, now: number): Record<string, T> {
   return Object.fromEntries(Object.entries(byDay).filter(([day]) => day >= oldest));
 }
 
-/** One quiz answer. A right one charges 1 minute, up to the maximum. */
-export function chargeAnswer(state: TimeState, correct: boolean, now: number, maxSec = MAX_TIME_SEC): { state: TimeState; addedSec: number } {
+/** One quiz answer. A right one charges `wordMin` minutes, up to `maxMin`. */
+export function chargeAnswer(
+  state: TimeState,
+  correct: boolean,
+  now: number,
+  { wordMin = DEFAULT_WORD_MIN, maxMin = DEFAULT_MAX_MIN } = {},
+): { state: TimeState; addedSec: number } {
   const day = dayKey(now);
   const log = state.days[day] ?? { answered: 0, correct: 0, chargedSec: 0 };
-  const remainingSec = correct ? Math.max(state.remainingSec, Math.min(maxSec, state.remainingSec + SECONDS_PER_WORD)) : state.remainingSec;
+  const remainingSec = correct ? Math.max(state.remainingSec, Math.min(maxMin * 60, state.remainingSec + wordMin * 60)) : state.remainingSec;
   const addedSec = remainingSec - state.remainingSec;
   const days = prune(
     {
@@ -134,12 +137,14 @@ export function recentDays(state: TimeState, now: number, n = 7): { day: number;
 
 /**
  * Usage checkpoints (in minutes) to report while the apps are open for `remainingSec`.
- * Every minute for the first hour, then every 5 minutes, and always the exact end.
+ * Every minute up to an hour, every 2 minutes up to two hours, and always the exact end: never
+ * more than 60 of them, as many as an hour always had.
  */
 export function usageCheckpoints(remainingSec: number): number[] {
   const total = Math.floor(remainingSec / 60);
   const out: number[] = [];
-  for (let m = 1; m <= total; m += m < 60 ? 1 : 5) out.push(m);
+  const step = Math.max(1, Math.ceil(total / 60));
+  for (let m = step; m <= total; m += step) out.push(m);
   if (total > 0 && out[out.length - 1] !== total) out.push(total);
   return out;
 }

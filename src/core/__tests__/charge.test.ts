@@ -7,7 +7,6 @@ import {
   dayLog,
   emergencyLeft,
   emptyTime,
-  MAX_TIME_SEC,
   spendUsage,
   recentDays,
   streak,
@@ -18,6 +17,7 @@ import {
 import { addDays, dayKey, startOfDay } from '../dates';
 
 const NOW = new Date(2026, 10, 29, 14, 0).getTime();
+const MAX_TIME_SEC = 60 * 60;
 
 function answers(state: TimeState, right: number, wrong: number, at: number): TimeState {
   for (let i = 0; i < right; i++) state = chargeAnswer(state, true, at).state;
@@ -51,6 +51,16 @@ describe('charging', () => {
     const r = chargeAnswer(s, true, NOW);
     expect(r.addedSec).toBe(0);
     expect(r.state.remainingSec).toBe(MAX_TIME_SEC + 120);
+  });
+
+  it('charges the minutes picked, up to the most picked', () => {
+    const rules = { wordMin: 3, maxMin: 30 };
+    const r = chargeAnswer({ ...emptyTime(), remainingSec: 25 * 60 }, true, NOW, rules);
+    expect(r.addedSec).toBe(180);
+    expect(chargeAnswer(r.state, true, NOW, rules)).toMatchObject({ addedSec: 120, state: { remainingSec: 30 * 60 } });
+    expect(chargeAnswer(r.state, false, NOW, rules).addedSec).toBe(0);
+    // A lower maximum never takes away what is there.
+    expect(chargeAnswer({ ...emptyTime(), remainingSec: 50 * 60 }, true, NOW, rules).state.remainingSec).toBe(50 * 60);
   });
 
   it('keeps 120 days of logs', () => {
@@ -135,7 +145,12 @@ describe('usage checkpoints', () => {
     expect(usageCheckpoints(0)).toEqual([]);
     expect(usageCheckpoints(59)).toEqual([]);
     expect(usageCheckpoints(3 * 60)).toEqual([1, 2, 3]);
-    const long = usageCheckpoints(67 * 60);
-    expect(long.slice(58, 62)).toEqual([59, 60, 65, 67]);
+    expect(usageCheckpoints(60 * 60)).toEqual(Array.from({ length: 60 }, (_, i) => i + 1));
+    expect(usageCheckpoints(67 * 60).slice(-3)).toEqual([64, 66, 67]);
+    for (let m = 1; m <= 125; m++) {
+      const marks = usageCheckpoints(m * 60);
+      expect(marks.at(-1)).toBe(m);
+      if (m <= 120) expect(marks.length).toBeLessThanOrEqual(60);
+    }
   });
 });

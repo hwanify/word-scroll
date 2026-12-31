@@ -8,8 +8,9 @@ import { DMuted, DRow, DText, dark } from '@/components/dark';
 import { Pager } from '@/components/Pager';
 import { Tap } from '@/components/Tap';
 import { Button, T } from '@/components/ui';
-import { APP_NAME, SECONDS_PER_WORD } from '@/constants';
+import { APP_NAME, DEFAULT_WORD_MIN } from '@/constants';
 import { DECKS, deckById, type DeckId } from '@/core/decks';
+import { WORD_MINUTES } from '@/core/timeRules';
 import { wordsOf, type Level } from '@/core/words';
 import { WordCard } from '@/features/feed/WordCard';
 import { LockedAppList } from '@/features/lock/LockedAppList';
@@ -23,7 +24,7 @@ import { colors, MAX_WIDTH, type } from '@/theme';
 
 import type { WordItem } from '@/core/feed';
 
-const STEPS = 4;
+const STEPS = 5;
 
 /** The question to try on the first page: "habit" from the 수능 book. It doesn't count for anything. */
 const TRY: WordItem = {
@@ -34,12 +35,12 @@ const TRY: WordItem = {
   size: 1,
   question: { wordId: 's0023', direction: 'en-ko', prompt: 'habit', choices: ['날씨', '습관', '선물', '실수'], answerIndex: 1, review: false },
   picked: null,
-  added: SECONDS_PER_WORD,
+  added: DEFAULT_WORD_MIN * 60,
 };
 
 /**
- * 1. try one word card  2. word book  3. starting level  4. apps to lock + Screen Time permission.
- * Picking a word book or a level goes straight to the next page.
+ * 1. try one word card  2. word book  3. starting level  4. minutes per word
+ * 5. apps to lock + Screen Time permission. Picking a word book, a level or the minutes goes straight to the next page.
  */
 export default function Onboarding() {
   const complete = useAppStore((s) => s.completeOnboarding);
@@ -47,6 +48,7 @@ export default function Onboarding() {
   const [tried, setTried] = useState(TRY);
   const [deck, setDeck] = useState<DeckId | null>(null);
   const [level, setLevel] = useState<Level | null>(null);
+  const [wordMin, setWordMin] = useState<number | null>(null);
   const [note, setNote] = useState('');
   const native = blocker.kind === 'ios-screentime';
   const picker = useLockPicker();
@@ -58,7 +60,7 @@ export default function Onboarding() {
   };
 
   const finish = async () => {
-    complete({ deck: book.id, level: level ?? 'core' });
+    complete({ deck: book.id, level: level ?? 'core', wordMin: wordMin ?? DEFAULT_WORD_MIN });
     // Lock right away: the picked apps start with 0 minutes.
     void syncLock();
     if (native) await requestNotifications();
@@ -146,6 +148,27 @@ export default function Onboarding() {
               )}
 
               {page === 3 && (
+                <ScrollView showsVerticalScrollIndicator={false}>
+                  <DText accessibilityRole="header" style={styles.title}>단어 1개에{'\n'}몇 분 열까요?</DText>
+                  <View style={styles.choices}>
+                    {WORD_MINUTES.map((m) => (
+                      <Choice
+                        key={m}
+                        active={wordMin === m}
+                        title={`${m}분`}
+                        sub={`단어 10개에 ${m * 10}분`}
+                        onPress={() => {
+                          setWordMin(m);
+                          setStep(4);
+                        }}
+                      />
+                    ))}
+                  </View>
+                  <DMuted style={styles.foot}>나중에 바꿀 수 있어요.</DMuted>
+                </ScrollView>
+              )}
+
+              {page === 4 && (
                 <>
                   <ScrollView showsVerticalScrollIndicator={false} style={styles.wide} contentContainerStyle={styles.wideBody}>
                     <DText accessibilityRole="header" style={styles.title}>{picker.count > 0 ? `${picker.count}개를\n잠글게요` : '어떤 앱을\n잠글까요?'}</DText>
