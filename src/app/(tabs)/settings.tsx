@@ -111,7 +111,7 @@ export default function Settings() {
               title={d.name}
               selected={d.id === deck}
               onPress={() => update({ deck: d.id })}
-              left={<View style={{ width: 22 }}>{d.id === deck && <Ionicons name="checkmark" size={22} color={dark.text} />}</View>}
+              left={d.id === deck && <Ionicons name="checkmark" size={22} color={dark.text} style={{ marginRight: -6 }} />}
               right={<DMuted style={{ fontSize: 14 }}>{bookNote(books[d.id])}</DMuted>}
             />
           ))}
