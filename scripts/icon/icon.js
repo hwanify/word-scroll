@@ -1,39 +1,41 @@
 /**
- * 워드락 icon artwork as SVG. Variants are drawn with the same pieces:
- * a word card (the feed's blue card) that is also the body of a padlock.
+ * 워드락 logo as SVG: a word card that swings open like a door. The blue card is the feed's
+ * question card, the green behind it is the card after a right answer.
  */
-const C = { night: '#14161B', night2: '#1E2340', blue: '#2F5BFF', blue2: '#5B7CFF', back: '#24306B', green: '#3BE08A', white: '#FFFFFF' };
+const C = { night: '#14161B', blue: '#2F5BFF', green: '#3BE08A', white: '#FFFFFF' };
 
-/** Padlock = shackle + the blue word card as its body, with a keyhole. */
-function lock({ cx = 512, cy = 560, w = 520, h = 400, shackle = true, keyhole = true, lines = false, back = true } = {}) {
-  const x = cx - w / 2, y = cy - h / 2, r = 88;
-  const sw = 64, sx = w * 0.29;
+// The card's edges: hinge in the middle, the left edge is nearer, so it is taller by `NEAR` at each end.
+const LEFT = 170, HINGE = 534, RIGHT = 856, TOP = 246, BOTTOM = 778, NEAR = 112, ROUND = 44;
+
+/** From a spot on the flat card (0–1 across, 0–1 down) to where it is on the open card. */
+function onCard(u, v) {
+  const near = BOTTOM - TOP + NEAR * 2, far = BOTTOM - TOP;
+  const w = 1 + u * (near / far - 1);
+  const x = (LEFT + u * (HINGE * (near / far) - LEFT)) / w;
+  const y = (TOP - NEAR + v * near + u * (TOP * (near / far) - (TOP - NEAR))) / w;
+  return `${x.toFixed(1)} ${y.toFixed(1)}`;
+}
+const shape = (spots) => `M${spots.map(([u, v]) => onCard(u, v)).join('L')}Z`;
+const oval = (u, v, ru, rv) =>
+  shape(Array.from({ length: 120 }, (_, i) => [u + ru * Math.cos((i / 60) * Math.PI), v + rv * Math.sin((i / 60) * Math.PI)]));
+
+function mark() {
+  const slope = (ROUND * NEAR) / (HINGE - LEFT);
+  const top = TOP - NEAR, bottom = BOTTOM + NEAR;
   return `
-  ${back ? `<rect x="${x + 40}" y="${y - 34}" width="${w}" height="${h}" rx="${r}" fill="${C.back}" transform="rotate(8 ${cx} ${cy})"/>` : ''}
-  ${shackle ? `<path d="M ${cx - sx} ${y + 10} V ${y - 90} A ${sx} ${sx} 0 0 1 ${cx + sx} ${y - 90} V ${y + 10}" fill="none" stroke="${C.white}" stroke-width="${sw}" stroke-linecap="round"/>` : ''}
-  <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="url(#card)"/>
-  ${lines ? `<rect x="${x + 70}" y="${cy - 70}" width="${w * 0.5}" height="34" rx="17" fill="${C.white}"/><rect x="${x + 70}" y="${cy}" width="${w * 0.32}" height="26" rx="13" fill="${C.white}" opacity=".55"/>` : ''}
-  ${keyhole ? `<circle cx="${lines ? x + w - 120 : cx}" cy="${cy - 22}" r="44" fill="${C.night}"/><rect x="${(lines ? x + w - 120 : cx) - 18}" y="${cy - 10}" width="36" height="96" rx="18" fill="${C.night}"/>` : ''}`;
+  <path fill="${C.green}" d="M${HINGE - 2} ${TOP}H${RIGHT - ROUND}Q${RIGHT} ${TOP} ${RIGHT} ${TOP + ROUND}V${BOTTOM - ROUND}Q${RIGHT} ${BOTTOM} ${RIGHT - ROUND} ${BOTTOM}H${HINGE - 2}Z"/>
+  <path fill="${C.blue}" d="M${HINGE} ${TOP}L${LEFT + ROUND} ${top + slope}Q${LEFT} ${top} ${LEFT} ${top + ROUND}V${bottom - ROUND}Q${LEFT} ${bottom} ${LEFT + ROUND} ${bottom - slope}L${HINGE} ${BOTTOM}Z"/>
+  <path fill="${C.white}" fill-rule="evenodd" d="${oval(0.425, 0.515, 0.335, 0.205)}${oval(0.425, 0.515, 0.16, 0.098)}"/>
+  <path fill="${C.white}" d="${shape([[0.625, 0.31], [0.82, 0.31], [0.82, 0.72], [0.625, 0.72]])}"/>`;
 }
 
-function svg(body, { size = 1024, bg = true, round = 0 } = {}) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 1024 1024">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.night2}"/><stop offset="1" stop-color="${C.night}"/></linearGradient>
-    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${C.blue2}"/><stop offset="1" stop-color="${C.blue}"/></linearGradient>
-  </defs>
-  ${bg ? `<rect width="1024" height="1024" rx="${round}" fill="url(#bg)"/>` : ''}
-  ${body}
+/** `bg`: on the dark tile. `round`: its corner radius. `crop`: how much to cut off each side. */
+function logo({ bg = true, round = 0, crop = 0 } = {}) {
+  const side = 1024 - crop * 2;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="${crop} ${crop} ${side} ${side}">${
+    bg ? `<rect width="1024" height="1024" rx="${round}" fill="${C.night}"/>` : ''
+  }${mark()}
 </svg>`;
 }
 
-const variants = {
-  /** A: padlock whose body is the word card, tilted card behind. */
-  a: svg(lock({})),
-  /** B: card with text lines + small keyhole, shackle on top. */
-  b: svg(lock({ lines: true })),
-  /** C: no back card, bigger lock, green time dot. */
-  c: svg(lock({ back: false, w: 560, h: 430 }) + `<circle cx="770" cy="300" r="70" fill="${C.green}"/>`),
-};
-
-module.exports = { svg, lock, variants, C };
+module.exports = { logo };
