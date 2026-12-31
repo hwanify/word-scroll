@@ -227,12 +227,12 @@ const FEED = { ...USED, review: 0 };
       await shot(pg, 'summary-missed');
     })(),
     // The time rules: the wheel, and a higher number waiting for tomorrow.
-    ...[['settings-time', /^단어 1개 맞히면/, 3], ['settings-max', /^최대로 모으는 시간/, 29]].map(async ([name, row, to]) => {
+    ...[['settings-time', /^단어 1개 맞히면/, { 분: 2 }], ['settings-max', /^최대로 모으는 시간/, { 시간: 2, 분: 6 }]].map(async ([name, row, to]) => {
       if (!want(name)) return;
       const pg = await open('/settings', seed(USED));
       await pg.getByRole('button', { name: row }).click();
       await pg.waitForTimeout(600);
-      await pg.getByTestId('wheel').evaluate((e, y) => { e.scrollTop = y; }, (to - 1) * 58);
+      for (const [unit, i] of Object.entries(to)) await pg.getByTestId(`wheel-${unit}`).evaluate((e, y) => { e.scrollTop = y; }, i * 58);
       await pg.waitForTimeout(500);
       await shot(pg, name);
       await pg.getByRole('button', { name: /바꾸기$/ }).click();

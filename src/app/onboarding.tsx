@@ -11,7 +11,6 @@ import { Button, T } from '@/components/ui';
 import { Wheel } from '@/components/Wheel';
 import { APP_NAME, DEFAULT_WORD_MIN } from '@/constants';
 import { DECKS, deckById, type DeckId } from '@/core/decks';
-import { formatMinutes } from '@/core/format';
 import { ruleHint, WORD_MINUTES } from '@/core/timeRules';
 import { wordsOf, type Level } from '@/core/words';
 import { WordCard } from '@/features/feed/WordCard';
@@ -27,8 +26,6 @@ import { colors, MAX_WIDTH, type } from '@/theme';
 import type { WordItem } from '@/core/feed';
 
 const STEPS = 5;
-
-const MINUTES = WORD_MINUTES.map((m) => ({ value: m, label: formatMinutes(m * 60) }));
 
 /** The question to try on the first page: "habit" from the 수능 book. It doesn't count for anything. */
 const TRY: WordItem = {
@@ -155,7 +152,9 @@ export default function Onboarding() {
                 <>
                   <DText accessibilityRole="header" style={styles.title}>단어 1개에{'\n'}몇 분 열까요?</DText>
                   <View style={styles.wheel}>
-                    <Wheel label="단어 1개에" options={MINUTES} start={wordMin} onPick={setWordMin} />
+                    <View style={{ flexDirection: 'row' }}>
+                      <Wheel unit="분" values={WORD_MINUTES} start={wordMin} onPick={setWordMin} />
+                    </View>
                     <DMuted style={styles.hint}>{ruleHint('perWord', wordMin, wordMin)}</DMuted>
                   </View>
                   <Button label="다음" onPress={() => setStep(4)} />

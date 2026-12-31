@@ -137,7 +137,7 @@ export function recentDays(state: TimeState, now: number, n = 7): { day: number;
 
 /**
  * Usage checkpoints (in minutes) to report while the apps are open for `remainingSec`.
- * Every minute up to an hour, every 2 minutes up to two hours, every 3 up to three, and always the
+ * Every minute up to an hour, every 2 minutes up to two hours and so on, and always the
  * exact end: never more than 60 of them, as many as an hour always had.
  */
 export function usageCheckpoints(remainingSec: number): number[] {

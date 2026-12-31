@@ -1,4 +1,4 @@
-import { useRef, useState, type ComponentRef } from 'react';
+import { useCallback, useEffect, useRef, useState, type ComponentRef } from 'react';
 import { Animated, Platform, Pressable, StyleSheet, View, type NativeScrollEvent, type NativeSyntheticEvent, type ScrollView } from 'react-native';
 
 import { tickFeedback } from '@/platform/feedback';
@@ -9,36 +9,60 @@ const ROW = 58;
 /** Rows seen above and below the picked one. */
 const AROUND = 2;
 
-/** Numbers to spin through like the iPhone timer: the one in the middle is picked, big and white. */
-export function Wheel({ label, options, start, onPick }: { label: string; options: { value: number; label: string }[]; start: number; onPick: (value: number) => void }) {
-  const [first] = useState(() => Math.max(0, options.findIndex((o) => o.value === start)));
+/**
+ * Numbers to spin through like the iPhone timer: the one in the middle is picked, big and white.
+ * Only the numbers move; the unit stands still next to the middle one.
+ */
+export function Wheel({
+  unit,
+  values,
+  start,
+  lowest = values[0],
+  onPick,
+}: {
+  unit: string;
+  values: readonly number[];
+  start: number;
+  /** Numbers under this one can't be picked: the wheel spins back up to it. */
+  lowest?: number;
+  onPick: (value: number) => void;
+}) {
+  const [first] = useState(() => Math.max(0, values.indexOf(start)));
   const [y] = useState(() => new Animated.Value(first * ROW));
   const [at, setAt] = useState(first);
   const list = useRef<ComponentRef<typeof ScrollView>>(null);
   const placed = useRef(false);
 
   const onRow = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
-    const i = Math.max(0, Math.min(Math.round(e.nativeEvent.contentOffset.y / ROW), options.length - 1));
+    const i = Math.max(0, Math.min(Math.round(e.nativeEvent.contentOffset.y / ROW), values.length - 1));
     if (i === at) return;
     setAt(i);
-    onPick(options[i].value);
+    onPick(values[i]);
     tickFeedback();
   };
-  const goTo = (i: number) => list.current?.scrollTo({ y: Math.max(0, Math.min(i, options.length - 1)) * ROW, animated: true });
+  const last = values.length - 1;
+  const goTo = useCallback((i: number) => list.current?.scrollTo({ y: Math.max(0, Math.min(i, last)) * ROW, animated: true }), [last]);
+
+  const floor = values.indexOf(lowest);
+  useEffect(() => {
+    if (at >= floor) return;
+    const id = setTimeout(() => goTo(floor), 350);
+    return () => clearTimeout(id);
+  }, [at, floor, goTo]);
 
   return (
     <View
       style={styles.wheel}
       accessible={Platform.OS !== 'web'}
       accessibilityRole="adjustable"
-      accessibilityLabel={label}
-      accessibilityValue={{ text: options[at].label }}
+      accessibilityLabel={unit}
+      accessibilityValue={{ text: `${values[at]}${unit}` }}
       accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
       onAccessibilityAction={(e) => goTo(at + (e.nativeEvent.actionName === 'increment' ? 1 : -1))}
     >
       <Animated.ScrollView
         ref={list}
-        testID="wheel"
+        testID={`wheel-${unit}`}
         style={Platform.OS === 'web' ? ({ scrollSnapType: 'y mandatory' } as object) : undefined}
         contentContainerStyle={{ paddingVertical: ROW * AROUND }}
         contentOffset={{ x: 0, y: first * ROW }}
@@ -52,30 +76,47 @@ export function Wheel({ label, options, start, onPick }: { label: string; option
         scrollEventThrottle={16}
         onScroll={Animated.event([{ nativeEvent: { contentOffset: { y } } }], { useNativeDriver: Platform.OS !== 'web', listener: onRow })}
       >
-        {options.map((o, i) => {
+        {values.map((v, i) => {
           const range = [i - 2, i - 1, i, i + 1, i + 2].map((n) => n * ROW);
           return (
-            <Pressable key={o.value} onPress={() => goTo(i)} style={[styles.row, Platform.OS === 'web' && ({ scrollSnapAlign: 'center' } as object)]}>
+            <Pressable key={v} onPress={() => goTo(i)} style={[styles.row, Platform.OS === 'web' && ({ scrollSnapAlign: 'center' } as object)]}>
               <Animated.View
-                style={{
-                  opacity: y.interpolate({ inputRange: range, outputRange: [0.18, 0.4, 1, 0.4, 0.18], extrapolate: 'clamp' }),
-                  transform: [{ scale: y.interpolate({ inputRange: range, outputRange: [0.5, 0.62, 1, 0.62, 0.5], extrapolate: 'clamp' }) }],
-                }}
+                style={[
+                  styles.number,
+                  {
+                    opacity: y.interpolate({ inputRange: range, outputRange: [0.18, 0.4, 1, 0.4, 0.18], extrapolate: 'clamp' }),
+                    transform: [{ scale: y.interpolate({ inputRange: range, outputRange: [0.5, 0.62, 1, 0.62, 0.5], extrapolate: 'clamp' }) }],
+                  },
+                ]}
               >
                 <DText style={styles.text} maxFontSizeMultiplier={1.1}>
-                  {o.label}
+                  {v}
                 </DText>
               </Animated.View>
+              {/* Keeps the numbers clear of the unit, whatever its width. */}
+              <DText style={[styles.unit, { opacity: 0 }]} maxFontSizeMultiplier={1.1} aria-hidden>
+                {unit}
+              </DText>
             </Pressable>
           );
         })}
       </Animated.ScrollView>
+      <View style={[styles.row, styles.middle]} pointerEvents="none">
+        <View style={styles.number} />
+        <DText style={styles.unit} maxFontSizeMultiplier={1.1}>
+          {unit}
+        </DText>
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  wheel: { height: ROW * (AROUND * 2 + 1) },
-  row: { height: ROW, alignItems: 'center', justifyContent: 'center' },
+  wheel: { flex: 1, height: ROW * (AROUND * 2 + 1) },
+  row: { height: ROW, flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
+  middle: { position: 'absolute', left: 0, right: 0, top: ROW * AROUND },
+  // Up against the unit, so the space between them is the same for 3 and 30.
+  number: { width: 64, alignItems: 'flex-end', transformOrigin: 'right' },
   text: { fontSize: 44, lineHeight: 54, fontWeight: '800', letterSpacing: -1.2, fontVariant: ['tabular-nums'] },
+  unit: { fontSize: 24, lineHeight: 32, marginTop: 9, marginLeft: 7, fontWeight: '700' },
 });

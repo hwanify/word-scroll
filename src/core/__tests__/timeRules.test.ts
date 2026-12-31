@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { addDays, startOfDay } from '../dates';
-import { changeRule, DEFAULT_RULES, MAX_MINUTES, ruleAt, ruleHint, rulePicked, waitingNote, waits, WORD_MINUTES } from '../timeRules';
+import { changeRule, DEFAULT_RULES, LOWEST_MAX_MIN, MAX_HOURS, MAX_MINUTES, ruleAt, ruleHint, rulePicked, waitingNote, waits, WORD_MINUTES } from '../timeRules';
 
 const NOW = new Date(2026, 11, 31, 23, 50).getTime();
 const TOMORROW = addDays(startOfDay(NOW), 1);
@@ -43,11 +43,15 @@ describe('time rules', () => {
     expect(ruleAt(changeRule(r, 3, TOMORROW), TOMORROW)).toBe(2);
   });
 
-  it('offers 1 to 10 minutes a word and 10 minutes to 3 hours at most', () => {
+  it('offers 1 to 10 minutes a word, and hours and minutes for the most', () => {
     expect(WORD_MINUTES).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
-    expect([MAX_MINUTES[0], MAX_MINUTES[1], MAX_MINUTES.at(-1), MAX_MINUTES.length]).toEqual([10, 15, 180, 35]);
+    expect(MAX_HOURS).toEqual([0, 1, 2, 3]);
+    expect([MAX_MINUTES[0], MAX_MINUTES[1], MAX_MINUTES.at(-1), MAX_MINUTES.length]).toEqual([0, 5, 55, 12]);
+    // One word always fits.
+    expect(LOWEST_MAX_MIN).toBeGreaterThanOrEqual(Math.max(...WORD_MINUTES));
+    expect(MAX_MINUTES).toContain(LOWEST_MAX_MIN);
     expect(WORD_MINUTES).toContain(DEFAULT_RULES.perWord.min);
-    expect(MAX_MINUTES).toContain(DEFAULT_RULES.maxTime.min);
+    expect(MAX_MINUTES).toContain(DEFAULT_RULES.maxTime.min % 60);
   });
 
   it('says what waits for tomorrow and what a number means', () => {
