@@ -8,9 +8,11 @@ import { DMuted, DRow, DText, dark } from '@/components/dark';
 import { Pager } from '@/components/Pager';
 import { Tap } from '@/components/Tap';
 import { Button, T } from '@/components/ui';
+import { Wheel } from '@/components/Wheel';
 import { APP_NAME, DEFAULT_WORD_MIN } from '@/constants';
 import { DECKS, deckById, type DeckId } from '@/core/decks';
-import { WORD_MINUTES } from '@/core/timeRules';
+import { formatMinutes } from '@/core/format';
+import { ruleHint, WORD_MINUTES } from '@/core/timeRules';
 import { wordsOf, type Level } from '@/core/words';
 import { WordCard } from '@/features/feed/WordCard';
 import { LockedAppList } from '@/features/lock/LockedAppList';
@@ -26,6 +28,8 @@ import type { WordItem } from '@/core/feed';
 
 const STEPS = 5;
 
+const MINUTES = WORD_MINUTES.map((m) => ({ value: m, label: formatMinutes(m * 60) }));
+
 /** The question to try on the first page: "habit" from the 수능 book. It doesn't count for anything. */
 const TRY: WordItem = {
   kind: 'word',
@@ -40,7 +44,7 @@ const TRY: WordItem = {
 
 /**
  * 1. try one word card  2. word book  3. starting level  4. minutes per word
- * 5. apps to lock + Screen Time permission. Picking a word book, a level or the minutes goes straight to the next page.
+ * 5. apps to lock + Screen Time permission. Picking a word book or a level goes straight to the next page.
  */
 export default function Onboarding() {
   const complete = useAppStore((s) => s.completeOnboarding);
@@ -48,7 +52,7 @@ export default function Onboarding() {
   const [tried, setTried] = useState(TRY);
   const [deck, setDeck] = useState<DeckId | null>(null);
   const [level, setLevel] = useState<Level | null>(null);
-  const [wordMin, setWordMin] = useState<number | null>(null);
+  const [wordMin, setWordMin] = useState(DEFAULT_WORD_MIN);
   const [note, setNote] = useState('');
   const native = blocker.kind === 'ios-screentime';
   const picker = useLockPicker();
@@ -60,7 +64,7 @@ export default function Onboarding() {
   };
 
   const finish = async () => {
-    complete({ deck: book.id, level: level ?? 'core', wordMin: wordMin ?? DEFAULT_WORD_MIN });
+    complete({ deck: book.id, level: level ?? 'core', wordMin });
     // Lock right away: the picked apps start with 0 minutes.
     void syncLock();
     if (native) await requestNotifications();
@@ -148,24 +152,14 @@ export default function Onboarding() {
               )}
 
               {page === 3 && (
-                <ScrollView showsVerticalScrollIndicator={false}>
+                <>
                   <DText accessibilityRole="header" style={styles.title}>단어 1개에{'\n'}몇 분 열까요?</DText>
-                  <View style={styles.choices}>
-                    {WORD_MINUTES.map((m) => (
-                      <Choice
-                        key={m}
-                        active={wordMin === m}
-                        title={`${m}분`}
-                        sub={`단어 10개에 ${m * 10}분`}
-                        onPress={() => {
-                          setWordMin(m);
-                          setStep(4);
-                        }}
-                      />
-                    ))}
+                  <View style={styles.wheel}>
+                    <Wheel label="단어 1개에" options={MINUTES} start={wordMin} onPick={setWordMin} />
+                    <DMuted style={styles.hint}>{ruleHint('perWord', wordMin, wordMin)}</DMuted>
                   </View>
-                  <DMuted style={styles.foot}>나중에 바꿀 수 있어요.</DMuted>
-                </ScrollView>
+                  <Button label="다음" onPress={() => setStep(4)} />
+                </>
               )}
 
               {page === 4 && (
@@ -240,6 +234,8 @@ const styles = StyleSheet.create({
   choices: { marginTop: 24, borderTopWidth: StyleSheet.hairlineWidth, borderColor: dark.line },
   choice: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 18, borderBottomWidth: StyleSheet.hairlineWidth, borderColor: dark.line },
   foot: { fontSize: 14, marginTop: 16 },
+  wheel: { flex: 1, justifyContent: 'center' },
+  hint: { fontSize: 16, lineHeight: 24, textAlign: 'center', marginTop: 10 },
   text: { fontSize: 16, lineHeight: 25, marginTop: 14 },
   // Rows and the app list are 4 wider than the text on each side, as in 설정. A scroll view cuts what
   // sticks out, so the scroll view itself is wider.

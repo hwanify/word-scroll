@@ -147,10 +147,10 @@ describe('usage checkpoints', () => {
     expect(usageCheckpoints(3 * 60)).toEqual([1, 2, 3]);
     expect(usageCheckpoints(60 * 60)).toEqual(Array.from({ length: 60 }, (_, i) => i + 1));
     expect(usageCheckpoints(67 * 60).slice(-3)).toEqual([64, 66, 67]);
-    for (let m = 1; m <= 125; m++) {
+    for (let m = 1; m <= 240; m++) {
       const marks = usageCheckpoints(m * 60);
       expect(marks.at(-1)).toBe(m);
-      if (m <= 120) expect(marks.length).toBeLessThanOrEqual(60);
+      expect(marks.length).toBeLessThanOrEqual(60);
     }
   });
 });

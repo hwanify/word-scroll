@@ -8,13 +8,14 @@ import { Mono, Segmented } from '@/components/ui';
 import { DECKS, levelAbout } from '@/core/decks';
 import { countsByBook } from '@/core/progress';
 import { formatMinutes } from '@/core/format';
-import { MAX_MINUTES, rulePicked, rulesNote, WORD_MINUTES, type TimeRules } from '@/core/timeRules';
+import { ruleAt, waitingNote, type TimeRules } from '@/core/timeRules';
 import { LEVEL_LABEL, LEVELS, wordById, wordsOf, type Level } from '@/core/words';
 import { NewVersion, VersionRow } from '@/features/about/Version';
 import { LockedAppList } from '@/features/lock/LockedAppList';
 import { useLockPicker } from '@/features/lock/LockPicker';
 import { planDailySummaries } from '@/features/summary/schedule';
 import { EmergencyUnlock } from '@/features/time/EmergencyUnlock';
+import { RULE_TITLE, TimeSheet } from '@/features/time/TimeSheet';
 import { blocker } from '@/lock/blocker';
 import { syncLock } from '@/lock/sync';
 import { ask } from '@/platform/ask';
@@ -35,7 +36,9 @@ export default function Settings() {
   const resetAll = useAppStore((s) => s.resetAll);
   const perWord = useAppStore((s) => s.perWord);
   const maxTime = useAppStore((s) => s.maxTime);
-  const setRule = useAppStore((s) => s.setRule);
+  const rules = { perWord, maxTime };
+  /** The time rule being changed. */
+  const [sheet, setSheet] = useState<keyof TimeRules | null>(null);
   const now = useNow(60_000);
   const study = useAppStore((s) => s.study);
   // Words of the other books are kept: their numbers stay in the list after switching.
@@ -77,13 +80,6 @@ export default function Settings() {
     void blocker.refreshShield();
   };
 
-  const pickRule = (rule: keyof TimeRules, min: string) => {
-    setRule(rule, Number(min));
-    // Both say how many minutes a word brings.
-    void planDailySummaries();
-    void blocker.refreshShield();
-  };
-
   const erase = () =>
     ask('모든 기록을 지울까요?', '단어 기록, 복습 단어, 남은 시간, 연속 기록이 모두 사라져요. 되돌릴 수 없어요.', [
       { text: '취소', style: 'cancel' },
@@ -102,6 +98,7 @@ export default function Settings() {
   return (
     <DarkScreen title="설정" scroll={scroll}>
       {picker.element}
+      {sheet && <TimeSheet rule={sheet} onClose={() => setSheet(null)} />}
       <NewVersion />
 
       <DSection title="잠글 앱" style={{ marginTop: 14 }}>
@@ -136,13 +133,23 @@ export default function Settings() {
         <DMuted style={styles.text}>{levelAbout(deck, level)}</DMuted>
       </DSection>
 
-      <DSection title="단어 1개 맞히면">
-        <Segmented options={WORD_MINUTES.map((m) => ({ id: String(m), label: `${m}분` }))} value={String(rulePicked(perWord))} onChange={(m) => pickRule('perWord', m)} />
-      </DSection>
-
-      <DSection title="최대로 모으는 시간">
-        <Segmented options={MAX_MINUTES.map((m) => ({ id: String(m), label: formatMinutes(m * 60) }))} value={String(rulePicked(maxTime))} onChange={(m) => pickRule('maxTime', m)} />
-        <DMuted style={styles.text}>{rulesNote({ perWord, maxTime }, now)}</DMuted>
+      <DSection title="시간">
+        <View>
+          {(['perWord', 'maxTime'] as const).map((id) => (
+            <DRow
+              key={id}
+              title={RULE_TITLE[id]}
+              sub={waitingNote(rules[id], now)}
+              onPress={() => setSheet(id)}
+              right={
+                <View style={styles.value}>
+                  <DMuted style={{ fontSize: 16 }}>{formatMinutes(ruleAt(rules[id], now) * 60)}</DMuted>
+                  {chevron}
+                </View>
+              }
+            />
+          ))}
+        </View>
       </DSection>
 
       <DSection title="그 밖에">
@@ -172,5 +179,6 @@ const chevron = <Ionicons name="chevron-forward" size={18} color={dark.mute} />;
 
 const styles = StyleSheet.create({
   text: { fontSize: 14, lineHeight: 21, marginHorizontal: 4 },
+  value: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   diagnose: { fontSize: 10, color: dark.mute, marginHorizontal: 4, fontWeight: '500' },
 });

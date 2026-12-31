@@ -226,17 +226,19 @@ const FEED = { ...USED, review: 0 };
       for (let i = 0; i < 5; i++) { await answer(pg, false); await tap(pg, '다음 단어'); }
       await shot(pg, 'summary-missed');
     })(),
-    // The time rules, with a higher number waiting for tomorrow.
-    (async () => {
-      if (!want('settings-time')) return;
+    // The time rules: the wheel, and a higher number waiting for tomorrow.
+    ...[['settings-time', /^단어 1개 맞히면/, 3], ['settings-max', /^최대로 모으는 시간/, 29]].map(async ([name, row, to]) => {
+      if (!want(name)) return;
       const pg = await open('/settings', seed(USED));
-      await pg.getByText('최대로 모으는 시간').scrollIntoViewIfNeeded();
-      await pg.getByRole('radio', { name: '2분' }).click();
-      await pg.mouse.move(viewport.width / 2, 300);
-      await pg.mouse.wheel(0, 260);
+      await pg.getByRole('button', { name: row }).click();
+      await pg.waitForTimeout(600);
+      await pg.getByTestId('wheel').evaluate((e, y) => { e.scrollTop = y; }, (to - 1) * 58);
       await pg.waitForTimeout(500);
-      await shot(pg, 'settings-time');
-    })(),
+      await shot(pg, name);
+      await pg.getByRole('button', { name: /바꾸기$/ }).click();
+      await pg.waitForTimeout(400);
+      await shot(pg, `${name}-set`);
+    }),
     // "잠근 앱" goes to the top of the settings, even when they were scrolled down before.
     (async () => {
       if (!want('settings-apps')) return;
@@ -276,13 +278,13 @@ const FEED = { ...USED, review: 0 };
       await shot(pg, 'start3');
       await go(/^2등급/);
       await shot(pg, 'start4');
-      await go(/^2분/);
+      await go('다음');
       await shot(pg, 'start5');
     })(),
   ];
   await Promise.all(jobs);
 
-  const order = ['today', 'today-full', 'today-rest', 'known', 'level-up', 'today-new', 'word-new', 'word-peek', 'right-new', 'word', 'word-ko', 'right', 'wrong', 'milestone', 'summary', 'summary-missed', 'review', 'review-open', 'review-later', 'review-empty', 'round', 'round-done', 'round-more', 'words', 'card', 'card-many', 'card-new', 'settings', 'settings-time', 'settings-end', 'settings-apps', 'start1', 'start1-done', 'start2', 'start3', 'start4', 'start5'];
+  const order = ['today', 'today-full', 'today-rest', 'known', 'level-up', 'today-new', 'word-new', 'word-peek', 'right-new', 'word', 'word-ko', 'right', 'wrong', 'milestone', 'summary', 'summary-missed', 'review', 'review-open', 'review-later', 'review-empty', 'round', 'round-done', 'round-more', 'words', 'card', 'card-many', 'card-new', 'settings', 'settings-time', 'settings-time-set', 'settings-max', 'settings-max-set', 'settings-end', 'settings-apps', 'start1', 'start1-done', 'start2', 'start3', 'start4', 'start5'];
   const names = [...order.filter((n) => taken.includes(n)), ...taken.filter((n) => n.startsWith('long-')).sort()];
   const html = names.map((n) => `<div><p>${n}</p><img src="data:image/png;base64,${fs.readFileSync(path.join(out, `${n}.png`)).toString('base64')}"></div>`).join('');
   const cols = Math.min(6, names.length);

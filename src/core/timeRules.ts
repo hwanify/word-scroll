@@ -2,10 +2,12 @@ import { DEFAULT_MAX_MIN, DEFAULT_WORD_MIN } from '../constants';
 import { addDays, dayKey, startOfDay } from './dates';
 import { formatMinutes } from './format';
 
-/** Minutes one right answer may open the apps for. */
-export const WORD_MINUTES = [1, 2, 3] as const;
-/** Minutes that may be stored at most. */
-export const MAX_MINUTES = [30, 60, 120] as const;
+const range = (from: number, to: number, step: number) => Array.from({ length: (to - from) / step + 1 }, (_, i) => from + i * step);
+
+/** Minutes one right answer may open the apps for: 1 to 10. */
+export const WORD_MINUTES = range(1, 10, 1);
+/** Minutes that may be stored at most: 10 minutes to 3 hours. */
+export const MAX_MINUTES = range(10, 180, 5);
 
 /**
  * One time rule the user picks (minutes). A lower number holds at once. A higher one makes the
@@ -15,6 +17,8 @@ export interface TimeRule {
   min: number;
   /** A higher number picked, and the local day it starts. */
   next?: { min: number; day: string };
+  /** The most that held on the day it was lowered: that day it can go back up to this at once. */
+  top?: { min: number; day: string };
 }
 
 export interface TimeRules {
@@ -36,14 +40,34 @@ export function rulePicked(rule: TimeRule): number {
   return rule.next?.min ?? rule.min;
 }
 
-export function changeRule(rule: TimeRule, min: number, now: number): TimeRule {
+/** The highest number that can be picked for today. */
+function topToday(rule: TimeRule, now: number): number {
   const current = ruleAt(rule, now);
-  return min <= current ? { min } : { min: current, next: { min, day: dayKey(addDays(startOfDay(now), 1)) } };
+  return rule.top?.day === dayKey(now) ? Math.max(current, rule.top.min) : current;
 }
 
-/** The line under the rules in 설정: what changes tomorrow, or how a change works. */
-export function rulesNote({ perWord, maxTime }: TimeRules, now: number): string {
-  const word = rulePicked(perWord) > ruleAt(perWord, now) ? `단어 1개에 ${rulePicked(perWord)}분` : '';
-  const max = rulePicked(maxTime) > ruleAt(maxTime, now) ? `최대 ${formatMinutes(rulePicked(maxTime) * 60)}` : '';
-  return word || max ? `내일부터 ${[word, max].filter(Boolean).join(', ')}이에요` : '늘리면 내일부터, 줄이면 바로 바뀌어요';
+/** Whether picking `min` would only start tomorrow. */
+export function waits(rule: TimeRule, min: number, now: number): boolean {
+  return min > topToday(rule, now);
+}
+
+export function changeRule(rule: TimeRule, min: number, now: number): TimeRule {
+  const top = topToday(rule, now);
+  const next = waits(rule, min, now);
+  const holds = next ? ruleAt(rule, now) : min;
+  return {
+    min: holds,
+    ...(next && { next: { min, day: dayKey(addDays(startOfDay(now), 1)) } }),
+    ...(top > holds && { top: { min: top, day: dayKey(now) } }),
+  };
+}
+
+/** "내일부터 3분" while a higher number waits, else nothing. */
+export function waitingNote(rule: TimeRule, now: number): string | undefined {
+  return rulePicked(rule) === ruleAt(rule, now) ? undefined : `내일부터 ${formatMinutes(rulePicked(rule) * 60)}`;
+}
+
+/** What a number means in words, under the wheel. */
+export function ruleHint(rule: keyof TimeRules, min: number, wordMin: number): string {
+  return rule === 'perWord' ? `단어 10개에 ${formatMinutes(min * 600)}` : `단어 ${Math.ceil(min / wordMin)}개면 가득 차요`;
 }
