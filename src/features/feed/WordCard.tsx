@@ -9,6 +9,7 @@ import { splitNote } from '@/core/meaning';
 import { choiceWord, isPhrase } from '@/core/quiz';
 import { wordById, WORDS } from '@/core/words';
 import { useReduceMotion } from '@/platform/motion';
+import { useAppStore } from '@/store/app-store';
 import { Example } from './Example';
 import { NextHint } from './NextHint';
 import { Steps } from './Steps';
@@ -41,6 +42,10 @@ export function WordCard({
   const word = wordById(q.wordId)!;
   const answered = item.picked !== null;
   const right = answered && item.picked === q.answerIndex;
+  // The answer that made it a learned word: the third one in review, or the check after 3 days.
+  const learned = useAppStore((s) => s.study.learned[q.wordId] !== undefined) && right && (q.review || !!q.check);
+  // One question has no progress to show.
+  const steps = !practice && item.size > 1;
   const reduce = useReduceMotion();
   // iPhone SE: closer together, so a long sentence and the picked answer still fit.
   const small = useWindowDimensions().height < 700;
@@ -50,7 +55,7 @@ export function WordCard({
   useEffect(() => {
     if (!answered || showBack) return;
     // For VoiceOver: the choices are gone in a moment.
-    AccessibilityInfo.announceForAccessibility(right ? '정답' : `오답. 정답은 ${q.choices[q.answerIndex]}`);
+    AccessibilityInfo.announceForAccessibility(learned ? '정답, 이제 외운 단어예요' : right ? '정답' : `오답. 정답은 ${q.choices[q.answerIndex]}`);
     // Let the picked choice show for a moment, then turn the card over.
     const turn = Animated.sequence([
       Animated.delay(right ? 350 : 650),
@@ -58,7 +63,7 @@ export function WordCard({
     ]);
     turn.start(({ finished }) => finished && setShowBack(true));
     return () => turn.stop();
-  }, [answered, right, showBack, flip, q]);
+  }, [answered, right, learned, showBack, flip, q]);
 
   // The second half starts once the back is drawn, so the front never shows again.
   useEffect(() => {
@@ -86,9 +91,9 @@ export function WordCard({
 
   return (
     <Animated.View style={[styles.card, { backgroundColor: bg }, turning]}>
-      {!practice && <Steps on={Array.from({ length: item.size }, (_, i) => i <= item.pos)} label={`${item.size}개 중 ${item.pos + 1}번째`} />}
-      <T style={[styles.meta, practice && { marginTop: 0 }]}>
-        {showBack ? (right ? '정답' : '오답') : practice ? '연습 문제' : q.review && !tapNext ? '복습' : q.check ? '한 번 더' : ' '}
+      {steps && <Steps on={Array.from({ length: item.size }, (_, i) => i <= item.pos)} label={`${item.size}개 중 ${item.pos + 1}번째`} />}
+      <T style={[styles.meta, !steps && { marginTop: 0 }]}>
+        {showBack ? (learned ? '정답, 이제 외운 단어예요' : right ? '정답' : '오답') : practice ? '연습 문제' : q.review && !tapNext ? '복습' : q.check ? '한 번 더' : ' '}
       </T>
 
       {!showBack ? (
@@ -172,9 +177,10 @@ export function WordCard({
               </View>
             )}
             {right && (
-              // At the bottom of the card, or after the text when that is long.
-              <T style={[styles.added, item.added > 0 ? styles.plus : styles.full]} maxFontSizeMultiplier={1.2}>
-                {item.added > 0 ? `+${formatMinutes(item.added)}` : '시간이 가득 찼어요'}
+              // At the bottom of the card, or after the text when that is long. Less than a minute: only
+              // the last seconds up to the full 60 minutes were missing.
+              <T style={[styles.added, item.added >= 60 ? styles.plus : styles.full]} maxFontSizeMultiplier={1.2}>
+                {item.added >= 60 ? `+${formatMinutes(item.added)}` : '시간이 가득 찼어요'}
               </T>
             )}
           </Overflow>

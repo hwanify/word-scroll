@@ -147,7 +147,6 @@ export function dueCount(state: StudyState, now: number): number {
 /** Most words one review round asks. */
 export const REVIEW_ROUND_MAX = 10;
 
-/** Review words due now, most urgent first (oldest due, then most missed). */
 /**
  * Every review word in the order the review tab lists them: words due now first, the
  * shakiest first (most misses, then fewest right answers in a row, then waiting longest),
@@ -174,19 +173,37 @@ export function dueIds(state: StudyState, now: number, max = Infinity): string[]
 }
 
 /**
- * Words answered right on the day of `now`, read back from when they come up next (a right answer
+ * Words for the next review round, most urgent first: those due now that this visit hasn't asked
+ * yet. Once every one was asked, the ones still due are those missed: `retry` asks them again.
+ */
+export function roundIds(
+  state: StudyState,
+  asked: ReadonlySet<string>,
+  now: number,
+  /** Leaves out words no word book has any more. */
+  known: (id: string) => boolean = () => true,
+): { ids: string[]; retry: boolean } {
+  const due = dueIds(state, now).filter(known);
+  const fresh = due.filter((id) => !asked.has(id));
+  const retry = fresh.length === 0 && due.length > 0;
+  return { ids: (retry ? due : fresh).slice(0, REVIEW_ROUND_MAX), retry };
+}
+
+/**
+ * Words answered right on the day of `at`, read back from when they come up next (a right answer
  * always sets that from the start of the day). Words learned before and asked again aren't in it.
  */
-export function rightToday(state: StudyState, now: number): string[] {
-  const today = startOfDay(now);
+export function rightOn(state: StudyState, at: number): string[] {
+  const day = startOfDay(at);
+  const nextDay = addDays(day, 1);
   const has = (map: Record<string, number>, hit: (t: number) => boolean) => Object.keys(map).filter((id) => hit(map[id]));
   return [
-    ...has(state.learned, (t) => t >= today),
+    ...has(state.learned, (t) => t >= day && t < nextDay),
     ...Object.keys(state.review).filter((id) => {
       const { step, due } = state.review[id];
-      return step > 0 && due === addDays(today, REVIEW_DAYS[step]);
+      return step > 0 && due === addDays(day, REVIEW_DAYS[step]);
     }),
-    ...has(state.check, (t) => t === addDays(today, CHECK_DAYS)),
+    ...has(state.check, (t) => t === addDays(day, CHECK_DAYS)),
   ];
 }
 

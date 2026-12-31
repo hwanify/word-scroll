@@ -1,11 +1,10 @@
 import type { Question } from './quiz';
 
 /**
- * One page of the word feed: a word card, the summary after a batch, a celebration when the
- * learned-word count reaches a milestone, or the "answer first" card.
+ * One page of the word feed: a word card, the summary after a batch, or a celebration when the
+ * learned-word count reaches a milestone.
  */
 export type FeedItem =
-  | { kind: 'locked'; key: string }
   | { kind: 'milestone'; key: string; batch: number; count: number }
   | { kind: 'word'; key: string; batch: number; pos: number; size: number; question: Question; picked: number | null; added: number }
   | { kind: 'summary'; key: string; batch: number; right: number; size: number; added: number; results: boolean[]; missed: string[] };
@@ -73,18 +72,17 @@ export function withMilestone(items: readonly FeedItem[], at: number, count: num
 }
 
 /**
- * What the feed shows: everything up to the first unanswered card, then a dimmed "answer first"
- * card (resting on it springs back). `lastOpen` is the last page you may rest on.
+ * What the feed shows: everything up to the first unanswered card. The list ends there, so a
+ * swipe up only bounces until the card is answered.
  */
-export function visibleFeed(items: readonly FeedItem[]): { visible: FeedItem[]; lastOpen: number } {
+export function visibleFeed(items: readonly FeedItem[]): FeedItem[] {
   const firstOpen = items.findIndex((x) => x.kind === 'word' && x.picked === null);
-  if (firstOpen < 0) return { visible: [...items], lastOpen: items.length - 1 };
-  return { visible: [...items.slice(0, firstOpen + 1), { kind: 'locked', key: `locked-${firstOpen}` }], lastOpen: firstOpen };
+  return firstOpen < 0 ? [...items] : items.slice(0, firstOpen + 1);
 }
 
 /** Next batch number after the last one in the list. */
 export function nextBatchNumber(items: readonly FeedItem[]): number {
   let max = -1;
-  for (const x of items) if (x.kind !== 'locked' && x.batch > max) max = x.batch;
+  for (const x of items) if (x.batch > max) max = x.batch;
   return max + 1;
 }

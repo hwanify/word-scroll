@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Tap } from './Tap';
 import { T } from '@/components/ui';
 import { dueCount } from '@/core/review';
+import { openWords } from '@/navigation';
 import { useAppStore, useNow } from '@/store/app-store';
 import { colors } from '@/theme';
 
@@ -19,7 +20,7 @@ const TABS: Record<string, { label: string; on: IconName; off: IconName }> = {
 };
 
 /** Bottom tab bar (always visible): 단어 · 복습 · 오늘 · 설정, with a badge for words to review. */
-export function BottomBar({ state, navigateToTab }: BottomTabBarProps) {
+export function BottomBar({ state, navigateToTab, emitter }: BottomTabBarProps) {
   const insets = useSafeAreaInsets();
   const now = useNow(60_000);
   const study = useAppStore((s) => s.study);
@@ -33,6 +34,9 @@ export function BottomBar({ state, navigateToTab }: BottomTabBarProps) {
         const on = state.index === i;
         const press = () => {
           if (!on) navigateToTab(route.key);
+          // The tab you are on: back to the open question, or to the top of the list (useScrollToTop).
+          else if (route.name === 'index') openWords();
+          else emitter.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
         };
         return (
           <Tap

@@ -1,5 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { router, useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams, useScrollToTop } from 'expo-router';
 import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import { AppState, Linking, StyleSheet, View, type ScrollView } from 'react-native';
 
@@ -7,6 +7,7 @@ import { DarkScreen, DMuted, DRow, DSection, dark } from '@/components/dark';
 import { Mono, Segmented } from '@/components/ui';
 import { DECKS, levelAbout } from '@/core/decks';
 import { LEVEL_LABEL, LEVELS, wordsOf, type Level } from '@/core/words';
+import { NewVersion, VersionRow } from '@/features/about/Version';
 import { LockedAppList } from '@/features/lock/LockedAppList';
 import { useLockPicker } from '@/features/lock/LockPicker';
 import { planDailySummaries } from '@/features/summary/schedule';
@@ -33,6 +34,7 @@ export default function Settings() {
   // "잠근 앱" on 오늘 opens this screen at the top, where the apps are.
   const { apps } = useLocalSearchParams<{ apps?: string }>();
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
+  useScrollToTop(scroll);
   useEffect(() => {
     if (apps) scroll.current?.scrollTo({ y: 0, animated: false });
   }, [apps]);
@@ -47,7 +49,7 @@ export default function Settings() {
 
   const pick = async () => {
     setNote('');
-    if (!(await picker.open())) setNote('스크린타임 권한이 없으면 앱을 잠글 수 없어요. 설정 앱 > 스크린타임에서 허용해 주세요.');
+    if (!(await picker.open())) setNote('스크린타임 권한이 없으면 앱을 잠글 수 없어요. 설정 앱의 스크린타임에서 허용해 주세요.');
   };
 
   const allowNotify = async () => {
@@ -77,13 +79,14 @@ export default function Settings() {
   return (
     <DarkScreen title="설정" scroll={scroll}>
       {picker.element}
+      <NewVersion />
 
       <DSection title="잠글 앱" style={{ marginTop: 14 }}>
         {!native ? (
           <DMuted style={styles.text}>{blocker.description}</DMuted>
         ) : (
           <View>
-            {picker.count > 0 && <LockedAppList />}
+            {picker.count > 0 && <LockedAppList max={4} />}
             <DRow title={picker.saving ? '저장하는 중…' : picker.count > 0 ? '앱 바꾸기' : '잠글 앱 고르기'} onPress={picker.saving ? undefined : pick} right={chevron} />
           </View>
         )}
@@ -111,17 +114,20 @@ export default function Settings() {
 
       <DSection title="그 밖에">
         <View>
-          <EmergencyUnlock />
+          {!(native && picker.count === 0) && <EmergencyUnlock />}
           {native && (
             <DRow
               title="알림"
-              sub={notify === false ? '켜야 잠금 화면에서 단어로 바로 올 수 있어요' : '밤 10시 결산, 잠금 화면에서 단어로 오기'}
-              onPress={notify === false ? allowNotify : undefined}
-              right={notify === null ? null : <DMuted style={{ fontSize: 15, fontWeight: '600', color: notify ? dark.mute : dark.text }}>{notify ? '켜짐' : '켜기'}</DMuted>}
+              sub={notify === false ? '켜야 잠금 화면에서 단어로 넘어와요' : '밤 10시 결산, 잠금 화면에서 단어로 오기'}
+              // Once on, only the 설정 app can turn it off.
+              onPress={notify ? () => void Linking.openSettings() : undefined}
+              right={notify ? <DMuted style={{ fontSize: 15 }}>켜짐</DMuted> : null}
+              action={notify === false ? { label: '켜기', onPress: () => void allowNotify() } : undefined}
             />
           )}
           <DRow title="모든 기록 지우기" sub="기록은 이 폰에만 있어요" color={colors.bad} onPress={erase} />
-          {native && <DRow title="잠금 진단" onPress={() => setDiagnose((x) => !x)} right={chevron} />}
+          {/* Tapping the version shows the technical details of the lock. */}
+          <VersionRow onPress={native ? () => setDiagnose((x) => !x) : undefined} />
           {native && diagnose && <Mono style={styles.diagnose}>{blocker.diagnose()}</Mono>}
         </View>
       </DSection>

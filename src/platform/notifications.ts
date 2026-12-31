@@ -3,11 +3,13 @@ import { router } from 'expo-router';
 import { useEffect } from 'react';
 import { Platform } from 'react-native';
 
+import { openWords } from '@/navigation';
+
 /**
  * Local notifications only (no push, no server):
  *  - the lock screen's button sends one (from the Screen Time extension) that opens the word feed,
  *  - the one at 22:00 opens the summary card, or the word feed if there is nothing to sum up yet.
- * Both carry the screen to open in their data: { route: '/' | '/card' }.
+ * Both carry the screen to open in their data: { route: '/' | '/card' }, the summary also its day.
  */
 const ROUTES = ['/', '/card'] as const;
 type Route = (typeof ROUTES)[number];
@@ -67,8 +69,8 @@ export function useNotificationRoutes(enabled: boolean): void {
       const route = routeOf(response);
       if (!route) return;
       Notifications.clearLastNotificationResponse();
-      if (route === '/') router.dismissTo('/');
-      else router.push(route);
+      if (route === '/') openWords();
+      else router.push({ pathname: route, params: { day: String(response?.notification.request.content.data?.day ?? '') } });
     };
     open(Notifications.getLastNotificationResponse());
     const sub = Notifications.addNotificationResponseReceivedListener(open);

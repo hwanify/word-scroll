@@ -10,9 +10,8 @@ export const MAX_TIME_MIN = 60;
 /** Word cards between two summary cards in the feed. */
 export const DEFAULT_QUESTIONS = 5;
 
-/** Emergency unlock: once a day, wait this long, then the apps open for a few minutes. */
+/** Emergency unlock: once a day, one tap opens the apps for a few minutes. */
 export const EMERGENCY_PER_DAY = 1;
-export const EMERGENCY_WAIT_SEC = 30;
 export const EMERGENCY_GRANT_SEC = 5 * 60;
 
 /** Daily summary reminder (local time). */

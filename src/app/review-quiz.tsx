@@ -10,7 +10,7 @@ import { Button } from '@/components/ui';
 import { WordLine } from '@/components/WordLine';
 import { applyAnswer, batchItems, nextBatchNumber, type FeedItem } from '@/core/feed';
 import { buildSession } from '@/core/quiz';
-import { dueIds, OUTCOME_LABEL, REVIEW_ROUND_MAX, reviewOutcome, type ReviewOutcome, type StudyState } from '@/core/review';
+import { OUTCOME_LABEL, reviewOutcome, roundIds, type ReviewOutcome, type StudyState } from '@/core/review';
 import { wordById, WORDS } from '@/core/words';
 import { Result } from '@/features/feed/Result';
 import { WordCard } from '@/features/feed/WordCard';
@@ -21,20 +21,22 @@ import { answerFeedback } from '@/platform/feedback';
 import { useAppStore } from '@/store/app-store';
 import { type } from '@/theme';
 
-/** Words due now that this visit hasn't asked yet, most urgent first. */
-function waiting(study: StudyState, pages: readonly FeedItem[]): string[] {
-  const asked = new Set(pages.map((x) => (x.kind === 'word' ? x.question.wordId : '')));
-  return dueIds(study, Date.now()).filter((id) => !asked.has(id) && wordById(id));
+const wordOf = (x: FeedItem | undefined) => (x?.kind === 'word' ? x.question.wordId : '');
+
+/** The words the next round would ask after these pages. */
+function upNext(study: StudyState, pages: readonly FeedItem[]) {
+  return roundIds(study, new Set(pages.map(wordOf)), Date.now(), (id) => !!wordById(id));
 }
 
 function nextRound(pages: readonly FeedItem[]): FeedItem[] {
-  const ids = waiting(useAppStore.getState().study, pages).slice(0, REVIEW_ROUND_MAX);
+  const { ids } = upNext(useAppStore.getState().study, pages);
   return batchItems(nextBatchNumber(pages), buildSession(ids.map((wordId) => ({ wordId, review: true })), WORDS, Math.random));
 }
 
 /**
  * Review: only the words due now, one card at a time, up to 10 in a round. After a round come
- * the missed words and how far the others got; if more are waiting, another round follows on.
+ * the missed words and how far the others got. If more are waiting, another round follows on;
+ * then the missed ones can be asked again.
  * Right answers charge time as usual.
  */
 export default function ReviewQuiz() {
@@ -77,7 +79,7 @@ export default function ReviewQuiz() {
     );
   }
 
-  const more = Math.min(waiting(study, pages).length, REVIEW_ROUND_MAX);
+  const coming = upNext(study, pages);
   const again = () => {
     setPages([...pages, ...nextRound(pages)]);
     setAt(at + 1);
@@ -86,7 +88,8 @@ export default function ReviewQuiz() {
   const result = (round: Extract<FeedItem, { kind: 'summary' }>, i: number) => {
     // Keeps its button while the next round moves in.
     const next = pages[i + 1];
-    const count = next?.kind === 'word' ? next.size : more;
+    const count = next?.kind === 'word' ? next.size : coming.ids.length;
+    const retry = next ? pages.slice(0, i).some((x) => wordOf(x) === wordOf(next)) : coming.retry;
     const right = pages.flatMap((x) => (x.kind === 'word' && x.batch === round.batch && !round.missed.includes(x.question.wordId) ? x.question.wordId : []));
     return (
       <View style={{ flex: 1 }}>
@@ -103,14 +106,14 @@ export default function ReviewQuiz() {
             <ResultRow key={id} id={id} outcome={outcomes[id]} />
           ))}
         </ScrollView>
-        {count > 0 && <Button label={`${count}개 더 복습`} onPress={again} style={{ marginTop: 8 }} />}
+        {count > 0 && <Button label={retry ? `틀린 단어 ${count}개 다시 풀기` : `${count}개 더 복습`} onPress={again} style={{ marginTop: 8 }} />}
         <Button label="완료" variant={count > 0 ? 'ghost' : 'primary'} onPress={closeScreen} style={{ marginTop: count > 0 ? 0 : 8 }} />
       </View>
     );
   };
 
   return (
-    <DarkScreen title={pages[at].kind === 'summary' && more === 0 ? '복습 끝' : '복습'} right={close} fill>
+    <DarkScreen title={pages[at].kind === 'summary' && (coming.retry || coming.ids.length === 0) ? '복습 끝' : '복습'} right={close} fill>
       <Pager at={at} axis="y" gap={28}>
         {(i) => {
           const page = pages[i];

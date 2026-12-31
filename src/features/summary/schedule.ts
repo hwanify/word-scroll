@@ -28,7 +28,7 @@ async function planOnce(): Promise<void> {
   for (const n of planSummaries(useAppStore.getState().time, now, DAYS)) {
     await Notifications.scheduleNotificationAsync({
       identifier: n.id,
-      content: { title: n.title, body: n.body, data: { route: n.route } },
+      content: { title: n.title, body: n.body, data: { route: n.route, day: n.at } },
       trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: n.at },
     });
   }

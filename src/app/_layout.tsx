@@ -41,15 +41,19 @@ export default function RootLayout() {
   if (!hydrated) {
     return (
       // For a blink, in the splash screen's colour.
-      <View style={{ flex: 1, backgroundColor: colors.night }} />
+      <View style={{ flex: 1, backgroundColor: colors.night }}>
+        <StatusBar style="light" />
+      </View>
     );
   }
 
   return (
     <SafeAreaProvider>
-      {/* Every screen is dark, so the clock and battery are white. */}
+      {/* Every screen is dark, so the clock and battery are white. On the iPhone each screen of the
+          stack decides this by itself: without statusBarStyle it goes by the app's light mode and
+          turns them black, whatever <StatusBar> says. */}
       <StatusBar style="light" />
-      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.night } }}>
+      <Stack screenOptions={{ headerShown: false, statusBarStyle: 'light', contentStyle: { backgroundColor: colors.night } }}>
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="onboarding" options={{ gestureEnabled: false }} />
         <Stack.Screen name="card" options={{ presentation: 'modal' }} />

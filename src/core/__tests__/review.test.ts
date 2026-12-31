@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { addDays, startOfDay } from '../dates';
 import { seeded } from '../random';
-import { dueCount, emptyStudy, pickSession, recordAnswer, rightToday, type StudyState } from '../review';
+import { dueCount, emptyStudy, pickSession, recordAnswer, rightOn, type StudyState } from '../review';
 import { WORDS } from '../words';
 
 const NOW = new Date(2026, 10, 29, 14, 0).getTime();
@@ -19,8 +19,12 @@ describe('right today', () => {
     s = recordAnswer(s, again, true, NOW);
     s = recordAnswer(s, fresh, true, NOW);
     s = recordAnswer(s, missed, false, NOW);
-    expect(rightToday(s, NOW)).toEqual([learned, again, fresh]);
-    expect(rightToday(s, NOW + DAY)).toEqual([]);
+    expect(rightOn(s, NOW)).toEqual([learned, again, fresh]);
+    expect(rightOn(s, NOW + DAY)).toEqual([]);
+    // The card of a day can be opened later, from its notice.
+    s = recordAnswer(s, missed, true, NOW + DAY);
+    s = recordAnswer(s, old, true, NOW + 2 * DAY);
+    expect(rightOn(s, NOW)).toEqual([learned, again, fresh]);
   });
 });
 
@@ -188,6 +192,23 @@ describe('review round helpers', () => {
     expect(dueIds(s, NOW)).toEqual([c, a]);
     expect(dueIds(s, NOW, 1)).toEqual([c]);
     expect(dueIds(s, NOW + 4 * DAY)).toEqual([c, a, b]);
+  });
+
+  it('asks every waiting word once, then the missed ones again', async () => {
+    const { roundIds } = await import('../review');
+    const [a, b, c] = ['postpone', 'invoice', 'deadline'].map(id);
+    let s = emptyStudy();
+    for (const w of [a, b, c]) s = recordAnswer(s, w, false, NOW - DAY);
+    expect(roundIds(s, new Set(), NOW)).toMatchObject({ retry: false });
+    expect(roundIds(s, new Set(), NOW).ids).toHaveLength(3);
+    // a right, b missed again: c is still to come, then only b.
+    s = recordAnswer(recordAnswer(s, a, true, NOW), b, false, NOW);
+    expect(roundIds(s, new Set([a, b]), NOW)).toEqual({ ids: [c], retry: false });
+    s = recordAnswer(s, c, true, NOW);
+    expect(roundIds(s, new Set([a, b, c]), NOW)).toEqual({ ids: [b], retry: true });
+    s = recordAnswer(s, b, true, NOW);
+    expect(roundIds(s, new Set([a, b, c]), NOW)).toEqual({ ids: [], retry: false });
+    expect(roundIds(recordAnswer(s, b, false, NOW), new Set(), NOW, () => false).ids).toEqual([]);
   });
 
   it('orders the review list: shakiest due words first, then the rest by return date', async () => {

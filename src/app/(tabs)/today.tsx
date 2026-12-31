@@ -1,6 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { router } from 'expo-router';
-import { StyleSheet, View } from 'react-native';
+import { router, useScrollToTop } from 'expo-router';
+import { useRef, type ComponentRef } from 'react';
+import { StyleSheet, View, type ScrollView } from 'react-native';
 
 import { DarkCard, DarkScreen, DMuted, DRow, DText, dark } from '@/components/dark';
 import { Button } from '@/components/ui';
@@ -12,11 +13,14 @@ import { BookBar } from '@/features/progress/BookBar';
 import { WeekBars } from '@/features/progress/WeekBars';
 import { EmergencyUnlock } from '@/features/time/EmergencyUnlock';
 import { blocker } from '@/lock/blocker';
+import { openWords } from '@/navigation';
 import { useAppStore, useNow } from '@/store/app-store';
 import { colors } from '@/theme';
 
 /** 오늘: the remaining time first, then the last 7 days, the word book, and two links, split by lines. */
 export default function Today() {
+  const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
+  useScrollToTop(scroll);
   const now = useNow(30_000);
   const remaining = useAppStore((s) => s.time.remainingSec);
   const picker = useLockPicker();
@@ -32,7 +36,7 @@ export default function Today() {
   const week = recentDays(time, now).some((d, i, all) => i < all.length - 1 && d.correct > 0);
 
   return (
-    <DarkScreen title="오늘">
+    <DarkScreen title="오늘" scroll={scroll}>
       <DarkCard style={[styles.time, open && { backgroundColor: '#0E3B2A', borderColor: '#0E3B2A' }]}>
         <DMuted style={[styles.label, open && { color: colors.good }]}>{open ? '남은 시간' : noApps ? '잠근 앱이 없어요' : '잠겨 있어요'}</DMuted>
         <DText style={styles.big} maxFontSizeMultiplier={1.2} adjustsFontSizeToFit numberOfLines={1}>
@@ -43,7 +47,7 @@ export default function Today() {
             <View style={[styles.fill, { width: `${Math.min(1, remaining / (MAX_TIME_MIN * 60)) * 100}%` }]} />
           </View>
         ) : (
-          <Button label={noApps ? '잠글 앱 고르기' : '단어 풀고 열기'} onPress={noApps ? toApps : () => router.navigate('/')} style={{ marginTop: 14 }} />
+          <Button label={noApps ? '잠글 앱 고르기' : '단어 풀고 열기'} onPress={noApps ? toApps : openWords} style={{ marginTop: 14 }} />
         )}
       </DarkCard>
 

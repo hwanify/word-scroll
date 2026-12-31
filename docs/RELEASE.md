@@ -86,7 +86,7 @@ Settings → Secrets and variables → Actions. 하고봐와 **같은 값**을 �
 > (AuthorizationCenter.requestAuthorization(for: .individual)). The user picks apps to lock; they open for
 > 1 minute per correctly answered English vocabulary question. When the time runs out, the apps are shielded
 > again by the DeviceActivity monitor extension. The shield's button sends a local notification that opens the
-> quiz. An emergency unlock (wait 30 seconds, 5 minutes, once a day) is in Settings. No account, no server,
+> quiz. An emergency unlock (one tap, 5 minutes, once a day) is in Settings. No account, no server,
 > no data collection, no ads or in-app purchases.
 
 ## 알아 둘 것

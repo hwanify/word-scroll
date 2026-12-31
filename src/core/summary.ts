@@ -17,6 +17,12 @@ export function daySummary(state: TimeState, now: number): DaySummary {
   return { day: startOfDay(now), minutes: Math.floor(log.chargedSec / 60), words: log.correct, streak: streakDays(state, now) };
 }
 
+/** "오늘의 결산", or whose card it is when a notice is opened the next day or later. */
+export function summaryTitle(day: number, now: number): string {
+  const today = startOfDay(now);
+  return day === today ? '오늘의 결산' : day === addDays(today, -1) ? '어제의 결산' : '결산';
+}
+
 /** The day in two short lines: "단어 47개로 / 릴스 47분". */
 export function summaryLines(s: DaySummary): string {
   if (s.words === 0) return '아직 맞힌\n단어가 없어요';

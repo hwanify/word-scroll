@@ -93,7 +93,5 @@ export function useFeed() {
     [answer, syncSoon],
   );
 
-  const { visible, lastOpen } = visibleFeed(items);
-
-  return { items: visible, index, setIndex, choose, lastOpen };
+  return { items: visibleFeed(items), index, setIndex, choose };
 }

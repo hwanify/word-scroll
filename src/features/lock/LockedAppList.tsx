@@ -19,11 +19,14 @@ const KIND_LABEL: Record<PickedItem['kind'], string> = { app: '앱', category: '
  * and an ✕ to stop locking it. iOS draws the names in black (set in modules/locked-apps), so
  * the list sits on a lighter inset. The first setup and 설정 show the same list.
  */
-export function LockedAppList() {
-  const items = usePickedItems();
+export function LockedAppList({ max = Infinity }: { /** Show this many, and the rest after a tap. */ max?: number }) {
+  const all = usePickedItems();
+  const [open, setOpen] = useState(false);
+  // No line to show just one more: the app itself takes the same room.
+  const items = open || all.length <= max + 1 ? all : all.slice(0, max);
   const [confirm, setConfirm] = useState<string | null>(null);
 
-  if (items.length === 0) return null;
+  if (all.length === 0) return null;
 
   return (
     <View style={styles.box}>
@@ -69,6 +72,14 @@ export function LockedAppList() {
           </View>
         );
       })}
+      {items.length < all.length && (
+        <>
+          <View style={styles.line} />
+          <Tap onPress={() => setOpen(true)} style={styles.more}>
+            <T style={{ color: INK_SOFT, fontWeight: '600' }}>{all.length - items.length}개 더 보기</T>
+          </Tap>
+        </>
+      )}
       {confirm && <T style={styles.note}>빼면 이 앱은 단어를 풀지 않아도 열려요</T>}
     </View>
   );
@@ -79,6 +90,7 @@ const styles = StyleSheet.create({
   row: { gap: 12, paddingVertical: 6, minHeight: 54 },
   label: { height: 44, width: '100%' },
   remove: { width: 32, height: 32, alignItems: 'flex-end', justifyContent: 'center' },
+  more: { minHeight: 48, justifyContent: 'center' },
   line: { height: StyleSheet.hairlineWidth, backgroundColor: 'rgba(20,22,27,0.25)' },
   note: { color: INK_SOFT, fontSize: 13, paddingBottom: 12 },
 });
