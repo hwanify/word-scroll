@@ -147,7 +147,6 @@ export function dueCount(state: StudyState, now: number): number {
 /** Most words one review round asks. */
 export const REVIEW_ROUND_MAX = 10;
 
-/** Review words due now, most urgent first (oldest due, then most missed). */
 /**
  * Every review word in the order the review tab lists them: words due now first, the
  * shakiest first (most misses, then fewest right answers in a row, then waiting longest),
@@ -171,6 +170,23 @@ export function dueIds(state: StudyState, now: number, max = Infinity): string[]
     .filter((x) => x.due)
     .slice(0, max)
     .map((x) => x.id);
+}
+
+/**
+ * Words for the next review round, most urgent first: those due now that this visit hasn't asked
+ * yet. Once every one was asked, the ones still due are those missed: `retry` asks them again.
+ */
+export function roundIds(
+  state: StudyState,
+  asked: ReadonlySet<string>,
+  now: number,
+  /** Leaves out words no word book has any more. */
+  known: (id: string) => boolean = () => true,
+): { ids: string[]; retry: boolean } {
+  const due = dueIds(state, now).filter(known);
+  const fresh = due.filter((id) => !asked.has(id));
+  const retry = fresh.length === 0 && due.length > 0;
+  return { ids: (retry ? due : fresh).slice(0, REVIEW_ROUND_MAX), retry };
 }
 
 /**
