@@ -24,9 +24,8 @@ export function BookBar() {
   const part = (n: number) => ({ width: `${goal ? (n / goal) * 100 : 0}%` }) as const;
 
   return (
-    <View accessible accessibilityLabel={`${name}, ${p.levelTotal}개 중 ${p.levelRight}개 맞혔어요. 외운 단어 ${p.learned}개`}>
-      {/* Learned words of the whole book, as on the celebration card: they stay when the level changes. */}
-      <StatHead label={`${name} 맞힌 단어`} count={p.levelRight} note={p.learned > 0 ? `외운 단어 ${p.learned.toLocaleString('ko-KR')}개` : undefined} />
+    <View accessible accessibilityLabel={`${name}, ${p.levelTotal}개 중 ${p.levelRight}개 맞혔어요`}>
+      <StatHead label={`${name} 맞힌 단어`} count={p.levelRight} />
       <View style={styles.row}>
         <View style={styles.track}>
           {/* Right at least once, and learned for good on top of it. */}

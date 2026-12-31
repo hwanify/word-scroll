@@ -48,6 +48,29 @@ export function progressOf(state: StudyState, words: readonly Word[], level: Lev
   return p;
 }
 
+/** Learned words of one book (`words`), newest first. */
+export function learnedWords(state: StudyState, words: readonly Word[]): Word[] {
+  return words.filter((w) => state.learned[w.id] !== undefined).sort((a, b) => state.learned[b.id] - state.learned[a.id]);
+}
+
+/** For every book with an answered word: how many are learned, and how many were right at least once. */
+export function countsByBook(state: StudyState, deckOf: (id: string) => string | undefined): Record<string, { learned: number; right: number }> {
+  const out: Record<string, { learned: number; right: number }> = {};
+  const add = (ids: object, learned: number, right: (id: string) => boolean) => {
+    for (const id in ids) {
+      const deck = deckOf(id);
+      if (!deck) continue;
+      const c = (out[deck] ??= { learned: 0, right: 0 });
+      c.learned += learned;
+      if (right(id)) c.right++;
+    }
+  };
+  add(state.learned, 1, () => true);
+  add(state.check, 0, () => true);
+  add(state.review, 0, (id) => state.review[id].step > 0);
+  return out;
+}
+
 /** Learned words of one book, counted from the study state (cheap enough to run per answer). */
 export function learnedIn(state: StudyState, deckOf: (id: string) => string | undefined, deck: string): number {
   let n = 0;

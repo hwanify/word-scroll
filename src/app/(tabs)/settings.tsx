@@ -1,12 +1,13 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router, useLocalSearchParams, useScrollToTop } from 'expo-router';
-import { useEffect, useRef, useState, type ComponentRef } from 'react';
+import { useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
 import { AppState, Linking, StyleSheet, View, type ScrollView } from 'react-native';
 
 import { DarkScreen, DMuted, DRow, DSection, dark } from '@/components/dark';
-import { Mono, Segmented } from '@/components/ui';
+import { Mono, Row, Segmented } from '@/components/ui';
 import { DECKS, levelAbout } from '@/core/decks';
-import { LEVEL_LABEL, LEVELS, wordsOf, type Level } from '@/core/words';
+import { countsByBook } from '@/core/progress';
+import { LEVEL_LABEL, LEVELS, wordById, wordsOf, type Level } from '@/core/words';
 import { NewVersion, VersionRow } from '@/features/about/Version';
 import { LockedAppList } from '@/features/lock/LockedAppList';
 import { useLockPicker } from '@/features/lock/LockPicker';
@@ -19,11 +20,20 @@ import { notificationsAllowed, notificationsBlocked, requestNotifications } from
 import { useAppStore } from '@/store/app-store';
 import { colors } from '@/theme';
 
+/** "외운 단어 99개" of a book, or "맞힌 단어 12개" in the first days. */
+function bookNote(c: { learned: number; right: number } | undefined): string {
+  if (!c || c.right === 0) return '';
+  return c.learned > 0 ? `외운 단어 ${c.learned.toLocaleString('ko-KR')}개` : `맞힌 단어 ${c.right.toLocaleString('ko-KR')}개`;
+}
+
 export default function Settings() {
   const level = useAppStore((s) => s.level);
   const deck = useAppStore((s) => s.deck);
   const update = useAppStore((s) => s.updateSettings);
   const resetAll = useAppStore((s) => s.resetAll);
+  const study = useAppStore((s) => s.study);
+  // Words of the other books are kept: their numbers stay in the list after switching.
+  const books = useMemo(() => countsByBook(study, (id) => wordById(id)?.deck), [study]);
   const picker = useLockPicker();
   const native = blocker.kind === 'ios-screentime';
   const [note, setNote] = useState('');
@@ -101,7 +111,12 @@ export default function Settings() {
               title={d.name}
               selected={d.id === deck}
               onPress={() => update({ deck: d.id })}
-              right={d.id === deck ? <Ionicons name="checkmark" size={22} color={dark.text} /> : null}
+              right={
+                <Row style={{ gap: 10 }}>
+                  <DMuted style={{ fontSize: 14 }}>{bookNote(books[d.id])}</DMuted>
+                  <View style={{ width: 22 }}>{d.id === deck && <Ionicons name="checkmark" size={22} color={dark.text} />}</View>
+                </Row>
+              }
             />
           ))}
         </View>
