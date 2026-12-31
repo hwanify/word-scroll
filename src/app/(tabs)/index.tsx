@@ -9,6 +9,7 @@ import { BatchSummary } from '@/features/feed/BatchSummary';
 import { CardFeed, type CardFeedHandle } from '@/features/feed/CardFeed';
 import { TimePill } from '@/features/feed/TimePill';
 import { useFeed } from '@/features/feed/useFeed';
+import { LevelCard } from '@/features/feed/LevelCard';
 import { MilestoneCard } from '@/features/feed/MilestoneCard';
 import { WordCard } from '@/features/feed/WordCard';
 import { onOpenWords } from '@/navigation';
@@ -30,6 +31,7 @@ export default function Index() {
 /** The main screen: word cards like a vertical reel. Answer, then swipe up for the next one. */
 function Feed() {
   const feed = useFeed();
+  const level = useAppStore((s) => s.level);
   const now = useNow(60_000);
   const streak = useAppStore((s) => streakDays(s.time, now));
   const today = useAppStore((s) => dayLog(s.time, now).correct);
@@ -69,6 +71,8 @@ function Feed() {
               <WordCard item={item} onChoose={(c) => still() && feed.choose(i, c)} onNext={next} />
             ) : item.kind === 'summary' ? (
               <BatchSummary item={item} onNext={next} />
+            ) : item.kind === 'level' ? (
+              <LevelCard hint={item.hint} from={level} still={still} onNext={next} />
             ) : (
               <MilestoneCard count={item.count} onNext={next} />
             )

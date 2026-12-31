@@ -1,7 +1,9 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { useEffect, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { Overflow } from '@/components/Overflow';
+import { Tap } from '@/components/Tap';
 import { Button, T } from '@/components/ui';
 import { formatMinutes } from '@/core/format';
 import { PosBadge } from '@/components/PosBadge';
@@ -93,7 +95,7 @@ export function WordCard({
     <Animated.View style={[styles.card, { backgroundColor: bg }, turning]}>
       {steps && <Steps on={Array.from({ length: item.size }, (_, i) => i <= item.pos)} label={`${item.size}개 중 ${item.pos + 1}번째`} />}
       <T style={[styles.meta, !steps && { marginTop: 0 }]}>
-        {showBack ? (learned ? '정답, 이제 외운 단어예요' : right ? '정답' : '오답') : practice ? '연습 문제' : q.review && !reviewing ? '복습' : q.check ? '한 번 더' : ' '}
+        {showBack ? (learned ? '정답, 이제 외운 단어예요' : right ? '정답' : '오답') : practice ? '연습 문제' : q.review && !reviewing ? '복습' : q.check ? '한 번 더' : q.recall ? '전에 외운 단어' : ' '}
       </T>
 
       {!showBack ? (
@@ -184,10 +186,29 @@ export function WordCard({
               </T>
             )}
           </Overflow>
-          {practice ? <Button label="다음" variant="paper" onPress={onNext} style={{ marginTop: 10 }} /> : <NextHint onPress={onNext} />}
+          {practice ? (
+            <Button label="다음" variant="paper" onPress={onNext} style={{ marginTop: 10 }} />
+          ) : (
+            <View style={styles.foot}>
+              <NextHint onPress={onNext} />
+              {right && !q.review && !q.check && !q.recall && <Known wordId={q.wordId} />}
+            </View>
+          )}
         </>
       )}
     </Animated.View>
+  );
+}
+
+/** On a new word answered right: skip the check in 3 days, it's a word known all along. Tap again to take it back. */
+function Known({ wordId }: { wordId: string }) {
+  const known = useAppStore((s) => s.study.learned[wordId] !== undefined);
+  const setKnown = useAppStore((s) => s.setKnown);
+  return (
+    <Tap accessibilityLabel="이미 알아요" accessibilityState={{ selected: known }} onPress={() => setKnown(wordId, !known)} hitSlop={8} style={styles.known}>
+      {known && <Ionicons name="checkmark" size={18} color={colors.white} />}
+      <T style={[styles.knownText, known && { color: colors.white }]}>{known ? '외운 단어' : '이미 알아요'}</T>
+    </Tap>
   );
 }
 
@@ -218,6 +239,9 @@ const styles = StyleSheet.create({
   pickedLabel: { color: colors.onCard, fontSize: 14, lineHeight: 24 },
   pickedWord: { color: colors.white, fontSize: 18, fontWeight: '800', letterSpacing: -0.4 },
   pickedMeaning: { color: colors.onCard, fontSize: 15, lineHeight: 21, marginTop: 1 },
+  foot: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', columnGap: 12 },
+  known: { flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 10, paddingVertical: 8 },
+  knownText: { color: colors.onCard, fontWeight: '700' },
   added: { marginTop: 'auto', paddingTop: 10 },
   plus: { color: colors.white, fontSize: 40, fontWeight: '900', letterSpacing: -1 },
   full: { color: colors.white, fontSize: 18, fontWeight: '700' },

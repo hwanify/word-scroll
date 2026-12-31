@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { countsByBook, isMilestone, learnedIn, learnedWords, nextMilestone, progressOf } from '../progress';
+import { countsByBook, isMilestone, learnedIn, learnedWords, levelHint, milestonePassed, nextMilestone, progressOf } from '../progress';
 import { emptyStudy } from '../review';
 import { wordById, WORDS } from '../words';
 
@@ -40,5 +40,30 @@ describe('progress', () => {
     // Another book has its own words; going back brings these back.
     expect(learnedWords(s, toeic).map((w) => w.id)).toEqual([toeic[0].id]);
     expect(countsByBook(s, (id) => wordById(id)?.deck)).toEqual({ travel: { learned: 2, right: 4 }, toeic: { learned: 1, right: 1 } });
+  });
+
+  it('finds a milestone that was passed between two answers', () => {
+    expect(milestonePassed(9, 10)).toBe(10);
+    expect(milestonePassed(8, 12)).toBe(10);
+    expect(milestonePassed(10, 12)).toBeNull();
+    expect(milestonePassed(12, 9)).toBeNull();
+  });
+
+  it('offers another level only when the first words were nearly all known, or half of them missed', () => {
+    const words = WORDS.filter((w) => w.deck === 'travel');
+    const at = (level: 'basic' | 'core' | 'advanced', known: number, missed: number) => {
+      const ids = words.filter((w) => w.level === level && !w.deep).map((w) => w.id);
+      const review = Object.fromEntries(ids.slice(known, known + missed).map((id) => [id, { step: 0 as const, due: 1, misses: 1 }]));
+      return levelHint({ ...emptyStudy(), check: Object.fromEntries(ids.slice(0, known).map((id) => [id, 1])), review }, words, level);
+    };
+    expect(at('basic', 29, 1)).toEqual({ to: 'core', size: 30, known: 29 });
+    expect(at('core', 15, 15)).toEqual({ to: 'basic', size: 30, known: 15 });
+    expect(at('basic', 28, 2)).toBeNull();
+    expect(at('core', 16, 14)).toBeNull();
+    // Too few to tell, too late to ask, or no level that way.
+    expect(at('basic', 29, 0)).toBeNull();
+    expect(at('basic', 81, 0)).toBeNull();
+    expect(at('advanced', 40, 0)).toBeNull();
+    expect(at('basic', 10, 30)).toBeNull();
   });
 });

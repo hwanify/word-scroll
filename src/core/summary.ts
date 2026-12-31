@@ -47,15 +47,16 @@ export interface PlannedNotice extends Notice {
  *  - words answered that day: the summary ("단어 47개로 릴스 47분 · 연속 5일"),
  *  - none yet but a streak running (through the day before): one word keeps it going,
  *  - none and no streak: what a few words bring.
+ * When none were answered it also says how many words are waiting to be asked again.
  */
-export function dayNotice(s: DaySummary): Notice {
+export function dayNotice(s: DaySummary, waiting = 0): Notice {
   if (s.words > 0) {
     const streak = s.streak > 1 ? ` · 연속 ${s.streak}일` : '';
     return { title: '오늘의 결산', body: summaryLines(s).replace('\n', ' ') + streak, route: '/card' };
   }
   const title =
     s.streak > 0 ? `1개만 맞히면 연속 ${s.streak + 1}일` : `단어 ${DEFAULT_QUESTIONS}개면 릴스 ${(DEFAULT_QUESTIONS * SECONDS_PER_WORD) / 60}분`;
-  return { title, body: '오늘은 아직 맞힌 단어가 없어요', route: '/' };
+  return { title, body: waiting > 0 ? `다시 볼 단어 ${waiting}개가 기다려요` : '오늘은 아직 맞힌 단어가 없어요', route: '/' };
 }
 
 /**
@@ -63,11 +64,11 @@ export function dayNotice(s: DaySummary): Notice {
  * and whenever the app opens, so a later day's notice only shows if the app wasn't opened that
  * day: it speaks as if nothing was answered.
  */
-export function planSummaries(state: TimeState, now: number, days = 7): PlannedNotice[] {
+export function planSummaries(state: TimeState, now: number, days = 7, waiting: (at: number) => number = () => 0): PlannedNotice[] {
   const out: PlannedNotice[] = [];
   for (let i = 0; i < days; i++) {
     const at = addDays(startOfDay(now), i) + SUMMARY_HOUR * 3600_000;
-    if (at > now) out.push({ id: `summary-${i}`, at, ...dayNotice(daySummary(state, at)) });
+    if (at > now) out.push({ id: `summary-${i}`, at, ...dayNotice(daySummary(state, at), waiting(at)) });
   }
   return out;
 }

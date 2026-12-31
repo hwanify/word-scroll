@@ -93,20 +93,33 @@ export function dayLog(state: TimeState, now: number): DayLog {
   return state.days[dayKey(now)] ?? { answered: 0, correct: 0, chargedSec: 0 };
 }
 
+/** One day off in this many days doesn't end the days in a row. */
+export const REST_EVERY_DAYS = 7;
+
 /**
- * Days in a row with at least one right answer, ending today.
- * If today has none yet, the streak still counts through yesterday.
+ * Days in a row with at least one right answer, ending today. If today has none yet, the streak
+ * still counts through yesterday. One missed day a week is taken as a day off: the streak goes on,
+ * without counting that day. `rest` is the latest one.
  */
-export function streakDays(state: TimeState, now: number): number {
+export function streak(state: TimeState, now: number): { days: number; rest: number | null } {
   const hit = (ms: number) => (state.days[dayKey(ms)]?.correct ?? 0) > 0;
   let cursor = startOfDay(now);
   if (!hit(cursor)) cursor = addDays(cursor, -1);
-  let n = 0;
-  while (hit(cursor)) {
-    n++;
+  let days = 0;
+  let rest: number | null = null;
+  let lastRest: number | null = null;
+  for (;;) {
+    if (hit(cursor)) days++;
+    else if (hit(addDays(cursor, -1)) && (lastRest === null || cursor <= addDays(lastRest, -REST_EVERY_DAYS))) {
+      lastRest = cursor;
+      rest ??= cursor;
+    } else return { days, rest };
     cursor = addDays(cursor, -1);
   }
-  return n;
+}
+
+export function streakDays(state: TimeState, now: number): number {
+  return streak(state, now).days;
 }
 
 /** Right answers per day for the last `n` days, oldest first, today last. */

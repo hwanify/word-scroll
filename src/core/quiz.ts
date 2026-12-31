@@ -15,6 +15,8 @@ export interface Question {
   review: boolean;
   /** True when a word answered right once is asked again, to be sure it wasn't a guess. */
   check?: boolean;
+  /** True when a word learned a month ago or more is asked again. */
+  recall?: boolean;
 }
 
 export const CHOICES = 4;
@@ -41,6 +43,13 @@ export function senses(meaning: string): Set<string> {
 
 /** "교통 카드" and "교통카드", "~ 없이 지내다" and "없이 지내다" are the same answer. */
 const sameSense = (s: string) => s.replace(/[\s~]/g, '');
+
+/** The same spelling with a sense in common: knowing one is knowing the other. */
+export function sameWord(a: Word, b: Word): boolean {
+  if (a.word.toLowerCase() !== b.word.toLowerCase()) return false;
+  const sa = new Set([...senses(a.meaning)].map(sameSense));
+  return [...senses(b.meaning)].some((x) => sa.has(sameSense(x)));
+}
 
 /** Every sense a spelling has in any word book: "decline" is 거절하다 in 토익 and 감소하다 in 수능. */
 let sensesByText: Map<string, Set<string>> | undefined;
@@ -139,14 +148,14 @@ export function mixedDirections(n: number, rng: Rng): Direction[] {
 
 /** Questions for the picked words, in random order, directions mixed. */
 export function buildSession(
-  picks: readonly { wordId: string; review: boolean; check?: boolean }[],
+  picks: readonly { wordId: string; review: boolean; check?: boolean; recall?: boolean }[],
   all: readonly Word[],
   rng: Rng,
 ): Question[] {
   const byId = new Map(all.map((w) => [w.id, w]));
   const words = picks.flatMap((p) => {
     const w = byId.get(p.wordId);
-    return w ? [{ w, review: p.review, check: !!p.check }] : [];
+    return w ? [{ w, review: p.review, extra: { ...(p.check && { check: true }), ...(p.recall && { recall: true }) } }] : [];
   });
   const order = shuffle(words, rng);
   const directions = mixedDirections(order.length, rng);
@@ -161,8 +170,5 @@ export function buildSession(
       );
     return pools.get(key)!;
   };
-  return order.map(({ w, review, check }, i) => {
-    const q = buildQuestion(w, poolOf(w), directions[i], review, rng);
-    return check ? { ...q, check } : q;
-  });
+  return order.map(({ w, review, extra }, i) => ({ ...buildQuestion(w, poolOf(w), directions[i], review, rng), ...extra }));
 }

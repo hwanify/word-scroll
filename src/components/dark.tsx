@@ -76,6 +76,7 @@ export function DMuted({ style, ...rest }: ComponentProps<typeof T>) {
 export function DRow({
   title,
   sub,
+  left,
   right,
   action,
   onPress,
@@ -84,6 +85,7 @@ export function DRow({
 }: {
   title: string;
   sub?: string;
+  left?: ReactNode;
   right?: ReactNode;
   /** A small button at the end; then only the button can be tapped, not the whole row. */
   action?: { label: string; onPress: () => void };
@@ -116,6 +118,7 @@ export function DRow({
       onPress={onPress}
       style={styles.row}
     >
+      {left}
       {text}
       {right}
     </Tap>

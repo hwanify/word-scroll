@@ -25,6 +25,7 @@ export function migrateSaved(saved: unknown, fromVersion: number): Saved {
   // Whatever the version: never let a half-written record crash the app.
   const study = (s.study ?? {}) as Partial<StudyState>;
   s.study = { ...emptyStudy(), ...study, review: study.review ?? {}, check: study.check ?? {}, learned: study.learned ?? {} };
+  if (!Array.isArray(s.levelAsked)) s.levelAsked = [];
   const time = (s.time ?? {}) as Partial<TimeState>;
   const base = emptyTime();
   s.time = {

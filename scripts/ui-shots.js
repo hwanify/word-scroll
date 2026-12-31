@@ -143,6 +143,25 @@ const FEED = { ...USED, review: 0 };
       await pg.getByRole('button', { name: /^일요일 / }).click();
       await shot(pg, 'today-full');
     })(),
+    // Yesterday was a day off: the streak goes on.
+    (async () => {
+      if (!want('today-rest')) return;
+      const st = JSON.parse(seed(USED));
+      delete st.state.time.days[dayKey(now - DAY)];
+      await shot(await open('/today', JSON.stringify(st)), 'today-rest');
+    })(),
+    // "이미 알아요" tapped, then the offer of another level after five cards (25 words were right before).
+    (async () => {
+      if (!want('known', 'level-up')) return;
+      const pg = await open('/', seed({ today: 25, min: 12 }));
+      for (let i = 0; i < 5; i++) {
+        await answer(pg, true);
+        if (i === 0) { await tap(pg, '이미 알아요'); await shot(pg, 'known'); }
+        await tap(pg, '다음 단어');
+      }
+      await tap(pg, '다음 5개');
+      await shot(pg, 'level-up');
+    })(),
     plain('review', '/review', seed(USED)),
     plain('review-empty', '/review', seed()),
     (async () => {
@@ -250,7 +269,7 @@ const FEED = { ...USED, review: 0 };
   ];
   await Promise.all(jobs);
 
-  const order = ['today', 'today-full', 'today-new', 'word-new', 'word-peek', 'right-new', 'word', 'word-ko', 'right', 'wrong', 'milestone', 'summary', 'summary-missed', 'review', 'review-open', 'review-later', 'review-empty', 'round', 'round-done', 'round-more', 'words', 'card', 'card-many', 'card-new', 'settings', 'settings-end', 'settings-apps', 'start1', 'start1-done', 'start2', 'start3', 'start4'];
+  const order = ['today', 'today-full', 'today-rest', 'known', 'level-up', 'today-new', 'word-new', 'word-peek', 'right-new', 'word', 'word-ko', 'right', 'wrong', 'milestone', 'summary', 'summary-missed', 'review', 'review-open', 'review-later', 'review-empty', 'round', 'round-done', 'round-more', 'words', 'card', 'card-many', 'card-new', 'settings', 'settings-end', 'settings-apps', 'start1', 'start1-done', 'start2', 'start3', 'start4'];
   const names = [...order.filter((n) => taken.includes(n)), ...taken.filter((n) => n.startsWith('long-')).sort()];
   const html = names.map((n) => `<div><p>${n}</p><img src="data:image/png;base64,${fs.readFileSync(path.join(out, `${n}.png`)).toString('base64')}"></div>`).join('');
   const cols = Math.min(6, names.length);

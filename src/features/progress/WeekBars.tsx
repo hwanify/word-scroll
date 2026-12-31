@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { Tap } from '@/components/Tap';
 import { DMuted, dark } from '@/components/dark';
-import { recentDays, streakDays } from '@/core/charge';
+import { recentDays, streak as streakOf } from '@/core/charge';
 import { useAppStore } from '@/store/app-store';
 import { colors } from '@/theme';
 
@@ -20,9 +20,9 @@ export function WeekBars({ now }: { now: number }) {
   const [picked, setPicked] = useState<number | null>(null);
   const at = picked ?? today;
   const most = Math.max(...days.map((d) => d.correct), 1);
-  const streak = streakDays(time, now);
+  const { days: streak, rest } = streakOf(time, now);
   // Nothing right today yet: the days in a row end tonight.
-  const note = days[today].correct === 0 && streak > 0 ? `1개 맞히면 연속 ${streak + 1}일` : streak > 1 ? `연속 ${streak}일` : undefined;
+  const note = days[today].correct === 0 && streak > 0 ? `1개 맞히면 연속 ${streak + 1}일` : streak < 2 ? undefined : rest !== null && rest >= days[0].day ? `하루 쉬어도 연속 ${streak}일` : `연속 ${streak}일`;
   const name = (i: number) => (i === today ? '오늘' : `${WEEKDAYS[new Date(days[i].day).getDay()]}요일`);
 
   return (

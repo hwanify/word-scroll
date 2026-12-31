@@ -1,7 +1,9 @@
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 
+import { waitingCount } from '@/core/review';
 import { planSummaries } from '@/core/summary';
+import { wordById } from '@/core/words';
 import { notificationsAllowed } from '@/platform/notifications';
 import { useAppStore } from '@/store/app-store';
 
@@ -25,7 +27,9 @@ async function planOnce(): Promise<void> {
   // After "delete all data" (not onboarded) nothing new is planned.
   if (!useAppStore.getState().onboarded || !(await notificationsAllowed())) return;
   const now = Date.now();
-  for (const n of planSummaries(useAppStore.getState().time, now, DAYS)) {
+  const { time, study, deck } = useAppStore.getState();
+  const waiting = (at: number) => waitingCount(study, at, (id) => wordById(id)?.deck === deck);
+  for (const n of planSummaries(time, now, DAYS, waiting)) {
     await Notifications.scheduleNotificationAsync({
       identifier: n.id,
       content: { title: n.title, body: n.body, data: { route: n.route, day: n.at } },

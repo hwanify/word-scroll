@@ -40,7 +40,9 @@ describe('summary', () => {
     expect(plan[0].body).toBe('단어 4개로 릴스 4분');
     // Later days only show if the app wasn't opened: nothing to sum up, so they lead to the words.
     expect(plan[1]).toMatchObject({ title: '1개만 맞히면 연속 2일', route: '/' });
-    expect(plan.slice(2).every((n) => n.title === '단어 5개면 릴스 5분' && n.route === '/')).toBe(true);
+    // One day off is fine: the next evening is the last chance to go on.
+    expect(plan[2]).toMatchObject({ title: '1개만 맞히면 연속 2일', route: '/' });
+    expect(plan.slice(3).every((n) => n.title === '단어 5개면 릴스 5분' && n.route === '/')).toBe(true);
   });
 
   it('nudges when today has no words yet but a streak is running', () => {
@@ -48,6 +50,9 @@ describe('summary', () => {
     const plan = planSummaries(s, NOON);
     expect(plan[0]).toMatchObject({ title: '1개만 맞히면 연속 2일', body: '오늘은 아직 맞힌 단어가 없어요', route: '/' });
     expect(planSummaries(emptyTime(), NOON)[0].title).toBe('단어 5개면 릴스 5분');
+    // Words waiting by that evening are the reason to come back.
+    const waiting = planSummaries(emptyTime(), NOON, 2, (at) => (at > addDays(NOON, 1) ? 6 : 0));
+    expect(waiting.map((n) => n.body)).toEqual(['오늘은 아직 맞힌 단어가 없어요', '다시 볼 단어 6개가 기다려요']);
   });
 
   it('skips today after 22:00', () => {

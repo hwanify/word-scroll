@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
 import { AppState, Linking, StyleSheet, View, type ScrollView } from 'react-native';
 
 import { DarkScreen, DMuted, DRow, DSection, dark } from '@/components/dark';
-import { Mono, Row, Segmented } from '@/components/ui';
+import { Mono, Segmented } from '@/components/ui';
 import { DECKS, levelAbout } from '@/core/decks';
 import { countsByBook } from '@/core/progress';
 import { LEVEL_LABEL, LEVELS, wordById, wordsOf, type Level } from '@/core/words';
@@ -111,12 +111,8 @@ export default function Settings() {
               title={d.name}
               selected={d.id === deck}
               onPress={() => update({ deck: d.id })}
-              right={
-                <Row style={{ gap: 10 }}>
-                  <DMuted style={{ fontSize: 14 }}>{bookNote(books[d.id])}</DMuted>
-                  <View style={{ width: 22 }}>{d.id === deck && <Ionicons name="checkmark" size={22} color={dark.text} />}</View>
-                </Row>
-              }
+              left={<View style={{ width: 22 }}>{d.id === deck && <Ionicons name="checkmark" size={22} color={dark.text} />}</View>}
+              right={<DMuted style={{ fontSize: 14 }}>{bookNote(books[d.id])}</DMuted>}
             />
           ))}
         </View>

@@ -73,6 +73,9 @@ export function CardFeed({
   const settle = useRef<ReturnType<typeof setTimeout> | null>(null);
   const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
     if (!pageH) return;
+    // On a slow phone the move after a tap takes longer: it lasts until the list stands still.
+    const now = Date.now();
+    if (now < movingUntil.current) movingUntil.current = Math.max(movingUntil.current, now + 150);
     const y = e.nativeEvent.contentOffset.y;
     if (settle.current) clearTimeout(settle.current);
     settle.current = setTimeout(() => {

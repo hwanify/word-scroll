@@ -7,7 +7,7 @@ import { applyEmergency, chargeAnswer, emptyTime, type TimeState } from '@/core/
 import type { LockBook } from '@/core/lockPlan';
 
 import { migrateSaved, STORE_VERSION } from './migrate';
-import { emptyStudy, recordAnswer, type StudyState } from '@/core/review';
+import { emptyStudy, markKnown, recordAnswer, type StudyState } from '@/core/review';
 import type { DeckId } from '@/core/decks';
 import type { Level } from '@/core/words';
 
@@ -22,6 +22,8 @@ export interface Settings {
 interface Data {
   study: StudyState;
   time: TimeState;
+  /** Levels ("suneung-core") another level was already offered for. */
+  levelAsked: string[];
 }
 
 /** Screen Time bookkeeping (see src/core/lockPlan.ts and src/lock/sync.ts). */
@@ -32,6 +34,10 @@ interface Actions {
   updateSettings(patch: Partial<Settings>): void;
   /** Save one quiz answer. Returns the seconds of time it added (0 when wrong or full). */
   answer(wordId: string, correct: boolean): number;
+  /** "이미 알아요" on a new word: learned at once, or back to being checked later. */
+  setKnown(wordId: string, known: boolean): void;
+  /** Another level was offered for the current one: don't offer again. */
+  askedLevel(): void;
   /** Once a day: 5 more minutes. False when already used today. */
   emergencyUnlock(): boolean;
   resetAll(): void;
@@ -48,6 +54,7 @@ const defaults: Settings & Data & LockSync = {
   level: 'core',
   study: emptyStudy(),
   time: emptyTime(),
+  levelAsked: [],
 };
 
 export const useAppStore = create<AppState>()(
@@ -66,6 +73,10 @@ export const useAppStore = create<AppState>()(
         return charged.addedSec;
       },
 
+      setKnown: (wordId, known) => set({ study: markKnown(get().study, wordId, known, Date.now()) }),
+
+      askedLevel: () => set({ levelAsked: [...get().levelAsked, `${get().deck}-${get().level}`] }),
+
       emergencyUnlock: () => {
         try {
           set({ time: applyEmergency(get().time, Date.now()) });
@@ -82,7 +93,7 @@ export const useAppStore = create<AppState>()(
       version: STORE_VERSION,
       migrate: (saved, version) => migrateSaved(saved, version) as unknown as AppState,
       storage: createJSONStorage(() => AsyncStorage),
-      partialize: ({ onboarded, deck, level, study, time, lockSince, lockCounted, lockUntil }) => ({
+      partialize: ({ onboarded, deck, level, study, time, levelAsked, lockSince, lockCounted, lockUntil }) => ({
         lockSince,
         lockCounted,
         lockUntil,
@@ -91,6 +102,7 @@ export const useAppStore = create<AppState>()(
         level,
         study,
         time,
+        levelAsked,
       }),
     },
   ),

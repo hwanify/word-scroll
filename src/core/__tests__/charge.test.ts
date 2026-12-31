@@ -10,11 +10,12 @@ import {
   MAX_TIME_SEC,
   spendUsage,
   recentDays,
+  streak,
   streakDays,
   usageCheckpoints,
   type TimeState,
 } from '../charge';
-import { addDays, dayKey } from '../dates';
+import { addDays, dayKey, startOfDay } from '../dates';
 
 const NOW = new Date(2026, 10, 29, 14, 0).getTime();
 
@@ -95,11 +96,28 @@ describe('streak', () => {
     expect(streakDays(s, NOW)).toBe(2);
   });
 
-  it('a day with only wrong answers breaks it', () => {
-    let s = answers(emptyTime(), 1, 0, addDays(NOW, -2));
-    s = answers(s, 0, 3, addDays(NOW, -1));
-    s = answers(s, 1, 0, NOW);
-    expect(streakDays(s, NOW)).toBe(1);
+  /** Right answers on these days before NOW. */
+  const on = (...ago: number[]) => ago.reduce((s, d) => answers(s, 1, 0, addDays(NOW, -d)), emptyTime());
+
+  it('one day off keeps it going, without counting that day', () => {
+    expect(streak(on(4, 3, 2, 0), NOW)).toEqual({ days: 4, rest: addDays(startOfDay(NOW), -1) });
+    // A day with only wrong answers is a day off too.
+    expect(streakDays(answers(on(2, 0), 0, 3, addDays(NOW, -1)), NOW)).toBe(2);
+    // Yesterday was off and today is still open.
+    expect(streakDays(on(4, 3, 2), NOW)).toBe(3);
+  });
+
+  it('two days off in a row end it', () => {
+    expect(streak(on(5, 4, 3, 0), NOW)).toEqual({ days: 1, rest: null });
+    expect(streakDays(on(5, 4, 3), NOW)).toBe(0);
+    expect(streak(emptyTime(), NOW)).toEqual({ days: 0, rest: null });
+  });
+
+  it('only one day off in a week', () => {
+    // Off 1 and 5 days ago.
+    expect(streakDays(on(7, 6, 4, 3, 2, 0), NOW)).toBe(4);
+    // Off 1 and 8 days ago.
+    expect(streakDays(on(10, 9, 7, 6, 5, 4, 3, 2, 0), NOW)).toBe(9);
   });
 });
 
