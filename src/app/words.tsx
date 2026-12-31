@@ -4,50 +4,23 @@ import { FlatList, StyleSheet, View } from 'react-native';
 
 import { DarkScreen, DMuted, DText, dark, listBody } from '@/components/dark';
 import { Tap } from '@/components/Tap';
-import { Segmented } from '@/components/ui';
-import { deckById } from '@/core/decks';
-import { myWords, progressOf, type MyWords } from '@/core/progress';
-import { LEVEL_LABEL, wordsOf } from '@/core/words';
-import { WordRow } from '@/features/words/WordRow';
+import { splitNote } from '@/core/meaning';
+import { learnedWords } from '@/core/progress';
+import { wordsOf, type Word } from '@/core/words';
+import { Example } from '@/features/feed/Example';
 import { closeScreen } from '@/navigation';
 import { useAppStore } from '@/store/app-store';
+import { colors, type } from '@/theme';
 
-type Part = keyof MyWords;
-
-/** Tab name, the line above the words, and the line when there are none. */
-const PARTS: { id: Part; name: string; rule?: string; none: string }[] = [
-  { id: 'learned', name: '외운', none: '한 번 맞힌 단어를 3일 뒤에 또 맞히면 여기에 모여요' },
-  { id: 'once', name: '한 번 맞힌', rule: '한 번 더 맞히면 외운 단어가 돼요', none: '지금은 없어요' },
-  { id: 'missed', name: '틀린', rule: '세 번 맞히면 외운 단어가 돼요', none: '틀린 단어가 없어요' },
-];
-
-const ko = (n: number) => n.toLocaleString('ko-KR');
-
-/** 내 단어: every word of the chosen book answered so far, by how well it is known. */
+/** Learned words of the chosen book, newest first: how many, then one line for each. */
 export default function Words() {
   const study = useAppStore((s) => s.study);
   const deck = useAppStore((s) => s.deck);
-  const level = useAppStore((s) => s.level);
-  const mine = useMemo(() => myWords(study, wordsOf(deck)), [study, deck]);
-  const p = useMemo(() => progressOf(study, wordsOf(deck), level), [study, deck, level]);
-  // Nothing is learned in the first three days: open on the words there are.
-  const [part, setPart] = useState<Part>(() => PARTS.find((x) => mine[x.id].length > 0)?.id ?? 'learned');
-  const { rule, none } = PARTS.find((x) => x.id === part)!;
-  const list = mine[part];
-
-  const top = (
-    <View style={styles.top}>
-      <DText style={styles.book}>
-        {deckById(deck).name} {LEVEL_LABEL[level]} {ko(p.levelTotal)}개 중 {ko(p.levelRight)}개 맞혔어요
-      </DText>
-      <Segmented<Part> options={PARTS.map(({ id, name }) => ({ id, label: `${name} ${ko(mine[id].length)}` }))} value={part} onChange={setPart} />
-      {(rule || list.length === 0) && <DMuted style={styles.rule}>{list.length === 0 ? none : rule}</DMuted>}
-    </View>
-  );
+  const words = useMemo(() => learnedWords(study, wordsOf(deck)), [study, deck]);
 
   return (
     <DarkScreen
-      title="내 단어"
+      title="외운 단어"
       list
       right={
         <Tap accessibilityLabel="닫기" onPress={closeScreen} hitSlop={12}>
@@ -56,12 +29,19 @@ export default function Words() {
       }
     >
       <FlatList
-        // Each part starts at its top.
-        key={part}
-        data={list}
-        keyExtractor={(x) => x.word.id}
-        renderItem={({ item }) => <WordRow word={item.word} step={item.step} />}
-        ListHeaderComponent={top}
+        data={words}
+        keyExtractor={(w) => w.id}
+        renderItem={({ item }) => <Line word={item} />}
+        ListHeaderComponent={
+          words.length > 0 ? (
+            <DText style={styles.count} maxFontSizeMultiplier={1.2} adjustsFontSizeToFit numberOfLines={1}>
+              {words.length.toLocaleString('ko-KR')}
+              <DText style={styles.unit}>개</DText>
+            </DText>
+          ) : (
+            <DText style={styles.none}>아직 외운{'\n'}단어가 없어요</DText>
+          )
+        }
         contentContainerStyle={listBody}
         showsVerticalScrollIndicator={false}
       />
@@ -69,8 +49,41 @@ export default function Words() {
   );
 }
 
+/** The word on the left, its meaning on the right. A tap shows the whole meaning and the example. */
+function Line({ word: w }: { word: Word }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <Tap
+      accessibilityLabel={`${w.word}, ${w.meaning}${open ? `. ${w.example} ${w.exampleKo ?? ''}` : ''}`}
+      accessibilityState={{ expanded: open }}
+      onPress={() => setOpen((o) => !o)}
+      style={styles.line}
+    >
+      <View style={styles.pair}>
+        <DText accessibilityLanguage="en-US" style={styles.word}>{w.word}</DText>
+        <DMuted style={[styles.meaning, open && { color: dark.text }]} numberOfLines={open ? undefined : w.word.length > 20 ? 2 : 1}>
+          {open ? w.meaning : splitNote(w.meaning).text}
+        </DMuted>
+      </View>
+      {open && (
+        <View style={styles.example}>
+          <Example sentence={w.example} word={w.word} size={16} color={dark.text} strong={colors.mark} />
+          {w.exampleKo ? <DMuted style={styles.exampleKo}>{w.exampleKo}</DMuted> : null}
+        </View>
+      )}
+    </Tap>
+  );
+}
+
 const styles = StyleSheet.create({
-  top: { paddingTop: 8, paddingBottom: 14, gap: 18 },
-  book: { fontSize: 16, fontWeight: '600', marginHorizontal: 4 },
-  rule: { fontSize: 14, marginHorizontal: 4 },
+  count: { fontSize: 72, lineHeight: 84, fontWeight: '900', letterSpacing: -2.5, marginHorizontal: 4, marginTop: 4, marginBottom: 14 },
+  unit: { fontSize: 40, fontWeight: '900', letterSpacing: -1 },
+  none: { ...type.title, marginTop: 14, marginHorizontal: 4 },
+  line: { paddingVertical: 9, paddingHorizontal: 4 },
+  pair: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: 16 },
+  // A long phrase wraps, and its meaning may take two lines beside it.
+  word: { fontSize: 19, lineHeight: 26, fontWeight: '800', letterSpacing: -0.4, flexShrink: 0, maxWidth: '62%' },
+  meaning: { flexShrink: 1, fontSize: 15, lineHeight: 22, textAlign: 'right' },
+  example: { marginTop: 6, marginBottom: 10 },
+  exampleKo: { marginTop: 4, fontSize: 14, lineHeight: 21 },
 });

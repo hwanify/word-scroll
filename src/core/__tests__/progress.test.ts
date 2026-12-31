@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { countsByBook, isMilestone, learnedIn, myWords, nextMilestone, progressOf } from '../progress';
+import { countsByBook, isMilestone, learnedIn, learnedWords, nextMilestone, progressOf } from '../progress';
 import { emptyStudy } from '../review';
 import { wordById, WORDS } from '../words';
 
@@ -27,21 +27,18 @@ describe('progress', () => {
     expect(learnedIn(s, (id) => wordById(id)?.deck, 'travel')).toBe(2);
   });
 
-  it('lists the words of one book: learned newest first, right once by date, missed shakiest first', () => {
-    const [a, b, c, d, e, f] = WORDS.filter((w) => w.deck === 'travel');
-    const other = WORDS.find((w) => w.deck === 'toeic')!;
+  it('keeps every book: learned words newest first, and the numbers of each', () => {
+    const travel = WORDS.filter((w) => w.deck === 'travel');
+    const toeic = WORDS.filter((w) => w.deck === 'toeic');
+    const [a, b, c, d, e] = travel;
     const s = {
-      learned: { [a.id]: 1, [other.id]: 9, [b.id]: 5 },
-      check: { [c.id]: 20, [d.id]: 10 },
-      review: { [e.id]: { step: 2 as const, due: 50, misses: 1 }, [f.id]: { step: 0 as const, due: 9, misses: 3 } },
+      learned: { [a.id]: 1, [toeic[0].id]: 9, [b.id]: 5 },
+      check: { [c.id]: 20 },
+      review: { [d.id]: { step: 2 as const, due: 50, misses: 1 }, [e.id]: { step: 0 as const, due: 9, misses: 3 } },
     };
-    const m = myWords(s, WORDS.filter((w) => w.deck === 'travel'), 30);
-    const ids = (x: typeof m.learned) => x.map((y) => y.word.id);
-    expect(ids(m.learned)).toEqual([b.id, a.id]);
-    expect(ids(m.once)).toEqual([d.id, c.id]);
-    expect(m.missed.map((x) => [x.word.id, x.step])).toEqual([[f.id, 0], [e.id, 2]]);
-    expect(countsByBook(s, (id) => wordById(id)?.deck)).toEqual({ travel: { learned: 2, right: 5 }, toeic: { learned: 1, right: 1 } });
+    expect(learnedWords(s, travel).map((w) => w.id)).toEqual([b.id, a.id]);
     // Another book has its own words; going back brings these back.
-    expect(ids(myWords(s, WORDS.filter((w) => w.deck === 'toeic'), 30).learned)).toEqual([other.id]);
+    expect(learnedWords(s, toeic).map((w) => w.id)).toEqual([toeic[0].id]);
+    expect(countsByBook(s, (id) => wordById(id)?.deck)).toEqual({ travel: { learned: 2, right: 4 }, toeic: { learned: 1, right: 1 } });
   });
 });

@@ -8,7 +8,7 @@ import { Button } from '@/components/ui';
 import { MAX_TIME_MIN } from '@/constants';
 import { dayLog, recentDays } from '@/core/charge';
 import { formatMinutes } from '@/core/format';
-import { countsByBook } from '@/core/progress';
+import { learnedIn } from '@/core/progress';
 import { wordById } from '@/core/words';
 import { useLockPicker } from '@/features/lock/LockPicker';
 import { BookBar } from '@/features/progress/BookBar';
@@ -39,7 +39,7 @@ export default function Today() {
 
   const deck = useAppStore((s) => s.deck);
   const study = useAppStore((s) => s.study);
-  const book = useMemo(() => countsByBook(study, (id) => wordById(id)?.deck)[deck], [study, deck]);
+  const learned = useMemo(() => learnedIn(study, (id) => wordById(id)?.deck, deck), [study, deck]);
 
   return (
     <DarkScreen title="오늘" scroll={scroll}>
@@ -67,7 +67,7 @@ export default function Today() {
         <BookBar />
       </View>
 
-      {book && <DRow title={book.learned > 0 ? `외운 단어 ${book.learned.toLocaleString('ko-KR')}개` : '내 단어'} onPress={() => router.push('/words')} right={chevron} />}
+      {learned > 0 && <DRow title={`외운 단어 ${learned.toLocaleString('ko-KR')}개`} onPress={() => router.push('/words')} right={chevron} />}
       {today > 0 && <DRow title="오늘의 결산" onPress={() => router.push('/card')} right={chevron} />}
       {(open || !noApps) && <DRow title={noApps ? '잠글 앱 고르기' : native ? `잠근 앱 ${picker.count}개` : '잠근 앱'} onPress={toApps} right={chevron} />}
       {!open && !noApps && <EmergencyUnlock />}

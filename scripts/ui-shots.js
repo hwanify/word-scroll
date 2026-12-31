@@ -152,15 +152,13 @@ const FEED = { ...USED, review: 0 };
       await shot(pg, 'review-open');
     })(),
     plain('review-later', '/review', seed({ later: 3 })),
-    ...[['words', '외운'], ['words-once', '한 번 맞힌'], ['words-missed', '틀린']].map(async ([name, tab]) => {
-      if (!want(name)) return;
+    (async () => {
+      if (!want('words')) return;
       const pg = await open('/words', seed(USED));
-      await pg.getByRole('radio', { name: new RegExp(`^${tab}`) }).click();
-      await pg.getByRole('button', { name: /, / }).nth(1).click();
+      await pg.getByRole('button', { name: /, / }).nth(2).click();
       await pg.waitForTimeout(300);
-      await shot(pg, name);
-    }),
-    plain('words-first', '/words', seed({ today: 5 })),
+      await shot(pg, 'words');
+    })(),
     plain('card', '/card', seed(USED)),
     ...LONG.flatMap((id) => [0.3, 0.7].map(async (random) => {
       const name = `long-${id}-${random < 0.5 ? 'en' : 'ko'}`;
@@ -252,7 +250,7 @@ const FEED = { ...USED, review: 0 };
   ];
   await Promise.all(jobs);
 
-  const order = ['today', 'today-full', 'today-new', 'word-new', 'word-peek', 'right-new', 'word', 'word-ko', 'right', 'wrong', 'milestone', 'summary', 'summary-missed', 'review', 'review-open', 'review-later', 'review-empty', 'round', 'round-done', 'round-more', 'words', 'words-once', 'words-missed', 'words-first', 'card', 'card-many', 'card-new', 'settings', 'settings-end', 'settings-apps', 'start1', 'start1-done', 'start2', 'start3', 'start4'];
+  const order = ['today', 'today-full', 'today-new', 'word-new', 'word-peek', 'right-new', 'word', 'word-ko', 'right', 'wrong', 'milestone', 'summary', 'summary-missed', 'review', 'review-open', 'review-later', 'review-empty', 'round', 'round-done', 'round-more', 'words', 'card', 'card-many', 'card-new', 'settings', 'settings-end', 'settings-apps', 'start1', 'start1-done', 'start2', 'start3', 'start4'];
   const names = [...order.filter((n) => taken.includes(n)), ...taken.filter((n) => n.startsWith('long-')).sort()];
   const html = names.map((n) => `<div><p>${n}</p><img src="data:image/png;base64,${fs.readFileSync(path.join(out, `${n}.png`)).toString('base64')}"></div>`).join('');
   const cols = Math.min(6, names.length);
