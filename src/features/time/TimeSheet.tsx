@@ -6,7 +6,7 @@ import { dark, DMuted, DText } from '@/components/dark';
 import { Button } from '@/components/ui';
 import { Wheel } from '@/components/Wheel';
 import { formatMinutes } from '@/core/format';
-import { LOWEST_MAX_MIN, MAX_HOURS, MAX_MINUTES, ruleHint, rulePicked, waits, WORD_MINUTES, type TimeRules } from '@/core/timeRules';
+import { HIGHEST_MAX_MIN, LOWEST_MAX_MIN, MAX_HOURS, MAX_MINUTES, ruleHint, rulePicked, waits, WORD_MINUTES, type TimeRules } from '@/core/timeRules';
 import { planDailySummaries } from '@/features/summary/schedule';
 import { blocker } from '@/lock/blocker';
 import { useReduceMotion } from '@/platform/motion';
@@ -23,8 +23,8 @@ export function TimeSheet({ rule, onClose }: { rule: keyof TimeRules; onClose: (
   const setRule = useAppStore((s) => s.setRule);
   const [hours, setHours] = useState(() => (rule === 'maxTime' ? Math.floor(rulePicked(saved) / 60) : 0));
   const [minutes, setMinutes] = useState(() => rulePicked(saved) - hours * 60);
-  // While the minutes still spin back up from under the lowest.
-  const min = rule === 'maxTime' ? Math.max(LOWEST_MAX_MIN, hours * 60 + minutes) : minutes;
+  // The minutes may still be spinning back from under the lowest or over the highest.
+  const min = rule === 'maxTime' ? Math.max(LOWEST_MAX_MIN, Math.min(hours * 60 + minutes, HIGHEST_MAX_MIN)) : minutes;
   const insets = useSafeAreaInsets();
 
   const reduce = useReduceMotion();
@@ -59,7 +59,14 @@ export function TimeSheet({ rule, onClose }: { rule: keyof TimeRules; onClose: (
             ) : (
               <>
                 <Wheel unit="시간" values={MAX_HOURS} start={hours} onPick={setHours} />
-                <Wheel unit="분" values={MAX_MINUTES} start={minutes} lowest={hours === 0 ? LOWEST_MAX_MIN : 0} onPick={setMinutes} />
+                <Wheel
+                  unit="분"
+                  values={MAX_MINUTES}
+                  start={minutes}
+                  lowest={hours === 0 ? LOWEST_MAX_MIN : 0}
+                  highest={hours * 60 === HIGHEST_MAX_MIN ? 0 : undefined}
+                  onPick={setMinutes}
+                />
               </>
             )}
           </View>

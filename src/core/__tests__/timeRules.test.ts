@@ -45,7 +45,7 @@ describe('time rules', () => {
 
   it('offers 1 to 10 minutes a word, and hours and minutes for the most', () => {
     expect(WORD_MINUTES).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
-    expect(MAX_HOURS).toEqual([0, 1, 2, 3]);
+    expect([MAX_HOURS[0], MAX_HOURS.at(-1), MAX_HOURS.length]).toEqual([0, 24, 25]);
     expect([MAX_MINUTES[0], MAX_MINUTES[1], MAX_MINUTES.at(-1), MAX_MINUTES.length]).toEqual([0, 5, 55, 12]);
     // One word always fits.
     expect(LOWEST_MAX_MIN).toBeGreaterThanOrEqual(Math.max(...WORD_MINUTES));
@@ -61,5 +61,6 @@ describe('time rules', () => {
     expect(waitingNote(max, TOMORROW)).toBeUndefined();
     expect(ruleHint('perWord', 7, 1)).toBe('단어 10개에 1시간 10분');
     expect(ruleHint('maxTime', 60, 7)).toBe('단어 9개면 가득 차요');
+    expect(ruleHint('maxTime', 24 * 60, 1)).toBe('단어 1,440개면 가득 차요');
   });
 });

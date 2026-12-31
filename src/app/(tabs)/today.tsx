@@ -24,6 +24,7 @@ export default function Today() {
   useScrollToTop(scroll);
   const now = useNow(30_000);
   const remaining = useAppStore((s) => s.time.remainingSec);
+  const left = formatMinutes(remaining);
   const maxSec = useMaxSec();
   const picker = useLockPicker();
   const native = blocker.kind === 'ios-screentime';
@@ -45,8 +46,8 @@ export default function Today() {
     <DarkScreen title="오늘" scroll={scroll}>
       <DarkCard style={[styles.time, open && { backgroundColor: '#0E3B2A', borderColor: '#0E3B2A' }]}>
         <DMuted style={[styles.label, open && { color: colors.good }]}>{open ? '남은 시간' : noApps ? '잠근 앱이 없어요' : '잠겨 있어요'}</DMuted>
-        <DText style={styles.big} maxFontSizeMultiplier={1.2} adjustsFontSizeToFit numberOfLines={1}>
-          {formatMinutes(remaining)}
+        <DText style={[styles.big, left.length > 6 && styles.long]} maxFontSizeMultiplier={1.2} adjustsFontSizeToFit numberOfLines={1}>
+          {left}
         </DText>
         {open ? (
           <View style={styles.track}>
@@ -81,6 +82,8 @@ const styles = StyleSheet.create({
   time: { marginTop: 6, padding: 20, borderRadius: 24 },
   label: { fontSize: 14, fontWeight: '600' },
   big: { fontSize: 60, fontWeight: '900', letterSpacing: -2 },
+  // "23시간 55분"
+  long: { fontSize: 46, letterSpacing: -1.5 },
   track: { height: 6, borderRadius: 3, backgroundColor: 'rgba(255,255,255,0.12)', overflow: 'hidden', marginTop: 10 },
   fill: { height: '100%', borderRadius: 3, backgroundColor: colors.good },
   part: { paddingVertical: 22, paddingHorizontal: 4 },
