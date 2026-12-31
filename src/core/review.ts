@@ -190,19 +190,20 @@ export function roundIds(
 }
 
 /**
- * Words answered right on the day of `now`, read back from when they come up next (a right answer
+ * Words answered right on the day of `at`, read back from when they come up next (a right answer
  * always sets that from the start of the day). Words learned before and asked again aren't in it.
  */
-export function rightToday(state: StudyState, now: number): string[] {
-  const today = startOfDay(now);
+export function rightOn(state: StudyState, at: number): string[] {
+  const day = startOfDay(at);
+  const nextDay = addDays(day, 1);
   const has = (map: Record<string, number>, hit: (t: number) => boolean) => Object.keys(map).filter((id) => hit(map[id]));
   return [
-    ...has(state.learned, (t) => t >= today),
+    ...has(state.learned, (t) => t >= day && t < nextDay),
     ...Object.keys(state.review).filter((id) => {
       const { step, due } = state.review[id];
-      return step > 0 && due === addDays(today, REVIEW_DAYS[step]);
+      return step > 0 && due === addDays(day, REVIEW_DAYS[step]);
     }),
-    ...has(state.check, (t) => t === addDays(today, CHECK_DAYS)),
+    ...has(state.check, (t) => t === addDays(day, CHECK_DAYS)),
   ];
 }
 

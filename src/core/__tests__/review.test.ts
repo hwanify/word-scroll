@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { addDays, startOfDay } from '../dates';
 import { seeded } from '../random';
-import { dueCount, emptyStudy, pickSession, recordAnswer, rightToday, type StudyState } from '../review';
+import { dueCount, emptyStudy, pickSession, recordAnswer, rightOn, type StudyState } from '../review';
 import { WORDS } from '../words';
 
 const NOW = new Date(2026, 10, 29, 14, 0).getTime();
@@ -19,8 +19,12 @@ describe('right today', () => {
     s = recordAnswer(s, again, true, NOW);
     s = recordAnswer(s, fresh, true, NOW);
     s = recordAnswer(s, missed, false, NOW);
-    expect(rightToday(s, NOW)).toEqual([learned, again, fresh]);
-    expect(rightToday(s, NOW + DAY)).toEqual([]);
+    expect(rightOn(s, NOW)).toEqual([learned, again, fresh]);
+    expect(rightOn(s, NOW + DAY)).toEqual([]);
+    // The card of a day can be opened later, from its notice.
+    s = recordAnswer(s, missed, true, NOW + DAY);
+    s = recordAnswer(s, old, true, NOW + 2 * DAY);
+    expect(rightOn(s, NOW)).toEqual([learned, again, fresh]);
   });
 });
 

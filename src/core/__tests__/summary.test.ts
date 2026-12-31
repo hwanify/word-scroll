@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { chargeAnswer, emptyTime, type TimeState } from '../charge';
 import { addDays, startOfDay } from '../dates';
-import { dayNotice, daySummary, planSummaries, summaryLines } from '../summary';
+import { dayNotice, daySummary, planSummaries, summaryLines, summaryTitle } from '../summary';
 
 const NOON = new Date(2026, 10, 29, 12, 0).getTime();
 
@@ -22,6 +22,13 @@ describe('summary', () => {
     expect(dayNotice(sum)).toEqual({ title: '오늘의 결산', body: '단어 3개로 릴스 3분 · 연속 2일', route: '/card' });
     // The stored time was full all day: no "릴스 0분".
     expect(summaryLines({ ...sum, minutes: 0 })).toBe('단어 3개\n맞혔어요');
+  });
+
+  it('says whose card it is when the notice is opened later', () => {
+    const day = startOfDay(NOON);
+    expect(summaryTitle(day, NOON)).toBe('오늘의 결산');
+    expect(summaryTitle(day, addDays(NOON, 1))).toBe('어제의 결산');
+    expect(summaryTitle(day, addDays(NOON, 3))).toBe('결산');
   });
 
   it('plans 22:00 notices, today with numbers', () => {

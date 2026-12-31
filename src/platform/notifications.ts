@@ -9,7 +9,7 @@ import { openWords } from '@/navigation';
  * Local notifications only (no push, no server):
  *  - the lock screen's button sends one (from the Screen Time extension) that opens the word feed,
  *  - the one at 22:00 opens the summary card, or the word feed if there is nothing to sum up yet.
- * Both carry the screen to open in their data: { route: '/' | '/card' }.
+ * Both carry the screen to open in their data: { route: '/' | '/card' }, the summary also its day.
  */
 const ROUTES = ['/', '/card'] as const;
 type Route = (typeof ROUTES)[number];
@@ -70,7 +70,7 @@ export function useNotificationRoutes(enabled: boolean): void {
       if (!route) return;
       Notifications.clearLastNotificationResponse();
       if (route === '/') openWords();
-      else router.push(route);
+      else router.push({ pathname: route, params: { day: String(response?.notification.request.content.data?.day ?? '') } });
     };
     open(Notifications.getLastNotificationResponse());
     const sub = Notifications.addNotificationResponseReceivedListener(open);
