@@ -1,16 +1,13 @@
 import { router, useScrollToTop } from 'expo-router';
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
 
-import { DarkScreen, DMuted, DText, dark, listBody } from '@/components/dark';
-import { StepBars } from '@/components/StepBars';
-import { Tap } from '@/components/Tap';
-import { WordLine } from '@/components/WordLine';
+import { DarkScreen, DMuted, DText, listBody } from '@/components/dark';
 import { Button } from '@/components/ui';
 import { startOfDay } from '@/core/dates';
 import { reviewOrder, rightsToGo, type ReviewItem } from '@/core/review';
 import { wordById, type Word } from '@/core/words';
-import { Example } from '@/features/feed/Example';
+import { WordRow } from '@/features/words/WordRow';
 import { useAppStore, useNow } from '@/store/app-store';
 import { colors, type } from '@/theme';
 
@@ -66,36 +63,14 @@ export default function Review() {
         ref={list}
         data={rows}
         keyExtractor={(x) => x.w.id}
-        renderItem={({ item }) => <WordRow row={item} dim={due.length > 0 && !item.due} />}
+        renderItem={({ item: { w, r, due: isDue } }) => (
+          <WordRow word={w} step={r.step} dim={due.length > 0 && !isDue} state={`외우기까지 ${rightsToGo(r)}번${isDue ? '' : ', 나중에 복습'}`} />
+        )}
         ListHeaderComponent={top}
         contentContainerStyle={listBody}
         showsVerticalScrollIndicator={false}
       />
     </DarkScreen>
-  );
-}
-
-function WordRow({ row: { w, r, due }, dim }: { row: Row; dim: boolean }) {
-  const [open, setOpen] = useState(false);
-  const left = rightsToGo(r);
-  return (
-    <Tap
-      accessibilityLabel={`${w.word}, ${w.meaning}, 외우기까지 ${left}번${due ? '' : ', 나중에 복습'}${open ? `. ${w.example} ${w.exampleKo ?? ''}` : ''}`}
-      accessibilityState={{ expanded: open }}
-      onPress={() => setOpen((o) => !o)}
-      style={styles.row}
-    >
-      <View style={[styles.rowTop, dim && !open && { opacity: 0.75 }]}>
-        <WordLine word={w} full={open} />
-        <StepBars step={r.step} />
-      </View>
-      {open && (
-        <View style={styles.example}>
-          <Example sentence={w.example} word={w.word} size={16} color={dark.text} strong={colors.mark} />
-          {w.exampleKo ? <DMuted style={{ marginTop: 4, fontSize: 14, lineHeight: 21 }}>{w.exampleKo}</DMuted> : null}
-        </View>
-      )}
-    </Tap>
   );
 }
 
@@ -116,7 +91,4 @@ const styles = StyleSheet.create({
   none: { marginTop: 14, marginHorizontal: 4, marginBottom: 26 },
   noneText: { fontSize: 16, lineHeight: 25, marginTop: 10 },
   rule: { fontSize: 14, marginTop: 26, marginBottom: 12, marginHorizontal: 4 },
-  row: { paddingVertical: 14, paddingHorizontal: 4, borderTopWidth: StyleSheet.hairlineWidth, borderColor: dark.line },
-  rowTop: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  example: { marginTop: 12 },
 });

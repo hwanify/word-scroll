@@ -1,6 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router, useScrollToTop } from 'expo-router';
-import { useRef, type ComponentRef } from 'react';
+import { useMemo, useRef, type ComponentRef } from 'react';
 import { StyleSheet, View, type ScrollView } from 'react-native';
 
 import { DarkCard, DarkScreen, DMuted, DRow, DText, dark } from '@/components/dark';
@@ -8,6 +8,8 @@ import { Button } from '@/components/ui';
 import { MAX_TIME_MIN } from '@/constants';
 import { dayLog, recentDays } from '@/core/charge';
 import { formatMinutes } from '@/core/format';
+import { countsByBook } from '@/core/progress';
+import { wordById } from '@/core/words';
 import { useLockPicker } from '@/features/lock/LockPicker';
 import { BookBar } from '@/features/progress/BookBar';
 import { WeekBars } from '@/features/progress/WeekBars';
@@ -17,7 +19,7 @@ import { openWords } from '@/navigation';
 import { useAppStore, useNow } from '@/store/app-store';
 import { colors } from '@/theme';
 
-/** 오늘: the remaining time first, then the last 7 days, the word book, and two links, split by lines. */
+/** 오늘: the remaining time first, then the last 7 days, the word book, and a few links, split by lines. */
 export default function Today() {
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
   useScrollToTop(scroll);
@@ -34,6 +36,10 @@ export default function Today() {
   const today = dayLog(time, now).correct;
   // On the first day the words of the book are the words of today.
   const week = recentDays(time, now).some((d, i, all) => i < all.length - 1 && d.correct > 0);
+
+  const deck = useAppStore((s) => s.deck);
+  const study = useAppStore((s) => s.study);
+  const book = useMemo(() => countsByBook(study, (id) => wordById(id)?.deck)[deck], [study, deck]);
 
   return (
     <DarkScreen title="오늘" scroll={scroll}>
@@ -61,6 +67,7 @@ export default function Today() {
         <BookBar />
       </View>
 
+      {book && <DRow title={book.learned > 0 ? `외운 단어 ${book.learned.toLocaleString('ko-KR')}개` : '내 단어'} onPress={() => router.push('/words')} right={chevron} />}
       {today > 0 && <DRow title="오늘의 결산" onPress={() => router.push('/card')} right={chevron} />}
       {(open || !noApps) && <DRow title={noApps ? '잠글 앱 고르기' : native ? `잠근 앱 ${picker.count}개` : '잠근 앱'} onPress={toApps} right={chevron} />}
       {!open && !noApps && <EmergencyUnlock />}

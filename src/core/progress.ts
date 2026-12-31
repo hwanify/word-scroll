@@ -1,4 +1,4 @@
-import type { StudyState } from './review';
+import { reviewOrder, type StudyState } from './review';
 import type { Level, Word } from './words';
 
 /** Learned-word counts worth a celebration card; after the last one, every 500. */
@@ -46,6 +46,47 @@ export function progressOf(state: StudyState, words: readonly Word[], level: Lev
     }
   }
   return p;
+}
+
+export interface MyWord {
+  word: Word;
+  /** Right answers in a row, for a missed word. */
+  step?: number;
+}
+
+export interface MyWords {
+  /** Learned words, newest first. */
+  learned: MyWord[];
+  /** Answered right once, the ones asked again soonest first. */
+  once: MyWord[];
+  /** Missed words, in the order of the review tab. */
+  missed: MyWord[];
+}
+
+/** Every word of one book (`words`) answered so far, by how well it is known. */
+export function myWords(state: StudyState, words: readonly Word[], now = Date.now()): MyWords {
+  const byId = new Map(words.map((w) => [w.id, w]));
+  const pick = (ids: string[]): MyWord[] => ids.flatMap((id) => (byId.has(id) ? { word: byId.get(id)!, step: state.review[id]?.step } : []));
+  const ids = (at: Record<string, number>, sign: 1 | -1) => Object.keys(at).sort((a, b) => sign * (at[a] - at[b]));
+  return { learned: pick(ids(state.learned, -1)), once: pick(ids(state.check, 1)), missed: pick(reviewOrder(state, now).map((x) => x.id)) };
+}
+
+/** For every book with an answered word: how many are learned, and how many were right at least once. */
+export function countsByBook(state: StudyState, deckOf: (id: string) => string | undefined): Record<string, { learned: number; right: number }> {
+  const out: Record<string, { learned: number; right: number }> = {};
+  const add = (ids: object, learned: number, right: (id: string) => boolean) => {
+    for (const id in ids) {
+      const deck = deckOf(id);
+      if (!deck) continue;
+      const c = (out[deck] ??= { learned: 0, right: 0 });
+      c.learned += learned;
+      if (right(id)) c.right++;
+    }
+  };
+  add(state.learned, 1, () => true);
+  add(state.check, 0, () => true);
+  add(state.review, 0, (id) => state.review[id].step > 0);
+  return out;
 }
 
 /** Learned words of one book, counted from the study state (cheap enough to run per answer). */

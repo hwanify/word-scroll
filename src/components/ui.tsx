@@ -80,7 +80,7 @@ export function Segmented<K extends string>({ options, value, onChange }: { opti
         const active = o.id === value;
         return (
           <Tap key={o.id} accessibilityRole="radio" accessibilityState={{ selected: active }} onPress={() => onChange(o.id)} style={[styles.segmentItem, active && { backgroundColor: colors.white }]}>
-            <T style={[styles.segmentText, { color: active ? colors.night : colors.nightMute }]}>{o.label}</T>
+            <T numberOfLines={1} maxFontSizeMultiplier={1.4} style={[styles.segmentText, { color: active ? colors.night : colors.nightMute }]}>{o.label}</T>
           </Tap>
         );
       })}
@@ -109,5 +109,6 @@ const styles = StyleSheet.create({
   buttonText: { fontSize: 16, fontWeight: '700' },
   segmentText: { fontSize: 14, fontWeight: '700' },
   segment: { flexDirection: 'row', backgroundColor: '#262A33', borderRadius: radius.pill, padding: 4 },
-  segmentItem: { flex: 1, alignItems: 'center', paddingVertical: 13, borderRadius: radius.pill },
+  // As wide as its text needs, then the rest shared: a longer name next to short ones still fits.
+  segmentItem: { flexGrow: 1, flexShrink: 1, alignItems: 'center', paddingVertical: 13, paddingHorizontal: 8, borderRadius: radius.pill },
 });
