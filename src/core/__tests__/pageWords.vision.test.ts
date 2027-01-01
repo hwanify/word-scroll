@@ -3,33 +3,47 @@ import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
 
-import { builtInMeaning, builtInNear } from '../myBooks';
+import { englishNear, englishStep } from '../english';
+import { builtInMeaning, LEXICON } from '../myBooks';
 import { readPages, type Page } from '../pageWords';
 
 /**
- * Thirteen layouts of word-book pages as Apple's text reader really read them (the setting
- * of the app: Korean first, language correction on), each in four shots: the clean page, a
- * photo, a tilted photo, and a dim, blurred one. Made by scripts/vision-bench on a Mac.
+ * Word-book pages as Apple's text reader really read them (the setting of the app: Korean
+ * first, language correction on), each in four shots: the clean page, a photo, a tilted
+ * photo, and a dim, blurred one. Made by scripts/vision-bench on a Mac.
+ *
+ * Thirteen layouts are print. Seven are notebook pages written by hand (handwriting fonts
+ * on squared paper, a part of speech in the margin, a highlighter over the meanings).
+ * Every page was also read a second time as English only, as the app does.
  *
  * The reader misreads letters, so these pages do not come out perfect. The numbers below
  * are where the parser stands: a change that makes any of them worse fails here.
  */
 type Line = [string, number, number, number, number, number, [string, number, number, number, number][]];
-type Saved = { truth: Record<string, [string, string | null][]>; pages: Record<string, { width: number; height: number; odd: string[]; lines: Line[] }> };
+type Reading = { odd: string[]; lines: Line[] };
+type Saved = { truth: Record<string, [string, string | null][]>; pages: Record<string, Reading & { width: number; height: number; english?: Reading }> };
 
-const saved = JSON.parse(gunzipSync(readFileSync(join(__dirname, 'vision', 'readings.json.gz'))).toString('utf8')) as Saved;
+const load = (file: string) => JSON.parse(gunzipSync(readFileSync(join(__dirname, 'vision', file))).toString('utf8'));
+const print = load('readings.json.gz') as Saved;
+const second = load('english.json.gz') as Record<string, Reading>;
+const hand = load('hand.json.gz') as Saved;
 const SHOTS = ['clean', 'photo', 'tilt', 'dim'] as const;
 const flat = (s: string) => s.replace(/\s/g, '');
 
-function pageOf(name: string): Page {
+const linesOf = (r: Reading) => r.lines.map(([text, x, y, w, h, c, words]) => ({ text, x, y, w, h, c, words: words.map(([t, wx, ww, wy, wh]) => ({ t, x: wx, w: ww, y: wy, h: wh })) }));
+
+function pageOf(saved: Saved, name: string, twice: boolean): Page {
   const p = saved.pages[name];
-  return { width: p.width, height: p.height, odd: p.odd, lines: p.lines.map(([text, x, y, w, h, c, words]) => ({ text, x, y, w, h, c, words: words.map(([t, wx, ww, wy, wh]) => ({ t, x: wx, w: ww, y: wy, h: wh })) })) };
+  const english = p.english ?? second[name];
+  return { width: p.width, height: p.height, odd: p.odd, lines: linesOf(p), ...(twice && { english: { lines: linesOf(english), odd: english.odd } }) };
 }
 
 /** How many words a person would have to add, drop or correct. */
-function fixes(name: string, books: boolean): number {
+function fixes(saved: Saved, name: string, books: boolean, twice: boolean): number {
   const layout = name.split('-')[0];
-  const got = books ? readPages([pageOf(name)], builtInMeaning, builtInNear) : readPages([pageOf(name)], layout === 'sheet' ? builtInMeaning : () => undefined);
+  const page = pageOf(saved, name, twice);
+  // Without the books: as if no word of the page were in one, the English dictionary aside.
+  const got = readPages([page], books ? LEXICON : { meaningOf: layout === 'sheet' ? builtInMeaning : () => undefined, step: englishStep, spelled: englishNear });
   const byWord = new Map(got.words.map((w) => [w.word.toLowerCase(), w.meaning]));
   let n = 0;
   for (const [word, meaning] of saved.truth[layout]) {
@@ -40,38 +54,39 @@ function fixes(name: string, books: boolean): number {
   return n + got.words.filter((w) => !real.has(w.word.toLowerCase())).length;
 }
 
-const total = (shot: string, books: boolean) =>
+const total = (saved: Saved, shot: string, books: boolean, twice: boolean) =>
   Object.keys(saved.pages)
     .filter((name) => name.endsWith(`-${shot}`))
-    .reduce((n, name) => n + fixes(name, books), 0);
+    .reduce((n, name) => n + fixes(saved, name, books, twice), 0);
+
+const CASES = [
+  // [pages, with the built-in books, read twice, fixes in the clean, photo, tilt and dim shots]
+  ['print', true, true, [1, 1, 0, 60]],
+  ['print', true, false, [3, 3, 0, 66]],
+  ['print', false, true, [3, 11, 10, 139]],
+  ['print', false, false, [15, 19, 10, 149]],
+  ['hand', true, true, [5, 8, 4, 17]],
+  ['hand', true, false, [9, 16, 8, 29]],
+  ['hand', false, true, [16, 21, 15, 47]],
+  ['hand', false, false, [27, 42, 34, 70]],
+] as const;
 
 describe('pages as Apple Vision read them', () => {
-  it('holds 13 layouts in 4 shots, 348 words a shot', () => {
-    expect(Object.keys(saved.pages)).toHaveLength(52);
-    expect(Object.values(saved.truth).reduce((n, t) => n + t.length, 0)).toBe(348);
+  it('holds 13 print layouts of 348 words and 7 written by hand of 208, in 4 shots each', () => {
+    expect(Object.keys(print.pages)).toHaveLength(52);
+    expect(Object.values(print.truth).reduce((n, t) => n + t.length, 0)).toBe(348);
+    expect(Object.keys(hand.pages)).toHaveLength(28);
+    expect(Object.values(hand.truth).reduce((n, t) => n + t.length, 0)).toBe(208);
+    expect(Object.keys(print.pages).every((name) => second[name])).toBe(true);
+    expect(SHOTS.every((s) => Object.keys(hand.pages).some((name) => name.endsWith(`-${s}`)))).toBe(true);
   });
 
-  // Of 348 words a shot. With the built-in books a misread word is set right by its meaning.
-  it.each([
-    ['clean', 3],
-    ['photo', 5],
-    ['tilt', 0],
-    ['dim', 106],
-  ] as const)('%s pages, with the built-in books: at most %i words to fix', (shot, most) => {
-    expect(total(shot, true)).toBeLessThanOrEqual(most);
-  });
-
-  // As if no word of the page were in a built-in book: what the layout alone gives.
-  it.each([
-    ['clean', 29],
-    ['photo', 29],
-    ['tilt', 14],
-    ['dim', 161],
-  ] as const)('%s pages, without the books: at most %i words to fix', (shot, most) => {
-    expect(total(shot, false)).toBeLessThanOrEqual(most);
-  });
-
-  it('knows every shot', () => {
-    expect(SHOTS.every((s) => Object.keys(saved.pages).some((name) => name.endsWith(`-${s}`)))).toBe(true);
+  // With the built-in books a misread word is set right by its meaning. Without them: as
+  // if no word of the page were in a book. Read twice: with the English-only reading, as
+  // the app reads a page since the second reading was added.
+  it.each(CASES)('%s pages, books %s, read twice %s: no more words to fix than before', (pages, books, twice, most) => {
+    const saved = pages === 'print' ? print : hand;
+    const got = SHOTS.map((shot) => total(saved, shot, books, twice));
+    got.forEach((n, i) => expect(n, SHOTS[i]).toBeLessThanOrEqual(most[i]));
   });
 });

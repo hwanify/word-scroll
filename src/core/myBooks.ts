@@ -1,4 +1,5 @@
 import { isMyDeck, type MyDeck } from './decks';
+import { englishNear, englishStep, lettersApart } from './english';
 import { sameWord } from './quiz';
 import type { StudyState } from './review';
 import { setMyWords, spelled, WORDS, type Word } from './words';
@@ -149,23 +150,7 @@ export function builtInMeaning(word: string): string | undefined {
 /** Letters only: "packing slip" and "packingslip" are the same to a reader that loses a space. */
 const lettersOf = (word: string) => word.toLowerCase().replace(/[^a-z]/g, '');
 
-/** How many letters to add, drop or change to turn one word into the other, up to `most`; more counts as most + 1. */
-export function lettersApart(a: string, b: string, most: number): number {
-  if (Math.abs(a.length - b.length) > most) return most + 1;
-  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
-  for (let i = 1; i <= a.length; i++) {
-    const row = [i];
-    let least = i;
-    for (let j = 1; j <= b.length; j++) {
-      const d = Math.min(prev[j] + 1, row[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-      row.push(d);
-      if (d < least) least = d;
-    }
-    if (least > most) return most + 1;
-    prev = row;
-  }
-  return Math.min(prev[b.length], most + 1);
-}
+export { lettersApart };
 
 let byLength: Map<number, { key: string; word: string }[]> | undefined;
 
@@ -197,3 +182,37 @@ export function builtInNear(word: string): string[] {
   }
   return found.sort((a, b) => a.d - b.d).map((f) => f.word);
 }
+
+let bySense: Map<string, string[]> | undefined;
+
+/**
+ * The built-in words that have this sense ("채용하다" is "recruit", "hire", "employ"): what a
+ * word the reader could not spell may be, told from its meaning. The sense bare: no spaces,
+ * no brackets.
+ */
+export function builtInWithSense(sense: string): string[] {
+  if (!bySense) {
+    bySense = new Map();
+    for (const w of WORDS) {
+      if (/\s/.test(w.word.trim()) && w.word.trim().split(/\s+/).length > 3) continue;
+      for (const part of w.meaning.replace(/\([^)]*\)|\[[^\]]*\]/g, '').split(/[,;·/]/)) {
+        const key = part.replace(/[^가-힣A-Za-z]/g, '');
+        if (!key) continue;
+        const list = bySense.get(key) ?? [];
+        if (!list.includes(w.word)) list.push(w.word);
+        bySense.set(key, list);
+      }
+    }
+  }
+  return bySense.get(sense.replace(/[^가-힣A-Za-z]/g, '')) ?? [];
+}
+
+/** What the built-in books and the dictionary know, for reading photographed pages (see readPages). */
+export const LEXICON = {
+  meaningOf: builtInMeaning,
+  near: builtInNear,
+  withSense: builtInWithSense,
+  written: (word: string) => spelled(word)[0]?.word,
+  step: englishStep,
+  spelled: englishNear,
+};
