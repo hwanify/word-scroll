@@ -1,0 +1,60 @@
+# Reads test pages of word books with the real Apple Vision reader (the one the app uses on an
+# iPhone), on a Mac runner, and prints the readings so the page parser can be tried on them.
+# Runs only when the bench itself changes, or by hand. Free on public repos.
+name: 글자 인식 벤치 (Apple Vision)
+
+on:
+  push:
+    paths:
+      - 'scripts/vision-bench/**'
+      - '.github/workflows/vision-bench.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vision-bench-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  read:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Render the test pages
+        run: |
+          mkdir -p "$RUNNER_TEMP/render" && cd "$RUNNER_TEMP/render"
+          npm init -y > /dev/null
+          npm install playwright@1 > /dev/null
+          npx playwright install chromium
+          cp "$GITHUB_WORKSPACE"/scripts/vision-bench/{pages.js,sets.json} .
+          node pages.js "$RUNNER_TEMP/pages"
+          ls "$RUNNER_TEMP/pages" | wc -l
+
+      - name: Read them with Apple Vision
+        run: |
+          sw_vers
+          swiftc -O scripts/vision-bench/read.swift -o "$RUNNER_TEMP/read"
+          "$RUNNER_TEMP/read" "$RUNNER_TEMP/pages" "$RUNNER_TEMP/readings"
+          cp "$RUNNER_TEMP"/pages/truth-*.json "$RUNNER_TEMP/readings/"
+
+      # The readings as text in the log, for reading them back without a download.
+      - name: Print the readings
+        run: |
+          cd "$RUNNER_TEMP/readings"
+          tar czf ../readings.tgz .
+          echo "@@BEGIN"
+          base64 -i ../readings.tgz | fold -w 3000 | sed 's/^/@@ /'
+          echo "@@END"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: readings
+          path: ${{ runner.temp }}/readings
