@@ -63,6 +63,8 @@ const OPEN = /~|^-ing$|^one['’]s$|^oneself$|^[AB]$|^(sb|sth|sb\/sth|someone|so
 const ANY_WORDS = /^(\.{2,3}|…)$/;
 /** Part-of-speech marks: "n.", "vt.", "[adj]". */
 const POS_EN = /^[\[(<]?(n|v|a(?:d|dj|dv)?|prep|conj|pron|vt|vi|int|aux|pl|phr)[\])>]?[.:]?$/i;
+/** A part of speech the reader got wrong: "D." for "n.", "adx." for "adv.", "m," for "n.". */
+const POS_MISREAD = /^([A-Za-z][.,]|a[a-z%0-9]{1,3}[.,])$/;
 const POS_KO = /^[\[(<【｜|]*[명동형부전접대감자타][\])>】｜|.:]*$/;
 /** In brackets a part of speech can be any of the names word books use: "[숙]", "(자동)". */
 const POS_KO_MARKED = /^[\[(<【]([명동형부전접대감자타숙구조수관복]|자동|타동|명사|동사|형용|형용사|부사|숙어|전치|전치사|접속|접속사|대명|대명사|감탄|감탄사|조동|조동사)[\])>】][.:]?$/;
@@ -71,6 +73,8 @@ const POS_CIRCLED = /^[ⓐ-ⓩⒶ-Ⓩ]+$/;
 const SENSE_NO = /^(\d{1,2}[.)]|[①-⑳❶-❿])$/;
 /** The number of an entry: "12", "012.", "(3)", "①". */
 const INDEX = /^(\(?\d{1,4}[.):]?|[①-⑳❶-❿])$/;
+/** The number of an entry with a digit read as a letter: "S" (5), "1s" (15), "lO" (10). */
+const INDEX_MISREAD = /^([b-df-hj-np-wyzS]|[lI][lIO]|(?=[SsOolIABZTgq]*\d)(?=\d*[SsOolIABZTgq])[0-9SsOolIABZTgq]{2,3})[.)]?$/;
 /** What a check box or a table line turns into in front of a word. */
 const BOX = /^[ODQ0oIl|ㅁㅇ口□☐]$/;
 /** Related words follow: the same meaning, the opposite, "compare". Not entries of the page. */
@@ -81,7 +85,11 @@ const LABELS = new Set(['파', '파생', '파생어', '유', '유의', '유의�
 /** Words that head a column or a form. */
 const HEAD_EN = new Set(['word', 'words', 'meaning', 'meanings', 'vocabulary', 'voca', 'english', 'korean', 'no', 'name', 'date', 'score', 'class', 'test', 'quiz', 'list', 'check', 'review', 'page']);
 const HEAD_KO = new Set(['뜻', '의미', '단어', '번호', '해석', '우리말', '우리말뜻', '영단어', '영어', '이름', '점수', '날짜', '반', '학년']);
-const TITLE = /^\W*(day|unit|lesson|chapter|part|week|step)\s*\.?\s*(\d{1,3})\b/i;
+const TITLE = /^\W*(day|unit|lesson|chapter|part|week|step)\s*\.?\s*(\d{1,3}|[SOIl](?![A-Za-z]))(?!\d)/i;
+/** A number read as a letter: "Lesson S" is "Lesson 5". */
+const DIGIT: Record<string, string> = { S: '5', O: '0', I: '1', l: '1' };
+/** A part of speech in Korean, stuck to the meaning: "명시" for "명 시". */
+const POS_KO_STUCK = /^[명동형부전접대감](?=[가-힣(~])/;
 
 interface Tok {
   t: string;
@@ -104,6 +112,8 @@ interface Cell {
   owner?: Cell;
   /** A word: where its line starts, the number or check box in front of it included. */
   lead?: number;
+  /** A word with a lone letter in front of it: a check box, or the label of a related word. */
+  marked?: boolean;
 }
 
 function median(xs: number[]): number {
@@ -160,8 +170,10 @@ function unglue(t: string, fresh: boolean): string[] {
   const s = t.replace(/^["“‘`]+(?=[A-Za-z])/, '').replace(/(?<=[A-Za-z])["”`]+$/, '');
   // A number or a mark in front: "1.abandon", "1)abandon", "(1)abandon", "①abandon", "□abandon", "1.버리다".
   let parts = cutAll([s], /^(\(?\d{1,4}[.)]|[①-⑳❶-❿]|[□☐■▢☑✓✔•·*▶▷※★☆]+)(?=[A-Za-z~(가-힣])/, `$1${CUT}`);
+  // "17language": the number of the entry ran into the word.
+  parts = cutAll(parts, /^(\d{1,3})(?=[A-Za-z]{3,}$)/, `$1${CUT}`);
   // Marks after the word: "abandon★★★".
-  parts = cutAll(parts, /(?<=[A-Za-z])([★☆*✓✔●○■□]+)$/, `${CUT}$1`);
+  parts = cutAll(parts, /(?<=[A-Za-z])([★☆*✓✔●○■□•·‧∙…]+)$/, `${CUT}$1`);
   // Pronunciation or a part of speech in brackets right after it: "abandon[əbǽndən]", "abandon(v)".
   parts = cutAll(parts, /(?<=[A-Za-z]{2})(?=\[)/, CUT);
   parts = cutAll(parts, /(?<=[A-Za-z]{2})(?=\((?:[^)]*[^\x00-\x7F][^)]*|n|v|a(?:dj|dv)?|prep|conj|pron|vt|vi)\.?\))/i, CUT);
@@ -292,10 +304,15 @@ function sentenceLike(toks: Tok[]): boolean {
 }
 
 /** A part of speech after a headword: "abandon v. 버리다", "abandon v 버리다". Not the "a" of "have a look". */
-function posAt(toks: Tok[], i: number): boolean {
+function posAt(toks: Tok[], i: number, odd: Set<string>): boolean {
   const t = toks[i].t;
-  if (!POS_EN.test(t)) return false;
   const next = toks[i + 1]?.t;
+  // "adx. 제대로": no word, and it stands where a part of speech does.
+  if (POS_MISREAD.test(t) && next !== undefined && HANGUL.test(next)) {
+    const letters = t.replace(/[^A-Za-z]/g, '');
+    if (letters.length === 1 || /[^A-Za-z.,]/.test(t) || odd.has(letters.toLowerCase())) return true;
+  }
+  if (!POS_EN.test(t)) return false;
   return /[.:\])>]$/.test(t) || next === undefined || HANGUL.test(next) || POS_EN.test(next) || SENSE_NO.test(next);
 }
 
@@ -312,16 +329,24 @@ function wordStart(toks: Tok[], from: number): number {
 }
 
 /** Turns one run of tokens between two column gaps into cells: a word, its meaning, a sentence. */
-function parseRun(run: Tok[], c: number, out: Cell[]): void {
+function parseRun(run: Tok[], c: number, out: Cell[], odd: Set<string>, lone: Tok[]): void {
   const lead = run[0]?.x0;
   let toks = run;
-  while (toks.length > 1 && (INDEX.test(toks[0].t) || isNoise(toks[0].t) || (BOX.test(toks[0].t) && (WORD_TOKEN.test(toks[1].t) || HANGUL.test(toks[1].t))))) toks = toks.slice(1);
+  // "I chronology n. 연대순": a label or a check box read as a letter.
+  const marked = run.length > 1 && !INDEX.test(run[0].t) && (BOX.test(run[0].t) || INDEX_MISREAD.test(run[0].t));
+  // "① 근원 ② 출처": the number of a sense stays, to part the senses.
+  const sense = (i: number) => /^[①-⑳❶-❿]$/.test(toks[i].t) && HANGUL.test(toks[i + 1]?.t ?? '');
+  while (toks.length > 1 && !sense(0) && (INDEX.test(toks[0].t) || isNoise(toks[0].t) || ((BOX.test(toks[0].t) || INDEX_MISREAD.test(toks[0].t)) && (WORD_TOKEN.test(toks[1].t) || HANGUL.test(toks[1].t))))) toks = toks.slice(1);
   // The rule of a table read as a letter, after the text.
   while (toks.length > 1 && /^[|Il¦!]$/.test(toks[toks.length - 1].t)) toks = toks.slice(0, -1);
-  if (toks.length === 0 || (toks.length === 1 && (INDEX.test(toks[0].t) || isNoise(toks[0].t)))) return;
+  if (toks.length === 0 || (toks.length === 1 && (INDEX.test(toks[0].t) || isNoise(toks[0].t)))) {
+    // The number of an entry, in a column of its own.
+    if (toks.length === 1 && INDEX.test(toks[0].t)) lone.push(toks[0]);
+    return;
+  }
 
   let n = 0;
-  while (n < toks.length && ((WORD_TOKEN.test(toks[n].t) && !posAt(toks, n)) || (n > 0 && ANY_WORDS.test(toks[n].t) && toks.slice(0, n).some((t) => t.t.includes('~'))))) n++;
+  while (n < toks.length && ((WORD_TOKEN.test(toks[n].t) && !posAt(toks, n, odd)) || (n > 0 && ANY_WORDS.test(toks[n].t) && toks.slice(0, n).some((t) => t.t.includes('~'))))) n++;
   // "look forward to: ~을 고대하다": the colon ends the word.
   const colon = toks[n] && /^(.+)[:：]$/.exec(toks[n].t);
   if (colon && WORD_TOKEN.test(colon[1]) && !POS_EN.test(toks[n].t)) {
@@ -339,14 +364,16 @@ function parseRun(run: Tok[], c: number, out: Cell[]): void {
     const at = wordStart(toks, 1);
     if (at > 0) {
       const before = toks.slice(0, at);
-      const label = before.length === 1 && LABELS.has(before[0].t.replace(/[^가-힣]/g, ''));
+      // "파 abandonment n. 포기", and the label read as another letter: "과 criticize v. 비판하다".
+      const one = before.length === 1 ? before[0].t.replace(/[^가-힣]/g, '') : '';
+      const label = LABELS.has(one) || (one.length === 1 && toks[at + 1] !== undefined && posAt(toks, at + 1, odd));
       if (label) {
         // "파 abandonment n. 포기": a related word of the entry, not an entry.
         out.push(cellOf(toks, 'other', c));
         return;
       }
       out.push(cellOf(before, sentenceLike(before) ? 'sentence' : 'meaning', c));
-      parseRun(toks.slice(at), c, out);
+      parseRun(toks.slice(at), c, out, odd, lone);
       return;
     }
     out.push(cellOf(toks, sentenceLike(toks) ? 'sentence' : 'meaning', c));
@@ -367,20 +394,20 @@ function parseRun(run: Tok[], c: number, out: Cell[]): void {
   }
   if (!wordy || sentenceLike(head)) {
     // A stray letter in front of a meaning, or a sentence with its translation.
-    if (head.length === 1) parseRun(rest, c, out);
+    if (head.length === 1) parseRun(rest, c, out, odd, lone);
     else out.push(cellOf(toks, 'sentence', c));
     return;
   }
-  const word = { ...cellOf(head, 'word', c), lead };
+  const word = { ...cellOf(head, 'word', c), lead, ...(marked && { marked }) };
   out.push(word);
   const at = wordStart(rest, 1);
   const tail = at > 0 ? rest.slice(0, at) : rest;
   out.push({ ...cellOf(tail, 'meaning', c), owner: word });
-  if (at > 0) parseRun(rest.slice(at), c, out);
+  if (at > 0) parseRun(rest.slice(at), c, out, odd, lone);
 }
 
 /** The cells of one line: split at the wide gaps (columns), pronunciation taken out. */
-function cellsOfLine(line: Tok[], c: number, unbracketed: Set<Tok>): Cell[] {
+function cellsOfLine(line: Tok[], c: number, unbracketed: Set<Tok>, odd: Set<string>, lone: Tok[]): Cell[] {
   const toks = [...line].sort((a, b) => a.x0 - b.x0);
   const lh = Math.max(0, ...toks.map((t) => t.h));
   // "[əbǽn dən]" read as several tokens: everything up to the closing bracket goes.
@@ -405,6 +432,15 @@ function cellsOfLine(line: Tok[], c: number, unbracketed: Set<Tok>): Cell[] {
       }
     }
     if (isPhonetic(t) || unbracketed.has(toks[i])) spoken.add(toks[i]);
+    const prev = toks[i - 1]?.t;
+    // "pearl (pAr . 진주": pronunciation that lost its closing bracket.
+    if (prev && WORD_TOKEN.test(prev) && /^[(\[][A-Za-z:]+$/.test(t) && !POS_EN.test(t) && toks.slice(i + 1).some((o) => HANGUL.test(o.t))) {
+      spoken.add(toks[i]);
+      // And the part of speech after it, read as a dot.
+      if (toks[i + 1] && /^[.,:]$/.test(toks[i + 1].t)) spoken.add(toks[i + 1]);
+    }
+    // "exile (exile)": pronunciation read as the word itself.
+    if (prev && /^[(\[]?[A-Za-z]+[)\]]?$/.test(t) && /[(\[)\]]/.test(t) && t.replace(/[^A-Za-z]/g, '').toLowerCase() === prev.toLowerCase()) spoken.add(toks[i]);
   }
   const runs: { toks: Tok[]; related: boolean }[] = [];
   let related = false;
@@ -442,7 +478,7 @@ function cellsOfLine(line: Tok[], c: number, unbracketed: Set<Tok>): Cell[] {
   const out: Cell[] = [];
   for (const r of runs) {
     if (r.related) out.push(cellOf(r.toks, 'other', c));
-    else parseRun(r.toks, c, out);
+    else parseRun(r.toks, c, out, odd, lone);
   }
   return out;
 }
@@ -453,8 +489,13 @@ export function cleanMeaning(raw: string): string {
     .replace(/[\[/][^\]/가-힣]{2,}[\]/]/g, ' ')
     .split(/\s+/)
     .filter(Boolean);
-  const pos = (t: string) => POS_EN.test(t) || POS_KO.test(t) || POS_KO_MARKED.test(t) || POS_CIRCLED.test(t);
+  // "D. 신경", "v, 발산하다", "adx. 제대로": a part of speech the reader got wrong.
+  const pos = (t: string) => POS_EN.test(t) || POS_KO.test(t) || POS_KO_MARKED.test(t) || POS_CIRCLED.test(t) || POS_MISREAD.test(t);
   while (toks.length > 1 && (pos(toks[0]) || isNoise(toks[0]))) toks = toks.slice(1);
+  // "등 (옷을) 벗다": "동" read as another letter, in front of a bracket or a sense number.
+  if (toks.length > 1 && /^[등통둥영멍헝]$/.test(toks[0]) && (/^\(/.test(toks[1]) || SENSE_NO.test(toks[1]))) toks = toks.slice(1);
+  // "어려움 명": the part of speech of the line above or below, read at the end.
+  while (toks.length > 1 && POS_KO.test(toks[toks.length - 1])) toks = toks.slice(0, -1);
   let text = '';
   for (const t of toks) {
     if (SENSE_NO.test(t) || POS_CIRCLED.test(t) || (POS_EN.test(t) && /[.\])>]$/.test(t))) {
@@ -467,6 +508,11 @@ export function cleanMeaning(raw: string): string {
   }
   text = text
     .replace(/\s+/g, ' ')
+    // One middle dot for all the dots readers give; a full stop between two senses is a comma.
+    .replace(/\s*[•‧∙・･]\s*/g, '·')
+    .replace(/(?<=[가-힣)])\.\s+(?=[가-힣(~])/g, ', ')
+    // "버리다,포기하다": a space after each comma, as printed.
+    .replace(/(?<=[가-힣)])([,;])(?=[가-힣(~])/g, '$1 ')
     .replace(/^[,;:.\s]+|[,;:\s]+$/g, '')
     .trim();
   // "abandon (버리다, 포기하다)": the whole meaning in one pair of brackets.
@@ -501,6 +547,20 @@ function runsOn(up: Cell, down: Cell, em: number): boolean {
 interface Entry {
   word: Cell;
   meanings: Cell[];
+}
+
+/** The end of a Korean word, alone at the start of a line: the word began on the line above. */
+const ENDING = /^(의|인|한|은|는|을|를|에|로|으로|적|적인|적으로|하다|되다|하는|하게|히|다|들),?$/;
+
+/** Cells in reading order: row by row, left to right within a row. */
+function inRows(cells: Cell[]): Cell[] {
+  const rows: Cell[][] = [];
+  for (const c of [...cells].sort((a, b) => a.yc - b.yc)) {
+    const row = rows[rows.length - 1];
+    if (row && level(row[0], c)) row.push(c);
+    else rows.push([c]);
+  }
+  return rows.flatMap((row) => row.sort((a, b) => a.x0 - b.x0));
 }
 
 /** Words beside their meanings (lists, tables, word books): which meaning lines go with which word. */
@@ -615,10 +675,48 @@ interface Read {
   entries: { word: string; meaning: string; c: number; odd: boolean }[];
 }
 
+type Line = { toks: Tok[]; c: number; text: string };
+
+/**
+ * Lines the reader gave in pieces, put together: "왕은 승리" + "후 국경일을 선포했어요.",
+ * "① 근원" + "② 출처". Only where Korean meets the cut: two English words side by side are two
+ * words of a list.
+ */
+function joined(lines: Line[], em: number): Line[] {
+  const box = (l: Line) => ({ x0: Math.min(...l.toks.map((t) => t.x0)), x1: Math.max(...l.toks.map((t) => t.x1)), yc: median(l.toks.map((t) => t.yc)), h: Math.max(...l.toks.map((t) => t.h)) });
+  const out: Line[] = [];
+  const sorted = lines.filter((l) => l.toks.length > 0).sort((a, b) => box(a).x0 - box(b).x0);
+  for (const l of sorted) {
+    const b = box(l);
+    const first = [...l.toks].sort((x, y) => x.x0 - y.x0)[0].t;
+    const before = out.find((o) => {
+      const a = box(o);
+      const last = [...o.toks].sort((x, y) => y.x1 - x.x1)[0].t;
+      const korean = HANGUL.test(last) && (HANGUL.test(first) || SENSE_NO.test(first) || /^[①-⑳❶-❿(]/.test(first));
+      return korean && Math.abs(a.yc - b.yc) < Math.min(a.h, b.h) * 0.4 && b.x0 - a.x1 > -em * 0.3 && b.x0 - a.x1 < em * 0.6 && Math.max(a.h, b.h) < Math.min(a.h, b.h) * 1.4;
+    });
+    if (before) {
+      before.toks.push(...l.toks);
+      before.c = Math.min(before.c, l.c);
+      before.text = `${before.text} ${l.text}`;
+    } else out.push({ ...l, toks: [...l.toks] });
+  }
+  return out;
+}
+
 /** Words and meanings of one page, in reading order. */
 function readPage(page: Page): Read {
   const lines = tokensOf(page);
-  if (isTight(lines)) for (const l of lines) for (const t of l.toks) t.h /= glyphShare(t.t);
+  if (isTight(lines)) {
+    for (const l of lines) {
+      // A reader that boxes the line, not each word, gives every word the height of the
+      // tallest: "n. 소수" is as tall as "소수", not as "n.".
+      const hs = l.toks.map((t) => t.h);
+      const asLine = l.toks.length > 1 && Math.max(...hs) <= Math.min(...hs) * 1.08;
+      const whole = glyphShare(l.toks.map((t) => t.t).join(' '));
+      for (const t of l.toks) t.h /= asLine ? whole : glyphShare(t.t);
+    }
+  }
   const all = lines.flatMap((l) => l.toks);
   const em = median(all.map((t) => t.h));
   if (all.length === 0 || em <= 0) return { entries: [] };
@@ -664,20 +762,27 @@ function readPage(page: Page): Read {
       const prev = before.sort((a, b) => b.x1 - a.x1)[0];
       if (prev && WORD_TOKEN.test(prev.t) && !isPhonetic(prev.t) && !odd.has(letters(prev))) unbracketed.add(t);
       // Or in small print right under it.
-      const over = all.some((o) => o !== t && o.h > t.h * 1.2 && Math.abs(o.x0 - t.x0) < em && t.yc - o.yc > t.h * 0.5 && t.yc - t.h / 2 - (o.yc + o.h / 2) < o.h * 0.9 && WORD_TOKEN.test(o.t) && !odd.has(letters(o)));
+      const over = all.some((o) => o !== t && o.h > t.h * 1.2 && Math.abs(o.x0 - t.x0) < em && t.yc - o.yc > t.h * 0.5 && t.yc - t.h / 2 - (o.yc + o.h / 2) < o.h * 0.45 && WORD_TOKEN.test(o.t) && !odd.has(letters(o)));
       if (over) unbracketed.add(t);
     }
   }
   let title: string | undefined;
   let cells: Cell[] = [];
-  for (const l of lines) {
+  const lone: Tok[] = [];
+  for (const l of joined(lines, em)) {
     const m = TITLE.exec(l.text);
     if (m && l.toks.length <= 8) {
       // "Day 12 단어 시험": the name of the page, not an entry.
-      title ??= `${m[1][0].toUpperCase()}${m[1].slice(1).toLowerCase()} ${Number(m[2])}`;
+      const no = Number(DIGIT[m[2]] ?? DIGIT[m[2].toUpperCase()] ?? m[2]);
+      if (!Number.isNaN(no)) title ??= `${m[1][0].toUpperCase()}${m[1].slice(1).toLowerCase()} ${no}`;
       continue;
     }
-    cells.push(...cellsOfLine(l.toks, l.c, unbracketed));
+    cells.push(...cellsOfLine(l.toks, l.c, unbracketed, odd, lone));
+  }
+
+  // "히" where the numbers of the entries stand: a number the reader could not make out.
+  for (const c of cells) {
+    if (c.kind === 'meaning' && !c.owner && c.c <= 0.35 && /^[가-힣]$/.test(c.text) && lone.filter((t) => Math.abs(t.x0 - c.x0) < em).length >= 2) c.kind = 'other';
   }
 
   // The second line of an example sentence is part of the sentence.
@@ -686,6 +791,21 @@ function readPage(page: Page): Read {
     if (c.kind === 'sentence' || c.owner || HANGUL.test(c.text)) continue;
     const above = cells.find((s) => s.kind === 'sentence' && !HANGUL.test(s.text) && rightUnder(s, c) && Math.abs(s.x0 - c.x0) < em * 1.2 && c.h < s.h * 1.25 && c.h > s.h * 0.8);
     if (above && !cells.some((m) => m.owner === c)) c.kind = 'sentence';
+  }
+
+  // "I chronology n. 연대순" beside the entries: the label of a related word read as a letter.
+  // A check box stands in front of the entries themselves, in their own column.
+  {
+    const plain = cells.filter((w) => w.kind === 'word' && !w.marked);
+    const edge = median(plain.map((w) => w.x1));
+    if (plain.length >= 3) {
+      for (const w of cells) {
+        if (w.kind === 'word' && w.marked && w.x0 > edge && plain.some((o) => o.x1 < w.x0 && Math.abs(o.yc - w.yc) < em * 6)) {
+          w.kind = 'other';
+          for (const m of cells) if (m.owner === w) m.kind = 'other';
+        }
+      }
+    }
   }
 
   const words = () => cells.filter((c) => c.kind === 'word');
@@ -804,7 +924,16 @@ function readPage(page: Page): Read {
     title,
     entries: order.map((e) => {
       const word = cleanWord(e.word.text);
-      const parts = e.meanings.sort((a, b) => a.yc - b.yc || a.x0 - b.x0).map((m) => m.text);
+      // A meaning cut by the end of its line in the middle of a word: "최소주" + "의", "필연적" + "으로".
+      const parts: string[] = [];
+      let last: Cell | undefined;
+      for (const m of inRows(e.meanings)) {
+        const first = m.text.split(/\s+/)[0];
+        const ending = last && !level(last, m) && /[가-힣]$/.test(last.text) && ENDING.test(first) && (first === m.text || /,$/.test(first));
+        if (ending) parts[parts.length - 1] += m.text;
+        else parts.push(m.text);
+        last = m;
+      }
       const strange = e.word.toks.some((t) => odd.has(t.t.replace(/[^A-Za-z]/g, '').toLowerCase()));
       return { word: lower ? word.toLowerCase() : word, meaning: cleanMeaning(parts.join(' ')), c: Math.min(e.word.c, ...e.meanings.map((m) => m.c)), odd: strange };
     }),
@@ -814,12 +943,159 @@ function readPage(page: Page): Read {
 /** Below this the reader was guessing. */
 const UNSURE = 0.45;
 
+/** The senses of a meaning, bare: no spaces, no brackets, no "~". */
+function senses(meaning: string): string[] {
+  return meaning
+    .replace(/\([^)]*\)|\[[^\]]*\]/g, '')
+    .split(/[,;·/]/)
+    .map((p) => p.replace(/[^가-힣A-Za-z]/g, ''))
+    .filter(Boolean);
+}
+
+/** How alike two senses are, 0..1: the pairs of letters they share. */
+function alike(a: string, b: string): number {
+  if (a === b) return 1;
+  if (a.length < 2 || b.length < 2) return 0;
+  const left = [...b].slice(0, -1).map((ch, i) => ch + b[i + 1]);
+  let hit = 0;
+  for (let i = 0; i + 1 < a.length; i++) {
+    const at = left.indexOf(a[i] + a[i + 1]);
+    if (at >= 0) {
+      hit++;
+      left.splice(at, 1);
+    }
+  }
+  return (2 * hit) / (a.length - 1 + b.length - 1);
+}
+
+/** How well a meaning on the page agrees with one of a built-in book: 1 when they share a sense, word for word. */
+function agrees(paged: string, known: string): number {
+  let best = 0;
+  for (const a of senses(paged)) for (const b of senses(known)) best = Math.max(best, alike(a, b));
+  return best;
+}
+
+const lettersOf = (word: string) => word.toLowerCase().replace(/[^a-z]/g, '');
+
+/** How long the stretch is where two words differ: 1 for a letter changed, added or dropped. */
+function stretch(a: string, b: string): number {
+  const x = lettersOf(a);
+  const y = lettersOf(b);
+  let i = 0;
+  while (i < x.length && i < y.length && x[i] === y[i]) i++;
+  let j = 0;
+  while (j < x.length - i && j < y.length - i && x[x.length - 1 - j] === y[y.length - 1 - j]) j++;
+  return Math.max(x.length, y.length) - i - j;
+}
+
+/**
+ * What a reader does to a word it knows: a letter for another ("ship" for "slip"), an "s" at
+ * the end ("commutes"), a space inside ("stubborn y"). Not "historic" for "historical": those
+ * are two words.
+ */
+function slip(read: string, meant: string): boolean {
+  const x = lettersOf(read);
+  const y = lettersOf(meant);
+  if (x === `${y}s` || y === `${x}s`) return true;
+  // "w sesame oil", "fond hd": a mark beside the word read as a letter or two.
+  const parts = read.trim().split(/\s+/);
+  if (parts.length >= 2 && ((parts[0].length <= 2 && lettersOf(parts.slice(1).join('')) === y) || (parts[parts.length - 1].length <= 2 && lettersOf(parts.slice(0, -1).join('')) === y))) return true;
+  if (/\s/.test(read.trim()) && !/\s/.test(meant.trim())) return stretch(read, meant) <= 1;
+  return x.length === y.length && stretch(read, meant) === 1;
+}
+
+/**
+ * The word a misread one was: a word of the built-in books spelled almost like it whose
+ * meaning is the one on the page. "fask 플라스크" is "flask"; "commutes 통근하다" is
+ * "commute". Without a meaning on the page, only a word no spelling check knows, with one
+ * built-in word a letter away.
+ */
+function repaired(word: string, paged: string, odd: boolean, meaningOf: (word: string) => string | undefined, near: (word: string) => string[]): string | undefined {
+  const own = meaningOf(word);
+  if (own !== undefined && (!paged || agrees(paged, own) >= 0.5)) return undefined;
+  const size = lettersOf(word).length;
+  const all = near(word);
+  if (!paged) {
+    if (own !== undefined || !odd || size < 4) return undefined;
+    const close = all.filter((o) => stretch(word, o) <= 1);
+    return close.length === 1 ? close[0] : undefined;
+  }
+  // A word no spelling check knows is any word near it with a meaning like the page's. A
+  // word it knows changes only for the very meaning of the page, and only by a reader's slip.
+  const strange = odd && own === undefined;
+  let best: string | undefined;
+  let most = 0;
+  for (const o of all) {
+    if (size <= 4 && stretch(word, o) > 1) continue;
+    if (!strange && own === undefined && !slip(word, o)) continue;
+    const score = agrees(paged, meaningOf(o) ?? '');
+    if (score > most) {
+      most = score;
+      best = o;
+    }
+  }
+  return most >= (strange ? 0.6 : 1) ? best : undefined;
+}
+
+/** A sense without what reading changes: spaces, brackets and what is in them, marks. */
+const bare = (sense: string) => sense.replace(/\([^)]*\)|\[[^\]]*\]/g, '').replace(/[^가-힣A-Za-z]/g, '');
+
+/**
+ * The spaces of a meaning as a built-in book writes them, sense by sense, where the letters
+ * are the same: a reader parts "번 창" and joins "말없는".
+ */
+function respaced(paged: string, known: string | undefined): string {
+  if (!known) return paged;
+  const theirs = known.split(/[,;]/).map((p) => p.trim());
+  const flat = (p: string) => p.replace(/\s/g, '');
+  return paged
+    .split(/([,;]\s*)/)
+    .map((p, i) => (i % 2 ? p : (theirs.find((t) => t !== p && flat(t) === flat(p)) ?? p)))
+    .join('');
+}
+
+/** One letter changed, and no more. */
+function oneOff(a: string, b: string): boolean {
+  if (a.length !== b.length || a.length < 3) return false;
+  let n = 0;
+  for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) n++;
+  return n === 1;
+}
+
+/**
+ * A meaning with one sense hurt in reading, when a built-in book gives the word the same
+ * senses otherwise: "미니멀리즘, 최소주" lost its end, "외우다, 기하다" a letter, "잔혹한, 흑독한"
+ * has one read wrong. The whole sense comes from the book. A meaning of one sense is left
+ * alone: nothing says the book of the page means the same.
+ */
+function mended(paged: string, known: string | undefined): string {
+  if (!known) return paged;
+  const parts = paged.split(/([,;]\s*)/);
+  const mine = parts.filter((_, i) => i % 2 === 0);
+  const whole = known.split(/[,;]/).map((p) => p.trim());
+  if (mine.length < 2 || mine.length !== whole.length) return paged;
+  const theirs = whole.map(bare);
+  const hurt = mine.map((p, i) => (theirs.includes(bare(p)) ? -1 : i)).filter((i) => i >= 0);
+  if (hurt.length !== 1) return paged;
+  const part = bare(mine[hurt[0]]);
+  const taken = new Set(mine.filter((_, i) => i !== hurt[0]).map(bare));
+  const full = whole.find((p) => {
+    const b = bare(p);
+    if (taken.has(b) || part.length < 2) return false;
+    const more = b.length - part.length;
+    return oneOff(part, b) || (more >= 1 && more <= 2 && (b.startsWith(part) || b.endsWith(part)));
+  });
+  if (!full) return paged;
+  parts[hurt[0] * 2] = full;
+  return parts.join('');
+}
+
 /**
  * Every word of the photographed pages, once each, in the order of the pages. A word with no
  * meaning on its page gets the one of the built-in word books (`meaningOf`), so a test sheet
  * with blanks to fill in works too.
  */
-export function readPages(pages: Page[], meaningOf: (word: string) => string | undefined): PageWords {
+export function readPages(pages: Page[], meaningOf: (word: string) => string | undefined, near?: (word: string) => string[]): PageWords {
   const out: Found[] = [];
   const at = new Map<string, number>();
   let title: string | undefined;
@@ -829,8 +1105,21 @@ export function readPages(pages: Page[], meaningOf: (word: string) => string | u
     for (const e of read.entries) {
       if (e.word.replace(/[^A-Za-z]/g, '').length < 2) continue;
       // A meaning that lost its Korean in reading is no meaning.
-      const paged = HANGUL.test(e.meaning) ? e.meaning : '';
+      let paged = HANGUL.test(e.meaning) ? e.meaning : '';
+      // "mOnkey": a letter read as a capital, in a word the books spell small.
+      // The few the books spell that way are short: "IoT", "pH".
+      if (/^[A-Za-z]{5,}$/.test(e.word) && /[a-z][A-Z]/.test(e.word) && meaningOf(e.word.toLowerCase()) !== undefined) e.word = e.word.toLowerCase();
+      const fixed = near && repaired(e.word, paged, e.odd, meaningOf, near);
+      if (fixed) {
+        e.word = fixed;
+        e.odd = false;
+      }
       const known = meaningOf(e.word);
+      paged = mended(paged, known);
+      paged = respaced(paged, known);
+      // "명시" for "명 시": the part of speech ran into a meaning the books give without it.
+      const [first, ...others] = senses(paged);
+      if (known && POS_KO_STUCK.test(paged) && !senses(known).includes(first) && senses(known).includes(first.slice(1)) && !others.includes(first.slice(1))) paged = paged.slice(1);
       const meaning = paged || known || '';
       // A word no spelling check knows is fine when a built-in word book has it.
       const unsure = !meaning || e.c < UNSURE || (e.odd && known === undefined);

@@ -7,8 +7,10 @@ import {
   BOOK_WORDS_MAX,
   bookName,
   builtInMeaning,
+  builtInNear,
   cleanBooks,
   dropRecords,
+  lettersApart,
   makeBook,
   myBookName,
   nextBookId,
@@ -229,5 +231,31 @@ describe('a packed reading', () => {
   it('refuses text that is not a reading', () => {
     expect(() => unpackPages('{"pages":[]}')).toThrow();
     expect(() => unpackPages('hello')).toThrow();
+  });
+});
+
+describe('words spelled almost alike', () => {
+  it('counts the letters to change, up to a limit', () => {
+    expect(lettersApart('flask', 'fask', 2)).toBe(1);
+    expect(lettersApart('difficulty', 'dittficulty', 2)).toBe(2);
+    expect(lettersApart('ship', 'slip', 2)).toBe(1);
+    expect(lettersApart('abandon', 'ability', 2)).toBe(3);
+    expect(lettersApart('a', 'abandon', 2)).toBe(3);
+  });
+
+  it('finds the built-in words a misread word may have been, nearest first', () => {
+    expect(builtInNear('fask')).toContain('flask');
+    expect(builtInNear('mminimalism')[0]).toBe('minimalism');
+    expect(builtInNear('stubborn y')).toContain('stubbornly');
+    expect(builtInNear('sensa tion')).toContain('sensation');
+    // Not the word itself.
+    expect(builtInNear('flask')).not.toContain('flask');
+    expect(builtInNear('zzzzzzzzzz')).toEqual([]);
+  });
+
+  it('is quick enough to ask for every word of a page', () => {
+    const start = Date.now();
+    for (const w of ['fask', 'mminimalism', 'dittficulty', 'seriousily', 'urgenty', 'muclear', 'personallity', 'iinconvenience', 'heartess', 'occurtence']) builtInNear(w);
+    expect(Date.now() - start).toBeLessThan(2000);
   });
 });

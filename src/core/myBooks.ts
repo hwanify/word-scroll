@@ -1,7 +1,7 @@
 import { isMyDeck, type MyDeck } from './decks';
 import { sameWord } from './quiz';
 import type { StudyState } from './review';
-import { setMyWords, spelled, type Word } from './words';
+import { setMyWords, spelled, WORDS, type Word } from './words';
 
 /** A word of a book the user made: what the page said, nothing more. */
 export interface MyWord {
@@ -144,4 +144,56 @@ export function cleanBooks(saved: unknown): MyBook[] {
 export function builtInMeaning(word: string): string | undefined {
   const found = spelled(word);
   return (found.find((w) => w.deck === 'suneung') ?? found[0])?.meaning.replaceAll('\u00A0', ' ');
+}
+
+/** Letters only: "packing slip" and "packingslip" are the same to a reader that loses a space. */
+const lettersOf = (word: string) => word.toLowerCase().replace(/[^a-z]/g, '');
+
+/** How many letters to add, drop or change to turn one word into the other, up to `most`; more counts as most + 1. */
+export function lettersApart(a: string, b: string, most: number): number {
+  if (Math.abs(a.length - b.length) > most) return most + 1;
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const row = [i];
+    let least = i;
+    for (let j = 1; j <= b.length; j++) {
+      const d = Math.min(prev[j] + 1, row[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      row.push(d);
+      if (d < least) least = d;
+    }
+    if (least > most) return most + 1;
+    prev = row;
+  }
+  return Math.min(prev[b.length], most + 1);
+}
+
+let byLength: Map<number, { key: string; word: string }[]> | undefined;
+
+/**
+ * The words of the built-in books spelled almost like this one (two letters apart at most),
+ * nearest first: what a misread word on a photographed page may have been.
+ */
+export function builtInNear(word: string): string[] {
+  if (!byLength) {
+    byLength = new Map();
+    const seen = new Set<string>();
+    for (const w of WORDS) {
+      const key = lettersOf(w.word);
+      if (key.length < 2 || seen.has(key)) continue;
+      seen.add(key);
+      const list = byLength.get(key.length) ?? [];
+      list.push({ key, word: w.word });
+      byLength.set(key.length, list);
+    }
+  }
+  const key = lettersOf(word);
+  const found: { word: string; d: number }[] = [];
+  for (let n = key.length - 2; n <= key.length + 2; n++) {
+    for (const o of byLength.get(n) ?? []) {
+      const d = lettersApart(key, o.key, 2);
+      // The same letters with a space in another place is another spelling: "sensa tion".
+      if (d <= 2 && o.word.toLowerCase() !== word.toLowerCase()) found.push({ word: o.word, d });
+    }
+  }
+  return found.sort((a, b) => a.d - b.d).map((f) => f.word);
 }
