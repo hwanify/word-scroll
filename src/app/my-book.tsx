@@ -132,7 +132,7 @@ export default function MyBook() {
 
   const erase = () => {
     if (!old) return;
-    ask(`${old.name}을(를) 지울까요?`, '이 단어장의 기록도 함께 지워져요.', [
+    ask(`‘${old.name}’ 단어장을 지울까요?`, '이 단어장의 기록도 함께 지워져요.', [
       { text: '취소', style: 'cancel' },
       {
         text: '지우기',
