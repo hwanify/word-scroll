@@ -18,7 +18,7 @@ export interface Settings extends TimeRules {
   /** Word book being studied (토익, 수능, 여행 영어, …). */
   deck: DeckId;
   level: Level;
-  /** Say the English word by itself as it shows. The speaker by a word says it either way. */
+  /** Say the English word by itself as it shows. Tapping a word says it either way. */
   sayWords: boolean;
 }
 

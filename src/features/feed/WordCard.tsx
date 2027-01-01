@@ -122,7 +122,7 @@ export function WordCard({
               <View style={{ flexShrink: 1 }}>
                 {enKo ? (
                   <Say text={word.word}>
-                    <T style={[styles.word, { flexShrink: 1, fontSize: wordSize(q.prompt) }]} maxFontSizeMultiplier={1.2} adjustsFontSizeToFit numberOfLines={isPhrase(word) ? 4 : 1} accessibilityLanguage="en-US">
+                    <T style={[styles.word, { fontSize: wordSize(q.prompt) }]} maxFontSizeMultiplier={1.2} adjustsFontSizeToFit numberOfLines={isPhrase(word) ? 4 : 1} accessibilityLanguage="en-US">
                       {prompt.text}
                     </T>
                   </Say>
@@ -169,7 +169,7 @@ export function WordCard({
           <Overflow color={bg} style={{ marginTop: small ? 8 : 14 }}>
             <Say text={word.word}>
               <T
-                style={[styles.word, { flexShrink: 1, fontSize: isPhrase(word) ? Math.min(word.word.length > 24 ? 28 : 34, wordSize(word.word)) : wordSize(word.word) }]}
+                style={[styles.word, { fontSize: isPhrase(word) ? Math.min(word.word.length > 24 ? 28 : 34, wordSize(word.word)) : wordSize(word.word) }]}
                 maxFontSizeMultiplier={1.2}
                 adjustsFontSizeToFit
                 numberOfLines={isPhrase(word) ? 4 : 1}
@@ -223,12 +223,11 @@ export function WordCard({
   );
 }
 
-/** An English word with a speaker after it: tap either to hear the word. */
+/** An English word that is said aloud when tapped. No speaker mark beside it: it didn't suit the card. */
 function Say({ text, children }: { text: string; children: ReactNode }) {
   return (
-    <Tap accessibilityLabel={`${text}, 발음 듣기`} onPress={() => sayAloud(text)} style={styles.say}>
+    <Tap accessibilityLabel={`${text}, 발음 듣기`} onPress={() => sayAloud(text)}>
       {children}
-      <Ionicons name="volume-medium" size={24} color={colors.onCard} />
     </Tap>
   );
 }
@@ -261,7 +260,6 @@ const styles = StyleSheet.create({
   word: { color: colors.white, fontSize: 44, fontWeight: '900', letterSpacing: -1 },
   meaning: { color: colors.white, fontSize: 30, fontWeight: '800', letterSpacing: -0.6, lineHeight: 40 },
   meaningLong: { fontSize: 25, lineHeight: 34 },
-  say: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   backRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 8, marginTop: 6 },
   opt: { backgroundColor: 'rgba(255,255,255,0.13)', borderRadius: radius.md, paddingVertical: 15, paddingHorizontal: 16 },
   optText: { color: colors.white, fontWeight: '700', fontSize: 17 },

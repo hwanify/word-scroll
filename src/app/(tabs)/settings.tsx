@@ -158,7 +158,7 @@ export default function Settings() {
           {!(native && picker.count === 0) && <EmergencyUnlock />}
           <DRow
             title="단어 자동으로 읽기"
-            sub={sayWords ? '영어 단어가 나오면 바로 읽어 줘요' : '꺼도 스피커를 누르면 읽어 줘요'}
+            sub={sayWords ? '영어 단어가 나오면 바로 읽어 줘요' : '꺼도 단어를 누르면 읽어 줘요'}
             onPress={() => update({ sayWords: !sayWords })}
             right={<DMuted style={{ fontSize: 15 }}>{sayWords ? '켜짐' : '꺼짐'}</DMuted>}
           />
