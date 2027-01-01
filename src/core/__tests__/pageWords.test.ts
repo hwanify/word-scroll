@@ -262,6 +262,58 @@ describe('readPages', () => {
     expect(readPages([{ ...table, lines: table.lines.map(({ words, ...l }) => l) }], none).words).toEqual(listed);
   });
 
+  it('takes long idioms and words written in unusual ways as they are printed', () => {
+    const idioms: [string, string][] = [
+      ['be on the verge of ~ing', '막 ~하려고 하다'],
+      ['have no choice but to do', '~할 수밖에 없다'],
+      ['not only A but also B', 'A뿐만 아니라 B도'],
+      ['it goes without saying that', '~은 말할 필요도 없다'],
+      ['in spite of', '~에도 불구하고'],
+      ['(a) few', '조금 있는'],
+      ['be used to -ing', '~하는 데 익숙하다'],
+      ['A as well as B', 'B뿐만 아니라 A도'],
+      ['self-esteem', '자존감'],
+      ['mother-in-law', '시어머니, 장모'],
+      ['U.S.', '미국'],
+      ['e-mail', '이메일'],
+      ["o'clock", '~시'],
+      ['CEO', '최고 경영자'],
+      ['T-shirt', '티셔츠'],
+      ["make up one's mind", '결심하다'],
+      ['keep ~ in mind', '~을 명심하다'],
+      ['so ~ that ...', '너무 ~해서 ...하다'],
+      ['would rather A than B', 'B하느니 차라리 A하겠다'],
+      ['Christmas', '크리스마스'],
+    ];
+    const want = idioms.map(([word, meaning]) => ({ word, meaning }));
+    const at = (i: number) => 0.05 + i * 0.04;
+    expect(readPages([typed(idioms.map(([w, m], i) => [`${w} ${m}`, 0.1, at(i)]))], none).words).toEqual(want);
+    expect(readPages([typed(idioms.flatMap(([w, m], i): [string, number, number][] => [[w, 0.1, at(i)], [m, 0.5, at(i)]]))], none).words).toEqual(want);
+    expect(readPages([typed(idioms.flatMap(([w, m], i): [string, number, number][] => [[`${i + 1}. ${w}`, 0.1, at(i)], [m, 0.5, at(i)]]))], none).words).toEqual(want);
+  });
+
+  it('leaves out example phrases, wherever they are printed', () => {
+    const shown: [string, string, string][] = [
+      ['abandon', '버리다, 포기하다', 'abandon the plan to build a new road'],
+      ['ability', '능력', 'the ability to solve problems on your own'],
+      ['absorb', '흡수하다', 'plants absorb water through their roots every day'],
+      ['accurate', '정확한', 'an accurate picture of what life was like'],
+      ['achieve', '이루다, 성취하다', 'work hard to achieve what you want most'],
+      ['adapt', '적응하다', 'adapt to a new way of doing things'],
+      ['admire', '존경하다', 'admire the view from the top of the hill'],
+      ['affect', '영향을 미치다', 'the weather can affect how people feel at work'],
+    ];
+    const want = shown.map(([word, meaning]) => ({ word, meaning }));
+    const at = (i: number) => 0.05 + i * 0.08;
+    type Rows = [string, number, number][];
+    const under = (x: number) => shown.flatMap(([w, m, e], i): Rows => [[`${w} ${m}`, 0.1, at(i)], [e, x, at(i) + 0.04]]);
+    expect(readPages([typed(under(0.1))], none).words).toEqual(want);
+    expect(readPages([typed(under(0.14))], none).words).toEqual(want);
+    expect(readPages([typed(shown.flatMap(([w, m, e], i): Rows => [[w, 0.1, at(i)], [m, 0.4, at(i)], [e, 0.4, at(i) + 0.04]]))], none).words).toEqual(want);
+    expect(readPages([typed(shown.flatMap(([w, m, e], i): Rows => [[w, 0.05, at(i)], [m, 0.25, at(i)], [e, 0.5, at(i)]]))], none).words).toEqual(want);
+    expect(readPages([typed(shown.flatMap(([w, m, e], i): Rows => [[w, 0.1, at(i)], [m, 0.6, at(i)], [e, 0.1, at(i) + 0.04]]))], none).words).toEqual(want);
+  });
+
   it('leaves out the names of the columns', () => {
     const body = LIST.flatMap(([w, m], i): [string, number, number][] => [[w, 0.1, 0.1 + i * 0.04], [m, 0.5, 0.1 + i * 0.04]]);
     expect(readPages([typed([['단어', 0.1, 0.06], ['뜻', 0.5, 0.06], ...body])], none).words).toEqual(listed);

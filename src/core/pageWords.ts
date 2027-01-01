@@ -55,8 +55,12 @@ export interface PageWords {
 const HANGUL = /[가-힣]/;
 /** Letters no English word has: what pronunciation turns into when read as text. */
 const ODD_LETTER = /[\u00C0-\u024F\u0250-\u036F\u0370-\u03FF\u1D00-\u1DBF]/;
-/** One word of a headword: "abandon", "one's", "~ing", "(be)", "self-made", "sb/sth". */
-const WORD_TOKEN = /^\(?[A-Za-z~][A-Za-z~'’/-]*\)?\.?$/;
+/** One word of a headword: "abandon", "one's", "~ing", "-ing", "(be)", "self-made", "sb/sth", "U.S.". */
+const WORD_TOKEN = /^(\(?-?[A-Za-z~][A-Za-z~'’/-]*\)?\.?|[A-Za-z](\.[A-Za-z])+\.?)$/;
+/** What a phrase to learn leaves open: "~", "-ing", "one's", "A", "sb", "...". */
+const OPEN = /~|^-ing$|^one['’]s$|^oneself$|^[AB]$|^(sb|sth|sb\/sth|someone|something)$|^(\.{2,3}|…)$/;
+/** "so ~ that ...": what stands for any words, in a phrase that has a "~". */
+const ANY_WORDS = /^(\.{2,3}|…)$/;
 /** Part-of-speech marks: "n.", "vt.", "[adj]". */
 const POS_EN = /^[\[(<]?(n|v|a(?:d|dj|dv)?|prep|conj|pron|vt|vi|int|aux|pl|phr)[\])>]?[.:]?$/i;
 const POS_KO = /^[\[(<【｜|]*[명동형부전접대감자타][\])>】｜|.:]*$/;
@@ -133,10 +137,10 @@ const letterWidth = (ch: string) => (/[가-힣ㄱ-ㆎ一-鿿！-～]/.test(ch) ?
 const textWidth = (t: string) => [...t].reduce((n, ch) => n + letterWidth(ch), 0);
 const SPACE = 0.3;
 
-/** Places that can be trusted: the words follow each other along the line, and none is the whole line. */
+/** Places that can be trusted: the words follow each other along the line, and they are not all the whole line. */
 function placed(l: PageLine, words: PageToken[]): boolean {
   if (words.length < 2) return true;
-  if (words.some((w) => w.w > l.w * 0.9)) return false;
+  if (words.every((w) => w.w > l.w * 0.9)) return false;
   let back = 0;
   for (let i = 1; i < words.length; i++) if (words[i].x < words[i - 1].x + words[i - 1].w * 0.5) back++;
   return back <= (words.length - 1) * 0.3;
@@ -239,8 +243,14 @@ function cellOf(toks: Tok[], kind: Cell['kind'], c: number): Cell {
 /** An example sentence, or its translation. */
 function sentenceLike(toks: Tok[]): boolean {
   const text = toks.map((t) => t.t).join(' ');
-  const ends = /[.?!]["'”’)]?$/.test(text);
-  if (!HANGUL.test(text)) return toks.length >= 6 || (toks.length >= 4 && ends);
+  const ends = /[.?!]["'”’)]?$/.test(text) && !/(\.\.|…)$/.test(text);
+  if (!HANGUL.test(text)) {
+    if (toks.length >= 4 && ends) return true;
+    // "be on the verge of ~ing", "not only A but also B": long, but a phrase to learn, which
+    // shows by what it leaves open. "abandon the plan to build a new road" is an example.
+    const phrase = toks.length <= 9 && /^[a-z(~]/.test(toks[0].t) && !toks.some((t) => /[,;:]$/.test(t.t)) && toks.some((t, i) => OPEN.test(t.t) || (i === toks.length - 1 && /^(do|doing|be|V)$/.test(t.t)));
+    return toks.length >= 6 && !phrase;
+  }
   return toks.length >= 4 && (ends || /(요|니다|었다|았다|였다|했다)$/.test(text));
 }
 
@@ -249,6 +259,8 @@ function posAt(toks: Tok[], i: number): boolean {
   const t = toks[i].t;
   if (!POS_EN.test(t)) return false;
   const next = toks[i + 1]?.t;
+  // "(a) few 조금 있는": in front of a word it is part of the phrase.
+  if (i === 0 && next !== undefined && /^[a-z]{2,}$/.test(next) && !POS_EN.test(next)) return false;
   return /[.:\])>]$/.test(t) || next === undefined || HANGUL.test(next) || POS_EN.test(next) || SENSE_NO.test(next);
 }
 
@@ -274,7 +286,7 @@ function parseRun(run: Tok[], c: number, out: Cell[]): void {
   if (toks.length === 0 || (toks.length === 1 && (INDEX.test(toks[0].t) || isNoise(toks[0].t)))) return;
 
   let n = 0;
-  while (n < toks.length && WORD_TOKEN.test(toks[n].t) && !posAt(toks, n)) n++;
+  while (n < toks.length && ((WORD_TOKEN.test(toks[n].t) && !posAt(toks, n)) || (n > 0 && ANY_WORDS.test(toks[n].t) && toks.slice(0, n).some((t) => t.t.includes('~'))))) n++;
   // "look forward to: ~을 고대하다": the colon ends the word.
   const colon = toks[n] && /^(.+)[:：]$/.exec(toks[n].t);
   if (colon && WORD_TOKEN.test(colon[1]) && !POS_EN.test(toks[n].t)) {
@@ -310,11 +322,11 @@ function parseRun(run: Tok[], c: number, out: Cell[]): void {
   const twice = n === 2 && toks[0].t.toLowerCase() === toks[1].t.toLowerCase();
   const head = toks.slice(0, twice ? 1 : n);
   const plain = head.map((t) => t.t).join(' ');
-  const wordy = head.length <= 5 && plain.replace(/[^A-Za-z]/g, '').length >= 2 && !(head.length >= 3 && /[.?!]$/.test(plain));
+  const wordy = head.length <= 9 && plain.replace(/[^A-Za-z]/g, '').length >= 2 && !(head.length >= 3 && /[.?!]$/.test(plain) && !/(\.\.|…)$/.test(plain));
   if (!korean) {
     // English only. What follows a word here is a part of speech or a number.
     const bare = rest.every((t) => POS_EN.test(t.t) || INDEX.test(t.t) || isNoise(t.t));
-    if (!toks.some((t) => /[A-Za-z]{2}/.test(t.t))) return;
+    if (!toks.some((t) => /[A-Za-z]{2}|^[A-Za-z](\.[A-Za-z])+\.?$/.test(t.t))) return;
     out.push({ ...cellOf(bare ? head : toks, sentenceLike(toks) ? 'sentence' : bare && wordy ? 'word' : 'other', c), lead });
     return;
   }
@@ -378,6 +390,11 @@ function cellsOfLine(line: Tok[], c: number, unbracketed: Set<Tok>): Cell[] {
       fresh = true;
       continue;
     }
+    if (ANY_WORDS.test(t.t) && !fresh && !gap && last?.toks.some((o) => o.t.includes('~'))) {
+      // "so ~ that ...": part of the phrase.
+      last.toks.push(t);
+      continue;
+    }
     if (isNoise(t.t)) {
       // A dotted leader or a blank to write on separates two cells.
       fresh = true;
@@ -427,7 +444,9 @@ export function cleanWord(raw: string): string {
   return raw
     .replace(/[’]/g, "'")
     .replace(/\s+/g, ' ')
-    .replace(/^[^A-Za-z~(]+|[^A-Za-z)~]+$/g, '')
+    .replace(/^[^A-Za-z~(-]+|^-(?![A-Za-z])/g, '')
+    // "so ~ that ..." and "U.S." end as they are written.
+    .replace(/(\s(?:\.{2,3}|…)|\b(?:[A-Za-z]\.){2,})?[^A-Za-z)~]*$/, '$1')
     .trim();
 }
 
