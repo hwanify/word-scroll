@@ -17,6 +17,8 @@ interface PageActions {
   next: () => void;
   /** False while a card is coming in: a double tap on "다음 단어" would land on one of its choices. */
   still: () => boolean;
+  /** This card is the one on screen. */
+  shown: boolean;
 }
 
 /**
@@ -91,6 +93,7 @@ export function CardFeed({
         <FlatList
           ref={list}
           data={items}
+          extraData={index}
           keyExtractor={(it) => it.key}
           pagingEnabled
           snapToInterval={pageH}
@@ -102,7 +105,7 @@ export function CardFeed({
           scrollEventThrottle={32}
           getItemLayout={(_, i) => ({ length: pageH, offset: pageH * i, index: i })}
           renderItem={({ item, index: i }) => (
-            <View style={[{ height: pageH }, pageStyle]}>{children(item, i, { next: () => goTo(i + 1), still: () => Date.now() >= movingUntil.current })}</View>
+            <View style={[{ height: pageH }, pageStyle]}>{children(item, i, { next: () => goTo(i + 1), still: () => Date.now() >= movingUntil.current, shown: i === index })}</View>
           )}
         />
       )}

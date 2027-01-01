@@ -1,5 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { AccessibilityInfo, Animated, Easing, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { Overflow } from '@/components/Overflow';
@@ -11,6 +11,7 @@ import { splitNote } from '@/core/meaning';
 import { choiceWord, isPhrase } from '@/core/quiz';
 import { wordById, WORDS } from '@/core/words';
 import { useReduceMotion } from '@/platform/motion';
+import { sayAloud } from '@/platform/speech';
 import { useAppStore } from '@/store/app-store';
 import { Example } from './Example';
 import { NextHint } from './NextHint';
@@ -31,6 +32,7 @@ export function WordCard({
   onNext,
   reviewing = false,
   practice = false,
+  shown = false,
 }: {
   item: WordItem;
   onChoose: (choice: number) => void;
@@ -39,6 +41,8 @@ export function WordCard({
   reviewing?: boolean;
   /** The try-it card of the first setup: one question, no progress line, marked as practice, and a button instead of a swipe. */
   practice?: boolean;
+  /** The card on screen, for reading its word aloud as it comes in. */
+  shown?: boolean;
 }) {
   const q = item.question;
   const word = wordById(q.wordId)!;
@@ -53,6 +57,15 @@ export function WordCard({
   const small = useWindowDimensions().height < 700;
   const [flip] = useState(() => new Animated.Value(answered ? 1 : 0));
   const [showBack, setShowBack] = useState(answered);
+  const enKo = q.direction === 'en-ko';
+
+  // "단어 자동으로 읽기": an English word that is the question is said as its card comes in. When
+  // the English words are the choices, saying it would give the answer away: it waits for the answer.
+  useEffect(() => {
+    if (shown && !answered && enKo && useAppStore.getState().sayWords) sayAloud(word.word);
+    // Not on `answered`: only as the card comes in.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [shown]);
 
   useEffect(() => {
     if (!answered || showBack) return;
@@ -63,9 +76,13 @@ export function WordCard({
       Animated.delay(right ? 350 : 650),
       Animated.timing(flip, { toValue: 0.5, duration: 150, easing: Easing.in(Easing.quad), useNativeDriver: true }),
     ]);
-    turn.start(({ finished }) => finished && setShowBack(true));
+    turn.start(({ finished }) => {
+      if (!finished) return;
+      setShowBack(true);
+      if (!enKo && useAppStore.getState().sayWords) sayAloud(word.word);
+    });
     return () => turn.stop();
-  }, [answered, right, learned, showBack, flip, q]);
+  }, [answered, right, learned, showBack, flip, q, word, enKo]);
 
   // The second half starts once the back is drawn, so the front never shows again.
   useEffect(() => {
@@ -83,7 +100,6 @@ export function WordCard({
           { scale: flip.interpolate({ inputRange: [0, 0.5, 1], outputRange: [1, 0.88, 1] }) },
         ],
       };
-  const enKo = q.direction === 'en-ko';
   const bg = !showBack ? colors.accent : right ? colors.cardRight : colors.cardWrong;
   const pickedWord = showBack && answered && !right ? choiceWord(q, item.picked!, WORDS) : undefined;
   const long = q.choices.some((c) => c.length > (enKo ? 18 : 26));
@@ -104,15 +120,17 @@ export function WordCard({
             <View style={styles.promptRow}>
               {!enKo && <PosBadge word={word} on="card" size={26} line={longPrompt ? 34 : 40} />}
               <View style={{ flexShrink: 1 }}>
-                <T
-                  style={enKo ? [styles.word, { fontSize: wordSize(q.prompt) }] : [styles.meaning, longPrompt && styles.meaningLong]}
-                  maxFontSizeMultiplier={1.2}
-                  adjustsFontSizeToFit
-                  numberOfLines={enKo && !isPhrase(word) ? 1 : 4}
-                  accessibilityLanguage={enKo ? 'en-US' : 'ko-KR'}
-                >
-                  {prompt.text}
-                </T>
+                {enKo ? (
+                  <Say text={word.word}>
+                    <T style={[styles.word, { fontSize: wordSize(q.prompt) }]} maxFontSizeMultiplier={1.2} adjustsFontSizeToFit numberOfLines={isPhrase(word) ? 4 : 1} accessibilityLanguage="en-US">
+                      {prompt.text}
+                    </T>
+                  </Say>
+                ) : (
+                  <T style={[styles.meaning, longPrompt && styles.meaningLong]} maxFontSizeMultiplier={1.2} adjustsFontSizeToFit numberOfLines={4} accessibilityLanguage="ko-KR">
+                    {prompt.text}
+                  </T>
+                )}
                 {prompt.note && <T style={[styles.note, { fontSize: 17, lineHeight: 25 }]} maxFontSizeMultiplier={1.2}>{prompt.note}</T>}
               </View>
             </View>
@@ -149,15 +167,17 @@ export function WordCard({
       ) : (
         <>
           <Overflow color={bg} style={{ marginTop: small ? 8 : 14 }}>
-            <T
-              style={[styles.word, { fontSize: isPhrase(word) ? Math.min(word.word.length > 24 ? 28 : 34, wordSize(word.word)) : wordSize(word.word) }]}
-              maxFontSizeMultiplier={1.2}
-              adjustsFontSizeToFit
-              numberOfLines={isPhrase(word) ? 4 : 1}
-              accessibilityLanguage="en-US"
-            >
-              {word.word}
-            </T>
+            <Say text={word.word}>
+              <T
+                style={[styles.word, { fontSize: isPhrase(word) ? Math.min(word.word.length > 24 ? 28 : 34, wordSize(word.word)) : wordSize(word.word) }]}
+                maxFontSizeMultiplier={1.2}
+                adjustsFontSizeToFit
+                numberOfLines={isPhrase(word) ? 4 : 1}
+                accessibilityLanguage="en-US"
+              >
+                {word.word}
+              </T>
+            </Say>
             <View style={styles.backRow}>
               <PosBadge word={word} on="card" size={22} line={27} />
               <View style={{ flex: 1 }}>
@@ -166,7 +186,10 @@ export function WordCard({
               </View>
             </View>
             <View style={[styles.example, small && { marginTop: 14, paddingTop: 14 }]}>
-              <Example sentence={word.example} word={word.word} size={19} color={colors.white} strong={colors.mark} />
+              {/* Not a button for VoiceOver, which reads the sentence itself. */}
+              <Tap accessible={false} onPress={() => sayAloud(word.example)}>
+                <Example sentence={word.example} word={word.word} size={19} color={colors.white} strong={colors.mark} />
+              </Tap>
               {word.exampleKo ? <T style={styles.exampleKo}>{word.exampleKo}</T> : null}
             </View>
             {!right && item.picked !== null && (
@@ -197,6 +220,15 @@ export function WordCard({
         </>
       )}
     </Animated.View>
+  );
+}
+
+/** An English word that is said aloud when tapped. No speaker mark beside it: it didn't suit the card. */
+function Say({ text, children }: { text: string; children: ReactNode }) {
+  return (
+    <Tap accessibilityLabel={`${text}, 발음 듣기`} onPress={() => sayAloud(text)}>
+      {children}
+    </Tap>
   );
 }
 

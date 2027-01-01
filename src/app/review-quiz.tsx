@@ -116,9 +116,9 @@ export default function ReviewQuiz() {
   return (
     <DarkScreen title={over ? '복습 끝' : '복습'} right={close} fill>
       <CardFeed items={visibleFeed(pages)} index={at} onIndex={setAt} pageStyle={styles.page}>
-        {(item, i, { next, still }) =>
+        {(item, i, { next, still, shown }) =>
           item.kind === 'word' ? (
-            <WordCard item={item} onChoose={(c) => still() && choose(i, c)} onNext={next} reviewing />
+            <WordCard item={item} onChoose={(c) => still() && choose(i, c)} onNext={next} reviewing shown={shown} />
           ) : item.kind === 'summary' ? (
             result(item, i, next)
           ) : null
