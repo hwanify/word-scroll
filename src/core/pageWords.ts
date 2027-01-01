@@ -146,6 +146,34 @@ function placed(l: PageLine, words: PageToken[]): boolean {
   return back <= (words.length - 1) * 0.3;
 }
 
+const CUT = '\u0001';
+const cutAll = (parts: string[], at: RegExp, by: string) => parts.flatMap((p) => p.replace(at, by).split(CUT)).filter(Boolean);
+
+/**
+ * A word as the reader gives it, taken apart where marks are stuck to it: "1.abandon",
+ * "abandon[əbǽndən]버리다", "abandon:버리다", "v.버리다", "abandon★★". A comma is left alone:
+ * "DNA, 유전 물질" is a meaning.
+ * `fresh`: nothing Korean came before it on the line, so it can still be the word itself.
+ */
+function unglue(t: string, fresh: boolean): string[] {
+  // Quotes around a word or a phrase: "abandon", "look forward to".
+  const s = t.replace(/^["“‘`]+(?=[A-Za-z])/, '').replace(/(?<=[A-Za-z])["”`]+$/, '');
+  // A number or a mark in front: "1.abandon", "1)abandon", "(1)abandon", "①abandon", "□abandon", "1.버리다".
+  let parts = cutAll([s], /^(\(?\d{1,4}[.)]|[①-⑳❶-❿]|[□☐■▢☑✓✔•·*▶▷※★☆]+)(?=[A-Za-z~(가-힣])/, `$1${CUT}`);
+  // Marks after the word: "abandon★★★".
+  parts = cutAll(parts, /(?<=[A-Za-z])([★☆*✓✔●○■□]+)$/, `${CUT}$1`);
+  // Pronunciation or a part of speech in brackets right after it: "abandon[əbǽndən]", "abandon(v)".
+  parts = cutAll(parts, /(?<=[A-Za-z]{2})(?=\[)/, CUT);
+  parts = cutAll(parts, /(?<=[A-Za-z]{2})(?=\((?:[^)]*[^\x00-\x7F][^)]*|n|v|a(?:dj|dv)?|prep|conj|pron|vt|vi)\.?\))/i, CUT);
+  // And what follows the brackets: "[əbǽndən]버리다", "[동]버리다", "(v)버리다".
+  parts = cutAll(parts, /^([[(【〔<][^\])】〕>]*[\])】〕>])(?=[가-힣A-Za-z~])/, `$1${CUT}`);
+  // A sign between the word and its meaning: "abandon:버리다", "abandon-버리다", "abandon=버리다", "abandon|버리다".
+  if (fresh) parts = cutAll(parts, /^([A-Za-z][A-Za-z'’-]*[A-Za-z])([:=|–—→·-])(?=[가-힣(~[①-⑳ⓐ-ⓩ])/, `$1${CUT}$2${CUT}`);
+  // Nothing between them at all: "abandon버리다", "v.버리다", "ⓥ버리다".
+  if (fresh) parts = cutAll(parts, /^((?:[a-z]{3,}|[A-Z][a-z]{2,})(?=[가-힣])|[a-z]{2,}(?=~[가-힣])|(?:[a-z]{1,4}\.|[ⓐ-ⓩⒶ-Ⓩ]+)(?=[가-힣~(]))/, `$1${CUT}`);
+  return parts;
+}
+
 /** The tokens of each line, in units of the page height, so distances mean the same both ways. */
 function tokensOf(page: Page): { toks: Tok[]; c: number; text: string }[] {
   const aspect = page.width > 0 && page.height > 0 ? page.width / page.height : 0.7;
@@ -165,11 +193,20 @@ function tokensOf(page: Page): { toks: Tok[]; c: number; text: string }[] {
           return { t, x, w: (l.w * textWidth(t)) / Math.max(0.1, whole) };
         });
       }
-      return {
-        c: l.c ?? 1,
-        text: l.text,
-        toks: words.map((w) => ({ t: w.t, x0: w.x * aspect, x1: (w.x + w.w) * aspect, yc: (w.y ?? l.y) + (w.h ?? l.h) / 2, h: w.h ?? l.h })),
-      };
+      const toks: Tok[] = [];
+      let fresh = true;
+      words.forEach((w) => {
+        const parts = unglue(w.t, fresh);
+        if (HANGUL.test(w.t)) fresh = false;
+        const whole = parts.reduce((n, p) => n + textWidth(p), 0) || 1;
+        let at = 0;
+        for (const t of parts) {
+          const x = w.x + (w.w * at) / whole;
+          at += textWidth(t);
+          toks.push({ t, x0: x * aspect, x1: (w.x + (w.w * at) / whole) * aspect, yc: (w.y ?? l.y) + (w.h ?? l.h) / 2, h: w.h ?? l.h });
+        }
+      });
+      return { c: l.c ?? 1, text: l.text, toks };
     });
 }
 
@@ -259,8 +296,6 @@ function posAt(toks: Tok[], i: number): boolean {
   const t = toks[i].t;
   if (!POS_EN.test(t)) return false;
   const next = toks[i + 1]?.t;
-  // "(a) few 조금 있는": in front of a word it is part of the phrase.
-  if (i === 0 && next !== undefined && /^[a-z]{2,}$/.test(next) && !POS_EN.test(next)) return false;
   return /[.:\])>]$/.test(t) || next === undefined || HANGUL.test(next) || POS_EN.test(next) || SENSE_NO.test(next);
 }
 

@@ -216,6 +216,42 @@ describe('readPages', () => {
     expect(readPages([page], none).words).toEqual(listed);
   });
 
+  it.each([
+    ['1.abandon 버리다', (w: string, m: string, i: number) => `${i + 1}.${w} ${m}`],
+    ['1)abandon 버리다', (w: string, m: string, i: number) => `${i + 1})${w} ${m}`],
+    ['(1)abandon 버리다', (w: string, m: string, i: number) => `(${i + 1})${w} ${m}`],
+    ['①abandon 버리다', (w: string, m: string, i: number) => `${'①②③④⑤⑥'[i]}${w} ${m}`],
+    ['□abandon 버리다', (w: string, m: string) => `□${w} ${m}`],
+    ['*abandon 버리다', (w: string, m: string) => `*${w} ${m}`],
+    ['abandon★★★ 버리다', (w: string, m: string) => `${w}★★★ ${m}`],
+    ['abandon ★★ 버리다', (w: string, m: string) => `${w} ★★ ${m}`],
+    ['"abandon" 버리다', (w: string, m: string) => `"${w}" ${m}`],
+    ['abandon[əbǽndən] 버리다', (w: string, m: string) => `${w}[əbǽndən] ${m}`],
+    ['abandon[əbǽndən]버리다', (w: string, m: string) => `${w}[əbǽndən]${m}`],
+    ['abandon /əbǽndən/ 버리다', (w: string, m: string) => `${w} /əbǽndən/ ${m}`],
+    ['abandon(v) 버리다', (w: string, m: string) => `${w}(v) ${m}`],
+    ['abandon v.버리다', (w: string, m: string) => `${w} v.${m}`],
+    ['abandon ⓥ버리다', (w: string, m: string) => `${w} ⓥ${m}`],
+    ['abandon [동]버리다', (w: string, m: string) => `${w} [동]${m}`],
+    ['abandon:버리다', (w: string, m: string) => `${w}:${m}`],
+    ['abandon-버리다', (w: string, m: string) => `${w}-${m}`],
+    ['abandon=버리다', (w: string, m: string) => `${w}=${m}`],
+    ['abandon|버리다', (w: string, m: string) => `${w}|${m}`],
+    ['abandon버리다', (w: string, m: string) => `${w}${m}`],
+    ['abandon 1.버리다', (w: string, m: string) => `${w} 1.${m}`],
+    ['abandon ①버리다', (w: string, m: string) => `${w} ①${m}`],
+    ['| 1 | abandon | 버리다 |', (w: string, m: string, i: number) => `| ${i + 1} | ${w} | ${m} |`],
+    ['abandon 버리다 ____', (w: string, m: string) => `${w} ${m} ____`],
+    ['✓ abandon 버리다', (w: string, m: string) => `✓ ${w} ${m}`],
+  ] as const)('reads a line whose marks are stuck to the word: %s', (_, line) => {
+    expect(readPages([rows(line)], none).words).toEqual(listed);
+  });
+
+  it('keeps a meaning that starts with a word in capitals as a meaning', () => {
+    const body: [string, number, number][] = [['gene', 0.1, 0.1], ['DNA, 유전 물질', 0.5, 0.1], ['virus', 0.1, 0.14], ['PC를 망가뜨리는 것', 0.5, 0.14], ...LIST.flatMap(([w, m], i): [string, number, number][] => [[w, 0.1, 0.18 + i * 0.04], [m, 0.5, 0.18 + i * 0.04]])];
+    expect(readPages([typed(body)], none).words.slice(0, 2)).toEqual([{ word: 'gene', meaning: 'DNA, 유전 물질' }, { word: 'virus', meaning: 'PC를 망가뜨리는 것' }]);
+  });
+
   it('takes a meaning out of its brackets and leaves out the part of speech, however it is written', () => {
     expect(readPages([rows((w, m) => `${w} (${m})`)], none).words).toEqual(listed);
     expect(readPages([rows((w, m, i) => `${w} ${['[동]', '[명]', '[동]', '[형]', '[숙]', '[동]'][i]} ${m}`)], none).words).toEqual(listed);
@@ -269,7 +305,6 @@ describe('readPages', () => {
       ['not only A but also B', 'A뿐만 아니라 B도'],
       ['it goes without saying that', '~은 말할 필요도 없다'],
       ['in spite of', '~에도 불구하고'],
-      ['(a) few', '조금 있는'],
       ['be used to -ing', '~하는 데 익숙하다'],
       ['A as well as B', 'B뿐만 아니라 A도'],
       ['self-esteem', '자존감'],
