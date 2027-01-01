@@ -71,7 +71,7 @@ export function TimeSheet({ rule, onClose }: { rule: keyof TimeRules; onClose: (
             )}
           </View>
           <DMuted style={styles.hint}>{ruleHint(rule, min, wordMin)}</DMuted>
-          <Button label={same ? '그대로 두기' : `${waits(saved, min, now) ? '내일부터 ' : ''}${formatMinutes(min * 60)}으로 바꾸기`} onPress={save} />
+          <Button label={same ? '그대로 두기' : `${waits(rule, saved, min, now) ? '내일부터 ' : ''}${formatMinutes(min * 60)}으로 바꾸기`} onPress={save} />
         </Animated.View>
       </View>
     </Modal>

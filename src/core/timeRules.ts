@@ -13,8 +13,10 @@ export const LOWEST_MAX_MIN = 10;
 export const HIGHEST_MAX_MIN = 24 * 60;
 
 /**
- * One time rule the user picks (minutes). A lower number holds at once. A higher one makes the
- * lock weaker, so it waits until tomorrow: it can't be raised in the moment you want the apps.
+ * One time rule the user picks (minutes). The most that is stored changes at once, up or down:
+ * a higher one opens nothing by itself, it still has to be filled with words. Minutes per word
+ * are time for the same word, so only a lower number holds at once and a higher one waits until
+ * tomorrow: it can't be raised in the moment you want the apps.
  */
 export interface TimeRule {
   min: number;
@@ -50,13 +52,14 @@ function topToday(rule: TimeRule, now: number): number {
 }
 
 /** Whether picking `min` would only start tomorrow. */
-export function waits(rule: TimeRule, min: number, now: number): boolean {
-  return min > topToday(rule, now);
+export function waits(id: keyof TimeRules, rule: TimeRule, min: number, now: number): boolean {
+  return id === 'perWord' && min > topToday(rule, now);
 }
 
-export function changeRule(rule: TimeRule, min: number, now: number): TimeRule {
+export function changeRule(id: keyof TimeRules, rule: TimeRule, min: number, now: number): TimeRule {
+  if (id === 'maxTime') return { min };
   const top = topToday(rule, now);
-  const next = waits(rule, min, now);
+  const next = waits(id, rule, min, now);
   const holds = next ? ruleAt(rule, now) : min;
   return {
     min: holds,

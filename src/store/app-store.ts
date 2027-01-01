@@ -35,7 +35,7 @@ export type LockSync = LockBook;
 interface Actions {
   completeOnboarding(input: { deck: DeckId; level: Level; wordMin: number }): void;
   updateSettings(patch: Partial<Omit<Settings, keyof TimeRules>>): void;
-  /** Minutes per word, or most minutes stored. More of either starts tomorrow. */
+  /** Minutes per word (more of them starts tomorrow), or most minutes stored (at once). */
   setRule(rule: keyof TimeRules, min: number): void;
   /** Save one quiz answer. Returns the seconds of time it added (0 when wrong or full). */
   answer(wordId: string, correct: boolean): number;
@@ -73,7 +73,7 @@ export const useAppStore = create<AppState>()(
 
       updateSettings: (patch) => set(patch),
 
-      setRule: (rule, min) => set({ [rule]: changeRule(get()[rule], min, Date.now()) } as Partial<TimeRules>),
+      setRule: (rule, min) => set({ [rule]: changeRule(rule, get()[rule], min, Date.now()) } as Partial<TimeRules>),
 
       answer: (wordId, correct) => {
         const now = Date.now();
