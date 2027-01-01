@@ -18,6 +18,8 @@ export interface Settings extends TimeRules {
   /** Word book being studied (토익, 수능, 여행 영어, …). */
   deck: DeckId;
   level: Level;
+  /** Say the English word once an answer is picked. Tapping the word says it either way. */
+  sayWords: boolean;
 }
 
 interface Data {
@@ -55,6 +57,7 @@ const defaults: Settings & Data & LockSync = {
   onboarded: false,
   deck: 'toeic',
   level: 'core',
+  sayWords: false,
   ...DEFAULT_RULES,
   study: emptyStudy(),
   time: emptyTime(),
@@ -99,13 +102,14 @@ export const useAppStore = create<AppState>()(
       version: STORE_VERSION,
       migrate: (saved, version) => migrateSaved(saved, version) as unknown as AppState,
       storage: createJSONStorage(() => AsyncStorage),
-      partialize: ({ onboarded, deck, level, perWord, maxTime, study, time, levelAsked, lockSince, lockCounted, lockUntil }) => ({
+      partialize: ({ onboarded, deck, level, sayWords, perWord, maxTime, study, time, levelAsked, lockSince, lockCounted, lockUntil }) => ({
         lockSince,
         lockCounted,
         lockUntil,
         onboarded,
         deck,
         level,
+        sayWords,
         perWord,
         maxTime,
         study,

@@ -11,6 +11,7 @@ import { splitNote } from '@/core/meaning';
 import { choiceWord, isPhrase } from '@/core/quiz';
 import { wordById, WORDS } from '@/core/words';
 import { useReduceMotion } from '@/platform/motion';
+import { sayAloud } from '@/platform/speech';
 import { useAppStore } from '@/store/app-store';
 import { Example } from './Example';
 import { NextHint } from './NextHint';
@@ -63,9 +64,13 @@ export function WordCard({
       Animated.delay(right ? 350 : 650),
       Animated.timing(flip, { toValue: 0.5, duration: 150, easing: Easing.in(Easing.quad), useNativeDriver: true }),
     ]);
-    turn.start(({ finished }) => finished && setShowBack(true));
+    turn.start(({ finished }) => {
+      if (!finished) return;
+      setShowBack(true);
+      if (useAppStore.getState().sayWords) sayAloud(word.word);
+    });
     return () => turn.stop();
-  }, [answered, right, learned, showBack, flip, q]);
+  }, [answered, right, learned, showBack, flip, q, word]);
 
   // The second half starts once the back is drawn, so the front never shows again.
   useEffect(() => {
@@ -149,15 +154,18 @@ export function WordCard({
       ) : (
         <>
           <Overflow color={bg} style={{ marginTop: small ? 8 : 14 }}>
-            <T
-              style={[styles.word, { fontSize: isPhrase(word) ? Math.min(word.word.length > 24 ? 28 : 34, wordSize(word.word)) : wordSize(word.word) }]}
-              maxFontSizeMultiplier={1.2}
-              adjustsFontSizeToFit
-              numberOfLines={isPhrase(word) ? 4 : 1}
-              accessibilityLanguage="en-US"
-            >
-              {word.word}
-            </T>
+            {/* No speaker mark: the card stays as plain as it was. 설정 says the word can be tapped. */}
+            <Tap accessibilityLabel={`${word.word}, 누르면 읽어 줘요`} onPress={() => sayAloud(word.word)}>
+              <T
+                style={[styles.word, { fontSize: isPhrase(word) ? Math.min(word.word.length > 24 ? 28 : 34, wordSize(word.word)) : wordSize(word.word) }]}
+                maxFontSizeMultiplier={1.2}
+                adjustsFontSizeToFit
+                numberOfLines={isPhrase(word) ? 4 : 1}
+                accessibilityLanguage="en-US"
+              >
+                {word.word}
+              </T>
+            </Tap>
             <View style={styles.backRow}>
               <PosBadge word={word} on="card" size={22} line={27} />
               <View style={{ flex: 1 }}>
@@ -166,7 +174,10 @@ export function WordCard({
               </View>
             </View>
             <View style={[styles.example, small && { marginTop: 14, paddingTop: 14 }]}>
-              <Example sentence={word.example} word={word.word} size={19} color={colors.white} strong={colors.mark} />
+              {/* Not a button for VoiceOver, which reads the sentence itself. */}
+              <Tap accessible={false} onPress={() => sayAloud(word.example)}>
+                <Example sentence={word.example} word={word.word} size={19} color={colors.white} strong={colors.mark} />
+              </Tap>
               {word.exampleKo ? <T style={styles.exampleKo}>{word.exampleKo}</T> : null}
             </View>
             {!right && item.picked !== null && (
