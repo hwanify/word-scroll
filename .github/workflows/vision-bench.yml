@@ -33,6 +33,8 @@ jobs:
           mkdir -p "$RUNNER_TEMP/render" && cd "$RUNNER_TEMP/render"
           npm init -y > /dev/null
           npm install playwright@1 > /dev/null
+          # Handwriting, for the notebook pages (see FONTS in pages.js).
+          npm install @fontsource/gaegu @fontsource/nanum-pen-script @fontsource/hi-melody @fontsource/gamja-flower @fontsource/caveat @fontsource/indie-flower @fontsource/poor-story @fontsource/shadows-into-light @fontsource/east-sea-dokdo @fontsource/reenie-beanie @fontsource/yeon-sung > /dev/null
           npx playwright install chromium
           cp "$GITHUB_WORKSPACE"/scripts/vision-bench/{pages.js,sets.json} .
           node pages.js "$RUNNER_TEMP/pages"

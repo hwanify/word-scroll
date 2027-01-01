@@ -43,6 +43,22 @@ export interface Page {
   english?: { lines: PageLine[]; odd?: string[] };
 }
 
+/** What the built-in word books and a dictionary know, for mending what the reader got wrong. */
+export interface Lexicon {
+  /** The meaning a built-in book gives a word. */
+  meaningOf: (word: string) => string | undefined;
+  /** The built-in words spelled almost like it (two letters apart at most), nearest first. */
+  near?: (word: string) => string[];
+  /** The built-in words that have this sense. */
+  withSense?: (sense: string) => string[];
+  /** The word as a built-in book writes it: "Monday" for "monday". */
+  written?: (word: string) => string | undefined;
+  /** How common an English word is, 0 for the most common; undefined when it is no word. */
+  step?: (word: string) => number | undefined;
+  /** The English words within `most` letters of it, nearest first, the more common first among equals. */
+  spelled?: (word: string, most: number) => { word: string; apart: number; step: number }[];
+}
+
 export interface Found {
   word: string;
   /** Empty when the page had none and no built-in word book has the word. */
@@ -210,6 +226,18 @@ function tokensOf(page: Page): { toks: Tok[]; c: number; text: string }[] {
           return { t, x, w: (l.w * textWidth(t)) / Math.max(0.1, whole) };
         });
       }
+      // "n   applicant": a letter in the margin, read into the line of the word. The reader
+      // stretches its box over the space between them; it is as wide as a letter.
+      const first = words[0];
+      if (words.length >= 2 && first.t.length <= 3 && !HANGUL.test(first.t)) {
+        const others = words.slice(1).filter((w) => w.t.length >= 3 && !HANGUL.test(w.t));
+        const unit = median(others.map((w) => w.w / textWidth(w.t)));
+        if (others.length > 0 && first.w > unit * textWidth(first.t) * 2.2) {
+          // A letter or a tick there is no part of the word; anything else ("=", "1.") keeps its meaning.
+          const stray = /^([A-Za-z]{1,2}(\/[A-Za-z]{1,2})?[.,]?|["'*~•·^`]+)$/.test(first.t);
+          words = stray ? words.slice(1) : [{ ...first, w: unit * textWidth(first.t) * 1.1 }, ...words.slice(1)];
+        }
+      }
       const toks: Tok[] = [];
       let fresh = true;
       words.forEach((w) => {
@@ -259,10 +287,12 @@ function isTight(lines: { toks: Tok[] }[]): boolean {
 /**
  * The turn of the page in the photo, in radians: the angle at which the words fall into the
  * fewest, fullest rows. A page turned by 2 degrees moves the end of a line a whole row down.
+ * `toward`: where the turn is expected. A list of words beside their meanings falls into rows
+ * just as well when turned the other way, each word in the row of the meaning above it; of two
+ * such turns the one nearer to the expected one is taken.
  */
-function skewOf(marks: { along: number; across: number }[], em: number): number {
-  let best = 0;
-  let bestScore = -1;
+function skewOf(marks: { along: number; across: number }[], em: number, toward?: number): number {
+  const tried: { deg: number; score: number }[] = [];
   for (let deg = -7; deg <= 7; deg += 0.25) {
     const slope = Math.tan((deg * Math.PI) / 180);
     const rows = new Map<number, number>();
@@ -272,13 +302,20 @@ function skewOf(marks: { along: number; across: number }[], em: number): number 
     }
     let score = 0;
     for (const n of rows.values()) score += n * n;
-    // Among equals the smaller turn wins.
-    if (score > bestScore || (score === bestScore && Math.abs(deg) < Math.abs(best))) {
-      best = deg;
-      bestScore = score;
+    tried.push({ deg, score });
+  }
+  // Among equals the smaller turn wins.
+  let best = tried[0];
+  for (const t of tried) if (t.score > best.score || (t.score === best.score && Math.abs(t.deg) < Math.abs(best.deg))) best = t;
+  if (toward !== undefined) {
+    const want = (toward * 180) / Math.PI;
+    for (let i = 0; i < tried.length; i++) {
+      const t = tried[i];
+      const peak = t.score >= (tried[i - 1]?.score ?? 0) && t.score >= (tried[i + 1]?.score ?? 0);
+      if (peak && t.score >= best.score * 0.9 && Math.abs(t.deg - best.deg) >= 1.5 && Math.abs(t.deg - want) + 1 < Math.abs(best.deg - want)) best = t;
     }
   }
-  return (best * Math.PI) / 180;
+  return (best.deg * Math.PI) / 180;
 }
 
 function cellOf(toks: Tok[], kind: Cell['kind'], c: number): Cell {
@@ -527,7 +564,9 @@ export function cleanMeaning(raw: string): string {
 
 /** A word as it should be saved: "abandon," -> "abandon". */
 export function cleanWord(raw: string): string {
-  return raw
+  // "qualification)": a stroke of the pen read as a bracket.
+  const stray = /\)/.test(raw) && !/\(/.test(raw) ? raw.replace(/\)/g, '') : /\(/.test(raw) && !/\)/.test(raw) ? raw.replace(/\(/g, '') : raw;
+  return stray
     .replace(/[’]/g, "'")
     .replace(/\s+/g, ' ')
     .replace(/^[^A-Za-z~(-]+|^-(?![A-Za-z])/g, '')
@@ -552,6 +591,8 @@ function runsOn(up: Cell, down: Cell, em: number): boolean {
 interface Entry {
   word: Cell;
   meanings: Cell[];
+  /** A meaning whose word the reader missed: `word` only says where it stands. */
+  lost?: boolean;
 }
 
 /** The end of a Korean word, alone at the start of a line: the word began on the line above. */
@@ -569,7 +610,7 @@ function inRows(cells: Cell[]): Cell[] {
 }
 
 /** Words beside their meanings (lists, tables, word books): which meaning lines go with which word. */
-function pairBeside(heads: Cell[], cells: Cell[], em: number, give: (m: Cell, to: Cell) => void): void {
+function pairBeside(heads: Cell[], cells: Cell[], em: number, give: (m: Cell, to: Cell) => void, orphan?: (m: Cell, by: Cell) => boolean): void {
   // Columns of headwords: words above one another.
   const cols: Cell[][] = [];
   for (const h of heads) {
@@ -631,6 +672,10 @@ function pairBeside(heads: Cell[], cells: Cell[], em: number, give: (m: Cell, to
     const bounds = [col[0].yc - up, ...cuts, col[col.length - 1].yc + down];
 
     const given: Cell[] = zone.filter((z) => z.owner && isHead.has(z.owner));
+    // How far apart the entries stand, and how long a line of meaning gets.
+    const pitch = col.length >= 4 ? median(col.slice(1).map((h, i) => h.yc - col[i].yc)) : 0;
+    const widths = zone.filter((m) => m.kind === 'meaning').map((m) => m.x1 - m.x0).sort((x, y) => x - y);
+    const widest = widths[Math.floor(widths.length * 0.9)] ?? 0;
     for (const z of zone) {
       if (z.kind !== 'meaning' || z.owner) continue;
       // The translation of an example, right under it.
@@ -645,6 +690,19 @@ function pairBeside(heads: Cell[], cells: Cell[], em: number, give: (m: Cell, to
         to = above[above.length - 1]?.owner;
       }
       if (!to) continue;
+      // A row of its own where a word should stand and none was read: the meaning of a word
+      // the reader missed, not more of the meaning above or below.
+      if (orphan && pitch > 0 && Math.abs(z.yc - to.yc) > pitch * 0.8 && !col.some((h) => Math.abs(h.yc - z.yc) < pitch * 0.6)) {
+        const first = z.toks[0];
+        const more = ENDING.test(first.t) || SENSE_NO.test(first.t) || /^[(①-⑳❶-❿]/.test(first.t) || POS_EN.test(first.t) || POS_KO.test(first.t);
+        const own = zone.find((m) => m !== z && m.kind === 'meaning' && Math.abs(m.yc - to.yc) < pitch * 0.35);
+        // The line above is a short one: this one did not run over from it.
+        const above = z.yc > to.yc ? [...zone].reverse().find((m) => m.kind === 'meaning' && m.yc < z.yc - em * 0.3) : undefined;
+        // And that line is the entry's own, one row up: a third line of a long meaning is no word's.
+        const fits = !above || (above === own && Math.abs(z.yc - to.yc) < pitch * 1.4 && above.x1 - above.x0 + em * 0.6 + (first.x1 - first.x0) <= widest * 1.15);
+        // "죽다,": a comma at the end of the entry's line says more of it follows.
+        if (!more && own && !/[,·/]$/.test(own.text.trim()) && fits && orphan(z, to)) continue;
+      }
       give(z, to);
       given.push(z);
     }
@@ -677,63 +735,182 @@ function pairBelow(heads: Cell[], cells: Cell[], em: number, under: (w: Cell, m:
 
 interface Read {
   title?: string;
+  /** `word` is empty for a meaning whose word the reader missed. */
   entries: { word: string; meaning: string; c: number; odd: boolean }[];
 }
 
 type Line = { toks: Tok[]; c: number; text: string };
 
 /**
- * The page with the English words the first reading got wrong taken from the English-only
- * reading: a word no spelling check knows, where the other reading has, in the same place,
- * words it does know. "fask" becomes "flask", "sensa tion" "sensation".
+ * The page with its English words taken from the English-only reading where that one reads
+ * them better. Reading Korean first, the reader misspells English words ("fask"), takes
+ * handwriting apart ("ap plicant") and writes capitals that aren't there ("Salary"); reading
+ * English only, it loses the Korean but gets these right. A word comes from the second
+ * reading when the spelling check knows it there and the first reading has, in the same
+ * place, the same letters in pieces or in capitals, or a word the check doesn't know that
+ * differs by a letter or two. A word only the second reading saw at all is added.
  */
 export function withEnglish(page: Page): Page {
   const second = page.english;
-  if (!second || !page.odd?.length) return page;
+  if (!second) return page;
   const letters = (t: string) => t.replace(/[^A-Za-z]/g, '').toLowerCase();
-  const odd = new Set(page.odd.map((w) => w.toLowerCase()));
+  const odd = new Set((page.odd ?? []).map((w) => w.toLowerCase()));
   const oddThere = new Set((second.odd ?? []).map((w) => w.toLowerCase()));
-  const there = second.lines.flatMap((l) => (l.words ?? []).map((w) => ({ t: w.t, x0: w.x, x1: w.x + w.w, yc: (w.y ?? l.y) + (w.h ?? l.h) / 2, h: w.h ?? l.h })));
-  const fixed: string[] = [];
-  const lines = page.lines.map((l) => {
-    if (!l.words?.length) return l;
-    const used = new Set<number>();
-    const words = l.words.flatMap((w, i) => {
-      const key = letters(w.t);
-      if (used.has(i)) return [];
-      if (!odd.has(key) || HANGUL.test(w.t) || /^[\[(/]|[\])/]$/.test(w.t)) return [w];
-      // "sensa tion": the pieces of one word, when the next one is odd or short.
-      const next = l.words![i + 1];
-      const span = next && !HANGUL.test(next.t) && letters(next.t).length <= 4 && next.x - (w.x + w.w) < (w.h ?? l.h) ? { ...w, w: next.x + next.w - w.x } : w;
-      const pick = (of: typeof w) => {
-        const yc = (of.y ?? l.y) + (of.h ?? l.h) / 2;
-        const h = of.h ?? l.h;
-        return there.filter((o) => Math.abs(o.yc - yc) < Math.max(h, o.h) * 0.5 && Math.min(o.x1, of.x + of.w) - Math.max(o.x0, of.x) > Math.min(o.x1 - o.x0, of.w) * 0.6).sort((a, b) => a.x0 - b.x0);
-      };
-      const good = (found: typeof there) => found.length === 1 && /^[A-Za-z'’-]+$/.test(found[0].t) && letters(found[0].t).length >= 3 && !oddThere.has(letters(found[0].t));
-      const joinedUp = span !== w ? pick(span) : [];
-      if (good(joinedUp) && letters(joinedUp[0].t).startsWith(key.slice(0, 2))) {
-        used.add(i + 1);
-        fixed.push(key);
-        return [{ ...span, t: joinedUp[0].t }];
+  type Placed = { t: string; x0: number; x1: number; yc: number; h: number; line: number; at: number };
+  const place = (lines: PageLine[]) => lines.flatMap((l, line) => (l.words ?? []).map((w, at) => ({ t: w.t, x0: w.x, x1: w.x + w.w, yc: (w.y ?? l.y) + (w.h ?? l.h) / 2, h: w.h ?? l.h, line, at })));
+  const here: Placed[] = place(page.lines);
+  const level = (a: Placed, b: Placed) => Math.abs(a.yc - b.yc) < Math.max(a.h, b.h) * 0.5;
+  // What changes, by line: the word that takes the place of the tokens from `at` to `to`.
+  const swaps = new Map<number, { at: number; to: number; t: string }[]>();
+  const taken = new Set<Placed>();
+  const fixed = new Set<string>();
+  const added: PageLine[] = [];
+  second.lines.forEach((l, line) => {
+    (l.words ?? []).forEach((w, at) => {
+      // A tick stuck to it goes. Not a bracket: "(slut)" is how the reader takes pronunciation.
+      const t = w.t.replace(/^["'“”‘’`*•·~^]+|["'“”‘’`*•·~^.,]+$/g, '');
+      const key = letters(t);
+      if (!/^[A-Za-z'’-]+$/.test(t) || key.length < 3 || oddThere.has(key)) return;
+      const e: Placed = { t, x0: w.x, x1: w.x + w.w, yc: (w.y ?? l.y) + (w.h ?? l.h) / 2, h: w.h ?? l.h, line, at };
+      const beside = here.filter((k) => level(k, e) && Math.min(k.x1, e.x1) - Math.max(k.x0, e.x0) > 0);
+      // Their boxes don't touch at all, with a margin: the first reading gives a whole line one height.
+      const near = (k: Placed) => Math.abs(k.yc - e.yc) < (k.h + e.h) * 0.75 && Math.min(k.x1, e.x1) - Math.max(k.x0, e.x0) > -e.h;
+      if (beside.length === 0) {
+        // And it stands by itself: a word of a list, not one of a sentence.
+        if (here.some(near) || (l.words ?? []).length > 2) return;
+        // Nothing stands there in the first reading: a word it did not see.
+        added.push({ text: t, x: e.x0, y: e.yc - e.h / 2, w: e.x1 - e.x0, h: e.h, c: l.c, words: [{ t, x: e.x0, w: e.x1 - e.x0, y: e.yc - e.h / 2, h: e.h }] });
+        return;
       }
-      const found = pick(w);
-      if (!good(found)) return [w];
-      // The same word, but for a letter or two: not another word that stands there.
-      const a = key;
-      const b = letters(found[0].t);
-      let same = 0;
-      while (same < a.length && same < b.length && a[same] === b[same]) same++;
-      let end = 0;
-      while (end < a.length - same && end < b.length - same && a[a.length - 1 - end] === b[b.length - 1 - end]) end++;
-      if (Math.max(a.length, b.length) - same - end > Math.max(2, Math.floor(b.length / 3))) return [w];
-      fixed.push(key);
-      return [{ ...w, t: found[0].t }];
+      // A sign beside the word ("= scope,") stays where it is.
+      const under = beside.filter((k) => !taken.has(k) && /[A-Za-z]/.test(k.t) && Math.min(k.x1, e.x1) - Math.max(k.x0, e.x0) > (k.x1 - k.x0) * 0.5).sort((a, b) => a.x0 - b.x0);
+      if (under.length === 0 || under.some((k) => k.line !== under[0].line || HANGUL.test(k.t) || /^[\[(/]|[\])/]$/.test(k.t))) return;
+      if (under[under.length - 1].at - under[0].at !== under.length - 1) return;
+      const theirs = under.map((k) => letters(k.t)).join('');
+      const strange = under.some((k) => odd.has(letters(k.t)));
+      let put: string | undefined;
+      if (under.length === 1 && under[0].t === t) return;
+      // What is stuck to the word in the first reading stays: "(apply", "scope,".
+      const whole = (word: string) => /^[^A-Za-z]*/.exec(under[0].t)![0] + word + /[^A-Za-z]*$/.exec(under[under.length - 1].t)![0];
+      if (theirs === key) {
+        // The same letters: in pieces, or with capitals that the other reading doesn't see. A
+        // line of many words is a sentence, and a sentence starts with a capital.
+        const wordy = (page.lines[under[0].line].words ?? []).filter((k) => /^[A-Za-z'’-]{2,}[.,!?]?$/.test(k.t)).length > 3;
+        if (under.length > 1) put = whole(t);
+        else if (t === t.toLowerCase() && /[A-Z]/.test(under[0].t) && !wordy) put = under[0].t.toLowerCase();
+      } else if (strange && under.length === 1 && Math.min(under[0].x1, e.x1) - Math.max(under[0].x0, e.x0) > Math.max(under[0].x1 - under[0].x0, e.x1 - e.x0) * 0.7) {
+        // One word in the very place of one the spelling check doesn't know: "dstior" is "vacancy".
+        put = whole(t);
+      } else if (strange) {
+        // The same word, but for a letter or two: not another word that stands there.
+        let same = 0;
+        while (same < theirs.length && same < key.length && theirs[same] === key[same]) same++;
+        let end = 0;
+        while (end < theirs.length - same && end < key.length - same && theirs[theirs.length - 1 - end] === key[key.length - 1 - end]) end++;
+        if (Math.max(theirs.length, key.length) - same - end <= Math.max(2, Math.floor(key.length / 3))) put = whole(t);
+      }
+      if (put === undefined) return;
+      for (const k of under) {
+        taken.add(k);
+        fixed.add(letters(k.t));
+      }
+      const list = swaps.get(under[0].line) ?? [];
+      list.push({ at: under[0].at, to: under[under.length - 1].at, t: put });
+      swaps.set(under[0].line, list);
+    });
+  });
+  if (swaps.size === 0 && added.length === 0) return page;
+  const lines = page.lines.map((l, i) => {
+    const list = swaps.get(i);
+    if (!list || !l.words) return l;
+    const words = l.words.flatMap((w, at) => {
+      const swap = list.find((x) => at >= x.at && at <= x.to);
+      if (!swap) return [w];
+      if (at !== swap.at) return [];
+      const last = l.words![swap.to];
+      return [{ ...w, t: swap.t, w: last.x + last.w - w.x }];
     });
     return { ...l, words, text: words.map((w) => w.t).join(' ') };
   });
-  const gone = new Set(fixed);
-  return { ...page, lines, odd: page.odd.filter((w) => !gone.has(w.toLowerCase())) };
+  return { ...page, lines: [...lines, ...added], odd: (page.odd ?? []).filter((w) => !fixed.has(w.toLowerCase())) };
+}
+
+/**
+ * The page with the words put together that the reader took apart, as it does with
+ * handwriting: "em Ploy ment", "Perfor mance", "re commendation", "part- time". Pieces side by
+ * side become one word when together they are an English word and apart they are not, or
+ * are rarer ones ("pro", "mote"); or when together they are nearly a word and neither is
+ * one apart ("requir emert"; not "silent alo", a word and how it is said). Only on lines of a
+ * few words: a sentence is left as it is read.
+ */
+export function pieced(page: Page, lex: Lexicon): Page {
+  if (!lex.step) return page;
+  const step = (t: string) => lex.step!(t) ?? (lex.meaningOf(t) !== undefined ? 3 : undefined);
+  const plain = (t: string) => /^[A-Za-z]+$/.test(t);
+  const gone = new Set<string>();
+  const strange = new Set<string>();
+  let changed = false;
+  const lines = page.lines.map((l) => {
+    const words = l.words;
+    if (!words || words.length < 2 || words.filter((w) => /^[A-Za-z'’-]+[.,!?]?$/.test(w.t)).length > 4) return l;
+    const out: PageToken[] = [];
+    const put = (from: number, to: number, t: string) => {
+      const last = words[to];
+      for (let k = from; k <= to; k++) gone.add(words[k].t.toLowerCase());
+      out.push({ ...words[from], t, w: last.x + last.w - words[from].x });
+      changed = true;
+    };
+    for (let i = 0; i < words.length; i++) {
+      const a = words[i];
+      const b = words[i + 1];
+      // "full -time", "part- time", "full - time": the hyphen holds them together.
+      if (b && /^[A-Za-z]+-?$/.test(a.t) && /^-?[A-Za-z]+$/.test(b.t) && (a.t.endsWith('-') || b.t.startsWith('-')) && !(a.t.endsWith('-') && b.t.startsWith('-'))) {
+        put(i, i + 1, a.t + b.t);
+        i++;
+        continue;
+      }
+      // Small letters only: "Test - Unit 4" is a heading.
+      if (b && words[i + 2] && /^[a-z]+$/.test(a.t) && b.t === '-' && /^[a-z]+$/.test(words[i + 2].t)) {
+        put(i, i + 2, `${a.t}-${words[i + 2].t}`);
+        i += 2;
+        continue;
+      }
+      if (!plain(a.t)) {
+        out.push(a);
+        continue;
+      }
+      let done = false;
+      for (let n = Math.min(4, words.length - i); n >= 2 && !done; n--) {
+        const parts = words.slice(i, i + n);
+        if (!parts.every((p) => plain(p.t))) continue;
+        // "emPloyment": a capital inside is the reader's.
+        const whole = parts[0].t + parts.slice(1).map((p) => p.t.toLowerCase()).join('');
+        const steps = parts.map((p) => step(p.t));
+        const known = step(whole);
+        const apart = steps.some((x) => x === undefined);
+        const rarest = Math.max(...steps.map((x) => x ?? 0));
+        if (known !== undefined ? apart || known < rarest : false) {
+          put(i, i + n - 1, whole);
+          i += n - 1;
+          done = true;
+        } else if (known === undefined && steps.every((x) => x === undefined) && n === 2 && parts.every((p) => p.t.length >= 2) && lex.spelled) {
+          // Nearly a word, and a longer one than either piece.
+          const most = whole.length >= 8 ? 2 : 1;
+          const longest = Math.max(...parts.map((p) => p.t.length));
+          if (lex.spelled(whole, most).some((o) => o.word.length >= longest + 2)) {
+            put(i, i + 1, whole);
+            strange.add(whole.toLowerCase());
+            i++;
+            done = true;
+          }
+        }
+      }
+      if (!done) out.push(a);
+    }
+    return out.length === words.length ? l : { ...l, words: out, text: out.map((w) => w.t).join(' ') };
+  });
+  if (!changed) return page;
+  return { ...page, lines, odd: [...(page.odd ?? []).filter((w) => !gone.has(w.toLowerCase())), ...strange] };
 }
 
 /**
@@ -780,10 +957,17 @@ function readPage(page: Page): Read {
   const em = median(all.map((t) => t.h));
   if (all.length === 0 || em <= 0) return { entries: [] };
 
-  // Straighten the page.
+  // Straighten the page. Where the lines start tells which way it is turned: a column of
+  // words leans as much as its rows do, the other way.
+  const startOf = (l: Line) => l.toks.reduce((a, b) => (b.x0 < a.x0 ? b : a));
+  const leaning = skewOf(
+    lines.filter((l) => l.toks.length > 0).map((l) => ({ along: startOf(l).yc, across: startOf(l).x0 })),
+    em,
+  );
   const turn = skewOf(
     all.map((t) => ({ along: (t.x0 + t.x1) / 2, across: t.yc })),
     em,
+    -leaning,
   );
   const cos = Math.cos(turn);
   const sin = Math.sin(turn);
@@ -864,6 +1048,19 @@ function readPage(page: Page): Read {
           for (const m of cells) if (m.owner === w) m.kind = 'other';
         }
       }
+    }
+  }
+
+  // "n", "v", "n/v" in the margin beside each word, as a notebook has them: a column of
+  // nothing but a letter or two, left of the words.
+  {
+    const mark = (w: Cell) => w.toks.length === 1 && w.text.length <= 3 && w.text.replace(/[^A-Za-z]/g, '').length <= 2;
+    const list = cells.filter((c) => c.kind === 'word');
+    for (const w of list) {
+      if (!mark(w) || cells.some((m) => m.owner === w)) continue;
+      const beside = list.some((o) => !mark(o) && level(o, w) && o.x0 > w.x1 && o.x0 - w.x1 < em * 6);
+      const column = list.filter((o) => Math.abs(o.x0 - w.x0) < em * 1.5);
+      if (beside && column.every(mark)) w.kind = 'other';
     }
   }
 
@@ -953,7 +1150,14 @@ function readPage(page: Page): Read {
     entries.get(to)?.meanings.push(m);
   };
   if (stacked) pairBelow(heads, cells, em, under, give);
-  else pairBeside(heads, cells, em, give);
+  else
+    pairBeside(heads, cells, em, give, (m, by) => {
+      // It stands where the word would: an entry without a word, in the place of `by`.
+      const at = { ...m, x0: by.x0, x1: by.x1, lead: by.lead };
+      entries.set(at, { word: at, meanings: [m], lost: true });
+      m.owner = at;
+      return true;
+    });
 
   // On a page of words with meanings, a word without one that stands out of line with the
   // others is not an entry: a piece of an example, a label.
@@ -976,13 +1180,13 @@ function readPage(page: Page): Read {
   }
 
   // "Abandon", "ABILITY": a page that writes every word with capitals means plain words.
-  const single = order.filter((e) => e.word.toks.length === 1).map((e) => e.word.text);
+  const single = order.filter((e) => !e.lost && e.word.toks.length === 1).map((e) => e.word.text);
   const capped = single.filter((w) => /^[A-Z]/.test(w)).length;
   const lower = single.length >= 5 && capped >= single.length * 0.7;
   return {
     title,
     entries: order.map((e) => {
-      const word = cleanWord(e.word.text);
+      const word = e.lost ? '' : cleanWord(e.word.text);
       // A meaning cut by the end of its line in the middle of a word: "최소주" + "의", "필연적" + "으로".
       const parts: string[] = [];
       let last: Cell | undefined;
@@ -993,7 +1197,7 @@ function readPage(page: Page): Read {
         else parts.push(m.text);
         last = m;
       }
-      const strange = e.word.toks.some((t) => odd.has(t.t.replace(/[^A-Za-z]/g, '').toLowerCase()));
+      const strange = !e.lost && e.word.toks.some((t) => odd.has(t.t.replace(/[^A-Za-z]/g, '').toLowerCase()));
       return { word: lower ? word.toLowerCase() : word, meaning: cleanMeaning(parts.join(' ')), c: Math.min(e.word.c, ...e.meanings.map((m) => m.c)), odd: strange };
     }),
   };
@@ -1087,6 +1291,9 @@ function repaired(word: string, paged: string, odd: boolean, meaningOf: (word: s
   for (const o of all) {
     if (size <= 4 && stretch(word, o) > 1) continue;
     if (!strange && own === undefined && !slip(word, o)) continue;
+    // A word the books have changes by one letter ("pear" for "pearl"), and not into another
+    // way of writing itself: "resume" is not "résumé", nor "requirement" "requirements".
+    if (own !== undefined && !/\s/.test(word.trim()) && (stretch(word, o) !== 1 || /[^\x00-\x7F]/.test(o) || lettersOf(o) === `${lettersOf(word)}s` || lettersOf(word) === `${lettersOf(o)}s`)) continue;
     const score = agrees(paged, meaningOf(o) ?? '');
     if (score > most) {
       most = score;
@@ -1107,6 +1314,9 @@ function respaced(paged: string, known: string | undefined): string {
   if (!known) return paged;
   const theirs = known.split(/[,;]/).map((p) => p.trim());
   const flat = (p: string) => p.replace(/\s/g, '');
+  // "성과 공연": the comma between two senses of the book, lost in reading.
+  const words = paged.split(/\s+/);
+  if (words.length >= 2 && !/[,;]/.test(paged) && !theirs.some((t) => flat(t) === flat(paged)) && words.every((w) => theirs.some((t) => flat(t) === w))) return words.join(', ');
   return paged
     .split(/([,;]\s*)/)
     .map((p, i) => (i % 2 ? p : (theirs.find((t) => t !== p && flat(t) === flat(p)) ?? p)))
@@ -1149,39 +1359,190 @@ function mended(paged: string, known: string | undefined): string {
   return parts.join('');
 }
 
+/** How many letters to add, drop or change to turn one string into the other. */
+function editsApart(a: string[] | string, b: string[] | string): number {
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const row = [i];
+    for (let j = 1; j <= b.length; j++) row.push(Math.min(prev[j] + 1, row[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)));
+    prev = row;
+  }
+  return prev[b.length];
+}
+
+/**
+ * The word a meaning names, for a word the reader could not spell: a built-in word with a
+ * sense of the page whose letters are like the ones read. "reatit 채용하다" is "recruit",
+ * "de par 부서" is "department". With every sense of the page its own, fewer letters need to
+ * fit: "pph 지원하다, 적용하다" is "apply".
+ */
+function meant(word: string, paged: string, lex: Lexicon): string | undefined {
+  const mine = senses(paged);
+  const x = lettersOf(word);
+  if (!lex.withSense || mine.length === 0 || x.length < 2) return undefined;
+  const hits = new Map<string, number>();
+  for (const sense of mine) for (const w of new Set(lex.withSense(sense))) hits.set(w, (hits.get(w) ?? 0) + 1);
+  const found: { word: string; far: number }[] = [];
+  for (const [w, n] of hits) {
+    const y = lettersOf(w);
+    if (y === x || y.length < 3) continue;
+    const far = editsApart(x, y) / Math.max(x.length, y.length);
+    const starts = x.length >= 4 && y.startsWith(x);
+    const every = mine.length >= 2 && n === mine.length;
+    if (far <= (every ? 0.7 : 0.5) || starts) found.push({ word: w, far: starts ? Math.min(far, 0.25) : far });
+  }
+  found.sort((a, b) => a.far - b.far);
+  // One word, or one that fits clearly better than the next.
+  return found.length > 0 && (found.length === 1 || found[1].far - found[0].far >= 0.15) ? found[0].word : undefined;
+}
+
+/**
+ * A word no dictionary has, as the one English word spelled almost like it: "collengue" is
+ * "colleague". A guess, so the word stays marked for a look. Nothing when two words are as
+ * near ("salard": "salad", "salary").
+ */
+function respelled(word: string, lex: Lexicon): string | undefined {
+  const x = lettersOf(word);
+  if (!lex.spelled || x.length < 5 || !/^[A-Za-z]+$/.test(word.trim())) return undefined;
+  const found = lex.spelled(x, x.length >= 8 ? 2 : 1);
+  if (found.length === 0) return undefined;
+  const rivals = found.filter((o) => o.apart === found[0].apart);
+  if (rivals.length > 1 && rivals[1].step <= rivals[0].step + 1) return undefined;
+  return found[0].word;
+}
+
+const CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+const JUNG = 'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ';
+const JONG = ' ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ';
+/** The strokes of Korean letters: "경험" is ㄱㅕㅇㅎㅓㅁ. Readers get one of them wrong, not the whole letter. */
+function strokes(text: string): string[] {
+  const out: string[] = [];
+  for (const ch of text) {
+    const code = ch.charCodeAt(0) - 0xac00;
+    if (code < 0 || code > 11171) {
+      out.push(ch);
+      continue;
+    }
+    out.push(CHO[Math.floor(code / 588)], JUNG[Math.floor((code % 588) / 28)]);
+    if (code % 28) out.push(JONG[code % 28]);
+  }
+  return out;
+}
+
+/**
+ * A meaning with the senses the reader got a stroke or two wrong taken from a built-in book
+ * that has the word: "가험" is "경험", "자격, 자격요전" "자격, 자격요건", "신입1원" "신입사원".
+ * A sense that is a meaning of some word is left alone: the page may mean just that.
+ */
+function healed(paged: string, known: string | undefined, lex: Lexicon): string {
+  // Without the senses of all the books nothing tells a misread sense from another wording.
+  if (!known || !paged || !lex.withSense) return paged;
+  const count = (t: string) => [...t].length;
+  const parts = paged.split(/([,;]\s*)/);
+  const whole = known.split(/[,;]/).map((p) => p.trim());
+  const theirs = whole.map(bare);
+  const mine = parts.map((p, i) => (i % 2 ? '' : bare(p)));
+  for (let i = 0; i < parts.length; i += 2) {
+    const sense = mine[i];
+    if (!sense || theirs.includes(sense) || lex.withSense(sense).length > 0) continue;
+    const mineStrokes = strokes(sense);
+    let best = -1;
+    let least = Infinity;
+    theirs.forEach((t, j) => {
+      // As many letters, or one more or fewer with the others in place ("소하다" for "소멸하다",
+      // "면신진대사" for "신진대사"): "전임의" is not "전일제의".
+      if (mine.includes(t) || Math.abs(count(t) - count(sense)) > 1) return;
+      if (count(t) !== count(sense)) {
+        const [short, long] = count(t) < count(sense) ? [[...t], [...sense]] : [[...sense], [...t]];
+        if (!long.some((_, k) => long.filter((__, m) => m !== k).join('') === short.join(''))) return;
+      }
+      const theirStrokes = strokes(t);
+      const far = editsApart(mineStrokes, theirStrokes);
+      if (far <= Math.max(1, Math.floor(Math.max(mineStrokes.length, theirStrokes.length) * 0.4)) && far < least) {
+        least = far;
+        best = j;
+      }
+    });
+    if (best >= 0) {
+      parts[i] = whole[best];
+      mine[i] = theirs[best];
+    }
+  }
+  return parts.join('');
+}
+
 /**
  * Every word of the photographed pages, once each, in the order of the pages. A word with no
  * meaning on its page gets the one of the built-in word books (`meaningOf`), so a test sheet
  * with blanks to fill in works too.
  */
-export function readPages(pages: Page[], meaningOf: (word: string) => string | undefined, near?: (word: string) => string[]): PageWords {
+export function readPages(pages: Page[], books: Lexicon | ((word: string) => string | undefined), near?: (word: string) => string[]): PageWords {
+  const lex: Lexicon = typeof books === 'function' ? { meaningOf: books, near } : books;
+  const meaningOf = lex.meaningOf;
   const out: Found[] = [];
   const at = new Map<string, number>();
   let title: string | undefined;
   for (const page of pages) {
-    const read = readPage(withEnglish(page));
+    const read = readPage(pieced(withEnglish(page), lex));
     title ??= read.title;
+    // A page that gives its words their meanings: one without is a meaning the reader lost.
+    const given = read.entries.filter((e) => HANGUL.test(e.meaning)).length >= read.entries.length * 0.6;
+    // A page of words in small letters: a capital at the start of one is the reader's ("Salary", "Position").
+    const small = read.entries.filter((e) => /^[a-z]/.test(e.word)).length >= read.entries.length * 0.7;
     for (const e of read.entries) {
+      if (!e.word && e.meaning) {
+        // A meaning without its word: the one built-in word that means all of it, if there is one.
+        const named = lex.withSense ? senses(e.meaning).map((sense) => new Set(lex.withSense!(sense))) : [];
+        const all = named.length > 0 ? [...named[0]].filter((w) => named.every((set) => set.has(w))) : [];
+        if (all.length !== 1 || at.has(all[0].toLowerCase())) continue;
+        at.set(all[0].toLowerCase(), out.length);
+        out.push({ word: all[0], meaning: e.meaning, unsure: true });
+        continue;
+      }
       if (e.word.replace(/[^A-Za-z]/g, '').length < 2) continue;
       // A meaning that lost its Korean in reading is no meaning.
       let paged = HANGUL.test(e.meaning) ? e.meaning : '';
       // "mOnkey": a letter read as a capital, in a word the books spell small.
       // The few the books spell that way are short: "IoT", "pH".
       if (/^[A-Za-z]{5,}$/.test(e.word) && /[a-z][A-Z]/.test(e.word) && meaningOf(e.word.toLowerCase()) !== undefined) e.word = e.word.toLowerCase();
-      const fixed = near && repaired(e.word, paged, e.odd, meaningOf, near);
+      if (small && /^[A-Z][a-z]+$/.test(e.word)) {
+        const theirs = lex.written?.(e.word);
+        if (theirs !== undefined ? theirs === e.word.toLowerCase() : lex.step?.(e.word) !== undefined) e.word = e.word.toLowerCase();
+      }
+      let guessed = false;
+      // No word of the books or of the dictionary: what its meaning names, word for word.
+      const unknown = meaningOf(e.word) === undefined && e.word.split(/\s+/).some((p) => /[A-Za-z]{2}/.test(p) && lex.step?.(p.replace(/[^A-Za-z'-]/g, '')) === undefined);
+      let named = unknown && paged ? meant(e.word, paged, lex) : undefined;
+      // "hv interview", "n/v interview": the part of speech from the margin, which is no word, before one that is.
+      const marked = /^([a-z]{2}|[A-Za-z]{1,2}\/[A-Za-z]{1,2})\s+([A-Za-z][A-Za-z' -]{2,})$/.exec(e.word);
+      if (!named && unknown && marked && lex.step?.(marked[1]) === undefined && (meaningOf(marked[2]) !== undefined || lex.step?.(marked[2]) !== undefined)) named = marked[2];
+      const fixed = named ?? (lex.near && repaired(e.word, paged, e.odd, meaningOf, lex.near));
       if (fixed) {
         e.word = fixed;
         e.odd = false;
+      } else if (unknown) {
+        // Or what it is nearly spelled like: a guess.
+        const guess = respelled(e.word, lex);
+        if (guess) {
+          e.word = guess;
+          guessed = true;
+        }
       }
       const known = meaningOf(e.word);
       paged = mended(paged, known);
+      paged = healed(paged, known, lex);
       paged = respaced(paged, known);
       // "명시" for "명 시": the part of speech ran into a meaning the books give without it.
       const [first, ...others] = senses(paged);
       if (known && POS_KO_STUCK.test(paged) && !senses(known).includes(first) && senses(known).includes(first.slice(1)) && !others.includes(first.slice(1))) paged = paged.slice(1);
       const meaning = paged || known || '';
       // A word no spelling check knows is fine when a built-in word book has it.
-      const unsure = !meaning || e.c < UNSURE || (e.odd && known === undefined);
+      // "신입1원", "자격 6건": a digit where a Korean letter was. No telling which: worth a look.
+      const broken = /[가-힣]\s?\d+\s?[가-힣]/.test(meaning.replace(/\([^)]*\)/g, ''));
+      // "hire = 과하다": the reader was not sure of the line, the books have the word, and nothing
+      // on the page is a meaning of it or of any word of theirs. Likely misread: worth a look.
+      const off = !!paged && known !== undefined && e.c < 1 && !!lex.withSense && !senses(paged).some((t) => senses(known).includes(t) || lex.withSense!(t).length > 0);
+      const unsure = !meaning || e.c < UNSURE || (e.odd && known === undefined) || guessed || (!paged && given) || broken || off;
       const found: Found = { word: e.word, meaning, ...(unsure && { unsure: true }) };
       const key = e.word.toLowerCase();
       const seen = at.get(key);
