@@ -16,7 +16,17 @@ describe('saved data migration', () => {
     expect(out.onboarded).toBe(true);
     expect(out.study).toEqual({ ...v1.study, check: {} });
     expect((out.time as { remainingSec: number }).remainingSec).toBe(420);
-    expect(STORE_VERSION).toBe(4);
+    expect(STORE_VERSION).toBe(5);
+  });
+
+  it('a higher most-stored time that waited for tomorrow holds now (4 -> 5)', () => {
+    const waiting = { maxTime: { min: 60, next: { min: 1440, day: '2027-01-02' } }, perWord: { min: 1, next: { min: 3, day: '2027-01-02' } } };
+    const out = migrateSaved(waiting, 4);
+    expect(out.maxTime).toEqual({ min: 1440 });
+    // Minutes per word still wait.
+    expect(out.perWord).toEqual(waiting.perWord);
+    expect(migrateSaved({ maxTime: { min: 90, top: { min: 120, day: '2027-01-01' } } }, 4).maxTime).toEqual({ min: 90 });
+    expect(migrateSaved({}, 4).maxTime).toBeUndefined();
   });
 
   it('repairs missing or broken records instead of crashing', () => {

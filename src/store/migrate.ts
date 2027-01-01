@@ -3,7 +3,7 @@ import { isDeckId } from '../core/decks';
 import { emptyStudy, type StudyState } from '../core/review';
 
 /** Saved-data version. Bump it and add a step below whenever the saved shape changes. */
-export const STORE_VERSION = 4;
+export const STORE_VERSION = 5;
 
 type Saved = Record<string, unknown>;
 
@@ -12,6 +12,7 @@ type Saved = Record<string, unknown>;
  *  1 -> 2: "문제 수" setting removed (always 5 now); make sure study/time records are complete.
  *  2 -> 3: word books. Everyone so far studied TOEIC; the target score is no longer kept.
  *  3 -> 4: words answered right once wait for a check (study.check). Words already learned stay learned.
+ *  4 -> 5: the most that is stored changes at once. A higher one that was waiting for tomorrow holds now.
  */
 export function migrateSaved(saved: unknown, fromVersion: number): Saved {
   const s: Saved = saved && typeof saved === 'object' ? { ...(saved as Saved) } : {};
@@ -20,6 +21,11 @@ export function migrateSaved(saved: unknown, fromVersion: number): Saved {
   }
   if (fromVersion < 3) {
     delete s.targetScore;
+  }
+  if (fromVersion < 5) {
+    const max = s.maxTime as { min?: number; next?: { min?: number } } | undefined;
+    if (max && typeof max.next?.min === 'number') s.maxTime = { min: max.next.min };
+    else if (max && typeof max.min === 'number') s.maxTime = { min: max.min };
   }
   if (!isDeckId(s.deck)) s.deck = 'toeic';
   // Whatever the version: never let a half-written record crash the app.

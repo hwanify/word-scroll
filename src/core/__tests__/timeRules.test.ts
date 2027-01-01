@@ -13,34 +13,44 @@ describe('time rules', () => {
   });
 
   it('more minutes wait until tomorrow (also over the new year)', () => {
-    const r = changeRule({ min: 1 }, 3, NOW);
+    const r = changeRule('perWord', { min: 1 }, 3, NOW);
     expect([ruleAt(r, NOW), ruleAt(r, TOMORROW - 1), ruleAt(r, TOMORROW)]).toEqual([1, 1, 3]);
     expect(rulePicked(r)).toBe(3);
   });
 
   it('fewer minutes hold at once, and drop what was waiting', () => {
-    expect(ruleAt(changeRule({ min: 3 }, 2, NOW), NOW)).toBe(2);
-    expect(changeRule(changeRule({ min: 1 }, 3, NOW), 1, NOW)).toEqual({ min: 1 });
+    expect(ruleAt(changeRule('perWord', { min: 3 }, 2, NOW), NOW)).toBe(2);
+    expect(changeRule('perWord', changeRule('perWord', { min: 1 }, 3, NOW), 1, NOW)).toEqual({ min: 1 });
   });
 
   it('lowered by mistake: that day it goes back up at once, but not higher', () => {
-    const low = changeRule(changeRule({ min: 5 }, 3, NOW), 1, NOW);
-    expect(waits(low, 5, NOW)).toBe(false);
-    expect(changeRule(low, 5, NOW)).toEqual({ min: 5 });
-    const higher = changeRule(low, 6, NOW);
+    const low = changeRule('perWord', changeRule('perWord', { min: 5 }, 3, NOW), 1, NOW);
+    expect(waits('perWord', low, 5, NOW)).toBe(false);
+    expect(changeRule('perWord', low, 5, NOW)).toEqual({ min: 5 });
+    const higher = changeRule('perWord', low, 6, NOW);
     expect([ruleAt(higher, NOW), ruleAt(higher, TOMORROW)]).toEqual([1, 6]);
-    expect(ruleAt(changeRule(higher, 5, NOW), NOW)).toBe(5);
+    expect(ruleAt(changeRule('perWord', higher, 5, NOW), NOW)).toBe(5);
     // The next day the lower number is the one to raise from.
-    expect(waits(low, 5, TOMORROW)).toBe(true);
-    expect(ruleAt(changeRule(low, 5, TOMORROW), TOMORROW)).toBe(1);
+    expect(waits('perWord', low, 5, TOMORROW)).toBe(true);
+    expect(ruleAt(changeRule('perWord', low, 5, TOMORROW), TOMORROW)).toBe(1);
+  });
+
+  it('the most that is stored changes at once, up or down', () => {
+    expect(waits('maxTime', { min: 60 }, 24 * 60, NOW)).toBe(false);
+    const up = changeRule('maxTime', { min: 60 }, 150, NOW);
+    expect(up).toEqual({ min: 150 });
+    expect([ruleAt(up, NOW), waitingNote(up, NOW)]).toEqual([150, undefined]);
+    expect(changeRule('maxTime', up, 10, NOW)).toEqual({ min: 10 });
+    // One that was still waiting from before holds with the next pick.
+    expect(changeRule('maxTime', { min: 60, next: { min: 120, day: '2099-01-01' } }, 90, NOW)).toEqual({ min: 90 });
   });
 
   it('changing the mind keeps today as it is', () => {
-    const r = changeRule(changeRule({ min: 1 }, 3, NOW), 2, NOW);
+    const r = changeRule('perWord', changeRule('perWord', { min: 1 }, 3, NOW), 2, NOW);
     expect([ruleAt(r, NOW), ruleAt(r, TOMORROW)]).toEqual([1, 2]);
     // The next day the new number is simply the current one.
-    expect(changeRule(r, 2, TOMORROW)).toEqual({ min: 2 });
-    expect(ruleAt(changeRule(r, 3, TOMORROW), TOMORROW)).toBe(2);
+    expect(changeRule('perWord', r, 2, TOMORROW)).toEqual({ min: 2 });
+    expect(ruleAt(changeRule('perWord', r, 3, TOMORROW), TOMORROW)).toBe(2);
   });
 
   it('offers 1 to 10 minutes a word, and hours and minutes for the most', () => {
@@ -55,10 +65,10 @@ describe('time rules', () => {
   });
 
   it('says what waits for tomorrow and what a number means', () => {
-    const max = changeRule({ min: 60 }, 150, NOW);
-    expect(waitingNote({ min: 60 }, NOW)).toBeUndefined();
-    expect(waitingNote(max, NOW)).toBe('내일부터 2시간 30분');
-    expect(waitingNote(max, TOMORROW)).toBeUndefined();
+    const word = changeRule('perWord', { min: 1 }, 3, NOW);
+    expect(waitingNote({ min: 1 }, NOW)).toBeUndefined();
+    expect(waitingNote(word, NOW)).toBe('내일부터 3분');
+    expect(waitingNote(word, TOMORROW)).toBeUndefined();
     expect(ruleHint('perWord', 7, 1)).toBe('단어 10개에 1시간 10분');
     expect(ruleHint('maxTime', 60, 7)).toBe('단어 9개면 가득 차요');
     expect(ruleHint('maxTime', 24 * 60, 1)).toBe('단어 1,440개면 가득 차요');
