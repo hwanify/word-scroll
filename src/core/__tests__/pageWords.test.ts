@@ -367,6 +367,205 @@ describe('readPages', () => {
   });
 });
 
+describe('what Apple Vision gets wrong', () => {
+  /** A list of words beside their meanings, with one row changed. */
+  const list = (word: string, meaning: string, extra: Partial<Page> = {}) =>
+    typed(
+      [
+        ['abandon', 0.1, 0.1],
+        ['버리다', 0.5, 0.1],
+        [word, 0.1, 0.14],
+        [meaning, 0.5, 0.14],
+        ['ability', 0.1, 0.18],
+        ['능력', 0.5, 0.18],
+        ['absorb', 0.1, 0.22],
+        ['흡수하다', 0.5, 0.22],
+      ],
+      extra,
+    );
+  const second = (page: Page) => readPages([page], none).words[1];
+
+  it.each([
+    ['17language barrier', 'language barrier'],
+    ['S commitment', 'commitment'],
+    ['1s respectful', 'respectful'],
+    ['1A monkey', 'monkey'],
+    ['w sesame oil', 'sesame oil'],
+    ['arrest•', 'arrest'],
+  ])('%s: the number or the mark in front of a word, read as letters', (read, word) => {
+    expect(second(list(read, '뜻')).word).toBe(word);
+  });
+
+  it('keeps a phrase that starts with a short word', () => {
+    expect(second(list('so ~ that ...', '너무 ~해서 ...하다')).word).toBe('so ~ that ...');
+    expect(second(list('a lot of', '많은')).word).toBe('a lot of');
+  });
+
+  it.each([
+    ['exile (exile) n. 망명, 추방', 'exile', '망명, 추방'],
+    ['pearl (pAr . 진주', 'pearl', '진주'],
+    ['radiate v, 발산하다, 내뿜다', 'radiate', '발산하다, 내뿜다'],
+    ['nerve D. 신경, 용기', 'nerve', '신경, 용기'],
+  ])('%s: pronunciation and parts of speech that lost their shape', (line, word, meaning) => {
+    const page = typed([
+      ['abandon v. 버리다', 0.1, 0.1],
+      [line, 0.1, 0.14],
+      ['ability n. 능력', 0.1, 0.18],
+    ]);
+    expect(readPages([page], none).words[1]).toEqual({ word, meaning });
+  });
+
+  it('takes a misread part of speech for what it is, not for a word', () => {
+    const page = list('properly', 'adx. 제대로, 적절히', { odd: ['adx'] });
+    expect(readPages([page], none).words.map((w) => w.word)).toEqual(['abandon', 'properly', 'ability', 'absorb']);
+    expect(second(page).meaning).toBe('제대로, 적절히');
+  });
+
+  it('names the page when the number was read as a letter', () => {
+    const page = typed([
+      ['Lesson S 핵심 어휘', 0.1, 0.05],
+      ['abandon', 0.1, 0.1],
+      ['버리다', 0.5, 0.1],
+      ['ability', 0.1, 0.14],
+      ['능력', 0.5, 0.14],
+    ]);
+    expect(readPages([page], none).title).toBe('Lesson 5');
+    expect(readPages([page], none).words.map((w) => w.word)).toEqual(['abandon', 'ability']);
+  });
+
+  it('puts together a meaning the end of the line cut in the middle of a word', () => {
+    const page = typed([
+      ['abandon', 0.1, 0.1],
+      ['버리다', 0.5, 0.1],
+      ['minimalism', 0.1, 0.14],
+      ['미니멀리즘, 최소주', 0.5, 0.14],
+      ['의', 0.5, 0.165],
+      ['inevitably', 0.1, 0.2],
+      ['불가피하게, 필연적', 0.5, 0.2],
+      ['으로', 0.5, 0.225],
+      ['ability', 0.1, 0.26],
+      ['능력, 재능', 0.5, 0.26],
+      ['(타고난)', 0.5, 0.285],
+    ]);
+    expect(readPages([page], none).words.map((w) => w.meaning)).toEqual(['버리다', '미니멀리즘, 최소주의', '불가피하게, 필연적으로', '능력, 재능 (타고난)']);
+  });
+
+  it('reads a line the reader gave in two pieces as one', () => {
+    const page = typed([
+      ['source', 0.1, 0.1],
+      ['① 근원', 0.5, 0.1],
+      ['② 출처', 0.571, 0.101],
+      ['taste', 0.1, 0.16],
+      ['맛; 취향', 0.5, 0.16],
+      ['omission', 0.1, 0.22],
+      ['생략, 누락', 0.5, 0.22],
+    ]);
+    expect(readPages([page], none).words[0]).toEqual({ word: 'source', meaning: '근원, 출처' });
+  });
+
+  it('does not take a misread word under another for its pronunciation', () => {
+    const page = list('Wite', '철사, 전선', { odd: ['wite'] });
+    expect(second(page)).toEqual({ word: 'Wite', meaning: '철사, 전선', unsure: true });
+  });
+
+  describe('with a second reading as English only', () => {
+    const twice = (read: string, again: string, odd: string[], oddAgain: string[] = []) => {
+      const page = list(read, '플라스크; 보온병', { odd });
+      const other = list(again, 'ZAAE, HEY');
+      return readPages([{ ...page, english: { lines: other.lines, odd: oddAgain } }], none).words[1];
+    };
+
+    it('takes from it a word the first reading got wrong', () => {
+      expect(twice('fask', 'flask', ['fask'])).toEqual({ word: 'flask', meaning: '플라스크; 보온병' });
+      expect(twice('mminimalism', 'minimalism', ['mminimalism']).word).toBe('minimalism');
+    });
+
+    it('puts a word read in two pieces together', () => {
+      expect(twice('sensa tion', 'sensation', ['sensa']).word).toBe('sensation');
+    });
+
+    it('keeps the first reading when the second is no better', () => {
+      // A word the first reading knows.
+      expect(twice('flask', 'fask', [], ['fask']).word).toBe('flask');
+      expect(twice('flask', 'flash', []).word).toBe('flask');
+      // Both unknown.
+      expect(twice('fask', 'fesk', ['fask'], ['fesk'])).toEqual({ word: 'fask', meaning: '플라스크; 보온병', unsure: true });
+      // Another word altogether stands there.
+      expect(twice('fask', 'window', ['fask']).word).toBe('fask');
+    });
+  });
+
+  describe('with the built-in books', () => {
+    const books: Record<string, string> = {
+      abandon: '버리다',
+      ability: '능력',
+      absorb: '흡수하다',
+      flask: '플라스크; 보온병',
+      task: '일, 과제',
+      commute: '통근하다, 통학하다',
+      historical: '역사적인, 역사의',
+      wine: '포도주',
+      wire: '철사, 전선',
+      monkey: '원숭이',
+      'learn by heart': '외우다, 암기하다',
+      prosperity: '번영, 번창',
+      poem: '시',
+      mourn: '애도하다',
+      stubbornly: '고집스럽게, 완고하게',
+      stubborn: '고집 센, 완고한',
+      'sesame oil': '참기름',
+      brutal: '잔혹한, 혹독한',
+    };
+    const meaningOf = (w: string) => books[w.toLowerCase()];
+    const near = (w: string) => Object.keys(books).filter((o) => o !== w.toLowerCase());
+    const read = (word: string, meaning: string, odd: string[] = []) => readPages([list(word, meaning, { odd })], meaningOf, near).words[1];
+
+    it.each([
+      ['fask', '플라스크; 보온병', ['fask'], 'flask'],
+      ['fask', '플라스크', ['fask'], 'flask'],
+      ['commutes', '통근하다, 통학하다', [], 'commute'],
+      ['Wine', '철사, 전선', [], 'wire'],
+      ['stubborn y', '고집스럽게, 완고하게', [], 'stubbornly'],
+      ['mOnkey', '원숭이', [], 'monkey'],
+    ])('%s %s: the word a built-in book gives that meaning', (word, meaning, odd, want) => {
+      expect(read(word, meaning, odd)).toEqual({ word: want, meaning });
+    });
+
+    it.each([
+      // Another word, which the spelling check knows: not a slip of the reader.
+      ['historic', '역사적인', [], 'historic'],
+      // Near a word of the books, with another meaning.
+      ['fask', '가면', ['fask'], 'fask'],
+      ['wine', '와인', [], 'wine'],
+      ['tusk', '엄니', [], 'tusk'],
+    ])('%s %s: left as read', (word, meaning, odd, want) => {
+      expect(read(word, meaning, odd).word).toBe(want);
+    });
+
+    it('sets right a word of a page without meanings only when one word is a letter away', () => {
+      const sheet = (word: string) =>
+        readPages([typed([['abandon', 0.1, 0.1], [word, 0.1, 0.14], ['ability', 0.1, 0.18], ['absorb', 0.1, 0.22]], { odd: [word] })], meaningOf, near).words[1];
+      expect(sheet('moumn')).toEqual({ word: 'mourn', meaning: '애도하다' });
+      // "flask" and "task" are both a letter away.
+      expect(sheet('fask')).toEqual({ word: 'fask', meaning: '', unsure: true });
+    });
+
+    it.each([
+      ['learn by heart', '외우다, 기하다', '외우다, 암기하다'],
+      ['prosperity', '번영, 번 창', '번영, 번창'],
+      ['prosperity', '번영, 번창하', '번영, 번창하'],
+      ['brutal', '잔혹한, 흑독한', '잔혹한, 혹독한'],
+      ['poem', '명시', '시'],
+      // Not the book's wording: the page is right.
+      ['prosperity', '번영, 성공', '번영, 성공'],
+      ['poem', '명시, 시', '명시, 시'],
+      ['wire', '철사', '철사'],
+    ])('%s %s: a sense hurt in reading, whole again', (word, meaning, want) => {
+      expect(read(word, meaning).meaning).toBe(want);
+    });
+  });
+});
+
 describe('cleanMeaning', () => {
   it.each([
     ['n. 신경, 용기', '신경, 용기'],
@@ -381,6 +580,14 @@ describe('cleanMeaning', () => {
     ['(버리다, 포기하다)', '버리다, 포기하다'],
     ['[숙] ~을 고대하다', '~을 고대하다'],
     ['(자동) 자라다', '자라다'],
+    ['D. 신경, 용기', '신경, 용기'],
+    ['adx. 제대로, 적절히', '제대로, 적절히'],
+    ['알아보다. 인식하다', '알아보다, 인식하다'],
+    ['조수의, 밀물•썰물의', '조수의, 밀물·썰물의'],
+    ['버리다,포기하다', '버리다, 포기하다'],
+    ['어려움 명', '어려움'],
+    ['등 (옷을) 벗다; 이륙하다', '(옷을) 벗다; 이륙하다'],
+    ['등, 뒷면', '등, 뒷면'],
     // The usual short mark for an adverb, spelled in two parts here.
     [`${'a'}${'d'}. 빨리`, '빨리'],
   ])('%s -> %s', (raw, clean) => {

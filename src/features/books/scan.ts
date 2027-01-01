@@ -1,6 +1,6 @@
 import { ActionSheetIOS, Platform } from 'react-native';
 
-import { builtInMeaning, type DraftWord } from '@/core/myBooks';
+import { builtInMeaning, builtInNear, type DraftWord } from '@/core/myBooks';
 import { readPages, type Page } from '@/core/pageWords';
 import { scanPages, type ScanFrom } from '@/platform/pageScan';
 
@@ -25,7 +25,7 @@ export function askScanFrom(): Promise<ScanFrom | null> {
 export async function scanWords(from: ScanFrom): Promise<Scan | null> {
   const pages = await scanPages(from);
   if (pages.length === 0) return null;
-  const found = readPages(pages, builtInMeaning);
+  const found = readPages(pages, builtInMeaning, builtInNear);
   return { title: found.title, words: found.words, pages };
 }
 

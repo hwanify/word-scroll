@@ -9,9 +9,11 @@ import VisionKit
  flattens it) or photos already taken, then Apple Vision for the text. Nothing leaves the phone.
 
  Every page comes back as its lines, each with its words and where they are:
-   { width, height, lines: [{ text, x, y, w, h, c, words: [{ t, x, y, w, h }] }], odd: [String] }
+   { width, height, lines: [{ text, x, y, w, h, c, words: [{ t, x, y, w, h }] }], odd: [String], english? }
  Places are 0...1 of the page, y downward. `odd` lists the English-looking words the phone's
  spelling check doesn't know: pronunciation printed without brackets, or a misread word.
+ When there are any, the page is read a second time as English only (`english`, the same
+ shape): that reading loses the Korean but spells English words better.
  Which words are the ones to learn is worked out in JS (src/core/pageWords.ts).
  */
 public class PageScanModule: Module {
@@ -140,15 +142,30 @@ private final class ScanSession: NSObject, VNDocumentCameraViewControllerDelegat
         return
       }
       DispatchQueue.global(qos: .userInitiated).async {
-        let page = readPage(image)
+        let read = readPage(image, as: ["ko-KR", "en-US"])
         DispatchQueue.main.async {
-          if var page = page {
-            // The spelling check belongs to UIKit: on the main queue.
-            page["odd"] = unknownWords(page["tokens"] as? [String] ?? [])
-            page["tokens"] = nil
-            self.pages.append(page)
+          guard let read = read else {
+            self.readNext(index + 1, count, picture)
+            return
           }
-          self.readNext(index + 1, count, picture)
+          // The spelling check belongs to UIKit: on the main queue.
+          let first = checked(read)
+          guard let odd = first["odd"] as? [String], !odd.isEmpty else {
+            self.pages.append(first)
+            self.readNext(index + 1, count, picture)
+            return
+          }
+          DispatchQueue.global(qos: .userInitiated).async {
+            let again = readPage(image, as: ["en-US"])
+            DispatchQueue.main.async {
+              var page = first
+              if let again = again {
+                page["english"] = checked(again)
+              }
+              self.pages.append(page)
+              self.readNext(index + 1, count, picture)
+            }
+          }
         }
       }
     }
@@ -222,12 +239,20 @@ private func wordRanges(_ text: String) -> [Range<String.Index>] {
   return ranges
 }
 
-/// The text of one picture. `tokens` (every word, as read) is for the spelling check and is taken out before the page goes to JS.
-private func readPage(_ image: UIImage) -> [String: Any]? {
+/// A page as it goes to JS: `odd` from the spelling check, `tokens` taken out. On the main queue.
+private func checked(_ read: [String: Any]) -> [String: Any] {
+  var page = read
+  page["odd"] = unknownWords(read["tokens"] as? [String] ?? [])
+  page["tokens"] = nil
+  return page
+}
+
+/// The text of one picture, read as these languages. `tokens` (every word, as read) is for the spelling check.
+private func readPage(_ image: UIImage, as languages: [String]) -> [String: Any]? {
   guard let picture = image.cgImage else { return nil }
   let request = VNRecognizeTextRequest()
   request.recognitionLevel = .accurate
-  request.recognitionLanguages = ["ko-KR", "en-US"]
+  request.recognitionLanguages = languages
   request.usesLanguageCorrection = true
   let handler = VNImageRequestHandler(cgImage: picture, orientation: orientation(of: image), options: [:])
   do {

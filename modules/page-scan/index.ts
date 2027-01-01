@@ -27,6 +27,8 @@ export interface ReadPage {
   lines: ReadLine[];
   /** English-looking words the phone's spelling check doesn't know. */
   odd: string[];
+  /** The page read again as English only, when the first reading has words the spelling check doesn't know. */
+  english?: { lines: ReadLine[]; odd: string[] };
 }
 
 const native =
