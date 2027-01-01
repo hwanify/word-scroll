@@ -9,7 +9,7 @@ import { formatMinutes } from '@/core/format';
 import { PosBadge } from '@/components/PosBadge';
 import { splitNote } from '@/core/meaning';
 import { choiceWord, isPhrase } from '@/core/quiz';
-import { wordById, WORDS } from '@/core/words';
+import { wordById, wordsOf } from '@/core/words';
 import { useReduceMotion } from '@/platform/motion';
 import { sayAloud } from '@/platform/speech';
 import { useAppStore } from '@/store/app-store';
@@ -101,7 +101,7 @@ export function WordCard({
         ],
       };
   const bg = !showBack ? colors.accent : right ? colors.cardRight : colors.cardWrong;
-  const pickedWord = showBack && answered && !right ? choiceWord(q, item.picked!, WORDS) : undefined;
+  const pickedWord = showBack && answered && !right ? choiceWord(q, item.picked!, word?.deck ? wordsOf(word.deck) : []) : undefined;
   const long = q.choices.some((c) => c.length > (enKo ? 18 : 26));
   const prompt = enKo ? { text: q.prompt } : splitNote(q.prompt);
   const longPrompt = prompt.text.length > 20;
@@ -185,13 +185,16 @@ export function WordCard({
                 {meaning.note && <T style={styles.note}>{meaning.note}</T>}
               </View>
             </View>
-            <View style={[styles.example, small && { marginTop: 14, paddingTop: 14 }]}>
-              {/* Not a button for VoiceOver, which reads the sentence itself. */}
-              <Tap accessible={false} onPress={() => sayAloud(word.example)}>
-                <Example sentence={word.example} word={word.word} size={19} color={colors.white} strong={colors.mark} />
-              </Tap>
-              {word.exampleKo ? <T style={styles.exampleKo}>{word.exampleKo}</T> : null}
-            </View>
+            {/* A word of the user's own book has an example only when a built-in book knows it. */}
+            {!!word.example && (
+              <View style={[styles.example, small && { marginTop: 14, paddingTop: 14 }]}>
+                {/* Not a button for VoiceOver, which reads the sentence itself. */}
+                <Tap accessible={false} onPress={() => sayAloud(word.example)}>
+                  <Example sentence={word.example} word={word.word} size={19} color={colors.white} strong={colors.mark} />
+                </Tap>
+                {word.exampleKo ? <T style={styles.exampleKo}>{word.exampleKo}</T> : null}
+              </View>
+            )}
             {!right && item.picked !== null && (
               // Word and meaning, whichever of the two was on the choice: that's the pair that got mixed up.
               <View accessible style={[styles.picked, small && { marginTop: 12, paddingTop: 10 }]}>

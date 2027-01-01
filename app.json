@@ -15,7 +15,8 @@
       "bundleIdentifier": "com.hwanify.wordscroll",
       "supportsTablet": false,
       "infoPlist": {
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSCameraUsageDescription": "단어장을 찍어서 단어를 읽는 데 카메라를 써요."
       },
       "appleTeamId": "2WA7XTC7P6"
     },

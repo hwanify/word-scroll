@@ -1,6 +1,7 @@
 import { choiceMeaning, hideAnswer } from './meaning';
 import { shuffle, type Rng } from './random';
-import { WORDS, type Word } from './words';
+import { isMyDeck } from './decks';
+import { WORDS, wordsOf, type Word } from './words';
 
 /** en-ko: show the English word, pick the meaning. ko-en: show the meaning, pick the word. */
 export type Direction = 'en-ko' | 'ko-en';
@@ -83,21 +84,28 @@ export function overlaps(a: Word, b: Word): boolean {
   return false;
 }
 
+let spare: Word[] | undefined;
+/** Everyday school words: wrong choices for a book of the user's own that is too small to give three. */
+function spareWords(): Word[] {
+  return (spare ??= wordsOf('suneung').filter((w) => !w.deep && w.level !== 'advanced'));
+}
+
 /**
  * Three wrong choices: random words of the same part of speech, phrases for a phrase and single
  * words for a single word. If there aren't enough of those, other words fill the rest. Never
  * two choices with the same text, and never a word that shares a sense with the answer
  * (postpone / delay both "미루다"), which would make two choices right.
+ * `more` fills what `all` can't give.
  */
-export function pickDistractors(word: Word, all: readonly Word[], direction: Direction, rng: Rng): string[] {
+export function pickDistractors(word: Word, all: readonly Word[], direction: Direction, rng: Rng, more: readonly Word[] = []): string[] {
   const answer = answerText(word, direction);
   const used = new Set([answer]);
   const picked: Word[] = [];
   const out: string[] = [];
-  const take = (fits: (w: Word) => boolean) => {
+  const take = (from: readonly Word[], fits: (w: Word) => boolean) => {
     // Enough already: don't sort through thousands of words for nothing.
     if (out.length >= CHOICES - 1) return;
-    for (const w of shuffle(all.filter(fits), rng)) {
+    for (const w of shuffle(from.filter(fits), rng)) {
       if (out.length >= CHOICES - 1) return;
       const text = answerText(w, direction);
       if (w.id === word.id || used.has(text) || overlaps(w, word) || picked.some((p) => overlaps(p, w))) continue;
@@ -109,15 +117,17 @@ export function pickDistractors(word: Word, all: readonly Word[], direction: Dir
   // A phrase among single words (or the other way round) gives the answer away, so look at
   // choices of the same shape first.
   const phrase = isPhrase(word);
-  take((w) => w.pos === word.pos && isPhrase(w) === phrase);
-  take((w) => w.pos === word.pos && isPhrase(w) !== phrase);
-  take((w) => w.pos !== word.pos);
+  for (const from of [all, more]) {
+    take(from, (w) => w.pos === word.pos && isPhrase(w) === phrase);
+    take(from, (w) => w.pos === word.pos && isPhrase(w) !== phrase);
+    take(from, (w) => w.pos !== word.pos);
+  }
   return out;
 }
 
-export function buildQuestion(word: Word, all: readonly Word[], direction: Direction, review: boolean, rng: Rng): Question {
+export function buildQuestion(word: Word, all: readonly Word[], direction: Direction, review: boolean, rng: Rng, more: readonly Word[] = []): Question {
   const answer = answerText(word, direction);
-  const choices = shuffle([answer, ...pickDistractors(word, all, direction, rng)], rng);
+  const choices = shuffle([answer, ...pickDistractors(word, all, direction, rng, more)], rng);
   return {
     wordId: word.id,
     direction,
@@ -159,7 +169,8 @@ export function buildSession(
   });
   const order = shuffle(words, rng);
   const directions = mixedDirections(order.length, rng);
-  // Wrong choices come from the same word book (a travel word gets travel distractors).
+  // Wrong choices come from the same word book (a travel word gets travel distractors). A book
+  // of the user's own can be three words long: then school words fill in.
   const pools = new Map<string, Word[]>();
   const poolOf = (w: Word) => {
     const key = w.deck ?? '';
@@ -170,5 +181,8 @@ export function buildSession(
       );
     return pools.get(key)!;
   };
-  return order.map(({ w, review, extra }, i) => ({ ...buildQuestion(w, poolOf(w), directions[i], review, rng), ...extra }));
+  return order.map(({ w, review, extra }, i) => ({
+    ...buildQuestion(w, poolOf(w), directions[i], review, rng, isMyDeck(w.deck) ? spareWords() : []),
+    ...extra,
+  }));
 }

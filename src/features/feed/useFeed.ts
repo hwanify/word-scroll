@@ -3,6 +3,7 @@ import { AppState } from 'react-native';
 
 import { DEFAULT_QUESTIONS } from '@/constants';
 import { applyAnswer, batchItems, nextBatchNumber, visibleFeed, withMilestone, type FeedItem } from '@/core/feed';
+import { isMyDeck, levelFor } from '@/core/decks';
 import { knownElsewhere } from '@/core/known';
 import { learnedIn, levelHint, milestonePassed } from '@/core/progress';
 import { buildSession } from '@/core/quiz';
@@ -29,7 +30,8 @@ function learnedNow(): number {
 /** The offer of another level, once for each level. */
 function levelOffer(batch: number): FeedItem[] {
   const { study, level, deck, levelAsked, askedLevel } = useAppStore.getState();
-  const hint = levelAsked.includes(`${deck}-${level}`) ? null : levelHint(study, wordsOf(deck), level);
+  // The user's own books have no levels.
+  const hint = isMyDeck(deck) || levelAsked.includes(`${deck}-${level}`) ? null : levelHint(study, wordsOf(deck), level);
   if (!hint) return [];
   askedLevel();
   return [{ kind: 'level', key: `level-${batch}`, batch, hint }];
@@ -38,7 +40,7 @@ function levelOffer(batch: number): FeedItem[] {
 function nextBatch(batch: number, shown: ReadonlySet<string>): FeedItem[] {
   const { study, level, deck } = useAppStore.getState();
   const words = wordsOf(deck);
-  const picks = pickSession(study, words, level, DEFAULT_QUESTIONS, Date.now(), Math.random, shown, knownElsewhere(study, deck));
+  const picks = pickSession(study, words, levelFor(deck, level), DEFAULT_QUESTIONS, Date.now(), Math.random, shown, knownElsewhere(study, deck));
   return batchItems(batch, buildSession(picks, words, Math.random));
 }
 

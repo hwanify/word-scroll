@@ -16,7 +16,7 @@ describe('saved data migration', () => {
     expect(out.onboarded).toBe(true);
     expect(out.study).toEqual({ ...v1.study, check: {} });
     expect((out.time as { remainingSec: number }).remainingSec).toBe(420);
-    expect(STORE_VERSION).toBe(5);
+    expect(STORE_VERSION).toBe(6);
   });
 
   it('a higher most-stored time that waited for tomorrow holds now (4 -> 5)', () => {
@@ -49,5 +49,23 @@ describe('saved data migration', () => {
   it('3 -> 4: learned words stay learned, nothing waits for a check yet', () => {
     const out = migrateSaved({ study: { review: {}, learned: { w0002: 3 } } }, 3);
     expect(out.study).toEqual({ review: {}, check: {}, learned: { w0002: 3 } });
+  });
+
+  it('5 -> 6: no books of the user yet, and the built-in book is the one to go back to', () => {
+    const s = migrateSaved({ deck: 'suneung', level: 'basic' }, 5);
+    expect(s.myBooks).toEqual([]);
+    expect(s.baseDeck).toBe('suneung');
+    expect(s.deck).toBe('suneung');
+  });
+
+  it('keeps studying a book of the user while it is there, and goes back when it is not', () => {
+    const book = { id: 'my-1', name: 'Day 12', words: [{ id: 'my-1-1', word: 'abandon', meaning: '버리다' }], next: 2 };
+    const kept = migrateSaved({ deck: 'my-1', baseDeck: 'daily', myBooks: [book] }, 6);
+    expect(kept.deck).toBe('my-1');
+    expect(kept.myBooks).toEqual([book]);
+    const gone = migrateSaved({ deck: 'my-1', baseDeck: 'daily', myBooks: 'broken' }, 6);
+    expect(gone.deck).toBe('daily');
+    expect(gone.myBooks).toEqual([]);
+    expect(migrateSaved({ deck: 'my-9' }, 6).deck).toBe('toeic');
   });
 });

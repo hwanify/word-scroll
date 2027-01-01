@@ -1,9 +1,10 @@
 import { emptyTime, type TimeState } from '../core/charge';
 import { isDeckId } from '../core/decks';
+import { cleanBooks } from '../core/myBooks';
 import { emptyStudy, type StudyState } from '../core/review';
 
 /** Saved-data version. Bump it and add a step below whenever the saved shape changes. */
-export const STORE_VERSION = 5;
+export const STORE_VERSION = 6;
 
 type Saved = Record<string, unknown>;
 
@@ -13,6 +14,7 @@ type Saved = Record<string, unknown>;
  *  2 -> 3: word books. Everyone so far studied TOEIC; the target score is no longer kept.
  *  3 -> 4: words answered right once wait for a check (study.check). Words already learned stay learned.
  *  4 -> 5: the most that is stored changes at once. A higher one that was waiting for tomorrow holds now.
+ *  5 -> 6: word books made from photos (myBooks), and the built-in book to go back to (baseDeck).
  */
 export function migrateSaved(saved: unknown, fromVersion: number): Saved {
   const s: Saved = saved && typeof saved === 'object' ? { ...(saved as Saved) } : {};
@@ -27,7 +29,10 @@ export function migrateSaved(saved: unknown, fromVersion: number): Saved {
     if (max && typeof max.next?.min === 'number') s.maxTime = { min: max.next.min };
     else if (max && typeof max.min === 'number') s.maxTime = { min: max.min };
   }
-  if (!isDeckId(s.deck)) s.deck = 'toeic';
+  const books = cleanBooks(s.myBooks);
+  s.myBooks = books;
+  if (!isDeckId(s.baseDeck)) s.baseDeck = isDeckId(s.deck) ? s.deck : 'toeic';
+  if (!isDeckId(s.deck) && !books.some((b) => b.id === s.deck)) s.deck = s.baseDeck;
   // Whatever the version: never let a half-written record crash the app.
   const study = (s.study ?? {}) as Partial<StudyState>;
   s.study = { ...emptyStudy(), ...study, review: study.review ?? {}, check: study.check ?? {}, learned: study.learned ?? {} };

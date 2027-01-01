@@ -89,7 +89,7 @@ function WordRow({ row: { w, r, due }, dim }: { row: Row; dim: boolean }) {
         <WordLine word={w} full={open} />
         <StepBars step={r.step} />
       </View>
-      {open && (
+      {open && !!w.example && (
         <View style={styles.example}>
           <Example sentence={w.example} word={w.word} size={16} color={dark.text} strong={colors.mark} />
           {w.exampleKo ? <DMuted style={{ marginTop: 4, fontSize: 14, lineHeight: 21 }}>{w.exampleKo}</DMuted> : null}

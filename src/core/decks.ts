@@ -1,7 +1,10 @@
 import type { Level } from './words';
 
-/** Word books. 'toeic' is the original list (src/data/words.json); the rest live in src/data/decks/. */
-export type DeckId = 'toeic' | 'suneung' | 'travel' | 'business' | 'daily';
+/** Built-in word books. 'toeic' is the original list (src/data/words.json); the rest live in src/data/decks/. */
+export type BuiltInDeck = 'toeic' | 'suneung' | 'travel' | 'business' | 'daily';
+/** A word book the user made from photos of their own (see myBooks.ts). */
+export type MyDeck = `my-${string}`;
+export type DeckId = BuiltInDeck | MyDeck;
 
 export interface LevelOption {
   level: Level;
@@ -12,7 +15,7 @@ export interface LevelOption {
 }
 
 export interface Deck {
-  id: DeckId;
+  id: BuiltInDeck;
   name: string;
   /** One line under the name: what kind of words. */
   desc: string;
@@ -77,16 +80,26 @@ export const DECKS: Deck[] = [
 
 export const DECK_IDS = DECKS.map((d) => d.id);
 
-export function deckById(id: DeckId): Deck {
+export function deckById(id: BuiltInDeck): Deck {
   return DECKS.find((d) => d.id === id) ?? DECKS[0];
 }
 
-export function isDeckId(v: unknown): v is DeckId {
+/** True for a built-in word book. */
+export function isDeckId(v: unknown): v is BuiltInDeck {
   return typeof v === 'string' && (DECK_IDS as string[]).includes(v);
 }
 
+export function isMyDeck(v: unknown): v is MyDeck {
+  return typeof v === 'string' && v.startsWith('my-');
+}
+
+/** The level to study a book at: the user's own books have no levels, all their words are 'core'. */
+export function levelFor(deck: DeckId, level: Level): Level {
+  return isMyDeck(deck) ? 'core' : level;
+}
+
 /** What a level holds, for 설정: three of its words, after the score or grade if the book has one. */
-export function levelAbout(id: DeckId, level: Level): string {
+export function levelAbout(id: BuiltInDeck, level: Level): string {
   const { title, words } = deckById(id).levels.find((x) => x.level === level)!;
   // "기본은 알아요" only makes sense as an answer in the first setup.
   return PLAIN_TITLES.includes(title) ? words : `${title} · ${words}`;

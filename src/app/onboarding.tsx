@@ -10,7 +10,7 @@ import { Tap } from '@/components/Tap';
 import { Button, T } from '@/components/ui';
 import { Wheel } from '@/components/Wheel';
 import { APP_NAME, DEFAULT_WORD_MIN } from '@/constants';
-import { DECKS, deckById, type DeckId } from '@/core/decks';
+import { DECKS, deckById, type BuiltInDeck } from '@/core/decks';
 import { ruleHint, WORD_MINUTES } from '@/core/timeRules';
 import { wordsOf, type Level } from '@/core/words';
 import { WordCard } from '@/features/feed/WordCard';
@@ -47,7 +47,7 @@ export default function Onboarding() {
   const complete = useAppStore((s) => s.completeOnboarding);
   const [step, setStep] = useState(0);
   const [tried, setTried] = useState(TRY);
-  const [deck, setDeck] = useState<DeckId | null>(null);
+  const [deck, setDeck] = useState<BuiltInDeck | null>(null);
   const [level, setLevel] = useState<Level | null>(null);
   const [wordMin, setWordMin] = useState(DEFAULT_WORD_MIN);
   const [note, setNote] = useState('');

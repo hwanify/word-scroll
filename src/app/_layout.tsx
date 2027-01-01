@@ -58,6 +58,8 @@ export default function RootLayout() {
         <Stack.Screen name="onboarding" options={{ gestureEnabled: false }} />
         <Stack.Screen name="card" options={{ presentation: 'modal' }} />
         <Stack.Screen name="words" options={{ presentation: 'modal' }} />
+        {/* Closed with its own button: a swipe down would throw away the words just read. */}
+        <Stack.Screen name="my-book" options={{ presentation: 'modal', gestureEnabled: false }} />
         <Stack.Screen name="review-quiz" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} />
       </Stack>
     </SafeAreaProvider>

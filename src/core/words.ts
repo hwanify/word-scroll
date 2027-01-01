@@ -4,7 +4,7 @@ import suneung from '../data/decks/suneung.json';
 import travel from '../data/decks/travel.json';
 import exampleKo from '../data/examples-ko.json';
 import data from '../data/words.json';
-import type { DeckId } from './decks';
+import type { BuiltInDeck, DeckId } from './decks';
 
 export type Level = 'basic' | 'core' | 'advanced';
 export type Pos = 'noun' | 'verb' | 'adjective' | 'adverb' | 'preposition' | 'conjunction';
@@ -13,7 +13,9 @@ export interface Word {
   id: string;
   word: string;
   meaning: string;
-  pos: Pos;
+  /** Not known for a word of the user's own books, unless a built-in book has the word. */
+  pos?: Pos;
+  /** '' when there is none (the user's own books). */
   example: string;
   /** Korean meaning of the example sentence (src/data/examples-ko.json). */
   exampleKo?: string;
@@ -103,7 +105,7 @@ export function validateWords(list: unknown[]): string[] {
  */
 export function thinPos(list: Pick<Word, 'pos'>[]): Pos[] {
   const count = new Map<Pos, number>();
-  for (const w of list) count.set(w.pos, (count.get(w.pos) ?? 0) + 1);
+  for (const w of list) if (w.pos) count.set(w.pos, (count.get(w.pos) ?? 0) + 1);
   return [...count].filter(([, n]) => n < 4).map(([pos]) => pos);
 }
 
@@ -115,7 +117,7 @@ const KO = exampleKo as Record<string, string>;
 /** "~ 내내, ~ 전체에": a line never ends with the ~. */
 const joined = (meaning: string) => meaning.replaceAll('~ ', '~\u00A0');
 const TOEIC: Word[] = (data as Word[]).map((w) => ({ ...w, meaning: joined(w.meaning), deck: 'toeic', ...(KO[w.id] ? { exampleKo: KO[w.id] } : {}) }));
-const OTHER: Record<Exclude<DeckId, 'toeic'>, unknown[]> = { suneung, travel, business, daily };
+const OTHER: Record<Exclude<BuiltInDeck, 'toeic'>, unknown[]> = { suneung, travel, business, daily };
 export const WORDS: Word[] = [
   ...TOEIC,
   ...Object.entries(OTHER).flatMap(([deck, list]) => (list as Word[]).map((w) => ({ ...w, meaning: joined(w.meaning), deck: deck as DeckId }))),
@@ -128,14 +130,47 @@ for (const w of WORDS) {
   BY_DECK.get(d)!.push(w);
 }
 
+/** Words of the user's own books, put here whenever the books change (see myBooks.ts). */
+let mine = new Map<string, Word[]>();
+let mineById = new Map<string, Word>();
+let everything: Word[] | undefined;
+
+export function setMyWords(books: ReadonlyMap<string, Word[]>): void {
+  mine = new Map(books);
+  mineById = new Map([...books.values()].flat().map((w) => [w.id, w]));
+  everything = undefined;
+}
+
 /** Words of one word book (empty if it has none yet). */
 export function wordsOf(deck: DeckId): Word[] {
-  return BY_DECK.get(deck) ?? [];
+  return BY_DECK.get(deck) ?? mine.get(deck) ?? [];
 }
 
 const BY_ID = new Map(WORDS.map((w) => [w.id, w]));
 
 export function wordById(id: string): Word | undefined {
-  return BY_ID.get(id);
+  return BY_ID.get(id) ?? mineById.get(id);
+}
+
+/** Every word there is: the built-in books and the user's own. */
+export function allWords(): readonly Word[] {
+  if (mineById.size === 0) return WORDS;
+  return (everything ??= [...WORDS, ...mineById.values()]);
+}
+
+let bySpelling: Map<string, Word[]> | undefined;
+
+/** The built-in words spelled like this, whatever the capitals. */
+export function spelled(word: string): readonly Word[] {
+  if (!bySpelling) {
+    bySpelling = new Map();
+    for (const w of WORDS) {
+      const key = w.word.toLowerCase();
+      const list = bySpelling.get(key);
+      if (list) list.push(w);
+      else bySpelling.set(key, [w]);
+    }
+  }
+  return bySpelling.get(word.toLowerCase()) ?? [];
 }
 

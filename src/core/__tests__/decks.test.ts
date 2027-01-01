@@ -23,7 +23,7 @@ describe('word books', () => {
 
   it('word ids say their word book (w = TOEIC, s/t/b/d = the others)', () => {
     const prefix = { toeic: 'w', suneung: 's', travel: 't', business: 'b', daily: 'd' } as const;
-    for (const w of WORDS) expect(w.id.startsWith(prefix[w.deck!]), w.id).toBe(true);
+    for (const w of WORDS) expect(w.id.startsWith(prefix[w.deck as keyof typeof prefix]), w.id).toBe(true);
   });
 
   it('the sample words of a level are words of that level', () => {
