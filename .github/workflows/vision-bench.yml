@@ -42,7 +42,8 @@ jobs:
         run: |
           sw_vers
           swiftc -O scripts/vision-bench/read.swift -o "$RUNNER_TEMP/read"
-          "$RUNNER_TEMP/read" "$RUNNER_TEMP/pages" "$RUNNER_TEMP/readings"
+          node scripts/vision-bench/book-words.js > "$RUNNER_TEMP/book-words.txt"
+          "$RUNNER_TEMP/read" "$RUNNER_TEMP/pages" "$RUNNER_TEMP/readings" "$RUNNER_TEMP/book-words.txt"
           cp "$RUNNER_TEMP"/pages/truth-*.json "$RUNNER_TEMP/readings/"
 
       # The readings as text in the log, for reading them back without a download.

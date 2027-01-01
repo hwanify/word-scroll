@@ -36,6 +36,11 @@ export interface Page {
   lines: PageLine[];
   /** The words on the page that the phone's spelling check doesn't know, when it was asked. */
   odd?: string[];
+  /**
+   * The same page read a second time as English only. That reading loses the Korean but
+   * spells English words better, so a word the first reading got wrong is taken from it.
+   */
+  english?: { lines: PageLine[]; odd?: string[] };
 }
 
 export interface Found {
@@ -678,6 +683,60 @@ interface Read {
 type Line = { toks: Tok[]; c: number; text: string };
 
 /**
+ * The page with the English words the first reading got wrong taken from the English-only
+ * reading: a word no spelling check knows, where the other reading has, in the same place,
+ * words it does know. "fask" becomes "flask", "sensa tion" "sensation".
+ */
+export function withEnglish(page: Page): Page {
+  const second = page.english;
+  if (!second || !page.odd?.length) return page;
+  const letters = (t: string) => t.replace(/[^A-Za-z]/g, '').toLowerCase();
+  const odd = new Set(page.odd.map((w) => w.toLowerCase()));
+  const oddThere = new Set((second.odd ?? []).map((w) => w.toLowerCase()));
+  const there = second.lines.flatMap((l) => (l.words ?? []).map((w) => ({ t: w.t, x0: w.x, x1: w.x + w.w, yc: (w.y ?? l.y) + (w.h ?? l.h) / 2, h: w.h ?? l.h })));
+  const fixed: string[] = [];
+  const lines = page.lines.map((l) => {
+    if (!l.words?.length) return l;
+    const used = new Set<number>();
+    const words = l.words.flatMap((w, i) => {
+      const key = letters(w.t);
+      if (used.has(i)) return [];
+      if (!odd.has(key) || HANGUL.test(w.t) || /^[\[(/]|[\])/]$/.test(w.t)) return [w];
+      // "sensa tion": the pieces of one word, when the next one is odd or short.
+      const next = l.words![i + 1];
+      const span = next && !HANGUL.test(next.t) && letters(next.t).length <= 4 && next.x - (w.x + w.w) < (w.h ?? l.h) ? { ...w, w: next.x + next.w - w.x } : w;
+      const pick = (of: typeof w) => {
+        const yc = (of.y ?? l.y) + (of.h ?? l.h) / 2;
+        const h = of.h ?? l.h;
+        return there.filter((o) => Math.abs(o.yc - yc) < Math.max(h, o.h) * 0.5 && Math.min(o.x1, of.x + of.w) - Math.max(o.x0, of.x) > Math.min(o.x1 - o.x0, of.w) * 0.6).sort((a, b) => a.x0 - b.x0);
+      };
+      const good = (found: typeof there) => found.length === 1 && /^[A-Za-z'’-]+$/.test(found[0].t) && letters(found[0].t).length >= 3 && !oddThere.has(letters(found[0].t));
+      const joinedUp = span !== w ? pick(span) : [];
+      if (good(joinedUp) && letters(joinedUp[0].t).startsWith(key.slice(0, 2))) {
+        used.add(i + 1);
+        fixed.push(key);
+        return [{ ...span, t: joinedUp[0].t }];
+      }
+      const found = pick(w);
+      if (!good(found)) return [w];
+      // The same word, but for a letter or two: not another word that stands there.
+      const a = key;
+      const b = letters(found[0].t);
+      let same = 0;
+      while (same < a.length && same < b.length && a[same] === b[same]) same++;
+      let end = 0;
+      while (end < a.length - same && end < b.length - same && a[a.length - 1 - end] === b[b.length - 1 - end]) end++;
+      if (Math.max(a.length, b.length) - same - end > Math.max(2, Math.floor(b.length / 3))) return [w];
+      fixed.push(key);
+      return [{ ...w, t: found[0].t }];
+    });
+    return { ...l, words, text: words.map((w) => w.t).join(' ') };
+  });
+  const gone = new Set(fixed);
+  return { ...page, lines, odd: page.odd.filter((w) => !gone.has(w.toLowerCase())) };
+}
+
+/**
  * Lines the reader gave in pieces, put together: "왕은 승리" + "후 국경일을 선포했어요.",
  * "① 근원" + "② 출처". Only where Korean meets the cut: two English words side by side are two
  * words of a list.
@@ -1100,7 +1159,7 @@ export function readPages(pages: Page[], meaningOf: (word: string) => string | u
   const at = new Map<string, number>();
   let title: string | undefined;
   for (const page of pages) {
-    const read = readPage(page);
+    const read = readPage(withEnglish(page));
     title ??= read.title;
     for (const e of read.entries) {
       if (e.word.replace(/[^A-Za-z]/g, '').length < 2) continue;

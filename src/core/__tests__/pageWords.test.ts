@@ -468,6 +468,33 @@ describe('what Apple Vision gets wrong', () => {
     expect(second(page)).toEqual({ word: 'Wite', meaning: '철사, 전선', unsure: true });
   });
 
+  describe('with a second reading as English only', () => {
+    const twice = (read: string, again: string, odd: string[], oddAgain: string[] = []) => {
+      const page = list(read, '플라스크; 보온병', { odd });
+      const other = list(again, 'ZAAE, HEY');
+      return readPages([{ ...page, english: { lines: other.lines, odd: oddAgain } }], none).words[1];
+    };
+
+    it('takes from it a word the first reading got wrong', () => {
+      expect(twice('fask', 'flask', ['fask'])).toEqual({ word: 'flask', meaning: '플라스크; 보온병' });
+      expect(twice('mminimalism', 'minimalism', ['mminimalism']).word).toBe('minimalism');
+    });
+
+    it('puts a word read in two pieces together', () => {
+      expect(twice('sensa tion', 'sensation', ['sensa']).word).toBe('sensation');
+    });
+
+    it('keeps the first reading when the second is no better', () => {
+      // A word the first reading knows.
+      expect(twice('flask', 'fask', [], ['fask']).word).toBe('flask');
+      expect(twice('flask', 'flash', []).word).toBe('flask');
+      // Both unknown.
+      expect(twice('fask', 'fesk', ['fask'], ['fesk'])).toEqual({ word: 'fask', meaning: '플라스크; 보온병', unsure: true });
+      // Another word altogether stands there.
+      expect(twice('fask', 'window', ['fask']).word).toBe('fask');
+    });
+  });
+
   describe('with the built-in books', () => {
     const books: Record<string, string> = {
       abandon: '버리다',

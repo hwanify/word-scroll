@@ -2,14 +2,38 @@
 // what it found, so the page parser can be tried on real readings. macOS only; run by the
 // vision-bench workflow:  read <folder of .jpg> <folder for .json>
 //
-// Each picture is read four ways, to see which gives the best words:
+// Each picture is read several ways, to see which gives the best words:
 //   ko   Korean first, then English, with language correction (what the app does)
-//   kon  the same without language correction
 //   en   English only, with language correction
-//   enn  English only, without
+//   koc  as ko, told the words of the built-in books (a third argument: one word a line)
+//   ko2  as ko, on the picture made twice as large
+//   koe  as ko, on the picture cleaned up like a scanned document
+// (Tried before and dropped: both without language correction, which read worse.)
 import AppKit
+import CoreImage
 import Foundation
 import Vision
+
+let render = CIContext()
+
+/// The picture made larger: small print has more to go on.
+func larger(_ picture: CGImage, by scale: Double) -> CGImage? {
+  guard let filter = CIFilter(name: "CILanczosScaleTransform") else { return nil }
+  filter.setValue(CIImage(cgImage: picture), forKey: kCIInputImageKey)
+  filter.setValue(scale, forKey: kCIInputScaleKey)
+  filter.setValue(1.0, forKey: kCIInputAspectRatioKey)
+  guard let made = filter.outputImage else { return nil }
+  return render.createCGImage(made, from: made.extent)
+}
+
+/// The picture with the paper made white and the shadows taken out.
+func cleaned(_ picture: CGImage) -> CGImage? {
+  guard let filter = CIFilter(name: "CIDocumentEnhancer") else { return nil }
+  filter.setValue(CIImage(cgImage: picture), forKey: kCIInputImageKey)
+  filter.setValue(1.0, forKey: "inputAmount")
+  guard let made = filter.outputImage else { return nil }
+  return render.createCGImage(made, from: made.extent)
+}
 
 func place(_ box: VNRectangleObservation, _ width: CGFloat, _ height: CGFloat) -> [Double] {
   func corner(_ x: CGFloat, _ y: CGFloat) -> (x: CGFloat, y: CGFloat) {
@@ -46,11 +70,14 @@ func wordRanges(_ text: String) -> [Range<String.Index>] {
   return ranges
 }
 
-func read(_ picture: CGImage, languages: [String], correct: Bool) -> [String: Any] {
+func read(_ picture: CGImage, languages: [String], words: [String]) -> [String: Any] {
   let request = VNRecognizeTextRequest()
   request.recognitionLevel = .accurate
   request.recognitionLanguages = languages
-  request.usesLanguageCorrection = correct
+  request.usesLanguageCorrection = true
+  if !words.isEmpty {
+    request.customWords = words
+  }
   let handler = VNImageRequestHandler(cgImage: picture, orientation: .up, options: [:])
   do {
     try handler.perform([request])
@@ -118,21 +145,42 @@ guard arguments.count >= 3 else {
 let from = arguments[1]
 let out = arguments[2]
 try FileManager.default.createDirectory(atPath: out, withIntermediateDirectories: true)
-let ways: [(String, [String], Bool)] = [
-  ("ko", ["ko-KR", "en-US"], true),
-  ("kon", ["ko-KR", "en-US"], false),
-  ("en", ["en-US"], true),
-  ("enn", ["en-US"], false),
-]
+var bookWords: [String] = []
+if arguments.count >= 4, let list = try? String(contentsOfFile: arguments[3], encoding: .utf8) {
+  bookWords = list.split(separator: "\n").map(String.init)
+}
+print("\(bookWords.count) words of the books")
+let korean = ["ko-KR", "en-US"]
+let ways = ["ko", "en", "koc", "ko2", "koe"]
 for name in try FileManager.default.contentsOfDirectory(atPath: from).sorted() where name.hasSuffix(".jpg") {
   guard let source = CGImageSourceCreateWithURL(URL(fileURLWithPath: from + "/" + name) as CFURL, nil),
         let picture = CGImageSourceCreateImageAtIndex(source, 0, nil) else {
     print("cannot open \(name)")
     continue
   }
-  for (way, languages, correct) in ways {
+  for way in ways {
     let started = Date()
-    var page = read(picture, languages: languages, correct: correct)
+    var page: [String: Any]
+    switch way {
+    case "en":
+      page = read(picture, languages: ["en-US"], words: [])
+    case "koc":
+      page = read(picture, languages: korean, words: bookWords)
+    case "ko2":
+      guard let made = larger(picture, by: 2) else {
+        print("\(name) ko2: no larger picture")
+        continue
+      }
+      page = read(made, languages: korean, words: [])
+    case "koe":
+      guard let made = cleaned(picture) else {
+        print("\(name) koe: no cleaned picture")
+        continue
+      }
+      page = read(made, languages: korean, words: [])
+    default:
+      page = read(picture, languages: korean, words: [])
+    }
     let (odd, guesses) = unknownWords(page["tokens"] as? [String] ?? [])
     page["odd"] = odd
     page["guesses"] = guesses
