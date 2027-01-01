@@ -228,6 +228,12 @@ describe('a packed reading', () => {
     ]);
   });
 
+  it('keeps the second reading of a page', () => {
+    const line = { text: 'flask', x: 0.1, y: 0.1, w: 0.2, h: 0.02, c: 1, words: [{ t: 'flask', x: 0.1, y: 0.1, w: 0.2, h: 0.02 }] };
+    const page: Page = { width: 1000, height: 1400, odd: ['fask'], lines: [{ ...line, text: 'fask', words: [{ ...line.words[0], t: 'fask' }] }], english: { lines: [line], odd: ['zz'] } };
+    expect(unpackPages(packPages([page]))).toEqual([page]);
+  });
+
   it('refuses text that is not a reading', () => {
     expect(() => unpackPages('{"pages":[]}')).toThrow();
     expect(() => unpackPages('hello')).toThrow();
