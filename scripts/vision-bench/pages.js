@@ -1,6 +1,7 @@
 // Renders word-book pages in many layouts, as a clean scan and as photos taken at an angle, so
 // the real Apple Vision reader can be tried on them (see read.swift and the vision-bench
 // workflow). Writes <layout>-<shot>.jpg and truth-<layout>.json (the right words and meanings).
+//   node pages.js <out> [only the layouts whose name starts with this]
 const { chromium } = require('playwright');
 const fs = require('fs');
 const S = __dirname;
@@ -49,6 +50,49 @@ const L = {
     return [`<style>body{font-family:"NanumSquareRound"}.e{margin-bottom:20px}.w{font-family:"Liberation Sans";font-weight:bold;font-size:23px}.m{font-size:17px;color:#333;padding-left:14px;margin-top:3px}</style>
     <h2 style="font-size:22px">Step 2 어휘 정리</h2><div style="display:flex;gap:40px">${col(ws.slice(0, h))}${col(ws.slice(h))}</div>`, plain(ws)]; },
 };
+// A notebook written by hand: squared paper, a letter for the part of speech in the margin,
+// the word, its meaning on a grey band, some of them run over with a highlighter. Letters
+// stand apart here and there, lines wander: what a reader makes of handwriting, not of print.
+// The fonts come from @fontsource (npm), see FONTS.
+const DAY1 = [['apply', '지원하다, 적용하다', 'v'], ['applicant', '지원자', 'n'], ['position', '직책, 자리', 'n'], ['resume', '이력서', 'n'], ['interview', '면접, 면접하다', 'n/v'], ['hire', '고용하다', 'v'], ['training', '교육, 훈련', 'n'], ['experience', '경험', 'n'], ['qualification', '자격, 자격요건', 'n'],
+  ['requirement', '요구사항'], ['responsible', '책임이 있는'], ['manage', '관리하다'], ['colleague', '동료'], ['employment', '고용'], ['full-time', '전임의'], ['part-time', '시간제의'], ['contract', '계약'], ['promote', '승진시키다, 홍보하다'], ['salary', '급여'], ['wage', '임금'], ['career', '경력, 직업'],
+  ['interviewee', '면접대상자'], ['interviewer', '면접관'], ['probation', '수습기간'], ['vacancy', '공석'], ['recommendation', '추천'], ['recruit', '채용하다, 신입사원'], ['performance', '성과, 공연'], ['efficient', '효율적인'], ['department', '부서'], ['appreciate', '고마워하다'], ['amount', '양, 액수']].map(([word, meaning, mark]) => ({ word, meaning, mark }));
+const FONTS = ['gaegu', 'nanum-pen-script', 'hi-melody', 'gamja-flower', 'caveat', 'indie-flower', 'poor-story', 'shadows-into-light', 'east-sea-dokdo', 'reenie-beanie', 'yeon-sung'];
+const hand = (title, latin, korean, size, seed) => (ws) => {
+  let at = seed;
+  const rnd = () => (at = (at * 1103515245 + 12345) % 2147483648) / 2147483648;
+  const marks = ['', '', 'n', 'v', 'n', 'a'];
+  // A pen lifted inside a word: a gap after one of its letters.
+  const lifted = (word) => {
+    if (word.length < 6 || rnd() > 0.3) return word;
+    const i = 2 + Math.floor(rnd() * (word.length - 4));
+    return `${word.slice(0, i)}<span style="margin-left:.${2 + Math.floor(rnd() * 2)}em">${word.slice(i)}</span>`;
+  };
+  const glow = (text) => (rnd() < 0.2 ? `<span style="background:${rnd() < 0.5 ? 'rgba(150,140,255,.55)' : 'rgba(215,240,60,.8)'};padding:0 6px">${text}</span>` : text);
+  const rows = ws.map((w) => {
+    const mark = w.mark ?? marks[Math.floor(rnd() * marks.length)];
+    const turn = `transform:rotate(${(rnd() * 3 - 1.5).toFixed(2)}deg) translate(${Math.floor(rnd() * 26)}px,${Math.floor(rnd() * 8 - 4)}px)`;
+    return `<div class=r><span class=k>${mark}</span><span class=w style="${turn};letter-spacing:${(rnd() * 2).toFixed(1)}px">${glow(lifted(w.word))}</span><span class=m><span style="display:inline-block;${turn}">${glow(w.meaning)}</span></span></div>`;
+  });
+  return [`<style>.h{background-image:linear-gradient(#d9dde2 1px,transparent 1px),linear-gradient(90deg,#d9dde2 1px,transparent 1px);background-size:${size + 18}px ${size + 18}px;border:1.5px solid #8b9096;padding:6px 0}
+    .r{display:flex;align-items:center;height:${size + 18}px;color:#2b2b33}.k{width:70px;text-align:center;font-family:"${latin}";font-size:${size - 6}px}.w{width:330px;font-family:"${latin}";font-size:${size}px;display:inline-block;white-space:nowrap}
+    .m{width:300px;height:100%;background:rgba(150,160,175,.32);font-family:"${korean}";font-size:${size - 2}px;display:flex;align-items:center;justify-content:center;white-space:nowrap}</style>
+    <div style="font-family:'${korean}';font-size:${size + 4}px;margin:0 0 18px 190px;color:#33333b">${title}</div><div class=h>${rows.join('')}</div>`, plain(ws)];
+};
+const HAND = {
+  hand1: [hand('토익 Day 1', 'Gaegu', 'Gaegu', 30, 7), DAY1],
+  hand2: [hand('Day 3 단어', 'Nanum Pen Script', 'Nanum Pen Script', 38, 19), sets.pairs2.slice(0, 30)],
+  hand3: [hand('Unit 2', 'Caveat', 'Hi Melody', 32, 31), sets.dots.slice(0, 30)],
+  hand4: [hand('영단어 5일차', 'Gamja Flower', 'Gamja Flower', 30, 43), sets.table6.slice(0, 30)],
+  hand5: [hand('토익 Day 1', 'Indie Flower', 'Poor Story', 28, 53), DAY1],
+  hand6: [hand('Day 9', 'Shadows Into Light', 'East Sea Dokdo', 34, 61), sets.stack2.slice(0, 30)],
+  hand7: [hand('토익 Day 1', 'Reenie Beanie', 'Yeon Sung', 34, 71), DAY1],
+};
+const fontCss = () => FONTS.map((name) => {
+  const dir = require('path').join(process.cwd(), 'node_modules', '@fontsource', name);
+  return fs.readFileSync(`${dir}/400.css`, 'utf8').replace(/url\(\.\//g, `url(file://${dir}/`);
+}).join('\n');
+
 // [how the paper is turned, blur in px, paper, table, JPEG quality, device scale]
 const SHOTS = {
   clean: [null, 0, '#fff', '#fff', 92, 2],
@@ -59,14 +103,22 @@ const SHOTS = {
 };
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
-  const b = await chromium.launch();
-  for (const [name, make] of Object.entries(L)) {
-    const [html, truth] = make(sets[name]);
+  const b = await chromium.launch({ args: ['--allow-file-access-from-files'] });
+  const only = process.argv[3];
+  const all = [...Object.entries(L).map(([name, make]) => [name, make, sets[name], '']), ...Object.entries(HAND).map(([name, [make, words]]) => [name, make, words, `<style>${fontCss()}</style>`])];
+  for (const [name, make, words, fonts] of all) {
+    if (only && !name.startsWith(only)) continue;
+    const [html, truth] = make(words);
     fs.writeFileSync(`${OUT}/truth-${name}.json`, JSON.stringify(truth));
     for (const [shot, [turn, blur, paper, table, quality, scale]] of Object.entries(SHOTS)) {
       const p = await b.newPage({ viewport: { width: 1100, height: 1500 }, deviceScaleFactor: scale });
       const sheet = `<div style="width:${turn ? 900 : 1020}px;margin:${turn ? 80 : 30}px auto;padding:44px;background:${paper};color:#111;${turn ? `transform:${turn};filter:blur(${blur}px);box-shadow:0 10px 50px rgba(0,0,0,.5)` : ''}">${html}</div>`;
-      await p.setContent(`<body style="margin:0;background:${table}">${sheet}</body>`);
+      const page = `<meta charset="utf-8">${fonts}<body style="margin:0;background:${table}">${sheet}</body>`;
+      if (fonts) {
+        // Fonts from files load only into a page that is a file itself.
+        fs.writeFileSync(`${OUT}/_page.html`, page);
+        await p.goto(`file://${require('path').resolve(OUT)}/_page.html`);
+      } else await p.setContent(page);
       await p.evaluate(() => document.fonts.ready);
       const h = await p.evaluate(() => document.documentElement.scrollHeight);
       await p.setViewportSize({ width: 1100, height: Math.min(h + (turn ? 80 : 0), 2700) });
@@ -74,5 +126,6 @@ const SHOTS = {
       await p.close();
     }
   }
+  fs.rmSync(`${OUT}/_page.html`, { force: true });
   await b.close();
 })();
