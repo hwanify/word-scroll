@@ -66,9 +66,9 @@ function Feed() {
           )}
         </Row>
         <CardFeed ref={cards} items={feed.items} index={feed.index} onIndex={feed.setIndex} pageStyle={styles.page}>
-          {(item, i, { next, still }) =>
+          {(item, i, { next, still, shown }) =>
             item.kind === 'word' ? (
-              <WordCard item={item} onChoose={(c) => still() && feed.choose(i, c)} onNext={next} />
+              <WordCard item={item} onChoose={(c) => still() && feed.choose(i, c)} onNext={next} shown={shown} />
             ) : item.kind === 'summary' ? (
               <BatchSummary item={item} onNext={next} />
             ) : item.kind === 'level' ? (

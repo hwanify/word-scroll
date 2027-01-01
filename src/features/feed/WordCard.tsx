@@ -1,5 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { AccessibilityInfo, Animated, Easing, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { Overflow } from '@/components/Overflow';
@@ -32,6 +32,7 @@ export function WordCard({
   onNext,
   reviewing = false,
   practice = false,
+  shown = false,
 }: {
   item: WordItem;
   onChoose: (choice: number) => void;
@@ -40,6 +41,8 @@ export function WordCard({
   reviewing?: boolean;
   /** The try-it card of the first setup: one question, no progress line, marked as practice, and a button instead of a swipe. */
   practice?: boolean;
+  /** The card on screen, for reading its word aloud as it comes in. */
+  shown?: boolean;
 }) {
   const q = item.question;
   const word = wordById(q.wordId)!;
@@ -54,6 +57,15 @@ export function WordCard({
   const small = useWindowDimensions().height < 700;
   const [flip] = useState(() => new Animated.Value(answered ? 1 : 0));
   const [showBack, setShowBack] = useState(answered);
+  const enKo = q.direction === 'en-ko';
+
+  // "단어 자동으로 읽기": an English word that is the question is said as its card comes in. When
+  // the English words are the choices, saying it would give the answer away: it waits for the answer.
+  useEffect(() => {
+    if (shown && !answered && enKo && useAppStore.getState().sayWords) sayAloud(word.word);
+    // Not on `answered`: only as the card comes in.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [shown]);
 
   useEffect(() => {
     if (!answered || showBack) return;
@@ -67,10 +79,10 @@ export function WordCard({
     turn.start(({ finished }) => {
       if (!finished) return;
       setShowBack(true);
-      if (useAppStore.getState().sayWords) sayAloud(word.word);
+      if (!enKo && useAppStore.getState().sayWords) sayAloud(word.word);
     });
     return () => turn.stop();
-  }, [answered, right, learned, showBack, flip, q, word]);
+  }, [answered, right, learned, showBack, flip, q, word, enKo]);
 
   // The second half starts once the back is drawn, so the front never shows again.
   useEffect(() => {
@@ -88,7 +100,6 @@ export function WordCard({
           { scale: flip.interpolate({ inputRange: [0, 0.5, 1], outputRange: [1, 0.88, 1] }) },
         ],
       };
-  const enKo = q.direction === 'en-ko';
   const bg = !showBack ? colors.accent : right ? colors.cardRight : colors.cardWrong;
   const pickedWord = showBack && answered && !right ? choiceWord(q, item.picked!, WORDS) : undefined;
   const long = q.choices.some((c) => c.length > (enKo ? 18 : 26));
@@ -109,15 +120,17 @@ export function WordCard({
             <View style={styles.promptRow}>
               {!enKo && <PosBadge word={word} on="card" size={26} line={longPrompt ? 34 : 40} />}
               <View style={{ flexShrink: 1 }}>
-                <T
-                  style={enKo ? [styles.word, { fontSize: wordSize(q.prompt) }] : [styles.meaning, longPrompt && styles.meaningLong]}
-                  maxFontSizeMultiplier={1.2}
-                  adjustsFontSizeToFit
-                  numberOfLines={enKo && !isPhrase(word) ? 1 : 4}
-                  accessibilityLanguage={enKo ? 'en-US' : 'ko-KR'}
-                >
-                  {prompt.text}
-                </T>
+                {enKo ? (
+                  <Say text={word.word}>
+                    <T style={[styles.word, { flexShrink: 1, fontSize: wordSize(q.prompt) }]} maxFontSizeMultiplier={1.2} adjustsFontSizeToFit numberOfLines={isPhrase(word) ? 4 : 1} accessibilityLanguage="en-US">
+                      {prompt.text}
+                    </T>
+                  </Say>
+                ) : (
+                  <T style={[styles.meaning, longPrompt && styles.meaningLong]} maxFontSizeMultiplier={1.2} adjustsFontSizeToFit numberOfLines={4} accessibilityLanguage="ko-KR">
+                    {prompt.text}
+                  </T>
+                )}
                 {prompt.note && <T style={[styles.note, { fontSize: 17, lineHeight: 25 }]} maxFontSizeMultiplier={1.2}>{prompt.note}</T>}
               </View>
             </View>
@@ -154,10 +167,9 @@ export function WordCard({
       ) : (
         <>
           <Overflow color={bg} style={{ marginTop: small ? 8 : 14 }}>
-            {/* No speaker mark: the card stays as plain as it was. 설정 says the word can be tapped. */}
-            <Tap accessibilityLabel={`${word.word}, 누르면 읽어 줘요`} onPress={() => sayAloud(word.word)}>
+            <Say text={word.word}>
               <T
-                style={[styles.word, { fontSize: isPhrase(word) ? Math.min(word.word.length > 24 ? 28 : 34, wordSize(word.word)) : wordSize(word.word) }]}
+                style={[styles.word, { flexShrink: 1, fontSize: isPhrase(word) ? Math.min(word.word.length > 24 ? 28 : 34, wordSize(word.word)) : wordSize(word.word) }]}
                 maxFontSizeMultiplier={1.2}
                 adjustsFontSizeToFit
                 numberOfLines={isPhrase(word) ? 4 : 1}
@@ -165,7 +177,7 @@ export function WordCard({
               >
                 {word.word}
               </T>
-            </Tap>
+            </Say>
             <View style={styles.backRow}>
               <PosBadge word={word} on="card" size={22} line={27} />
               <View style={{ flex: 1 }}>
@@ -211,6 +223,16 @@ export function WordCard({
   );
 }
 
+/** An English word with a speaker after it: tap either to hear the word. */
+function Say({ text, children }: { text: string; children: ReactNode }) {
+  return (
+    <Tap accessibilityLabel={`${text}, 발음 듣기`} onPress={() => sayAloud(text)} style={styles.say}>
+      {children}
+      <Ionicons name="volume-medium" size={24} color={colors.onCard} />
+    </Tap>
+  );
+}
+
 /** On a new word answered right: skip the check in 3 days, it's a word known all along. Tap again to take it back. */
 function Known({ wordId }: { wordId: string }) {
   const known = useAppStore((s) => s.study.learned[wordId] !== undefined);
@@ -239,6 +261,7 @@ const styles = StyleSheet.create({
   word: { color: colors.white, fontSize: 44, fontWeight: '900', letterSpacing: -1 },
   meaning: { color: colors.white, fontSize: 30, fontWeight: '800', letterSpacing: -0.6, lineHeight: 40 },
   meaningLong: { fontSize: 25, lineHeight: 34 },
+  say: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   backRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 8, marginTop: 6 },
   opt: { backgroundColor: 'rgba(255,255,255,0.13)', borderRadius: radius.md, paddingVertical: 15, paddingHorizontal: 16 },
   optText: { color: colors.white, fontWeight: '700', fontSize: 17 },
