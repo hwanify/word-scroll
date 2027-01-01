@@ -1,15 +1,12 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router, useLocalSearchParams, useScrollToTop } from 'expo-router';
-import { useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
+import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import { AppState, Linking, StyleSheet, View, type ScrollView } from 'react-native';
 
 import { DarkScreen, DMuted, DRow, DSection, dark } from '@/components/dark';
-import { Mono, Segmented } from '@/components/ui';
-import { DECKS, levelAbout } from '@/core/decks';
-import { countsByBook } from '@/core/progress';
+import { Mono } from '@/components/ui';
 import { formatMinutes } from '@/core/format';
 import { ruleAt, waitingNote, type TimeRules } from '@/core/timeRules';
-import { LEVEL_LABEL, LEVELS, wordById, wordsOf, type Level } from '@/core/words';
 import { NewVersion, VersionRow } from '@/features/about/Version';
 import { LockedAppList } from '@/features/lock/LockedAppList';
 import { useLockPicker } from '@/features/lock/LockPicker';
@@ -23,16 +20,8 @@ import { notificationsAllowed, notificationsBlocked, requestNotifications } from
 import { useAppStore, useNow } from '@/store/app-store';
 import { colors } from '@/theme';
 
-/** "외운 단어 99개" of a book, or "맞힌 단어 12개" in the first days. */
-function bookNote(c: { learned: number; right: number } | undefined): string {
-  if (!c || c.right === 0) return '';
-  return c.learned > 0 ? `외운 단어 ${c.learned.toLocaleString('ko-KR')}개` : `맞힌 단어 ${c.right.toLocaleString('ko-KR')}개`;
-}
-
 export default function Settings() {
-  const level = useAppStore((s) => s.level);
   const sayWords = useAppStore((s) => s.sayWords);
-  const deck = useAppStore((s) => s.deck);
   const update = useAppStore((s) => s.updateSettings);
   const resetAll = useAppStore((s) => s.resetAll);
   const perWord = useAppStore((s) => s.perWord);
@@ -41,9 +30,6 @@ export default function Settings() {
   /** The time rule being changed. */
   const [sheet, setSheet] = useState<keyof TimeRules | null>(null);
   const now = useNow(60_000);
-  const study = useAppStore((s) => s.study);
-  // Words of the other books are kept: their numbers stay in the list after switching.
-  const books = useMemo(() => countsByBook(study, (id) => wordById(id)?.deck), [study]);
   const picker = useLockPicker();
   const native = blocker.kind === 'ios-screentime';
   const [note, setNote] = useState('');
@@ -112,26 +98,6 @@ export default function Settings() {
           </View>
         )}
         {note ? <DMuted style={[styles.text, { color: colors.bad }]}>{note}</DMuted> : null}
-      </DSection>
-
-      <DSection title="단어장">
-        <View>
-          {DECKS.filter((d) => wordsOf(d.id).length > 0).map((d) => (
-            <DRow
-              key={d.id}
-              title={d.name}
-              selected={d.id === deck}
-              onPress={() => update({ deck: d.id })}
-              left={d.id === deck && <Ionicons name="checkmark" size={22} color={dark.text} style={{ marginRight: -6 }} />}
-              right={<DMuted style={{ fontSize: 14 }}>{bookNote(books[d.id])}</DMuted>}
-            />
-          ))}
-        </View>
-      </DSection>
-
-      <DSection title="레벨">
-        <Segmented<Level> options={LEVELS.map((id) => ({ id, label: LEVEL_LABEL[id] }))} value={level} onChange={(v) => update({ level: v })} />
-        <DMuted style={styles.text}>{levelAbout(deck, level)}</DMuted>
       </DSection>
 
       <DSection title="시간">

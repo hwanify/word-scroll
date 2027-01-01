@@ -65,7 +65,7 @@ function Line({ word: w }: { word: Word }) {
           {open ? w.meaning : splitNote(w.meaning).text}
         </DMuted>
       </View>
-      {open && (
+      {open && !!w.example && (
         <View style={styles.example}>
           <Example sentence={w.example} word={w.word} size={16} color={dark.text} strong={colors.mark} />
           {w.exampleKo ? <DMuted style={styles.exampleKo}>{w.exampleKo}</DMuted> : null}

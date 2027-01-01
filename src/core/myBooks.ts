@@ -1,0 +1,147 @@
+import { isMyDeck, type MyDeck } from './decks';
+import { sameWord } from './quiz';
+import type { StudyState } from './review';
+import { setMyWords, spelled, type Word } from './words';
+
+/** A word of a book the user made: what the page said, nothing more. */
+export interface MyWord {
+  id: string;
+  word: string;
+  meaning: string;
+}
+
+/** A word book made from photos of the user's own word book. Kept on this phone with everything else. */
+export interface MyBook {
+  id: MyDeck;
+  name: string;
+  words: MyWord[];
+  /** Number of the next new word. Never goes back, so the record of a removed word can't pass to another. */
+  next: number;
+}
+
+/** A word on the list that is looked over before it is saved. */
+export interface DraftWord {
+  /** Set for a word the book already has. */
+  id?: string;
+  word: string;
+  meaning: string;
+  /** The reading was doubtful: shown marked until the user touches it. */
+  unsure?: boolean;
+}
+
+export const BOOK_NAME = '내 단어장';
+export const BOOK_NAME_MAX = 20;
+export const BOOK_WORDS_MAX = 500;
+/** Fewer can't make a question with four different choices of the book's own. */
+export const BOOK_WORDS_MIN = 1;
+
+const tidy = (s: string) => s.replace(/\s+/g, ' ').trim();
+const key = (word: string) => tidy(word).toLowerCase();
+
+/** The name as it is saved: trimmed, never empty, never longer than fits a line. */
+export function bookName(raw: string | undefined): string {
+  return tidy(raw ?? '').slice(0, BOOK_NAME_MAX).trim() || BOOK_NAME;
+}
+
+/** Words that can be saved: both sides filled in, each spelling once (the first stays). */
+export function savable(draft: readonly DraftWord[]): DraftWord[] {
+  const seen = new Set<string>();
+  const out: DraftWord[] = [];
+  for (const d of draft) {
+    const word = tidy(d.word);
+    const meaning = tidy(d.meaning);
+    if (!word || !meaning || seen.has(key(word))) continue;
+    seen.add(key(word));
+    out.push({ ...d, word, meaning });
+  }
+  return out.slice(0, BOOK_WORDS_MAX);
+}
+
+/** Words of more pages added to the list: a spelling already there is left as it is. */
+export function addDraft(draft: readonly DraftWord[], more: readonly DraftWord[]): DraftWord[] {
+  const seen = new Set(draft.map((d) => key(d.word)));
+  const out = [...draft];
+  for (const d of more) {
+    if (!tidy(d.word) || seen.has(key(d.word))) continue;
+    seen.add(key(d.word));
+    out.push(d);
+  }
+  return out;
+}
+
+/** An id no book has had: one above the highest. */
+export function nextBookId(books: readonly MyBook[]): MyDeck {
+  const n = books.reduce((max, b) => Math.max(max, Number(b.id.slice(3)) || 0), 0);
+  return `my-${n + 1}`;
+}
+
+/**
+ * The book to save from the checked list: a new one, or `old` with its words changed. A word
+ * keeps its id (and so its record) through any correction; a new word gets a new id.
+ */
+export function makeBook(id: MyDeck, name: string, draft: readonly DraftWord[], old?: MyBook): MyBook {
+  const had = new Set(old?.words.map((w) => w.id));
+  let next = old?.next ?? 1;
+  const words = savable(draft).map((d): MyWord => ({ id: d.id && had.has(d.id) ? d.id : `${id}-${next++}`, word: d.word, meaning: d.meaning }));
+  return { id, name: bookName(name), words, next };
+}
+
+/** Records without the words `gone` (removed words, or a removed book). */
+export function dropRecords(study: StudyState, gone: (id: string) => boolean): StudyState {
+  const keep = <T>(r: Record<string, T>) => Object.fromEntries(Object.entries(r).filter(([id]) => !gone(id)));
+  return { review: keep(study.review), check: keep(study.check), learned: keep(study.learned) };
+}
+
+/**
+ * The words as the quiz takes them. A built-in book with the same word in the same sense lends
+ * its part of speech and its example sentence; otherwise the card shows the word and the meaning only.
+ */
+export function wordsOfBook(book: MyBook): Word[] {
+  return book.words.map((w): Word => {
+    const base: Word = { id: w.id, word: w.word, meaning: w.meaning, example: '', level: 'core', tags: [], deck: book.id };
+    const twin = spelled(w.word).find((x) => sameWord(x, base));
+    return twin ? { ...base, pos: twin.pos, example: twin.example, ...(twin.exampleKo ? { exampleKo: twin.exampleKo } : {}) } : base;
+  });
+}
+
+let names = new Map<string, string>();
+
+/** Tell the rest of the app about the books: call whenever they change. */
+export function registerBooks(books: readonly MyBook[]): void {
+  names = new Map(books.map((b) => [b.id, b.name]));
+  setMyWords(new Map(books.map((b) => [b.id, wordsOfBook(b)])));
+}
+
+/** The name of one of the user's books ('' when it is gone). */
+export function myBookName(id: string): string {
+  return names.get(id) ?? '';
+}
+
+/** Books as they come out of storage: anything that isn't a book is dropped, never a crash. */
+export function cleanBooks(saved: unknown): MyBook[] {
+  if (!Array.isArray(saved)) return [];
+  const out: MyBook[] = [];
+  const ids = new Set<string>();
+  for (const raw of saved as Partial<MyBook>[]) {
+    if (!raw || !isMyDeck(raw.id) || ids.has(raw.id) || !Array.isArray(raw.words)) continue;
+    ids.add(raw.id);
+    const seen = new Set<string>();
+    const words = raw.words.filter((w): w is MyWord => {
+      const ok = !!w && typeof w.id === 'string' && typeof w.word === 'string' && typeof w.meaning === 'string' && !seen.has(w.id);
+      if (ok) seen.add(w.id);
+      return ok;
+    });
+    const highest = words.reduce((max, w) => Math.max(max, Number(w.id.slice(raw.id!.length + 1)) || 0), 0);
+    out.push({ id: raw.id, name: bookName(raw.name), words, next: Math.max(Number(raw.next) || 1, highest + 1) });
+  }
+  return out;
+}
+
+/**
+ * The meaning a built-in book gives a word, for a page that prints only the words. School
+ * vocabulary first: that is what a printed word list usually is.
+ */
+export function builtInMeaning(word: string): string | undefined {
+  const found = spelled(word);
+  return (found.find((w) => w.deck === 'suneung') ?? found[0])?.meaning.replaceAll('\u00A0', ' ');
+}

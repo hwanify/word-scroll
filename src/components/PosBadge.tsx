@@ -26,9 +26,10 @@ export function PosBadge({
 }) {
   // Grows with the phone's text size, like the text next to it.
   const { fontScale } = useWindowDimensions();
-  if (isPhrase(word)) return null;
-  const px = size * fontScale;
   const { pos } = word;
+  // Nor for a word of the user's own book that no built-in book knows.
+  if (!pos || isPhrase(word)) return null;
+  const px = size * fontScale;
   const card = on === 'card';
   return (
     <View accessible accessibilityRole="text" accessibilityLabel={POS_LABEL[pos]} style={{ width: px, height: line * fontScale, justifyContent: 'center' }}>

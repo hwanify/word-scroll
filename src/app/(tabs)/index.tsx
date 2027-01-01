@@ -4,6 +4,7 @@ import { AppState, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Row, T } from '@/components/ui';
+import { levelFor } from '@/core/decks';
 import { dayLog, streakDays } from '@/core/charge';
 import { BatchSummary } from '@/features/feed/BatchSummary';
 import { CardFeed, type CardFeedHandle } from '@/features/feed/CardFeed';
@@ -23,9 +24,11 @@ export default function Index() {
   const onboarded = useAppStore((s) => s.onboarded);
   // A new word book or level starts a fresh feed.
   const deck = useAppStore((s) => s.deck);
-  const level = useAppStore((s) => s.level);
+  const level = useAppStore((s) => levelFor(s.deck, s.level));
+  // So does saving a book of the user's own: its words changed.
+  const changed = useAppStore((s) => s.booksChanged);
   if (!onboarded) return <Redirect href="/onboarding" />;
-  return <Feed key={`${deck}-${level}`} />;
+  return <Feed key={`${deck}-${level}-${changed}`} />;
 }
 
 /** The main screen: word cards like a vertical reel. Answer, then swipe up for the next one. */

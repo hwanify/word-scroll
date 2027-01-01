@@ -2,7 +2,8 @@ import { useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { DMuted } from '@/components/dark';
-import { deckById } from '@/core/decks';
+import { deckById, isMyDeck, levelFor } from '@/core/decks';
+import { myBookName } from '@/core/myBooks';
 import { nextMilestone, progressOf } from '@/core/progress';
 import { LEVEL_LABEL, wordsOf } from '@/core/words';
 import { useAppStore } from '@/store/app-store';
@@ -17,10 +18,13 @@ import { StatHead } from './StatHead';
 export function BookBar() {
   const study = useAppStore((s) => s.study);
   const deck = useAppStore((s) => s.deck);
-  const level = useAppStore((s) => s.level);
-  const p = useMemo(() => progressOf(study, wordsOf(deck), level), [study, deck, level]);
+  const level = useAppStore((s) => levelFor(s.deck, s.level));
+  // A saved book is a new list of words: look again.
+  useAppStore((s) => s.booksChanged);
+  const words = wordsOf(deck);
+  const p = useMemo(() => progressOf(study, words, level), [study, words, level]);
   const goal = Math.min(nextMilestone(p.levelRight), p.levelTotal);
-  const name = `${deckById(deck).name} ${LEVEL_LABEL[level]}`;
+  const name = isMyDeck(deck) ? myBookName(deck) : `${deckById(deck).name} ${LEVEL_LABEL[level]}`;
   const part = (n: number) => ({ width: `${goal ? (n / goal) * 100 : 0}%` }) as const;
 
   return (

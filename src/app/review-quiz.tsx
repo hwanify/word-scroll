@@ -11,7 +11,7 @@ import { WordLine } from '@/components/WordLine';
 import { applyAnswer, batchItems, nextBatchNumber, visibleFeed, type FeedItem } from '@/core/feed';
 import { buildSession } from '@/core/quiz';
 import { OUTCOME_LABEL, reviewOutcome, roundIds, type ReviewOutcome } from '@/core/review';
-import { wordById, WORDS } from '@/core/words';
+import { allWords, wordById } from '@/core/words';
 import { CardFeed } from '@/features/feed/CardFeed';
 import { NextHint } from '@/features/feed/NextHint';
 import { Result } from '@/features/feed/Result';
@@ -28,7 +28,7 @@ const wordOf = (x: FeedItem | undefined) => (x?.kind === 'word' ? x.question.wor
 /** The cards of the round after these pages. None when nothing is left to review. */
 function nextRound(pages: readonly FeedItem[]): FeedItem[] {
   const { ids } = roundIds(useAppStore.getState().study, new Set(pages.map(wordOf)), Date.now(), (id) => !!wordById(id));
-  return batchItems(nextBatchNumber(pages), buildSession(ids.map((wordId) => ({ wordId, review: true })), WORDS, Math.random));
+  return batchItems(nextBatchNumber(pages), buildSession(ids.map((wordId) => ({ wordId, review: true })), allWords(), Math.random));
 }
 
 /**
