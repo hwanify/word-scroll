@@ -128,6 +128,20 @@ function glyphShare(t: string): number {
   return up && down ? 1 : up || down ? 0.8 : 0.56;
 }
 
+/** How wide a letter is printed, in letter heights: Korean letters are square, Latin ones about half. */
+const letterWidth = (ch: string) => (/[가-힣ㄱ-ㆎ一-鿿！-～]/.test(ch) ? 1 : /[A-Z]/.test(ch) ? 0.68 : /[a-z0-9]/.test(ch) ? 0.52 : 0.32);
+const textWidth = (t: string) => [...t].reduce((n, ch) => n + letterWidth(ch), 0);
+const SPACE = 0.3;
+
+/** Places that can be trusted: the words follow each other along the line, and none is the whole line. */
+function placed(l: PageLine, words: PageToken[]): boolean {
+  if (words.length < 2) return true;
+  if (words.some((w) => w.w > l.w * 0.9)) return false;
+  let back = 0;
+  for (let i = 1; i < words.length; i++) if (words[i].x < words[i - 1].x + words[i - 1].w * 0.5) back++;
+  return back <= (words.length - 1) * 0.3;
+}
+
 /** The tokens of each line, in units of the page height, so distances mean the same both ways. */
 function tokensOf(page: Page): { toks: Tok[]; c: number; text: string }[] {
   const aspect = page.width > 0 && page.height > 0 ? page.width / page.height : 0.7;
@@ -135,15 +149,16 @@ function tokensOf(page: Page): { toks: Tok[]; c: number; text: string }[] {
     .filter((l) => l.text.trim() && l.h > 0)
     .map((l) => {
       let words = l.words?.filter((w) => w.t.trim());
-      if (!words?.length) {
-        // No place per word: spread them along the line by their length.
+      if (!words?.length || !placed(l, words)) {
+        // No place per word (or the same place for all of them): spread them along the line
+        // by how wide they are printed.
         const parts = l.text.split(/\s+/).filter(Boolean);
-        const chars = parts.reduce((n, p) => n + p.length, 0) + Math.max(0, parts.length - 1);
+        const whole = parts.reduce((n, p) => n + textWidth(p), 0) + SPACE * Math.max(0, parts.length - 1);
         let at = 0;
         words = parts.map((t) => {
-          const x = l.x + (l.w * at) / Math.max(1, chars);
-          at += t.length + 1;
-          return { t, x, w: (l.w * t.length) / Math.max(1, chars) };
+          const x = l.x + (l.w * at) / Math.max(0.1, whole);
+          at += textWidth(t) + SPACE;
+          return { t, x, w: (l.w * textWidth(t)) / Math.max(0.1, whole) };
         });
       }
       return {

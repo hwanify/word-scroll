@@ -52,7 +52,8 @@ export default function MyBook() {
   const pages = useRef<Page[]>(scan?.pages ?? []);
   const count = useRef(lines.length);
 
-  const unsure = lines.filter((l) => l.unsure || !l.meaning.trim()).length;
+  // The line being typed in is not one to be told about.
+  const unsure = lines.filter((l) => l.key !== open && (l.unsure || !l.meaning.trim())).length;
 
   const change = (key: string, patch: Partial<DraftWord>) => {
     setLines((all) => all.map((l) => (l.key === key ? { ...l, ...patch, unsure: false } : l)));

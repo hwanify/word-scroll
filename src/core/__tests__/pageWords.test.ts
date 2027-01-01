@@ -250,6 +250,18 @@ describe('readPages', () => {
     expect(readPages([page], none).words).toEqual(listed);
   });
 
+  it('still reads a page whose words come without a place, or all with the place of their line', () => {
+    const page = rows((w, m, i) => `${i + 1} ${w} ${m}`);
+    const bare: Page = { ...page, lines: page.lines.map(({ words, ...l }) => l) };
+    expect(readPages([bare], none).words).toEqual(listed);
+    const same: Page = { ...page, lines: page.lines.map((l) => ({ ...l, words: l.words!.map((w) => ({ ...w, x: l.x, w: l.w })) })) };
+    expect(readPages([same], none).words).toEqual(listed);
+    // Two columns, each a line of its own without places.
+    const body = LIST.flatMap(([w, m], i): [string, number, number][] => [[`${i + 1} ${w}`, 0.1, 0.1 + i * 0.04], [m, 0.5, 0.1 + i * 0.04]]);
+    const table = typed(body);
+    expect(readPages([{ ...table, lines: table.lines.map(({ words, ...l }) => l) }], none).words).toEqual(listed);
+  });
+
   it('leaves out the names of the columns', () => {
     const body = LIST.flatMap(([w, m], i): [string, number, number][] => [[w, 0.1, 0.1 + i * 0.04], [m, 0.5, 0.1 + i * 0.04]]);
     expect(readPages([typed([['단어', 0.1, 0.06], ['뜻', 0.5, 0.06], ...body])], none).words).toEqual(listed);
