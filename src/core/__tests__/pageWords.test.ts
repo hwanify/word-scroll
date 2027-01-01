@@ -196,6 +196,67 @@ describe('readPages', () => {
     ]);
   });
 
+  const LIST: [string, string][] = [
+    ['abandon', '버리다, 포기하다'],
+    ['ability', '능력'],
+    ['absorb', '흡수하다'],
+    ['accurate', '정확한'],
+    ['look forward to', '~을 고대하다'],
+    ['achieve', '이루다'],
+  ];
+  const listed = LIST.map(([word, meaning]) => ({ word, meaning }));
+  const rows = (line: (word: string, meaning: string, i: number) => string) => typed(LIST.map(([w, m], i) => [line(w, m, i), 0.1, 0.1 + i * 0.04]));
+
+  it.each([' - ', ' : ', ': ', ' = ', ' → ', ' ⇒ ', ' – ', ' — ', ' · ', ' | ', ' / ', ' ', ' ..... ', ' ： ', ' ▶ '])('reads "word%smeaning"', (between) => {
+    expect(readPages([rows((w, m) => `${w}${between}${m}`)], none).words).toEqual(listed);
+  });
+
+  it.each(['1. ', '1) ', '(1) ', '① ', '- ', '• ', '* ', '□ ', '☐ ', '01 ', '001 ', '[1] ', '1 '])('leaves out what numbers or marks an entry: "%sword meaning"', (mark) => {
+    const page = rows((w, m, i) => `${mark.replace('1', String(i + 1)).replace('①', '①②③④⑤⑥'[i])}${w} ${m}`);
+    expect(readPages([page], none).words).toEqual(listed);
+  });
+
+  it('takes a meaning out of its brackets and leaves out the part of speech, however it is written', () => {
+    expect(readPages([rows((w, m) => `${w} (${m})`)], none).words).toEqual(listed);
+    expect(readPages([rows((w, m, i) => `${w} ${['[동]', '[명]', '[동]', '[형]', '[숙]', '[동]'][i]} ${m}`)], none).words).toEqual(listed);
+    expect(readPages([rows((w, m, i) => `${w} ${['(v)', '(n)', '(v)', '(adj)', '(phr)', '(v)'][i]} ${m}`)], none).words).toEqual(listed);
+  });
+
+  it('leaves out related words, before or after the meaning', () => {
+    expect(readPages([rows((w, m) => `${w} ${m} = give up`)], none).words).toEqual(listed);
+    expect(readPages([rows((w, m) => `${w} (= give up) ${m}`)], none).words).toEqual(listed);
+    expect(readPages([rows((w, m) => `${w} (↔ keep on) ${m}`)], none).words).toEqual(listed);
+  });
+
+  it('reads the meaning under the word', () => {
+    const page = typed(LIST.flatMap(([w, m], i): [string, number, number][] => [[w, 0.1, 0.1 + i * 0.07], [m, 0.1, 0.1 + i * 0.07 + 0.026]]));
+    expect(readPages([page], none).words).toEqual(listed);
+  });
+
+  it('reads words that follow each other along the lines, in that order', () => {
+    const line = (from: number) => LIST.slice(from, from + 3).map(([w, m]) => `${w} ${m}`).join(' / ');
+    expect(readPages([typed([[line(0), 0.1, 0.1], [line(3), 0.1, 0.14]])], none).words).toEqual(listed);
+  });
+
+  it('reads three columns of words, down each column', () => {
+    const page = typed(
+      [0, 1].flatMap((r) =>
+        [0, 1, 2].flatMap((c): [string, number, number][] => {
+          const [w, m] = LIST[c * 2 + r];
+          return [[w, 0.05 + c * 0.32, 0.1 + r * 0.04], [m, 0.05 + c * 0.32 + 0.17, 0.1 + r * 0.04]];
+        }),
+      ),
+    );
+    expect(readPages([page], none).words).toEqual(listed);
+  });
+
+  it('leaves out the names of the columns', () => {
+    const body = LIST.flatMap(([w, m], i): [string, number, number][] => [[w, 0.1, 0.1 + i * 0.04], [m, 0.5, 0.1 + i * 0.04]]);
+    expect(readPages([typed([['단어', 0.1, 0.06], ['뜻', 0.5, 0.06], ...body])], none).words).toEqual(listed);
+    expect(readPages([typed([['Word', 0.1, 0.06], ['Meaning', 0.5, 0.06], ...body])], none).words).toEqual(listed);
+    expect(readPages([typed([['No. Word Meaning', 0.05, 0.06], ...body])], none).words).toEqual(listed);
+  });
+
   it('finds nothing on a page of running text or an empty one', () => {
     const text = typed([
       ['The committee decided to abandon the plan after a long debate.', 0.1, 0.1],
@@ -218,6 +279,9 @@ describe('cleanMeaning', () => {
     ['빈백 (푹신한 자루 의자)', '빈백 (푹신한 자루 의자)'],
     ['형, 오빠', '형, 오빠'],
     ['[əbǽndən] 버리다,', '버리다'],
+    ['(버리다, 포기하다)', '버리다, 포기하다'],
+    ['[숙] ~을 고대하다', '~을 고대하다'],
+    ['(자동) 자라다', '자라다'],
     // The usual short mark for an adverb, spelled in two parts here.
     [`${'a'}${'d'}. 빨리`, '빨리'],
   ])('%s -> %s', (raw, clean) => {

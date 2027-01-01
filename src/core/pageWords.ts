@@ -60,15 +60,18 @@ const WORD_TOKEN = /^\(?[A-Za-z~][A-Za-z~'’/-]*\)?\.?$/;
 /** Part-of-speech marks: "n.", "vt.", "[adj]". */
 const POS_EN = /^[\[(<]?(n|v|a(?:d|dj|dv)?|prep|conj|pron|vt|vi|int|aux|pl|phr)[\])>]?[.:]?$/i;
 const POS_KO = /^[\[(<【｜|]*[명동형부전접대감자타][\])>】｜|.:]*$/;
+/** In brackets a part of speech can be any of the names word books use: "[숙]", "(자동)". */
+const POS_KO_MARKED = /^[\[(<【]([명동형부전접대감자타숙구조수관복]|자동|타동|명사|동사|형용|형용사|부사|숙어|전치|전치사|접속|접속사|대명|대명사|감탄|감탄사|조동|조동사)[\])>】][.:]?$/;
 const POS_CIRCLED = /^[ⓐ-ⓩⒶ-Ⓩ]+$/;
 /** "1.", "2)", "①": the number of a sense inside a meaning. */
 const SENSE_NO = /^(\d{1,2}[.)]|[①-⑳❶-❿])$/;
-/** The number of an entry: "12", "012.", "(3)". */
-const INDEX = /^\(?\d{1,4}[.):]?$/;
+/** The number of an entry: "12", "012.", "(3)", "①". */
+const INDEX = /^(\(?\d{1,4}[.):]?|[①-⑳❶-❿])$/;
 /** What a check box or a table line turns into in front of a word. */
 const BOX = /^[ODQ0oIl|ㅁㅇ口□☐]$/;
 /** Related words follow: the same meaning, the opposite, "compare". Not entries of the page. */
 const RELATED = /^(=|≒|≈|↔|⇔|←|→|⇒|≠|cf\.?|syn\.?|ant\.?|opp\.?)$/i;
+const RELATED_OPEN = /^[(\[](=|≒|≈|↔|⇔|←|→|⇒|≠|cf\.|syn\.|ant\.|opp\.)/i;
 /** Labels of a word book in front of related words. */
 const LABELS = new Set(['파', '파생', '파생어', '유', '유의', '유의어', '동의어', '반', '반의', '반의어', '참', '참고', '숙', '숙어', '비교', '복', '복수']);
 /** Words that head a column or a form. */
@@ -257,6 +260,12 @@ function parseRun(run: Tok[], c: number, out: Cell[]): void {
 
   let n = 0;
   while (n < toks.length && WORD_TOKEN.test(toks[n].t) && !posAt(toks, n)) n++;
+  // "look forward to: ~을 고대하다": the colon ends the word.
+  const colon = toks[n] && /^(.+)[:：]$/.exec(toks[n].t);
+  if (colon && WORD_TOKEN.test(colon[1]) && !POS_EN.test(toks[n].t)) {
+    toks = [...toks.slice(0, n), { ...toks[n], t: colon[1] }, ...toks.slice(n + 1)];
+    n++;
+  }
   const rest = toks.slice(n);
   const korean = rest.some((t) => HANGUL.test(t.t));
 
@@ -324,6 +333,15 @@ function cellsOfLine(line: Tok[], c: number, unbracketed: Set<Tok>): Cell[] {
         continue;
       }
     }
+    // "(= give up)", "(↔ keep)": a related word in brackets.
+    if (RELATED_OPEN.test(t)) {
+      const end = toks.findIndex((o, j) => j >= i && j <= i + 6 && /[)\]]$/.test(o.t));
+      if (end >= 0 && !toks.slice(i, end + 1).some((o) => HANGUL.test(o.t))) {
+        for (let j = i; j <= end; j++) spoken.add(toks[j]);
+        i = end;
+        continue;
+      }
+    }
     if (isPhonetic(t) || unbracketed.has(toks[i])) spoken.add(toks[i]);
   }
   const runs: { toks: Tok[]; related: boolean }[] = [];
@@ -331,14 +349,17 @@ function cellsOfLine(line: Tok[], c: number, unbracketed: Set<Tok>): Cell[] {
   let fresh = true;
   // Where the text before this token ended, pronunciation included: taking it out leaves no gap.
   let end = -Infinity;
-  for (const t of toks) {
+  for (let i = 0; i < toks.length; i++) {
+    const t = toks[i];
     const last = runs[runs.length - 1];
     const gap = t.x0 - end > lh * 1.1;
     end = t.x1;
     if (spoken.has(t)) continue;
     if (gap) related = false;
     if (RELATED.test(t.t)) {
-      related = true;
+      // "abandon = give up" names a related word; "abandon = 버리다" is the word and its meaning.
+      const next = toks.slice(i + 1).find((o) => !spoken.has(o) && !POS_EN.test(o.t) && !isNoise(o.t));
+      related = !(next && HANGUL.test(next.t));
       fresh = true;
       continue;
     }
@@ -365,7 +386,7 @@ export function cleanMeaning(raw: string): string {
     .replace(/[\[/][^\]/가-힣]{2,}[\]/]/g, ' ')
     .split(/\s+/)
     .filter(Boolean);
-  const pos = (t: string) => POS_EN.test(t) || POS_KO.test(t) || POS_CIRCLED.test(t);
+  const pos = (t: string) => POS_EN.test(t) || POS_KO.test(t) || POS_KO_MARKED.test(t) || POS_CIRCLED.test(t);
   while (toks.length > 1 && (pos(toks[0]) || isNoise(toks[0]))) toks = toks.slice(1);
   let text = '';
   for (const t of toks) {
@@ -377,10 +398,13 @@ export function cleanMeaning(raw: string): string {
     if (isPhonetic(t)) continue;
     text += (text && !text.endsWith(', ') ? ' ' : '') + t;
   }
-  return text
+  text = text
     .replace(/\s+/g, ' ')
     .replace(/^[,;:.\s]+|[,;:\s]+$/g, '')
     .trim();
+  // "abandon (버리다, 포기하다)": the whole meaning in one pair of brackets.
+  const whole = /^[(\[]([^()\[\]]*)[)\]]$/.exec(text);
+  return whole && HANGUL.test(whole[1]) ? whole[1].trim() : text;
 }
 
 /** A word as it should be saved: "abandon," -> "abandon". */
@@ -658,9 +682,11 @@ function readPage(page: Page): Read {
   // What stands alone is a stray mark read as letters.
   if (heads.length >= 6) {
     const near = (a: number, b: number) => Math.abs(a - b) < em * 0.8;
-    const inLine = (w: Cell) => heads.filter((o) => o !== w && (near(o.lead ?? o.x0, w.lead ?? w.x0) || near(o.x0, w.x0) || near((o.x0 + o.x1) / 2, (w.x0 + w.x1) / 2))).length >= 2;
+    const inLine = (w: Cell) => own.has(w) || heads.filter((o) => o !== w && (near(o.lead ?? o.x0, w.lead ?? w.x0) || near(o.x0, w.x0) || near((o.x0 + o.x1) / 2, (w.x0 + w.x1) / 2))).length >= 2;
     heads = heads.filter(inLine);
   }
+  // "No. Word Meaning": the names of the columns read as one line.
+  heads = heads.filter((w) => !(w.toks.length >= 2 && w.toks.every((t) => HEAD_EN.has(t.t.replace(/[^A-Za-z]/g, '').toLowerCase()))));
   // Column heads ("Word", "Meaning") and the big line on top.
   const top = Math.min(...heads.filter((w) => own.has(w) || below.has(w)).map((w) => w.yc), Infinity);
   heads = heads.filter((w) => {
@@ -689,9 +715,12 @@ function readPage(page: Page): Read {
     for (const [w, e] of entries) if (e.meanings.length === 0 && (!inLine(w) || isOdd(w))) entries.delete(w);
   }
 
-  // Reading order: lists go down each column, cards go along each row.
+  // Reading order: lists go down each column; cards, and words that follow each other along
+  // the lines ("abandon 버리다 / ability 능력 / …"), go along each row.
   const order = [...entries.values()];
-  if (stacked) {
+  const lefts = order.map((e) => e.word.lead ?? e.word.x0);
+  const columns = lefts.filter((x, i) => lefts.some((o, j) => j !== i && Math.abs(o - x) < em * 0.8)).length >= order.length * 0.7;
+  if (stacked || !columns) {
     order.sort((a, b) => (Math.abs(a.word.yc - b.word.yc) < em * 0.6 ? a.word.x0 - b.word.x0 : a.word.yc - b.word.yc));
   } else {
     const colOf = (w: Cell) => Math.min(...heads.filter((o) => overlap(o, w) > 0 || o === w).map((o) => o.x0));
