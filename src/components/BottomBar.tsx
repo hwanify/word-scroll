@@ -15,11 +15,12 @@ type IconName = keyof typeof Ionicons.glyphMap;
 const TABS: Record<string, { label: string; on: IconName; off: IconName }> = {
   index: { label: '단어', on: 'albums', off: 'albums-outline' },
   review: { label: '복습', on: 'refresh-circle', off: 'refresh-circle-outline' },
+  books: { label: '단어장', on: 'book', off: 'book-outline' },
   today: { label: '오늘', on: 'today', off: 'today-outline' },
   settings: { label: '설정', on: 'settings', off: 'settings-outline' },
 };
 
-/** Bottom tab bar (always visible): 단어 · 복습 · 오늘 · 설정, with a badge for words to review. */
+/** Bottom tab bar (always visible): 단어 · 복습 · 단어장 · 오늘 · 설정, with a badge for words to review. */
 export function BottomBar({ state, navigateToTab, emitter }: BottomTabBarProps) {
   const insets = useSafeAreaInsets();
   const now = useNow(60_000);

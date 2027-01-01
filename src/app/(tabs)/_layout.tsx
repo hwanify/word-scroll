@@ -12,6 +12,7 @@ export default function TabsLayout() {
     >
       <Tabs.Screen name="index" />
       <Tabs.Screen name="review" />
+      <Tabs.Screen name="books" />
       <Tabs.Screen name="today" />
       <Tabs.Screen name="settings" />
     </Tabs>

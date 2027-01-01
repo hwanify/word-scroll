@@ -1,18 +1,13 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router, useLocalSearchParams, useScrollToTop } from 'expo-router';
-import { useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
+import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import { AppState, Linking, StyleSheet, View, type ScrollView } from 'react-native';
 
 import { DarkScreen, DMuted, DRow, DSection, dark } from '@/components/dark';
-import { Tap } from '@/components/Tap';
-import { Mono, Segmented } from '@/components/ui';
-import { DECKS, isMyDeck, levelAbout } from '@/core/decks';
-import { countsByBook } from '@/core/progress';
+import { Mono } from '@/components/ui';
 import { formatMinutes } from '@/core/format';
 import { ruleAt, waitingNote, type TimeRules } from '@/core/timeRules';
-import { LEVEL_LABEL, LEVELS, wordById, wordsOf, type Level } from '@/core/words';
 import { NewVersion, VersionRow } from '@/features/about/Version';
-import { askScanFrom, passScan, scanWords } from '@/features/books/scan';
 import { LockedAppList } from '@/features/lock/LockedAppList';
 import { useLockPicker } from '@/features/lock/LockPicker';
 import { planDailySummaries } from '@/features/summary/schedule';
@@ -22,23 +17,11 @@ import { blocker } from '@/lock/blocker';
 import { syncLock } from '@/lock/sync';
 import { ask } from '@/platform/ask';
 import { notificationsAllowed, notificationsBlocked, requestNotifications } from '@/platform/notifications';
-import { canScan } from '@/platform/pageScan';
 import { useAppStore, useNow } from '@/store/app-store';
 import { colors } from '@/theme';
 
-/** "외운 단어 99개" of a book, or "맞힌 단어 12개" in the first days. */
-function bookNote(c: { learned: number; right: number } | undefined): string {
-  if (!c || c.right === 0) return '';
-  return c.learned > 0 ? `외운 단어 ${c.learned.toLocaleString('ko-KR')}개` : `맞힌 단어 ${c.right.toLocaleString('ko-KR')}개`;
-}
-
 export default function Settings() {
-  const level = useAppStore((s) => s.level);
   const sayWords = useAppStore((s) => s.sayWords);
-  const deck = useAppStore((s) => s.deck);
-  const myBooks = useAppStore((s) => s.myBooks);
-  /** Photos are being read. */
-  const [reading, setReading] = useState(false);
   const update = useAppStore((s) => s.updateSettings);
   const resetAll = useAppStore((s) => s.resetAll);
   const perWord = useAppStore((s) => s.perWord);
@@ -47,9 +30,6 @@ export default function Settings() {
   /** The time rule being changed. */
   const [sheet, setSheet] = useState<keyof TimeRules | null>(null);
   const now = useNow(60_000);
-  const study = useAppStore((s) => s.study);
-  // Words of the other books are kept: their numbers stay in the list after switching.
-  const books = useMemo(() => countsByBook(study, (id) => wordById(id)?.deck), [study]);
   const picker = useLockPicker();
   const native = blocker.kind === 'ios-screentime';
   const [note, setNote] = useState('');
@@ -102,26 +82,6 @@ export default function Settings() {
       },
     ]);
 
-  const makeBook = async () => {
-    const from = await askScanFrom();
-    if (!from) return;
-    setReading(true);
-    try {
-      const scan = await scanWords(from);
-      if (!scan) return;
-      if (scan.words.length === 0) {
-        ask('단어를 찾지 못했어요', '단어와 뜻이 함께 보이게 찍어 주세요.', [{ text: '확인' }]);
-        return;
-      }
-      passScan(scan);
-      router.push('/my-book');
-    } catch {
-      ask('사진을 읽지 못했어요', '다시 해 주세요.', [{ text: '확인' }]);
-    } finally {
-      setReading(false);
-    }
-  };
-
   return (
     <DarkScreen title="설정" scroll={scroll}>
       {picker.element}
@@ -139,46 +99,6 @@ export default function Settings() {
         )}
         {note ? <DMuted style={[styles.text, { color: colors.bad }]}>{note}</DMuted> : null}
       </DSection>
-
-      <DSection title="단어장">
-        <View>
-          {DECKS.filter((d) => wordsOf(d.id).length > 0).map((d) => (
-            <DRow
-              key={d.id}
-              title={d.name}
-              selected={d.id === deck}
-              onPress={() => update({ deck: d.id })}
-              left={d.id === deck && <Ionicons name="checkmark" size={22} color={dark.text} style={{ marginRight: -6 }} />}
-              right={<DMuted style={{ fontSize: 14 }}>{bookNote(books[d.id])}</DMuted>}
-            />
-          ))}
-          {/* The user's own books: a tap studies it, the number at the end opens its words. */}
-          {myBooks.map((b) => (
-            <DRow
-              key={b.id}
-              title={b.name}
-              selected={b.id === deck}
-              onPress={() => update({ deck: b.id })}
-              left={b.id === deck && <Ionicons name="checkmark" size={22} color={dark.text} style={{ marginRight: -6 }} />}
-              right={
-                <Tap accessibilityLabel={`${b.name} 단어 ${b.words.length}개, 고치기`} onPress={() => router.push({ pathname: '/my-book', params: { id: b.id } })} hitSlop={10} style={styles.value}>
-                  <DMuted style={{ fontSize: 14 }}>{b.words.length.toLocaleString('ko-KR')}개</DMuted>
-                  {chevron}
-                </Tap>
-              }
-            />
-          ))}
-          {canScan && <DRow title={reading ? '읽는 중…' : '사진으로 단어장 만들기'} onPress={reading ? undefined : () => void makeBook()} right={chevron} />}
-        </View>
-      </DSection>
-
-      {/* A book of the user's own has no levels. */}
-      {!isMyDeck(deck) && (
-        <DSection title="레벨">
-          <Segmented<Level> options={LEVELS.map((id) => ({ id, label: LEVEL_LABEL[id] }))} value={level} onChange={(v) => update({ level: v })} />
-          <DMuted style={styles.text}>{levelAbout(deck, level)}</DMuted>
-        </DSection>
-      )}
 
       <DSection title="시간">
         <View>
