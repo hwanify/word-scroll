@@ -1449,10 +1449,29 @@ function partOf(x: string, word: string): boolean {
 /** How far a sense read is from a sense of the books, in strokes; Infinity when it is not that sense misread. */
 function strokesApart(read: string, theirs: string): number {
   if (read === theirs) return 0;
+  // Letters, not the units they are stored in: the same for all but the rarest signs.
+  if (ASTRAL.test(read) || ASTRAL.test(theirs)) return strokesApartSlowly(read, theirs);
+  if (Math.abs(read.length - theirs.length) > 1) return Infinity;
+  if (read.length !== theirs.length) {
+    // One letter more or fewer, with the others in place.
+    const [short, long] = read.length < theirs.length ? [read, theirs] : [theirs, read];
+    let k = 0;
+    while (k < short.length && short[k] === long[k]) k++;
+    if (short.slice(k) !== long.slice(k + 1)) return Infinity;
+  }
+  const a = strokesOf(read);
+  const b = strokesOf(theirs);
+  const most = Math.max(1, Math.floor(Math.max(a.length, b.length) * 0.4));
+  return Math.abs(a.length - b.length) > most ? Infinity : editsWithin(a, b, most);
+}
+
+const ASTRAL = /[\uD800-\uDFFF]/;
+
+/** strokesApart for text with signs stored as two units: letter by letter. */
+function strokesApartSlowly(read: string, theirs: string): number {
   const count = (t: string) => [...t].length;
   if (Math.abs(count(read) - count(theirs)) > 1) return Infinity;
   if (count(read) !== count(theirs)) {
-    // One letter more or fewer, with the others in place.
     const [short, long] = count(read) < count(theirs) ? [[...read], [...theirs]] : [[...theirs], [...read]];
     if (!long.some((_, k) => long.filter((__, m) => m !== k).join('') === short.join(''))) return Infinity;
   }
@@ -1460,6 +1479,105 @@ function strokesApart(read: string, theirs: string): number {
   const b = strokes(theirs);
   const far = editsApart(a, b);
   return far <= Math.max(1, Math.floor(Math.max(a.length, b.length) * 0.4)) ? far : Infinity;
+}
+
+/** editsApart where only so many matter: the number, or Infinity as soon as it is sure to be more. */
+function editsWithin(a: string[], b: string[], most: number): number {
+  let prev = new Array<number>(b.length + 1);
+  let row = new Array<number>(b.length + 1);
+  for (let j = 0; j <= b.length; j++) prev[j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    row[0] = i;
+    let least = i;
+    const ch = a[i - 1];
+    for (let j = 1; j <= b.length; j++) {
+      const v = Math.min(prev[j] + 1, row[j - 1] + 1, prev[j - 1] + (ch === b[j - 1] ? 0 : 1));
+      row[j] = v;
+      if (v < least) least = v;
+    }
+    if (least > most) return Infinity;
+    [prev, row] = [row, prev];
+  }
+  return prev[b.length] <= most ? prev[b.length] : Infinity;
+}
+
+const STROKES = new Map<string, string[]>();
+
+/** strokes, kept: the senses of the books are asked for again and again. */
+function strokesOf(text: string): string[] {
+  let found = STROKES.get(text);
+  if (!found) {
+    if (STROKES.size > 40000) STROKES.clear();
+    found = strokes(text);
+    STROKES.set(text, found);
+  }
+  return found;
+}
+
+
+/** Which letters a word has, a bit each: two words a letter apart differ in two bits at most. */
+function lettersHad(letters: string): number {
+  let has = 0;
+  for (let i = 0; i < letters.length; i++) has |= 1 << (letters.charCodeAt(i) - 97);
+  return has;
+}
+
+/** How many letters one of two words has and the other has not. */
+function unshared(a: number, b: number): number {
+  let n = a ^ b;
+  n -= (n >>> 1) & 0x55555555;
+  n = (n & 0x33333333) + ((n >>> 2) & 0x33333333);
+  return (((n + (n >>> 4)) & 0x0f0f0f0f) * 0x01010101) >>> 24;
+}
+
+interface Spelt {
+  word: string;
+  meaning: string;
+  letters: string;
+  has: number;
+  /** The words of a phrase, when it is one. */
+  parts?: string[];
+}
+
+const SPELT = new WeakMap<object, Spelt[]>();
+
+/** The words of the books with their letters told apart once: there are thousands, and a page asks often. */
+function speltOf(books: readonly { word: string; meaning: string }[]): Spelt[] {
+  let all = SPELT.get(books);
+  if (!all) {
+    all = [];
+    for (const b of books) {
+      // A word with an accent is itself written another way: never a part of what was read.
+      if (/[^\x00-\x7F]/.test(b.word)) continue;
+      const letters = lettersOf(b.word);
+      const parts = b.word.toLowerCase().split(/[\s-]+/);
+      all.push({ word: b.word, meaning: b.meaning, letters, has: lettersHad(letters), ...(parts.length > 1 && { parts }) });
+    }
+    SPELT.set(books, all);
+  }
+  return all;
+}
+
+/** partOf, for a word of the books told apart by speltOf: the same answer, without the work. */
+function partOfSpelt(x: string, has: number, b: Spelt): boolean {
+  const y = b.letters;
+  if (y === x || y === `${x}s` || y === `${x}es` || x === `${y}s`) return false;
+  if (b.parts && b.parts.includes(x)) return true;
+  if (y.length > x.length) {
+    if (y[0] === x[0]) {
+      let i = 0;
+      for (let k = 0; k < y.length && i < x.length; k++) if (y[k] === x[i]) i++;
+      if (i === x.length) return true;
+    }
+    if (x.length >= 3 && y.endsWith(x)) return true;
+  }
+  const apart = Math.abs(x.length - y.length);
+  if (apart > 2 || x.length < 4 || y.length < 4) return false;
+  // A letter changed is two letters unshared at most: no need to count the rest.
+  const differ = unshared(has, b.has);
+  const few = x.length >= 7 ? 2 : 1;
+  if (apart <= 1 && differ <= few * 2 && editsApart(x, y) <= few) return true;
+  return x.length >= 5 && y.length >= 5 && differ <= 4 && x.slice(0, 3) === y.slice(0, 3) && editsApart(x, y) <= 2;
 }
 
 /**
@@ -1498,8 +1616,9 @@ function renamed(word: string, paged: string, lex: Lexicon): string | undefined 
   let best: string | undefined;
   let least = Infinity;
   let tied = false;
-  for (const entry of lex.books()) {
-    if (!partOf(x, entry.word)) continue;
+  const has = lettersHad(x);
+  for (const entry of speltOf(lex.books())) {
+    if (!partOfSpelt(x, has, entry)) continue;
     const theirs = senses(entry.meaning);
     let far = 0;
     for (const sense of mine) {
@@ -1736,7 +1855,10 @@ function healed(paged: string, known: string | undefined, lex: Lexicon, word = '
     }
     // "자격보건" for "자격요건": what another of the books says this word means, a stroke or two off.
     if (lex.sized && word && count(sense) >= 3 && lex.withSense(sense).length === 0) {
-      const near = lex.sized(count(sense)).filter((t) => !mine.includes(bare(t)) && strokesApart(sense, bare(t)) < Infinity && lex.withSense!(bare(t)).some((w) => w.toLowerCase() === word.toLowerCase()));
+      const near = lex.sized(count(sense)).filter((t) => {
+        const theirSense = bare(t);
+        return !mine.includes(theirSense) && strokesApart(sense, theirSense) < Infinity && lex.withSense!(theirSense).some((w) => w.toLowerCase() === word.toLowerCase());
+      });
       if (near.length === 1) {
         parts[i] = near[0];
         mine[i] = bare(near[0]);
@@ -1744,6 +1866,28 @@ function healed(paged: string, known: string | undefined, lex: Lexicon, word = '
     }
   }
   return parts.join('');
+}
+
+/** A word without its accents, small: "résumé" is "resume". */
+const accentless = (w: string): string => (/^[\x00-\x7F]*$/.test(w) ? w : w.normalize('NFD').replace(/[\u0300-\u036f]/g, '')).toLowerCase();
+
+const MEANINGS = new WeakMap<object, Map<string, string[]>>();
+
+/** Every meaning the books give a word, accents aside. Made once for a list of books: there are thousands. */
+function meaningsOf(books: readonly { word: string; meaning: string }[]): Map<string, string[]> {
+  let byWord = MEANINGS.get(books);
+  if (!byWord) {
+    byWord = new Map();
+    for (const b of books) {
+      const k = accentless(b.word);
+      const m = b.meaning.replaceAll('\u00A0', ' ');
+      const list = byWord.get(k);
+      if (!list) byWord.set(k, [m]);
+      else if (!list.includes(m)) list.push(m);
+    }
+    MEANINGS.set(books, byWord);
+  }
+  return byWord;
 }
 
 /**
@@ -1863,22 +2007,7 @@ export function readPages(pages: Page[], books: Lexicon | ((word: string) => str
   const filled = new Set<string>();
   let title: string | undefined;
   /** Every meaning the books give a word, accents aside: "resume" on a page is "résumé" too. */
-  const accentless = (w: string) => w.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  let byWord: Map<string, string[]> | undefined;
-  const everyMeaning = (word: string): string[] => {
-    if (!lex.books) return [];
-    if (!byWord) {
-      byWord = new Map();
-      for (const b of lex.books()) {
-        const k = accentless(b.word);
-        const m = b.meaning.replaceAll('\u00A0', ' ');
-        const list = byWord.get(k);
-        if (!list) byWord.set(k, [m]);
-        else if (!list.includes(m)) list.push(m);
-      }
-    }
-    return byWord.get(accentless(word)) ?? [];
-  };
+  const everyMeaning = (word: string): string[] => (lex.books ? (meaningsOf(lex.books()).get(accentless(word)) ?? []) : []);
   /** The word on the page, with a meaning that is nothing of what the books say it means. */
   const astray = (word: string): boolean => {
     const there = at.get(word.toLowerCase());
