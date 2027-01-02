@@ -12,12 +12,13 @@ import {
   dropRecords,
   lettersApart,
   makeBook,
+  type MyBook,
   myBookName,
   nextBookId,
+  offersFor,
   registerBooks,
   savable,
   wordsOfBook,
-  type MyBook,
 } from '../myBooks';
 import { packPages, unpackPages } from '../pagePack';
 import type { Page } from '../pageWords';
@@ -263,5 +264,34 @@ describe('words spelled almost alike', () => {
     const start = Date.now();
     for (const w of ['fask', 'mminimalism', 'dittficulty', 'seriousily', 'urgenty', 'muclear', 'personallity', 'iinconvenience', 'heartess', 'occurtence']) builtInNear(w);
     expect(Date.now() - start).toBeLessThan(2000);
+  });
+});
+
+describe('what is offered while a word is corrected', () => {
+  it('offers the built-in words that mean it, for a meaning without a word', () => {
+    expect(offersFor({ word: '', meaning: '공석' }).map((o) => o.word)).toContain('vacancy');
+    expect(offersFor({ word: '', meaning: '공석' }).length).toBeLessThanOrEqual(4);
+  });
+
+  it('offers what the books say a word means, unless that is there', () => {
+    expect(offersFor({ word: 'hire', meaning: '과하다' })).toEqual([{ meaning: '고용하다' }]);
+    expect(offersFor({ word: 'hire', meaning: '고용하다' })).toEqual([]);
+    expect(offersFor({ word: 'resume', meaning: '재개하다, 다시 시작하다' })).toEqual([{ meaning: '이력서' }]);
+  });
+
+  it('offers the other reading of the meaning first', () => {
+    expect(offersFor({ word: 'hire', meaning: '고용하다', alt: '과하다' })).toEqual([{ meaning: '과하다' }]);
+  });
+
+  it('offers nothing for a word no book has', () => {
+    expect(offersFor({ word: 'zorp', meaning: '이상한' })).toEqual([]);
+  });
+
+  it('keeps a meaning whose word the reader missed when more pages are added', () => {
+    const more = addDraft(pairs(1), [
+      { word: '', meaning: '공석', unsure: true },
+      { word: '', meaning: '뜻' },
+    ]);
+    expect(more.map((w) => w.meaning)).toEqual([pairs(1)[0].meaning, '공석']);
   });
 });

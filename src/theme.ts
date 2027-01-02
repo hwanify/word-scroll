@@ -18,6 +18,8 @@ export const colors = {
   /** Text and thin marks on the dark background. */
   good: '#3BE08A',
   bad: '#FF7A7E',
+  /** Something to tap on the dark background: the accent, light enough to read there. */
+  tap: '#9DB2FF',
   /** Marks the word in its example sentence; also the celebration card. */
   mark: '#FFE27A',
   cardRight: '#008048',

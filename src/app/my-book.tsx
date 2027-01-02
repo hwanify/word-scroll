@@ -7,7 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { DarkScreen, DMuted, DRow, DText, dark, listBody } from '@/components/dark';
 import { Tap } from '@/components/Tap';
 import { Button } from '@/components/ui';
-import { addDraft, BOOK_NAME, BOOK_NAME_MAX, BOOK_WORDS_MAX, savable, type DraftWord } from '@/core/myBooks';
+import { addDraft, BOOK_NAME, BOOK_NAME_MAX, BOOK_WORDS_MAX, offersFor, savable, type DraftWord } from '@/core/myBooks';
 import { packPages } from '@/core/pagePack';
 import type { Page } from '@/core/pageWords';
 import { askScanFrom, dropScan, passedScan, scanWords } from '@/features/books/scan';
@@ -53,7 +53,7 @@ export default function MyBook() {
   const count = useRef(lines.length);
 
   // The line being typed in is not one to be told about.
-  const unsure = lines.filter((l) => l.key !== open && (l.unsure || !l.meaning.trim())).length;
+  const unsure = lines.filter((l) => l.key !== open && (l.unsure || !l.meaning.trim() || !l.word.trim())).length;
 
   const change = (key: string, patch: Partial<DraftWord>) => {
     setLines((all) => all.map((l) => (l.key === key ? { ...l, ...patch, unsure: false } : l)));
@@ -65,8 +65,8 @@ export default function MyBook() {
     setDirty(true);
   };
   const toggle = (key: string) => {
-    // Looked at: no longer doubtful. A line left empty goes away.
-    setLines((all) => all.filter((l) => l.key !== open || l.word.trim()).map((l) => (l.key === open ? { ...l, unsure: false } : l)));
+    // Looked at: no longer doubtful. A line left empty goes away; a meaning still waits for its word.
+    setLines((all) => all.filter((l) => l.key !== open || l.word.trim() || l.meaning.trim()).map((l) => (l.key === open ? { ...l, unsure: false } : l)));
     setOpen(open === key ? null : key);
   };
   const add = () => {
@@ -102,6 +102,7 @@ export default function MyBook() {
   const ordered = [...lines].sort((a, b) => a.n - b.n);
   const good = savable(ordered);
   const noMeaning = ordered.filter((l) => l.word.trim() && !l.meaning.trim()).length;
+  const noWord = ordered.filter((l) => !l.word.trim() && l.meaning.trim()).length;
 
   /** Leave the screen: the scan it was opened with is done with. */
   const leave = () => {
@@ -121,7 +122,8 @@ export default function MyBook() {
       update({ deck: saved });
       openWords();
     };
-    if (noMeaning > 0) ask(`뜻이 없는 단어 ${noMeaning}개`, '빼고 저장할까요?', [{ text: '취소', style: 'cancel' }, { text: '빼고 저장', onPress: go }]);
+    const left = noWord > 0 ? `단어나 뜻이 빠진 줄 ${noWord + noMeaning}개` : `뜻이 없는 단어 ${noMeaning}개`;
+    if (noWord + noMeaning > 0) ask(left, '빼고 저장할까요?', [{ text: '취소', style: 'cancel' }, { text: '빼고 저장', onPress: go }]);
     else go();
   };
 
@@ -220,12 +222,14 @@ function WordRow({
   onChange: (patch: Partial<DraftWord>) => void;
   onRemove: () => void;
 }) {
-  const check = line.unsure || !line.meaning.trim();
+  const check = line.unsure || !line.meaning.trim() || !line.word.trim();
   if (!open) {
+    // A meaning whose word the reader missed: the word is to be written.
+    const named = !!line.word.trim();
     return (
-      <Tap accessibilityLabel={`${line.word}, ${line.meaning || '뜻 없음'}${check ? ', 확인할 단어' : ''}. 고치려면 누르세요`} onPress={onToggle} style={styles.line}>
-        <DText accessibilityLanguage="en-US" style={[styles.word, check && { color: colors.mark }]}>
-          {line.word}
+      <Tap accessibilityLabel={`${named ? line.word : '단어 없음'}, ${line.meaning || '뜻 없음'}${check ? ', 확인할 단어' : ''}. 고치려면 누르세요`} onPress={onToggle} style={styles.line}>
+        <DText accessibilityLanguage={named ? 'en-US' : 'ko-KR'} style={[styles.word, check && { color: colors.mark }, !named && styles.toWrite]}>
+          {named ? line.word : '단어 적기'}
         </DText>
         <DMuted style={[styles.meaning, !line.meaning.trim() && { color: colors.mark }]} numberOfLines={2}>
           {line.meaning.trim() ? line.meaning : '뜻 적기'}
@@ -259,6 +263,18 @@ function WordRow({
         onSubmitEditing={onToggle}
         style={[styles.input, { fontSize: 17, lineHeight: 24 }]}
       />
+      {offersFor(line).map((o) => {
+        const text = o.word ?? o.meaning ?? '';
+        // The meaning given up stays on offer: a tap back.
+        const take = () => onChange(o.word ? { word: o.word } : { meaning: text, alt: line.meaning });
+        return (
+          <Tap key={text} accessibilityRole="button" accessibilityLabel={`${text}, 이걸로 바꾸기`} onPress={take} style={styles.offer}>
+            <DText accessibilityLanguage={o.word ? 'en-US' : 'ko-KR'} style={styles.offerText} numberOfLines={1}>
+              {text}
+            </DText>
+          </Tap>
+        );
+      })}
       <View style={styles.editEnd}>
         <Tap accessibilityRole="button" onPress={onRemove} hitSlop={8}>
           <DText style={{ color: colors.bad, fontSize: 15, fontWeight: '700' }}>지우기</DText>
@@ -281,6 +297,9 @@ const styles = StyleSheet.create({
   line: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: 16, paddingVertical: 9, paddingHorizontal: 4 },
   word: { fontSize: 19, lineHeight: 26, fontWeight: '800', letterSpacing: -0.4, flexShrink: 0, maxWidth: '62%' },
   meaning: { flexShrink: 1, fontSize: 15, lineHeight: 22, textAlign: 'right' },
+  toWrite: { fontSize: 15, lineHeight: 26, fontWeight: '400', letterSpacing: 0 },
+  offer: { paddingVertical: 9 },
+  offerText: { color: colors.tap, fontSize: 16, lineHeight: 22, fontWeight: '700' },
   edit: { marginVertical: 8, paddingHorizontal: 14, paddingTop: 6, paddingBottom: 12, borderRadius: 14, backgroundColor: dark.card, gap: 2 },
   input: { color: dark.text, fontFamily: font.family, paddingVertical: 8, maxWidth: '100%', borderBottomWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(255,255,255,0.22)' },
   editEnd: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 12 },
