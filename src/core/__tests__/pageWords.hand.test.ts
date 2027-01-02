@@ -86,7 +86,6 @@ describe('a notebook page written by hand', () => {
     ['promote', '승진시키다, 홍보하다'],
     ['performance', '성과, 공연'],
     ['part-time', '시간제의'],
-    ['full-time', '전임의'],
   ])('puts %s together again', (word, meaning) => {
     expect(of(word)?.meaning).toBe(meaning);
   });
@@ -119,24 +118,44 @@ describe('a notebook page written by hand', () => {
 
   it('does not give the meaning of a word it missed to the word above', () => {
     expect(of('wage')?.meaning).toBe('임금');
-    expect(of('career')).toEqual({ word: 'career', meaning: '경력, 직업', unsure: true });
+    // Two senses that one word alone has: no doubt which.
+    expect(of('career')).toEqual({ word: 'career', meaning: '경력, 직업' });
     expect(of('probation')?.meaning.replace(/\s/g, '')).toBe('수습기간');
   });
 
-  it('fills a meaning the reader missed from the books, to be looked at', () => {
-    expect(of('recommendation')).toMatchObject({ unsure: true });
-    expect(of('recommendation')?.meaning).not.toBe('');
+  it('fills a meaning the reader missed from the books: theirs is right for the word', () => {
+    expect(of('recommendation')).toEqual({ word: 'recommendation', meaning: '추천, 권고' });
+    // Every sense misread: the books' meaning, and nothing to look at.
+    expect(of('interview')).toEqual({ word: 'interview', meaning: '면접' });
   });
 
-  it('asks for a look where the meaning is likely misread', () => {
-    // No telling what these were: better a mark than a wrong word learnt.
-    for (const word of ['hire', 'interview', 'qualification', 'recruit']) expect(of(word), word).toMatchObject({ unsure: true });
-    // What was read well carries no mark.
-    for (const word of ['apply', 'applicant', 'manage', 'contract', 'employment', 'promote', 'salary']) expect(of(word)?.unsure, word).toBeUndefined();
+  it('takes a sense with a digit in it from what another book says the word means', () => {
+    expect(of('qualification')).toEqual({ word: 'qualification', meaning: '자격, 자격 요건' });
   });
 
-  it('finds 31 of the 32 words: the 30 that were read and one by its meaning', () => {
-    expect(got.words).toHaveLength(31);
+  it('shows the meaning of the books where the page says what no book knows, on a page read this badly', () => {
+    // "과하다" was "고용하다". What the page seemed to say stays a tap away.
+    expect(of('hire')).toEqual({ word: 'hire', meaning: '고용하다', unsure: true, alt: '과하다' });
+    // The same where the page was right: the books' wording, and the page's to go back to.
+    expect(of('full-time')).toMatchObject({ unsure: true, alt: '전임의' });
+  });
+
+  it('guesses a letter read as a digit, and a stem read wrong, to be looked at', () => {
+    expect(of('recruit')).toMatchObject({ unsure: true });
+    expect(of('recruit')?.meaning).toMatch(/^채용하다, 신입[가-힣]원$/);
+    // "interview" is "면접": "민천대상자" starts with it.
+    expect(of('interviewee')).toEqual({ word: 'interviewee', meaning: '면접대상자', unsure: true });
+  });
+
+  it('marks nothing that was read well, or set right from the books', () => {
+    for (const word of ['apply', 'applicant', 'manage', 'contract', 'employment', 'promote', 'salary', 'experience', 'career']) expect(of(word)?.unsure, word).toBeUndefined();
+    expect(got.words.filter((w) => w.unsure).map((w) => w.word)).toEqual(['hire', 'full-time', 'interviewee', '', 'recruit']);
+  });
+
+  it('finds 31 of the 32 words, and leaves a row for the one it missed', () => {
+    expect(got.words.filter((w) => w.word)).toHaveLength(31);
+    // "공석" is "vacancy", "opening", "job opening": no telling which was on the page.
+    expect(got.words.filter((w) => !w.word)).toEqual([{ word: '', meaning: '공석', unsure: true }]);
   });
 });
 
@@ -199,13 +218,16 @@ describe('a word read in part, or as another word', () => {
 
 describe('a meaning that does not read like Korean', () => {
   it('gives way to the meaning of the books when the word is in one', () => {
-    const [found] = among([['interview', '인성, 연청한다']]);
-    expect(found).toMatchObject({ word: 'interview', unsure: true });
-    expect(found.meaning).toContain('면접');
+    // Theirs is a meaning of the word for certain: nothing to look at.
+    expect(among([['interview', '인성, 연청한다']])).toEqual([{ word: 'interview', meaning: '면접' }]);
   });
 
   it('is marked when no book has the word', () => {
-    expect(among([['interviewee', '민천대상자']])).toEqual([{ word: 'interviewee', meaning: '민천대상자', unsure: true }]);
+    expect(among([['zorp', '민천대상자']])).toEqual([{ word: 'zorp', meaning: '민천대상자', unsure: true }]);
+  });
+
+  it('starts with what a word of the same stem means, where that is near: a guess to look at', () => {
+    expect(among([['interviewee', '민천대상자']])).toEqual([{ word: 'interviewee', meaning: '면접대상자', unsure: true }]);
   });
 
   it('is set right when one sense of the books is a stroke away', () => {
@@ -241,7 +263,7 @@ describe('a meaning whose word the reader missed', () => {
   it('goes to its word where the rows slid, and the other meaning to the word it names', () => {
     expect(among([['submarine', '(출입을) 막다, 봉쇄하다'], ['', '잠수함']])).toEqual([
       { word: 'submarine', meaning: '잠수함' },
-      { word: 'close off', meaning: '(출입을) 막다, 봉쇄하다', unsure: true },
+      { word: 'close off', meaning: '(출입을) 막다, 봉쇄하다' },
     ]);
   });
 
@@ -284,5 +306,45 @@ describe('a meaning with a number or a mark read into it', () => {
 
   it('is marked where the books do not have the word', () => {
     expect(among([['zorp', '13이상한']])[0]).toMatchObject({ unsure: true });
+  });
+});
+
+describe('a meaning with the next on its line', () => {
+  it('parts them where one is the word\u2019s and the other another word\u2019s', () => {
+    // "공석" is the meaning of a word the reader missed: a row to be given its word.
+    expect(among([['probation', '수습기간 공석']])).toEqual([
+      { word: 'probation', meaning: '수습 기간' },
+      { word: '', meaning: '공석', unsure: true },
+    ]);
+    expect(among([['robust', '튼튼한, 강건한 잠수함']])).toEqual([
+      { word: 'robust', meaning: '튼튼한, 강건한' },
+      { word: 'submarine', meaning: '잠수함', unsure: true },
+    ]);
+  });
+
+  it('leaves a sense of several words whole', () => {
+    expect(among([['arms control', '군비 통제']])).toEqual([{ word: 'arms control', meaning: '군비 통제' }]);
+  });
+});
+
+describe('a meaning the books confirm', () => {
+  it('carries no mark, however unsure the reader was', () => {
+    const lines: PageLine[] = [];
+    [
+      ['apply', '지원하다, 적용하다'],
+      ['applicant', '지원자'],
+      ['hire', '고용하다'],
+      ['colleague', '동료'],
+      ['amount', '양, 액수'],
+    ].forEach(([word, meaning], i) => {
+      lines.push(line(word, 0.2, 0.1 + i * 0.027, 0.3));
+      lines.push(line(meaning, 0.5, 0.1 + i * 0.027, 0.3));
+    });
+    expect(readPages([{ width: 923, height: 2000, lines }], LEXICON).words.filter((w) => w.unsure)).toEqual([]);
+  });
+
+  it('takes the meaning nearest to what was read where the books give the word two', () => {
+    // "resume" is "재개하다" in one book and "이력서" (résumé) in another.
+    expect(among([['resume', '어려서']])).toEqual([{ word: 'resume', meaning: '이력서' }]);
   });
 });

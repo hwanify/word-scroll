@@ -28,6 +28,8 @@ export interface DraftWord {
   meaning: string;
   /** The reading was doubtful: shown marked until the user touches it. */
   unsure?: boolean;
+  /** Another reading of the meaning, offered while the word is being corrected. Not saved. */
+  alt?: string;
 }
 
 export const BOOK_NAME = '내 단어장';
@@ -63,6 +65,8 @@ export function addDraft(draft: readonly DraftWord[], more: readonly DraftWord[]
   const seen = new Set(draft.map((d) => key(d.word)));
   const out = [...draft];
   for (const d of more) {
+    // A meaning whose word the reader missed stays, to be given its word.
+    if (!tidy(d.word) && d.unsure && tidy(d.meaning)) out.push(d);
     if (!tidy(d.word) || seen.has(key(d.word))) continue;
     seen.add(key(d.word));
     out.push(d);
@@ -249,6 +253,78 @@ export function readsLikeKorean(korean: string): boolean {
   return pairsOf(korean).every((p) => pairs!.has(p));
 }
 
+const plain = (w: string) => w.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+let accented: Map<string, Word[]> | null = null;
+
+const letters = (text: string) => text.replace(/\([^)]*\)|\[[^\]]*\]/g, '').replace(/[^가-힣A-Za-z]/g, '');
+
+/**
+ * What to offer while a word is being corrected, a tap each. For a meaning without a word,
+ * the built-in words that mean all of it; for a word, the other reading of its meaning and
+ * what the built-in books say it means. Nothing that is there already.
+ */
+export function offersFor(draft: DraftWord): { word?: string; meaning?: string }[] {
+  const word = tidy(draft.word);
+  const meaning = tidy(draft.meaning);
+  if (!word) {
+    const named = meaning
+      .replace(/\([^)]*\)|\[[^\]]*\]/g, '')
+      .split(/[,;·/]/)
+      .map(letters)
+      .filter(Boolean)
+      .map((sense) => builtInWithSense(sense));
+    const all = named.length > 0 ? named[0].filter((w) => named.every((list) => list.includes(w))) : [];
+    return all.slice(0, 4).map((w) => ({ word: w }));
+  }
+  // "resume" is "résumé" in one of the books: what that means is on offer too.
+  if (!accented) {
+    accented = new Map();
+    for (const w of WORDS) {
+      const bare = plain(w.word);
+      if (bare !== w.word.toLowerCase()) accented.set(bare, [...(accented.get(bare) ?? []), w]);
+    }
+  }
+  const theirs = [...spelled(word), ...(accented.get(word.toLowerCase()) ?? [])].map((w) => w.meaning.replaceAll('\u00A0', ' '));
+  const out: string[] = [];
+  for (const m of [draft.alt ?? '', ...theirs]) if (tidy(m) && letters(m) !== letters(meaning) && !out.some((o) => letters(o) === letters(m))) out.push(tidy(m));
+  return out.slice(0, 3).map((m) => ({ meaning: m }));
+}
+
+let korean: string | undefined;
+
+/**
+ * The Korean letter the books have between two runs of letters, when one stands out: "사"
+ * between "신입" and "원" (신입 사원). For a letter a reader of photographed pages took for a
+ * digit. Two letters on a side count where the books have them, one where they do not.
+ */
+export function koreanBetween(before: string, after: string): string | undefined {
+  korean ??= WORDS.map((w) => `${w.meaning} ${w.exampleKo ?? ''}`)
+    .join('\n')
+    .replace(/[ \u00A0]/g, '');
+  const text = korean;
+  for (const [b, a] of [
+    [2, 2],
+    [2, 1],
+    [1, 2],
+    [1, 1],
+  ]) {
+    const left = before.slice(-b);
+    const right = after.slice(0, a);
+    if (left.length < b || right.length < a) continue;
+    const seen = new Map<string, number>();
+    for (let at = text.indexOf(left); at >= 0; at = text.indexOf(left, at + 1)) {
+      const letter = text[at + b];
+      if (letter && /[가-힣]/.test(letter) && text.startsWith(right, at + b + 1)) seen.set(letter, (seen.get(letter) ?? 0) + 1);
+    }
+    const ranked = [...seen].sort((x, y) => y[1] - x[1]);
+    if (ranked.length === 0) continue;
+    // With one letter on each side anything fits somewhere: it has to be clear.
+    const clear = b + a > 2 ? ranked.length === 1 || ranked[0][1] >= ranked[1][1] * 2 : ranked[0][1] >= 3 && (ranked.length === 1 || ranked[0][1] >= ranked[1][1] * 3);
+    return clear ? ranked[0][0] : undefined;
+  }
+  return undefined;
+}
+
 /** What the built-in books and the dictionary know, for reading photographed pages (see readPages). */
 export const LEXICON = {
   meaningOf: builtInMeaning,
@@ -258,6 +334,7 @@ export const LEXICON = {
   books: () => WORDS,
   sized: builtInSensesSized,
   plausible: readsLikeKorean,
+  between: koreanBetween,
   step: englishStep,
   spelled: englishNear,
 };

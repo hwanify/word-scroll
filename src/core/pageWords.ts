@@ -57,6 +57,8 @@ export interface Lexicon {
   sized?: (letters: number) => readonly string[];
   /** Whether Korean reads like Korean: false when two letters stand together that never do in the books ("민천대상자"). */
   plausible?: (korean: string) => boolean;
+  /** The Korean letter the books have between these two runs of letters, when one stands out: "사" between "신입" and "원". */
+  between?: (before: string, after: string) => string | undefined;
   /** The word as a built-in book writes it: "Monday" for "monday". */
   written?: (word: string) => string | undefined;
   /** How common an English word is, 0 for the most common; undefined when it is no word. */
@@ -71,6 +73,8 @@ export interface Found {
   meaning: string;
   /** Worth a look before saving: read with little confidence, or no meaning found. */
   unsure?: boolean;
+  /** What the page seemed to say, where the meaning shown is the books' instead. */
+  alt?: string;
 }
 
 export interface PageWords {
@@ -1682,12 +1686,14 @@ function strokes(text: string): string[] {
  * that has the word: "가험" is "경험", "자격, 자격요전" "자격, 자격요건", "신입1원" "신입사원".
  * A sense that is a meaning of some word is left alone: the page may mean just that.
  */
-function healed(paged: string, known: string | undefined, lex: Lexicon, word = ''): string {
+function healed(paged: string, known: string | undefined, lex: Lexicon, word = '', more: readonly string[] = []): string {
   // Without the senses of all the books nothing tells a misread sense from another wording.
   if (!known || !paged || !lex.withSense) return paged;
   const count = (t: string) => [...t].length;
   const parts = paged.split(/([,;]\s*)/);
   const whole = known.split(/[,;]/).map((p) => p.trim());
+  // What the other books say the word means: "자격, 자격 요건" where the first has "자격(증), 자질".
+  for (const other of more) for (const p of other.split(/[,;]/)) if (bare(p) && !whole.some((w) => bare(w) === bare(p))) whole.push(p.trim());
   const theirs = whole.map(bare);
   const mine = parts.map((p, i) => (i % 2 ? '' : bare(p)));
   for (let i = 0; i < parts.length; i += 2) {
@@ -1741,6 +1747,87 @@ function healed(paged: string, known: string | undefined, lex: Lexicon, word = '
 }
 
 /**
+ * "신입1원": a digit where a Korean letter was, with the letter the books have between the
+ * two sides. Not "약 3개월": a number that counts.
+ */
+function undigited(paged: string, lex: Lexicon): string {
+  if (!lex.between) return paged;
+  return paged.replace(/([가-힣]+)\s?\d\s?([가-힣]+)/g, (all, before: string, after: string) => {
+    if (/^[년월일시분초개명번배대세살인차등위주층회호권장쪽달도점급종가]/.test(after)) return all;
+    const letter = lex.between!(before, after);
+    return letter ? before + letter + after : all;
+  });
+}
+
+/**
+ * "민천대상자" for "면접대상자": a sense of a word the books do not have, which starts with
+ * what they say a word of the same stem means ("interview": 면접), read wrong. Only where
+ * the start is as long, half its strokes or more are the same, and the whole then reads
+ * like Korean.
+ */
+function kin(word: string, paged: string, lex: Lexicon): string {
+  if (!lex.books || !lex.plausible) return paged;
+  if (paged.split(/[,;]/).every((p) => !bare(p) || lex.plausible!(p))) return paged;
+  const letters = lettersOf(word);
+  const stems = new Set<string>();
+  for (const b of lex.books()) {
+    const theirs = lettersOf(b.word);
+    if (theirs === letters || /\s/.test(b.word)) continue;
+    let same = 0;
+    while (same < theirs.length && same < letters.length && theirs[same] === letters[same]) same++;
+    if (same < Math.max(5, Math.ceil(Math.min(theirs.length, letters.length) * 0.6))) continue;
+    for (const t of senses(b.meaning)) if ([...t].length >= 2) stems.add(t);
+  }
+  if (stems.size === 0) return paged;
+  const parts = paged.split(/([,;]\s*)/);
+  for (let i = 0; i < parts.length; i += 2) {
+    const sense = bare(parts[i]);
+    if (!sense || lex.plausible(parts[i])) continue;
+    const mine = [...sense];
+    const made = new Set<string>();
+    for (const stem of stems) {
+      const k = [...stem].length;
+      if (mine.length - k < 2) continue;
+      const [a, b] = [strokes(mine.slice(0, k).join('')), strokes(stem)];
+      if (a[0] !== b[0] || editsApart(a, b) > Math.max(a.length, b.length) * 0.5) continue;
+      const whole = stem + mine.slice(k).join('');
+      if (lex.plausible(whole)) made.add(whole);
+    }
+    if (made.size === 1) parts[i] = [...made][0];
+  }
+  return parts.join('');
+}
+
+/**
+ * A meaning with the meaning of the next word on the same line, apart: "수습기간 공석" is
+ * "수습기간", and "공석" belongs to a word the reader missed. Or with that of the word above
+ * before it: "(출입을) 막다, 봉쇄하다 잠수함". Only where one side is what the books say this
+ * word means and the other is what they say other words mean, with no comma between.
+ */
+function parted(paged: string, own: (sense: string) => boolean, lex: Lexicon): { own: string; other: string } | undefined {
+  if (!paged || !lex.withSense) return undefined;
+  const parts = paged.split(/([,;]\s*)/);
+  const others = (meaning: string) => {
+    const all = senses(meaning);
+    return all.length > 0 && all.every((t) => !own(t) && lex.withSense!(t).length > 0);
+  };
+  for (let i = 0; i < parts.length; i += 2) {
+    const whole = bare(parts[i]);
+    if (!whole || own(whole) || lex.withSense(whole).length > 0) continue;
+    const toks = parts[i].trim().split(/\s+/);
+    for (let k = 1; k < toks.length; k++) {
+      const left = toks.slice(0, k).join(' ');
+      const right = toks.slice(k).join(' ');
+      const before = parts.slice(0, i).join('');
+      const after = parts.slice(i + 1).join('');
+      if (own(bare(left)) && others(right + after)) return { own: cleanMeaning(before + left), other: cleanMeaning(right + after) };
+      if (own(bare(right)) && others(before + left) && senses(after).every(own)) return { own: cleanMeaning(right + after), other: cleanMeaning(before + left) };
+    }
+  }
+  return undefined;
+}
+
+/**
  * The meaning the books give, where the page has it after a number or a mark ("13강",
  * "1* 언어 장벽"), or with a note in brackets a stroke or two off ("(세일하게) 계획을 짜다").
  */
@@ -1775,6 +1862,23 @@ export function readPages(pages: Page[], books: Lexicon | ((word: string) => str
   /** Words whose meaning is the books', not the page's. */
   const filled = new Set<string>();
   let title: string | undefined;
+  /** Every meaning the books give a word, accents aside: "resume" on a page is "résumé" too. */
+  const accentless = (w: string) => w.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  let byWord: Map<string, string[]> | undefined;
+  const everyMeaning = (word: string): string[] => {
+    if (!lex.books) return [];
+    if (!byWord) {
+      byWord = new Map();
+      for (const b of lex.books()) {
+        const k = accentless(b.word);
+        const m = b.meaning.replaceAll('\u00A0', ' ');
+        const list = byWord.get(k);
+        if (!list) byWord.set(k, [m]);
+        else if (!list.includes(m)) list.push(m);
+      }
+    }
+    return byWord.get(accentless(word)) ?? [];
+  };
   /** The word on the page, with a meaning that is nothing of what the books say it means. */
   const astray = (word: string): boolean => {
     const there = at.get(word.toLowerCase());
@@ -1793,7 +1897,8 @@ export function readPages(pages: Page[], books: Lexicon | ((word: string) => str
     if (there === undefined) {
       at.set(key, out.length);
       recovered.add(key);
-      out.push({ word, meaning, unsure: true });
+      // Two senses that one word alone has leave little doubt: "경력, 직업" is "career".
+      out.push({ word, meaning, ...(senses(meaning).length < 2 && { unsure: true }) });
       return;
     }
     if (!astray(word) || !lex.withSense) return;
@@ -1806,12 +1911,31 @@ export function readPages(pages: Page[], books: Lexicon | ((word: string) => str
     recovered.add(moved[0].toLowerCase());
     out.push({ word: moved[0], meaning: has.meaning, unsure: true });
   };
+  /** The built-in words that mean all of it. */
+  const naming = (meaning: string): string[] => {
+    const named = lex.withSense ? senses(meaning).map((sense) => new Set(lex.withSense!(sense))) : [];
+    return named.length > 0 ? [...named[0]].filter((w) => named.every((set) => set.has(w))) : [];
+  };
+  /**
+   * A meaning without its word: the one built-in word that means all of it. Where several
+   * do ("공석": vacancy, opening), a row without a word, so that the missing one shows.
+   */
+  const orphan = (meaning: string): void => {
+    const all = naming(meaning);
+    if (all.length === 1) place(all[0], meaning);
+    else if (all.length > 1 && !all.some((w) => at.has(w.toLowerCase()) && !astray(w))) out.push({ word: '', meaning, unsure: true });
+  };
   for (const page of pages) {
     const read = readPage(pieced(withEnglish(unmarked(page, lex), lex), lex));
     title ??= read.title;
     // A page that gives its words their meanings: one without is a meaning the reader lost.
     const given = read.entries.filter((e) => HANGUL.test(e.meaning)).length >= read.entries.length * 0.6;
     // The senses the books give the words of this page, each with the words it is a sense of.
+    // A page whose Korean the reader got wrong here and there: letters that never stand together,
+    // digits among them. Handwriting, mostly. What it says is less to go by than the books.
+    const korean = read.entries.filter((e) => HANGUL.test(e.meaning));
+    const hurt = korean.filter((e) => /[가-힣]\s?\d\s?[가-힣]/.test(e.meaning.replace(/\([^)]*\)/g, '')) || e.meaning.replace(/\([^)]*\)|\[[^\]]*\]/g, '').split(/[,;·/]/).some((p) => HANGUL.test(p) && !(lex.withSense && lex.withSense(bare(p)).length > 0) && !!lex.plausible && !lex.plausible(p)));
+    const shaky = hurt.length >= 4 && hurt.length >= korean.length * 0.12;
     const onPage = new Map<string, Set<string>>();
     for (const e of read.entries) {
       const own = e.word ? meaningOf(e.word) : undefined;
@@ -1824,10 +1948,7 @@ export function readPages(pages: Page[], books: Lexicon | ((word: string) => str
     const small = read.entries.filter((e) => /^[a-z]/.test(e.word)).length >= read.entries.length * 0.7;
     for (const e of read.entries) {
       if (!e.word && e.meaning) {
-        // A meaning without its word: the one built-in word that means all of it, if there is one.
-        const named = lex.withSense ? senses(e.meaning).map((sense) => new Set(lex.withSense!(sense))) : [];
-        const all = named.length > 0 ? [...named[0]].filter((w) => named.every((set) => set.has(w))) : [];
-        if (all.length === 1) place(all[0], e.meaning);
+        orphan(e.meaning);
         continue;
       }
       if (e.word.replace(/[^A-Za-z]/g, '').length < 2) continue;
@@ -1895,13 +2016,22 @@ export function readPages(pages: Page[], books: Lexicon | ((word: string) => str
       const theirWord = e.word;
       if (e.word !== asRead) e.word = asWritten(asRead, e.word, lex);
       const known = meaningOf(theirWord) ?? meaningOf(e.word);
+      const every = known === undefined ? [] : [...new Set([...everyMeaning(theirWord), ...everyMeaning(e.word)])];
+      const asPaged = paged;
       const apart = unstuck(paged ? e.rows : undefined, known, lex, (w) => (at.has(w.toLowerCase()) ? !astray(w) : onPage.has(`word:${w.toLowerCase()}`)));
       if (apart.own !== undefined) paged = HANGUL.test(apart.own) ? apart.own : '';
+      const ownSenses = known === undefined ? [] : [...new Set([known, ...every].flatMap(senses))];
+      const glued = known === undefined ? undefined : parted(paged, (t) => ownSenses.some((o) => t === o || strokesApart(t, o) < Infinity), lex);
+      if (glued) paged = glued.own;
       paged = mended(paged, known);
-      paged = healed(paged, known, lex, theirWord);
+      paged = healed(paged, known, lex, theirWord, every.filter((m) => m !== known));
       paged = respelt(paged, known, lex);
       paged = respaced(paged, known);
       paged = trimmed(paged, known);
+      // Letters put back by what the books have, not by what was read: to be looked at.
+      const lettered = known === undefined ? kin(e.word, undigited(paged, lex), lex) : undigited(paged, lex);
+      const relettered = lettered !== paged;
+      paged = lettered;
       // "명시" for "명 시": the part of speech ran into a meaning the books give without it.
       const [first, ...others] = senses(paged);
       if (known && POS_KO_STUCK.test(paged) && !senses(known).includes(first) && senses(known).includes(first.slice(1)) && !others.includes(first.slice(1))) paged = paged.slice(1);
@@ -1914,16 +2044,31 @@ export function readPages(pages: Page[], books: Lexicon | ((word: string) => str
       const theirs = known ? senses(known) : [];
       const garbled = lex.plausible ? parts.filter((p) => !theirs.includes(bare(p)) && !(lex.withSense && lex.withSense(bare(p)).length > 0) && !lex.plausible!(p)) : [];
       if (known && parts.length > 0 && garbled.length === parts.length) paged = '';
+      // "hire = 과하다": the reader was not sure of the line, the books have the word, and nothing
+      // on the page is a meaning of it or of any word of theirs. Likely misread: worth a look.
+      const off = !!paged && known !== undefined && e.c < 1 && !!lex.withSense && !senses(paged).some((t) => senses(known).includes(t) || lex.withSense!(t).length > 0);
+      // On a page the reader got wrong here and there, the books' meaning is the one to show:
+      // right for the word, whatever the page said. That stays with the word, a tap away.
+      let alt: string | undefined;
+      if (off && shaky) {
+        alt = paged;
+        paged = '';
+      }
       if (!paged && known) filled.add(e.word.toLowerCase());
-      const meaning = paged || known || '';
+      // The books' meaning for what the page lost. Where they give the word meanings with
+      // nothing in common ("resume": 재개하다, 이력서), the one nearest to what was read; with
+      // nothing to go by, the first, to be looked at.
+      const atOdds = every.some((a, i) => every.some((b, j) => j > i && !senses(a).some((t) => senses(b).includes(t))));
+      const fits = !paged && atOdds ? every.filter((m) => senses(m).some((o) => senses(asPaged).some((t) => strokesApart(t, o) < Infinity))) : [];
+      const meaning = paged || (fits.length === 1 ? fits[0] : known) || '';
+      const own = new Set([...theirs, ...every.flatMap(senses)]);
+      // The word and its meaning as a book has them: nothing to look at, however unsure the reader was.
+      const agreed = known !== undefined && senses(meaning).length > 0 && senses(meaning).every((t) => own.has(t) || (lex.withSense?.(t) ?? []).some((w) => accentless(w) === accentless(e.word)));
       // A word no spelling check knows is fine when a built-in word book has it.
       // "신입1원", "자격 6건": a digit where a Korean letter was. No telling which: worth a look.
       // "13강", "1, 압도하다": a number of the page before the meaning, or a letter read as one.
       // Not "10년", "2배": a number that counts.
       const broken = /[가-힣]\s?\d+\s?[가-힣]/.test(meaning.replace(/\([^)]*\)/g, '')) || (!!paged && /^[^가-힣A-Za-z(~]*\d+(?![\d.,]*\s?[년월일시분초개명번배대세살인차등위주층회호권장쪽달도점급종가])/.test(paged));
-      // "hire = 과하다": the reader was not sure of the line, the books have the word, and nothing
-      // on the page is a meaning of it or of any word of theirs. Likely misread: worth a look.
-      const off = !!paged && known !== undefined && e.c < 1 && !!lex.withSense && !senses(paged).some((t) => senses(known).includes(t) || lex.withSense!(t).length > 0);
       // "rep", "inter": a short word no book has, on a page of words they have. A piece of a word, likely.
       const letters = lettersOf(e.word);
       const piece = known === undefined && mostly && !/\s/.test(e.word.trim()) && (letters.length <= 2 || (letters.length <= 5 && lex.step?.(letters) !== 0));
@@ -1938,8 +2083,8 @@ export function readPages(pages: Page[], books: Lexicon | ((word: string) => str
       const plainly = (w: string) => w.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/s$/, '');
       const mine = (t: string) => theirs.some((o) => strokesApart(t, o) < Infinity) || lex.withSense!(t).some((w) => plainly(w) === plainly(e.word));
       const elsewhere = known !== undefined && !!paged && !!lex.withSense && !senses(paged).some(mine) && senses(paged).every((t) => lex.withSense!(t).length > 0);
-      const unsure = !meaning || e.c < UNSURE || (e.odd && known === undefined) || guessed || (!paged && given) || broken || off || garbled.length > 0 || piece || noWord || mixed || elsewhere;
-      const found: Found = { word: e.word, meaning, ...(unsure && { unsure: true }) };
+      const unsure = !meaning || (e.c < UNSURE && !agreed) || (e.odd && known === undefined) || guessed || (!paged && given && atOdds && fits.length !== 1) || broken || off || (garbled.length > 0 && !!paged) || piece || noWord || mixed || elsewhere || (relettered && !agreed);
+      const found: Found = { word: e.word, meaning, ...(unsure && { unsure: true }), ...(alt && { alt }) };
       const key = e.word.toLowerCase();
       const seen = at.get(key);
       if (seen === undefined) {
@@ -1951,7 +2096,10 @@ export function readPages(pages: Page[], books: Lexicon | ((word: string) => str
       }
       // The words the reader missed, by their meanings.
       for (const other of apart.others) place(other.word, other.meaning);
+      if (glued) orphan(glued.other);
     }
   }
-  return { ...(title && { title }), words: out };
+  // A row without a word whose word turned up after all.
+  const words = out.filter((w) => w.word || !naming(w.meaning).some((o) => at.has(o.toLowerCase()) && !astray(o)));
+  return { ...(title && { title }), words };
 }

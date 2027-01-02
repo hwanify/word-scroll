@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 
 import { englishNear, englishStep } from '../english';
 import { builtInMeaning, LEXICON } from '../myBooks';
+import { WORDS } from '../words';
 import { readPages, type Page } from '../pageWords';
 
 /**
@@ -41,7 +42,31 @@ function pageOf(saved: Saved, name: string, twice: boolean): Page {
   return { width: p.width, height: p.height, odd: p.odd, lines: linesOf(p), ...(twice && { english: { lines: linesOf(english), odd: english.odd } }) };
 }
 
-/** How many words a person would have to add, drop or correct. */
+const plain = (w: string) => w.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const sensesOf = (m: string) =>
+  m
+    .replace(/\([^)]*\)|\[[^\]]*\]/g, '')
+    .split(/[,;·/]/)
+    .map((p) => p.replace(/[^가-힣A-Za-z]/g, ''))
+    .filter(Boolean);
+const theirSenses = new Map<string, Set<string>>();
+for (const w of WORDS) {
+  const set = theirSenses.get(plain(w.word)) ?? new Set<string>();
+  for (const t of sensesOf(w.meaning)) set.add(t);
+  theirSenses.set(plain(w.word), set);
+}
+/** A meaning all of whose senses a built-in book gives the word: right, in the books' wording. */
+function asTheBooks(word: string, meaning: string): boolean {
+  const own = theirSenses.get(plain(word));
+  const mine = sensesOf(meaning);
+  return !!own && mine.length > 0 && mine.every((t) => own.has(t));
+}
+
+/**
+ * How many words a person would have to add, drop or correct. With the books, their wording
+ * of a meaning is right too ("면접" for "면접, 면접하다"), and a row without a word stands for
+ * the missing word it was left for.
+ */
 function fixes(saved: Saved, name: string, books: boolean, twice: boolean): number {
   const layout = name.split('-')[0];
   const page = pageOf(saved, name, twice);
@@ -51,10 +76,10 @@ function fixes(saved: Saved, name: string, books: boolean, twice: boolean): numb
   let n = 0;
   for (const [word, meaning] of saved.truth[layout]) {
     const mine = byWord.get(word.toLowerCase());
-    if (mine === undefined || flat(mine) !== flat(meaning ?? builtInMeaning(word) ?? '')) n++;
+    if (mine === undefined || (flat(mine) !== flat(meaning ?? builtInMeaning(word) ?? '') && !(books && asTheBooks(word, mine)))) n++;
   }
   const real = new Set(saved.truth[layout].map(([w]) => w.toLowerCase()));
-  return n + got.words.filter((w) => !real.has(w.word.toLowerCase())).length;
+  return n + got.words.filter((w) => w.word && !real.has(w.word.toLowerCase())).length;
 }
 
 const total = (saved: Saved, shot: string, books: boolean, twice: boolean) =>
@@ -64,16 +89,16 @@ const total = (saved: Saved, shot: string, books: boolean, twice: boolean) =>
 
 const CASES = [
   // [pages, with the built-in books, read twice, fixes in the clean, photo, tilt and dim shots]
-  ['print', true, true, [1, 0, 0, 40]],
-  ['print', true, false, [3, 2, 0, 44]],
+  ['print', true, true, [1, 0, 0, 37]],
+  ['print', true, false, [3, 2, 0, 41]],
   ['print', false, true, [3, 11, 10, 133]],
   ['print', false, false, [15, 19, 10, 143]],
-  ['hand', true, true, [2, 3, 2, 8]],
-  ['hand', true, false, [2, 3, 2, 15]],
+  ['hand', true, true, [1, 3, 1, 4]],
+  ['hand', true, false, [1, 3, 1, 11]],
   ['hand', false, true, [13, 19, 13, 46]],
   ['hand', false, false, [26, 40, 32, 68]],
-  ['rough', true, true, [5, 10, 12, 34]],
-  ['rough', true, false, [5, 15, 15, 48]],
+  ['rough', true, true, [5, 8, 12, 26]],
+  ['rough', true, false, [5, 13, 15, 39]],
   ['rough', false, true, [50, 55, 49, 107]],
   ['rough', false, false, [64, 74, 77, 121]],
 ] as const;
