@@ -139,3 +139,150 @@ describe('a notebook page written by hand', () => {
     expect(got.words).toHaveLength(31);
   });
 });
+
+/** A page of ordinary rows with some rows of a hurried hand among them. */
+function among(rows: [word: string, meaning: string][]): ReturnType<typeof readPages>['words'] {
+  const plain: [string, string][] = [
+    ['apply', '지원하다, 적용하다'],
+    ['applicant', '지원자'],
+    ['position', '직책, 자리'],
+    ['training', '교육, 훈련'],
+    ['colleague', '동료'],
+    ['efficient', '효율적인'],
+    ['amount', '양, 액수'],
+  ];
+  const all = [...plain.slice(0, 4), ...rows, ...plain.slice(4)];
+  const lines: PageLine[] = [];
+  all.forEach(([word, meaning], i) => {
+    const y = 0.1 + i * 0.027;
+    if (word) lines.push(line(word, 0.2, y, 1));
+    if (meaning) lines.push(line(meaning, 0.55 - meaning.length * 0.008, y - 0.003, 0.5));
+  });
+  const known = new Set(plain.map(([w]) => w));
+  return readPages([{ width: 923, height: 2000, lines }], LEXICON).words.filter((w) => !known.has(w.word));
+}
+
+describe('a word read in part, or as another word', () => {
+  it.each([
+    // A part of the word: its start, its end, letters of it.
+    ['rep', '책임이 있는', 'responsible'],
+    ['flex', '유연한', 'flexible'],
+    ['dept', '부서', 'department'],
+    ['mote', '홍보하다', 'promote'],
+    ['cruit', '채용하다', 'recruit'],
+    // Another word that looks like it.
+    ['wire', '고용하다', 'hire'],
+    ['salad', '급여', 'salary'],
+  ])('%s %s is %s', (word, meaning, want) => {
+    expect(among([[word, meaning]])).toEqual([{ word: want, meaning }]);
+  });
+
+  it('finds the word with its meaning a stroke off as well', () => {
+    expect(among([['rep', '책임이 었는']])).toEqual([{ word: 'responsible', meaning: '책임이 있는' }]);
+    expect(among([['sala', '금여']])).toEqual([{ word: 'salary', meaning: '급여' }]);
+  });
+
+  it('leaves a word whose meaning is its own', () => {
+    expect(among([['wage', '임금']])).toEqual([{ word: 'wage', meaning: '임금' }]);
+    expect(among([['resume', '이력서']])).toEqual([{ word: 'resume', meaning: '이력서' }]);
+  });
+
+  it('leaves a short word with a meaning of its own, marked for a look', () => {
+    expect(among([['rep', '담당자']])).toEqual([{ word: 'rep', meaning: '담당자', unsure: true }]);
+  });
+
+  it('does not guess between two words that fit as well', () => {
+    // "experience 경험" and "expedition 탐험" are both two strokes away.
+    expect(among([['exp', '가험']])).toEqual([{ word: 'exp', meaning: '가험', unsure: true }]);
+  });
+});
+
+describe('a meaning that does not read like Korean', () => {
+  it('gives way to the meaning of the books when the word is in one', () => {
+    const [found] = among([['interview', '인성, 연청한다']]);
+    expect(found).toMatchObject({ word: 'interview', unsure: true });
+    expect(found.meaning).toContain('면접');
+  });
+
+  it('is marked when no book has the word', () => {
+    expect(among([['interviewee', '민천대상자']])).toEqual([{ word: 'interviewee', meaning: '민천대상자', unsure: true }]);
+  });
+
+  it('is set right when one sense of the books is a stroke away', () => {
+    // No sense of "qualification" in the books, but one of other words.
+    expect(among([['qualification', '자격, 자격요전']])).toEqual([{ word: 'qualification', meaning: '자격, 자격 요건' }]);
+    // A sense the books do not have, and nothing odd about it: left alone.
+    expect(among([['full-time', '전임의']])[0].meaning).toBe('전임의');
+  });
+
+  it('is not said of ordinary meanings', () => {
+    expect(among([['interviewee', '면접 대상자']])).toEqual([{ word: 'interviewee', meaning: '면접 대상자' }]);
+  });
+});
+
+describe('what else is marked for a look', () => {
+  it('a word that is none', () => {
+    expect(among([['zorp', '이상한']])).toEqual([{ word: 'zorp', meaning: '이상한', unsure: true }]);
+  });
+
+  it('a meaning that belongs to another word of the page', () => {
+    expect(among([['manage', '효율적인']])).toEqual([{ word: 'manage', meaning: '효율적인', unsure: true }]);
+  });
+});
+
+describe('a meaning whose word the reader missed', () => {
+  it('names its word, to be looked at', () => {
+    expect(among([['robust', '튼튼한, 강건한'], ['', '잠수함']])).toEqual([
+      { word: 'robust', meaning: '튼튼한, 강건한' },
+      { word: 'submarine', meaning: '잠수함', unsure: true },
+    ]);
+  });
+
+  it('goes to its word where the rows slid, and the other meaning to the word it names', () => {
+    expect(among([['submarine', '(출입을) 막다, 봉쇄하다'], ['', '잠수함']])).toEqual([
+      { word: 'submarine', meaning: '잠수함' },
+      { word: 'close off', meaning: '(출입을) 막다, 봉쇄하다', unsure: true },
+    ]);
+  });
+
+  it('is marked where it stands by a word that means nothing of it', () => {
+    expect(among([['initially', '바삭바삭한']])).toEqual([{ word: 'initially', meaning: '바삭바삭한', unsure: true }]);
+  });
+});
+
+describe('a word in two pieces, or written another way', () => {
+  it('joins two words alone on their line that make one as common', () => {
+    expect(among([['man age', '관리하다']])).toEqual([{ word: 'manage', meaning: '관리하다' }]);
+    expect(among([['re unite', '재회시키다, 재결합하다']])).toEqual([{ word: 'reunite', meaning: '재회시키다, 재결합하다' }]);
+  });
+
+  it('leaves a phrase of the books', () => {
+    expect(among([['hold up', '지연시키다']])[0].word).toBe('hold up');
+  });
+
+  it('writes a hyphen where the books do', () => {
+    expect(among([['full time', '전임의']])[0].word).toBe('full-time');
+  });
+
+  it('marks capitals inside a word no book has', () => {
+    expect(among([['cONes', '계약']])[0]).toMatchObject({ word: 'cONes', unsure: true });
+  });
+});
+
+describe('a meaning with a number or a mark read into it', () => {
+  it('is the meaning of the books where that is all of the rest', () => {
+    expect(among([['museum', '1, 박물관, 미술관']])).toEqual([{ word: 'museum', meaning: '박물관, 미술관' }]);
+  });
+
+  it('gets the letter back where a digit stands for it', () => {
+    expect(among([['temperature', '2도, 체온']])).toEqual([{ word: 'temperature', meaning: '온도, 체온' }]);
+  });
+
+  it('takes a note in brackets a stroke off from the books', () => {
+    expect(among([['map out', '(세일하게) 계획을 짜다']])).toEqual([{ word: 'map out', meaning: '(세밀하게) 계획을 짜다' }]);
+  });
+
+  it('is marked where the books do not have the word', () => {
+    expect(among([['zorp', '13이상한']])[0]).toMatchObject({ unsure: true });
+  });
+});

@@ -1,5 +1,5 @@
 import { isMyDeck, type MyDeck } from './decks';
-import { englishNear, englishStep, lettersApart } from './english';
+import { englishNear, englishStep, lettersApart, lettersIn, lettersUnshared } from './english';
 import { sameWord } from './quiz';
 import type { StudyState } from './review';
 import { setMyWords, spelled, WORDS, type Word } from './words';
@@ -152,7 +152,7 @@ const lettersOf = (word: string) => word.toLowerCase().replace(/[^a-z]/g, '');
 
 export { lettersApart };
 
-let byLength: Map<number, { key: string; word: string }[]> | undefined;
+let byLength: Map<number, { key: string; word: string; has: number }[]> | undefined;
 
 /**
  * The words of the built-in books spelled almost like this one (two letters apart at most),
@@ -167,14 +167,16 @@ export function builtInNear(word: string): string[] {
       if (key.length < 2 || seen.has(key)) continue;
       seen.add(key);
       const list = byLength.get(key.length) ?? [];
-      list.push({ key, word: w.word });
+      list.push({ key, word: w.word, has: lettersIn(key) });
       byLength.set(key.length, list);
     }
   }
   const key = lettersOf(word);
+  const has = lettersIn(key);
   const found: { word: string; d: number }[] = [];
   for (let n = key.length - 2; n <= key.length + 2; n++) {
     for (const o of byLength.get(n) ?? []) {
+      if (lettersUnshared(has, o.has) > 4) continue;
       const d = lettersApart(key, o.key, 2);
       // The same letters with a space in another place is another spelling: "sensa tion".
       if (d <= 2 && o.word.toLowerCase() !== word.toLowerCase()) found.push({ word: o.word, d });
@@ -207,12 +209,55 @@ export function builtInWithSense(sense: string): string[] {
   return bySense.get(sense.replace(/[^가-힣A-Za-z]/g, '')) ?? [];
 }
 
+let bySize: Map<number, string[]> | null = null;
+
+/** Every sense of the built-in books that has so many letters, as the books write it ("책임이 있는"). */
+export function builtInSensesSized(size: number): readonly string[] {
+  if (!bySize) {
+    bySize = new Map();
+    const seen = new Set<string>();
+    for (const w of WORDS) {
+      for (const part of w.meaning.replace(/\([^)]*\)|\[[^\]]*\]/g, '').split(/[,;·/]/)) {
+        const key = part.replace(/[^가-힣]/g, '');
+        if (!key || seen.has(key) || /[A-Za-z~]/.test(part)) continue;
+        seen.add(key);
+        const list = bySize.get(key.length) ?? [];
+        list.push(part.trim());
+        bySize.set(key.length, list);
+      }
+    }
+  }
+  return bySize.get(size) ?? [];
+}
+
+let pairs: Set<string> | null = null;
+const pairsOf = (korean: string) => (korean.match(/[가-힣]+/g) ?? []).flatMap((run) => [...run].slice(0, -1).map((ch, i) => ch + run[i + 1]));
+
+/**
+ * Whether Korean reads like Korean: every two letters that stand together do so somewhere
+ * in the meanings or the example sentences of the built-in books. "민천대상자" does not
+ * ("민천"). About one real meaning in five fails too, so this is a reason to look, not a verdict.
+ */
+export function readsLikeKorean(korean: string): boolean {
+  if (!pairs) {
+    pairs = new Set();
+    for (const w of WORDS) {
+      for (const p of pairsOf(w.meaning)) pairs.add(p);
+      if (w.exampleKo) for (const p of pairsOf(w.exampleKo)) pairs.add(p);
+    }
+  }
+  return pairsOf(korean).every((p) => pairs!.has(p));
+}
+
 /** What the built-in books and the dictionary know, for reading photographed pages (see readPages). */
 export const LEXICON = {
   meaningOf: builtInMeaning,
   near: builtInNear,
   withSense: builtInWithSense,
   written: (word: string) => spelled(word)[0]?.word,
+  books: () => WORDS,
+  sized: builtInSensesSized,
+  plausible: readsLikeKorean,
   step: englishStep,
   spelled: englishNear,
 };

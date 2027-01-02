@@ -6,7 +6,25 @@ import data from '../data/english.json';
  * inflections, in seven steps from the most common on (src/data/english.json, from SCOWL).
  */
 let stepOf: Map<string, number> | undefined;
-let byLength: Map<number, string[]> | undefined;
+let byLength: Map<number, { word: string; has: number }[]> | undefined;
+
+/** Which letters a word has, a bit for each: words a letter apart differ in two of them at most. */
+export function lettersIn(word: string): number {
+  let has = 0;
+  for (let i = 0; i < word.length; i++) {
+    const at = word.charCodeAt(i) - 97;
+    if (at >= 0 && at < 26) has |= 1 << at;
+  }
+  return has;
+}
+
+/** How many letters one of two words has and the other has not. */
+export function lettersUnshared(a: number, b: number): number {
+  let n = a ^ b;
+  n -= (n >>> 1) & 0x55555555;
+  n = (n & 0x33333333) + ((n >>> 2) & 0x33333333);
+  return (((n + (n >>> 4)) & 0x0f0f0f0f) * 0x01010101) >>> 24;
+}
 
 function load(): Map<string, number> {
   if (stepOf) return stepOf;
@@ -19,7 +37,7 @@ function load(): Map<string, number> {
       stepOf!.set(key, step);
       if (/^[a-z]+$/.test(key)) {
         const list = byLength!.get(key.length) ?? [];
-        list.push(key);
+        list.push({ word: key, has: lettersIn(key) });
         byLength!.set(key.length, list);
       }
     }
@@ -54,11 +72,13 @@ export function lettersApart(a: string, b: string, most: number): number {
 export function englishNear(word: string, most: number): { word: string; apart: number; step: number }[] {
   const steps = load();
   const key = word.toLowerCase().replace(/[^a-z]/g, '');
+  const has = lettersIn(key);
   const found: { word: string; apart: number; step: number }[] = [];
   for (let n = key.length - most; n <= key.length + most; n++) {
     for (const o of byLength!.get(n) ?? []) {
-      const apart = lettersApart(key, o, most);
-      if (apart <= most && apart > 0) found.push({ word: o, apart, step: steps.get(o)! });
+      if (lettersUnshared(has, o.has) > 2 * most) continue;
+      const apart = lettersApart(key, o.word, most);
+      if (apart <= most && apart > 0) found.push({ word: o.word, apart, step: steps.get(o.word)! });
     }
   }
   return found.sort((a, b) => a.apart - b.apart || a.step - b.step);

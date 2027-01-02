@@ -58,12 +58,20 @@ const DAY1 = [['apply', '지원하다, 적용하다', 'v'], ['applicant', '지�
   ['requirement', '요구사항'], ['responsible', '책임이 있는'], ['manage', '관리하다'], ['colleague', '동료'], ['employment', '고용'], ['full-time', '전임의'], ['part-time', '시간제의'], ['contract', '계약'], ['promote', '승진시키다, 홍보하다'], ['salary', '급여'], ['wage', '임금'], ['career', '경력, 직업'],
   ['interviewee', '면접대상자'], ['interviewer', '면접관'], ['probation', '수습기간'], ['vacancy', '공석'], ['recommendation', '추천'], ['recruit', '채용하다, 신입사원'], ['performance', '성과, 공연'], ['efficient', '효율적인'], ['department', '부서'], ['appreciate', '고마워하다'], ['amount', '양, 액수']].map(([word, meaning, mark]) => ({ word, meaning, mark }));
 const FONTS = ['gaegu', 'nanum-pen-script', 'hi-melody', 'gamja-flower', 'caveat', 'indie-flower', 'poor-story', 'shadows-into-light', 'east-sea-dokdo', 'reenie-beanie', 'yeon-sung'];
-const hand = (title, latin, korean, size, seed) => (ws) => {
+// `rough`: a hurried hand. Every letter sits a little off its line and leans its own way, the
+// pen leaves the paper more often, and the strokes waver (see WAVER).
+const hand = (title, latin, korean, size, seed, rough = false) => (ws) => {
   let at = seed;
   const rnd = () => (at = (at * 1103515245 + 12345) % 2147483648) / 2147483648;
   const marks = ['', '', 'n', 'v', 'n', 'a'];
+  const shaky = (text, lean, lift) => [...text].map((ch) => (ch === ' ' ? ' ' : `<span style="display:inline-block;transform:translateY(${(rnd() * lift * 2 - lift).toFixed(1)}px) rotate(${(rnd() * lean * 2 - lean).toFixed(1)}deg) scale(${(0.9 + rnd() * 0.22).toFixed(2)})">${ch}</span>`)).join('');
   // A pen lifted inside a word: a gap after one of its letters.
   const lifted = (word) => {
+    if (rough) {
+      if (word.length < 5 || rnd() > 0.55) return shaky(word, 9, 3);
+      const i = 2 + Math.floor(rnd() * (word.length - 3));
+      return `${shaky(word.slice(0, i), 9, 3)}<span style="margin-left:.${2 + Math.floor(rnd() * 3)}em">${shaky(word.slice(i), 9, 3)}</span>`;
+    }
     if (word.length < 6 || rnd() > 0.3) return word;
     const i = 2 + Math.floor(rnd() * (word.length - 4));
     return `${word.slice(0, i)}<span style="margin-left:.${2 + Math.floor(rnd() * 2)}em">${word.slice(i)}</span>`;
@@ -72,13 +80,15 @@ const hand = (title, latin, korean, size, seed) => (ws) => {
   const rows = ws.map((w) => {
     const mark = w.mark ?? marks[Math.floor(rnd() * marks.length)];
     const turn = `transform:rotate(${(rnd() * 3 - 1.5).toFixed(2)}deg) translate(${Math.floor(rnd() * 26)}px,${Math.floor(rnd() * 8 - 4)}px)`;
-    return `<div class=r><span class=k>${mark}</span><span class=w style="${turn};letter-spacing:${(rnd() * 2).toFixed(1)}px">${glow(lifted(w.word))}</span><span class=m><span style="display:inline-block;${turn}">${glow(w.meaning)}</span></span></div>`;
+    return `<div class=r><span class=k>${mark}</span><span class=w style="${turn};letter-spacing:${(rnd() * 2).toFixed(1)}px">${glow(lifted(w.word))}</span><span class=m><span style="display:inline-block;${turn}">${glow(rough ? shaky(w.meaning, 6, 2.5) : w.meaning)}</span></span></div>`;
   });
   return [`<style>.h{background-image:linear-gradient(#d9dde2 1px,transparent 1px),linear-gradient(90deg,#d9dde2 1px,transparent 1px);background-size:${size + 18}px ${size + 18}px;border:1.5px solid #8b9096;padding:6px 0}
     .r{display:flex;align-items:center;height:${size + 18}px;color:#2b2b33}.k{width:70px;text-align:center;font-family:"${latin}";font-size:${size - 6}px}.w{width:330px;font-family:"${latin}";font-size:${size}px;display:inline-block;white-space:nowrap}
     .m{width:300px;height:100%;background:rgba(150,160,175,.32);font-family:"${korean}";font-size:${size - 2}px;display:flex;align-items:center;justify-content:center;white-space:nowrap}</style>
-    <div style="font-family:'${korean}';font-size:${size + 4}px;margin:0 0 18px 190px;color:#33333b">${title}</div><div class=h>${rows.join('')}</div>`, plain(ws)];
+    ${rough ? WAVER : ''}<div style="font-family:'${korean}';font-size:${size + 4}px;margin:0 0 18px 190px;color:#33333b">${title}</div><div class=h>${rows.join('')}</div>`, plain(ws)];
 };
+// Strokes that waver, as a pen in a hand does.
+const WAVER = '<svg width="0" height="0" style="position:absolute"><filter id="waver"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter></svg><style>.w,.m>span,.k{filter:url(#waver)}</style>';
 const HAND = {
   hand1: [hand('토익 Day 1', 'Gaegu', 'Gaegu', 30, 7), DAY1],
   hand2: [hand('Day 3 단어', 'Nanum Pen Script', 'Nanum Pen Script', 38, 19), sets.pairs2.slice(0, 30)],
@@ -87,6 +97,12 @@ const HAND = {
   hand5: [hand('토익 Day 1', 'Indie Flower', 'Poor Story', 28, 53), DAY1],
   hand6: [hand('Day 9', 'Shadows Into Light', 'East Sea Dokdo', 34, 61), sets.stack2.slice(0, 30)],
   hand7: [hand('토익 Day 1', 'Reenie Beanie', 'Yeon Sung', 34, 71), DAY1],
+  rough1: [hand('토익 Day 1', 'Gaegu', 'Gaegu', 30, 83, true), DAY1],
+  rough2: [hand('토익 Day 1', 'Nanum Pen Script', 'Nanum Pen Script', 36, 97, true), DAY1],
+  rough3: [hand('Day 3 단어', 'Caveat', 'Hi Melody', 32, 101, true), sets.pairs2.slice(0, 30)],
+  rough4: [hand('토익 Day 1', 'Reenie Beanie', 'East Sea Dokdo', 34, 113, true), DAY1],
+  rough5: [hand('영단어 5일차', 'Indie Flower', 'Gamja Flower', 29, 127, true), sets.table6.slice(0, 30)],
+  rough6: [hand('Day 9', 'Shadows Into Light', 'Yeon Sung', 32, 131, true), sets.stack2.slice(0, 30)],
 };
 const fontCss = () => FONTS.map((name) => {
   const dir = require('path').join(process.cwd(), 'node_modules', '@fontsource', name);
