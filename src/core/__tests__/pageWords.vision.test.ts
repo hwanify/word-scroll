@@ -13,8 +13,10 @@ import { readPages, type Page } from '../pageWords';
  * photo, and a dim, blurred one. Made by scripts/vision-bench on a Mac.
  *
  * Thirteen layouts are print. Seven are notebook pages written by hand (handwriting fonts
- * on squared paper, a part of speech in the margin, a highlighter over the meanings).
- * Every page was also read a second time as English only, as the app does.
+ * on squared paper, a part of speech in the margin, a highlighter over the meanings), and
+ * six more are the same in a hurried hand: letters off their line, the pen lifted inside
+ * the words, strokes that waver. Every page was also read a second time as English only,
+ * as the app does.
  *
  * The reader misreads letters, so these pages do not come out perfect. The numbers below
  * are where the parser stands: a change that makes any of them worse fails here.
@@ -27,6 +29,7 @@ const load = (file: string) => JSON.parse(gunzipSync(readFileSync(join(__dirname
 const print = load('readings.json.gz') as Saved;
 const second = load('english.json.gz') as Record<string, Reading>;
 const hand = load('hand.json.gz') as Saved;
+const rough = load('rough.json.gz') as Saved;
 const SHOTS = ['clean', 'photo', 'tilt', 'dim'] as const;
 const flat = (s: string) => s.replace(/\s/g, '');
 
@@ -61,18 +64,24 @@ const total = (saved: Saved, shot: string, books: boolean, twice: boolean) =>
 
 const CASES = [
   // [pages, with the built-in books, read twice, fixes in the clean, photo, tilt and dim shots]
-  ['print', true, true, [1, 1, 0, 60]],
-  ['print', true, false, [3, 3, 0, 66]],
-  ['print', false, true, [3, 11, 10, 139]],
-  ['print', false, false, [15, 19, 10, 149]],
-  ['hand', true, true, [5, 8, 4, 17]],
-  ['hand', true, false, [9, 16, 8, 29]],
-  ['hand', false, true, [16, 21, 15, 47]],
-  ['hand', false, false, [27, 42, 34, 70]],
+  ['print', true, true, [1, 0, 0, 40]],
+  ['print', true, false, [3, 2, 0, 44]],
+  ['print', false, true, [3, 11, 10, 133]],
+  ['print', false, false, [15, 19, 10, 143]],
+  ['hand', true, true, [2, 3, 2, 8]],
+  ['hand', true, false, [2, 3, 2, 15]],
+  ['hand', false, true, [13, 19, 13, 46]],
+  ['hand', false, false, [26, 40, 32, 68]],
+  ['rough', true, true, [5, 10, 12, 34]],
+  ['rough', true, false, [5, 15, 15, 48]],
+  ['rough', false, true, [50, 55, 49, 107]],
+  ['rough', false, false, [64, 74, 77, 121]],
 ] as const;
 
 describe('pages as Apple Vision read them', () => {
-  it('holds 13 print layouts of 348 words and 7 written by hand of 208, in 4 shots each', () => {
+  it('holds 13 print layouts of 348 words, 7 written by hand of 208 and 6 in a hurried hand of 178, in 4 shots each', () => {
+    expect(Object.keys(rough.pages)).toHaveLength(24);
+    expect(Object.values(rough.truth).reduce((n, t) => n + t.length, 0)).toBe(178);
     expect(Object.keys(print.pages)).toHaveLength(52);
     expect(Object.values(print.truth).reduce((n, t) => n + t.length, 0)).toBe(348);
     expect(Object.keys(hand.pages)).toHaveLength(28);
@@ -85,7 +94,7 @@ describe('pages as Apple Vision read them', () => {
   // if no word of the page were in a book. Read twice: with the English-only reading, as
   // the app reads a page since the second reading was added.
   it.each(CASES)('%s pages, books %s, read twice %s: no more words to fix than before', (pages, books, twice, most) => {
-    const saved = pages === 'print' ? print : hand;
+    const saved = pages === 'print' ? print : pages === 'hand' ? hand : rough;
     const got = SHOTS.map((shot) => total(saved, shot, books, twice));
     got.forEach((n, i) => expect(n, SHOTS[i]).toBeLessThanOrEqual(most[i]));
   });
